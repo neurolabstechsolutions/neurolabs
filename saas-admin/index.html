@@ -3,301 +3,1005 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NeuroLabs Tecnología — Consola SaaS Multi-Empresa</title>
+  <title>NeuroLabs — Consola de Operaciones SaaS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F6F5F1;
       --surface: #FAF9F6;
       --card: #FFFFFF;
-      --border: #E6E3DC;
-      --text: #111827;
+      --border: #E5E2DA;
+      --border-strong: #D5D0C5;
+      --ink: #14171A;
+      --ink-soft: #334155;
       --muted: #64748B;
       --accent: #0F5132;
       --accent-hover: #0B3E26;
-      --danger: #B91C1C;
-      --danger-bg: #FEF2F2;
-      --ok-bg: #ECFDF5;
+      --accent-soft: #ECFDF5;
+      --accent-border: #A7F3D0;
+      --forest-deep: #0B2519;
+      --forest-mid: #123826;
+      --danger: #B42318;
+      --danger-soft: #FEF3F2;
+      --danger-border: #FECDCA;
       --warn: #B45309;
-      --warn-bg: #FFFBEB;
+      --warn-soft: #FFFBEB;
+      --warn-border: #FDE68A;
+      --info: #1D4ED8;
+      --info-soft: #EFF6FF;
+      --info-border: #BFDBFE;
+      --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+      --shadow-lg: 0 24px 48px rgba(16, 24, 40, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      min-block-size: 100dvh;
       font-family: var(--font-sans);
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.45;
-      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+    [hidden] {
+      display: none !important;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.02em;
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--card);
-    }
-
-    .pill.ok { background: var(--ok-bg); color: var(--accent); border-color: #A7F3D0; }
-    .pill.bad { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
-    .pill.warn { background: var(--warn-bg); color: var(--warn); border-color: #FDE68A; }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    main {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 24px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-
-    .auth-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr auto;
-      gap: 12px;
-      align-items: end;
-    }
-
-    @media (max-width: 860px) {
-      .auth-grid { grid-template-columns: 1fr; }
-    }
-
-    label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #475569;
-      margin-bottom: 6px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #CBD5E1;
-      border-radius: 10px;
-      font-size: 13px;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text);
-    }
-
-    input:focus, select:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-      border-color: var(--accent);
-    }
-
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
       border: 1px solid transparent;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       font-family: inherit;
+      line-height: 1.25;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.08s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn svg {
+      inline-size: 15px;
+      block-size: 15px;
+      flex: none;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-secondary { background: var(--card); color: var(--ink); border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface); border-color: #B9B3A5; }
+
+    .btn-ghost { background: transparent; color: var(--ink-soft); border-color: transparent; }
+    .btn-ghost:hover:not(:disabled) { background: rgba(15, 23, 42, 0.05); color: var(--ink); }
+
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .btn-danger:hover:not(:disabled) { background: #FEE4E2; }
+
+    .btn-sm { padding: 6px 10px; font-size: 12px; gap: 5px; }
+    .btn-xs { padding: 4px 8px; font-size: 11.5px; gap: 4px; }
+    .btn-icon { padding: 6px; inline-size: 32px; block-size: 32px; }
+
+    /* Form controls */
+    .field {
+      display: grid;
+      gap: 6px;
+      min-inline-size: 0;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    input[type="date"],
+    input[type="number"],
+    input[type="search"],
+    select,
+    textarea {
+      inline-size: 100%;
+      min-inline-size: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: inherit;
+      background: var(--card);
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12);
+      outline: none;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .input-with-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-btn input {
+      padding-inline-end: 40px;
+    }
+
+    .input-eye {
+      position: absolute;
+      inset-inline-end: 4px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 5px;
+    }
+
+    .input-eye:hover {
+      color: var(--ink);
+      background: rgba(15, 23, 42, 0.05);
+    }
+
+    /* Status indicators */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
       white-space: nowrap;
     }
 
-    .btn:active { transform: translateY(1px); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
-    .btn-secondary:hover:not(:disabled) { background: #EFECE4; }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
-    .btn-danger:hover:not(:disabled) { background: #FEE2E2; }
-    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+    .badge-dot {
+      inline-size: 6px;
+      block-size: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex: none;
+    }
 
-    .kpis {
+    .badge.ok { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge.bad { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .badge.info { background: var(--info-soft); color: var(--info); border-color: var(--info-border); }
+
+    /* =====================================================================
+       SIGN-IN VIEW (Unauthenticated Gate)
+    ===================================================================== */
+    .auth-screen {
+      min-block-size: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(15, 81, 50, 0.05), transparent 45%),
+        linear-gradient(180deg, #F6F5F1 0%, #EFECE3 100%);
+    }
+
+    .auth-frame {
+      inline-size: min(920px, 100%);
+      display: grid;
+      grid-template-columns: 1.02fr 1fr;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    @media (max-width: 780px) {
+      .auth-frame {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .auth-aside {
+      background: var(--forest-deep);
+      color: #ECFDF5;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      flex: none;
+    }
+
+    .brand-mark.dark {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .auth-brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+
+    .auth-brand-sub {
+      font-size: 12px;
+      color: rgba(236, 253, 245, 0.7);
+    }
+
+    .auth-copy h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .auth-copy p {
+      margin: 0 0 22px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(236, 253, 245, 0.78);
+    }
+
+    .auth-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .auth-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(236, 253, 245, 0.9);
+    }
+
+    .auth-list svg {
+      inline-size: 16px;
+      block-size: 16px;
+      color: #6EE7B7;
+      margin-block-start: 2px;
+      flex: none;
+    }
+
+    .auth-telemetry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-block-start: 18px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      color: rgba(236, 253, 245, 0.76);
+    }
+
+    .auth-main {
+      padding: 36px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .auth-main-head h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .auth-main-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .inline-error {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .inline-error svg {
+      inline-size: 16px;
+      block-size: 16px;
+      flex: none;
+      margin-block-start: 1px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      inline-size: 15px;
+      block-size: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    details.advanced-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      padding: 10px 12px;
+    }
+
+    details.advanced-box summary {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.advanced-box summary::-webkit-details-marker { display: none; }
+
+    details.advanced-box[open] summary {
+      margin-block-end: 10px;
+      padding-block-end: 8px;
+      border-block-end: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       AUTHENTICATED WORKSPACE SHELL
+    ===================================================================== */
+    .app-shell {
+      min-block-size: 100dvh;
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-inline-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      block-size: 100dvh;
+      position: sticky;
+      inset-block-start: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+    }
+
+    .sidebar-top {
+      padding: 18px 16px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-inline: 4px;
+    }
+
+    .sidebar-brand-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .sidebar-brand-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding-inline: 10px;
+      margin-block-end: 6px;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 3px;
+    }
+
+    .nav-item {
+      inline-size: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-item-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-inline-size: 0;
+    }
+
+    .nav-item svg {
+      inline-size: 16px;
+      block-size: 16px;
+      flex: none;
+      color: var(--muted);
+    }
+
+    .nav-item:hover {
+      background: rgba(15, 23, 42, 0.04);
+      color: var(--ink);
+    }
+
+    .nav-item[aria-current="page"] {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-item[aria-current="page"] svg {
+      color: var(--accent);
+    }
+
+    .nav-count {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #ECE9E0;
+      color: var(--ink-soft);
+    }
+
+    .sidebar-foot {
+      padding: 14px 16px;
+      border-block-start: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+    }
+
+    .operator-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 4px;
+    }
+
+    .operator-card strong {
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .operator-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .workspace {
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-block-end: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-inline-size: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar-sub {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .main-content {
+      padding: 24px;
+      max-inline-size: 1360px;
+      inline-size: 100%;
+      margin-inline: auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: min(280px, 84vw);
+        z-index: 40;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .app-shell.drawer-open .sidebar {
+        transform: translateX(0);
+      }
+
+      .app-shell.drawer-open .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 35;
+        background: rgba(15, 23, 42, 0.42);
+      }
+
+      .main-content {
+        padding: 16px;
+      }
+
+      .topbar {
+        padding: 12px 16px;
+      }
+    }
+
+    /* =====================================================================
+       PANELS, KPI CARDS & OVERVIEW GRID
+    ===================================================================== */
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
 
-    @media (max-width: 860px) {
-      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr; }
     }
 
     .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
+      display: grid;
+      gap: 8px;
     }
 
-    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
-
-    .alert {
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .alert.show { display: flex; }
-    .alert.ok { background: var(--ok-bg); border: 1px solid #A7F3D0; color: var(--accent); }
-    .alert.error { background: var(--danger-bg); border: 1px solid #FECACA; color: var(--danger); }
-
-    .toolbar {
+    .kpi-head {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-icon {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--ink-soft);
+    }
+
+    .kpi-icon svg {
+      inline-size: 15px;
+      block-size: 15px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .kpi-foot {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .overview-split {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .overview-split { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      min-inline-size: 0;
+    }
+
+    .card-head {
+      padding: 16px 18px;
+      border-block-end: 1px solid var(--border);
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
-    .toolbar-search {
-      flex: 1;
-      min-width: 220px;
-      max-width: 380px;
+    .card-head h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
-    /* Responsive Accessible Data Table */
+    .card-head p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .plan-bars {
+      display: grid;
+      gap: 14px;
+    }
+
+    .plan-bar-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .plan-bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .plan-bar-track {
+      block-size: 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .plan-bar-fill {
+      block-size: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: inline-size 0.25s ease;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .activity-info {
+      min-inline-size: 0;
+    }
+
+    .activity-info strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .activity-info span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       FILTER BAR & RESPONSIVE ACCESSIBLE DATA TABLE
+    ===================================================================== */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-block-end: 1px solid var(--border);
+      background: var(--surface);
+      border-start-start-radius: var(--radius-md);
+      border-start-end-radius: var(--radius-md);
+    }
+
+    .segmented {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      background: #ECE9E0;
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .search-wrap {
+      position: relative;
+      inline-size: min(320px, 100%);
+      flex: 1 1 220px;
+      max-inline-size: 340px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      inset-inline-start: 10px;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      inline-size: 15px;
+      block-size: 15px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-wrap input {
+      padding-inline-start: 32px;
+    }
+
     .table-wrapper {
       overflow: auto;
       max-inline-size: 100%;
-      max-block-size: min(560px, 70vh);
+      max-block-size: min(580px, 68dvh);
       container-type: inline-size;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
+      scrollbar-gutter: stable;
+      border-end-start-radius: var(--radius-md);
+      border-end-end-radius: var(--radius-md);
     }
 
     table {
-      width: 100%;
+      inline-size: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 12.5px;
-      --label-1: "Empresa";
-      --label-2: "Plan y Estado";
-      --label-3: "Vencimiento";
-      --label-4: "Actividad en Neon";
-      --label-5: "Acciones";
-    }
-
-    caption.sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
+      font-size: 13px;
+      --label-2: "Edición y plan";
+      --label-3: "Estado y vigencia";
+      --label-4: "Actividad y cupo";
+      --label-5: "Gestión";
     }
 
     thead {
       position: sticky;
       inset-block-start: 0;
-      z-index: 2;
+      z-index: 3;
       background: var(--surface);
     }
 
     th, td {
-      padding: 12px 14px;
+      padding: 13px 16px;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-block-end: 1px solid var(--border);
       vertical-align: middle;
     }
 
     thead th {
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #475569;
+      color: var(--muted);
       background: var(--surface);
+      white-space: nowrap;
     }
 
     tbody th {
       position: sticky;
       inset-inline-start: 0;
-      background: #fff;
-      font-weight: 700;
-      z-index: 1;
+      background: var(--card);
+      z-index: 2;
+      font-weight: 600;
+      min-inline-size: 220px;
     }
 
     tbody tr:hover td,
@@ -305,45 +1009,190 @@
       background: #FAF9F6;
     }
 
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-block-end: none;
     }
 
-    @container (width < 720px) {
+    .company-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .company-meta {
+      margin-block-start: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seat-bar {
+      inline-size: 120px;
+      block-size: 5px;
+      border-radius: 999px;
+      background: #ECE9E0;
+      overflow: hidden;
+      margin-block: 5px 4px;
+    }
+
+    .seat-bar-fill {
+      block-size: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Row action popover menu */
+    .action-menu {
+      margin: 0;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--card);
+      box-shadow: var(--shadow-md);
+      min-inline-size: 210px;
+      inset: auto;
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    .action-menu:is(:popover-open, .\:popover-open) {
+      display: grid;
+      gap: 2px;
+    }
+
+    .menu-item {
+      inline-size: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .menu-item svg {
+      inline-size: 15px;
+      block-size: 15px;
+      flex: none;
+      color: var(--muted);
+    }
+
+    .menu-item:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .menu-item.danger {
+      color: var(--danger);
+    }
+
+    .menu-item.danger svg {
+      color: var(--danger);
+    }
+
+    .menu-divider {
+      block-size: 1px;
+      background: var(--border);
+      margin-block: 4px;
+    }
+
+    @container (width < 760px) {
       table, thead, tbody, tr, th, td { display: block; }
       thead { display: none; }
-      tr {
-        margin: 10px;
+      tbody tr {
+        margin: 12px;
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         overflow: hidden;
-        background: #fff;
+        background: var(--card);
       }
       tbody th {
         position: sticky;
         inset-block-start: 0;
         z-index: 2;
         background: var(--surface);
-        border-bottom: 1px solid var(--border);
+        border-block-end: 1px solid var(--border);
       }
-      td { border-bottom: 1px solid #F1F5F9; }
-      td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--muted); display: inline-block; margin-right: 6px; }
-      td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--muted); display: inline-block; margin-right: 6px; }
-      td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--muted); display: inline-block; margin-right: 6px; }
-      td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px; }
+      td { border-block-end: 1px solid #F1F5F9; }
+      td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 4px; font-size: 11px; text-transform: uppercase; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 4px; font-size: 11px; text-transform: uppercase; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 4px; font-size: 11px; text-transform: uppercase; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 6px; font-size: 11px; text-transform: uppercase; }
     }
 
-    /* Native Modal Dialogs */
+    /* =====================================================================
+       SUPPORT & INFRASTRUCTURE VIEWS
+    ===================================================================== */
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .support-grid { grid-template-columns: 1fr; }
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    .code-panel {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* =====================================================================
+       MODALS (<dialog>)
+    ===================================================================== */
     dialog {
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       padding: 0;
-      width: min(520px, calc(100vw - 24px));
-      background: #fff;
-      color: var(--text);
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+      inline-size: min(560px, calc(100vw - 24px));
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow-lg);
+    }
+
+    dialog.dialog-wide {
+      inline-size: min(660px, calc(100vw - 24px));
     }
 
     dialog:modal {
@@ -351,15 +1200,15 @@
     }
 
     dialog::backdrop {
-      background: rgba(15, 23, 42, 0.52);
+      background: rgba(15, 23, 42, 0.54);
       backdrop-filter: blur(2px);
       overflow: hidden;
       overscroll-behavior: contain;
     }
 
     .dialog-head {
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      border-block-end: 1px solid var(--border);
       background: var(--surface);
       display: flex;
       align-items: center;
@@ -370,7 +1219,8 @@
     .dialog-head h1 {
       margin: 0;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
     .dialog-body {
@@ -379,369 +1229,782 @@
       gap: 14px;
     }
 
-    .form-row-2 {
+    .form-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
 
-    @media (max-width: 520px) {
-      .form-row-2 { grid-template-columns: 1fr; }
+    @media (max-width: 560px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
     }
 
     .dialog-foot {
       padding: 14px 20px;
-      border-top: 1px solid var(--border);
+      border-block-start: 1px solid var(--border);
       background: var(--surface);
       display: flex;
+      align-items: center;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .creds-box {
-      background: #0F172A;
-      color: #E2E8F0;
-      padding: 14px;
-      border-radius: 12px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      line-height: 1.6;
+    .company-banner-pill {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       PERSISTENT TOAST NOTIFICATIONS (Popover API)
+    ===================================================================== */
+    .toast-region {
+      position: fixed;
+      inset-block-end: 20px;
+      inset-inline-end: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 10px;
+      pointer-events: none;
+      max-inline-size: min(390px, calc(100vw - 24px));
+    }
+
+    .toast-card[popover] {
+      position: relative;
+      inset: auto;
+      margin: 0;
+      pointer-events: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--card);
+      color: var(--ink);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      inline-size: min(380px, calc(100vw - 24px));
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s ease, overlay 0.18s ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .toast-card[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @starting-style {
+      .toast-card[popover]:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    .toast-card.ok { border-inline-start: 4px solid var(--accent); }
+    .toast-card.error { border-inline-start: 4px solid var(--danger); }
+
+    .toast-msg {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-badge">NL</div>
-      <div>
-        <h1>NeuroLabs Tecnología • Control SaaS Multi-Empresa</h1>
-        <p>Administración centralizada de clientes, licencias y accesos (separada del ERP de escritorio)</p>
+  <p class="sr-only">Notificaciones del sistema</p>
+  <div id="toast-live" class="sr-only" aria-live="polite"></div>
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notificaciones"></div>
+
+  <!-- ===================================================================
+       1. PANTALLA DE ACCESO ADMINISTRATIVO
+  ==================================================================== -->
+  <section id="auth-screen" class="auth-screen" aria-labelledby="login-heading">
+    <div class="auth-frame">
+      <div class="auth-aside">
+        <div>
+          <div class="auth-brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+                <path d="M12 22V12"/>
+                <path d="M21 7l-9 5-9-5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="auth-brand-title">NeuroLabs Tech Solutions</div>
+              <div class="auth-brand-sub">Infraestructura &amp; Licenciamiento</div>
+            </div>
+          </div>
+
+          <div class="auth-copy" style="margin-block-start:28px;">
+            <h1>Consola de Operaciones SaaS</h1>
+            <p>
+              Centro de control unificado para aprovisionar empresas clientes, gestionar vigencias
+              y supervisar el almacenamiento multi-tenant de NeuroLabs ERP.
+            </p>
+            <ul class="auth-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Alta inmediata de clientes en edición Empresarial NIIF y Sector Público (Alcaldías).</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Suspensión, renovación de planes, cupos de usuarios y cierre remoto de sesiones.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Comunicados en el ERP de escritorio y descarga de respaldos JSON bajo demanda.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="auth-telemetry">
+          <span id="login-server-label">Verificando enlace con servidor...</span>
+          <span id="login-server-ping" class="mono">-- ms</span>
+        </div>
+      </div>
+
+      <div class="auth-main">
+        <div class="auth-main-head">
+          <h2 id="login-heading">Iniciar sesión administrativa</h2>
+          <p>Introduce la llave maestra configurada en tu servidor Cloudflare para desbloquear el panel.</p>
+        </div>
+
+        <div id="login-error" class="inline-error" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="login-error-text"></span>
+        </div>
+
+        <form id="connect-form" style="display:grid;gap:14px;">
+          <div class="field">
+            <label for="master-key">Clave maestra de administración</label>
+            <div class="input-with-btn">
+              <input
+                id="master-key"
+                type="password"
+                placeholder="Ingresa tu clave maestra"
+                autocomplete="current-password"
+                required
+                autofocus
+              />
+              <button
+                type="button"
+                id="btn-toggle-key"
+                class="input-eye"
+                aria-label="Mostrar u ocultar clave maestra"
+                aria-pressed="false"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="remember-tab" type="checkbox" checked />
+            <span>Mantener sesión activa mientras esta pestaña permanezca abierta</span>
+          </label>
+
+          <details class="advanced-box">
+            <summary>
+              <span>Configuración del servidor API</span>
+              <span class="mono" style="font-size:11px;color:var(--muted);">Cloudflare Worker</span>
+            </summary>
+            <div class="field">
+              <label for="worker-url">Endpoint del servicio</label>
+              <input
+                id="worker-url"
+                type="url"
+                value="https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev"
+                required
+              />
+              <span class="field-hint">Solo modifícalo si conectas un dominio propio o entorno alterno.</span>
+            </div>
+          </details>
+
+          <button type="submit" class="btn btn-primary" id="btn-connect" style="padding-block:10px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Ingresar a la consola</span>
+          </button>
+        </form>
       </div>
     </div>
-    <div id="status-pill" class="pill warn">
-      <span class="dot"></span>
-      <span>Sin autenticar</span>
-    </div>
-  </header>
+  </section>
 
-  <main>
-    <div id="alert-box" class="alert" role="status" aria-live="polite">
-      <span id="alert-text"></span>
-      <button type="button" class="btn btn-sm btn-secondary" id="alert-close">Cerrar</button>
-    </div>
+  <!-- ===================================================================
+       2. ESPACIO DE TRABAJO AUTENTICADO
+  ==================================================================== -->
+  <div id="app-shell" class="app-shell" hidden>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <section class="panel" aria-labelledby="auth-heading">
-      <h2 id="auth-heading" style="margin:0 0 14px;font-size:14px;font-weight:800;">
-        Conexión Administrativa al Cloudflare Worker (Solo Tecnología)
-      </h2>
-      <form id="connect-form" class="auth-grid">
-        <div>
-          <label for="worker-url">URL del Cloudflare Worker</label>
-          <input
-            id="worker-url"
-            type="url"
-            value="https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev"
-            required
-          />
+    <aside class="sidebar" aria-label="Menú lateral">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="brand-mark dark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+              <path d="M12 22V12"/>
+              <path d="M21 7l-9 5-9-5"/>
+            </svg>
+          </div>
+          <div class="sidebar-brand-text">
+            <strong>NeuroLabs</strong>
+            <span>Operaciones SaaS</span>
+          </div>
         </div>
-        <div>
-          <label for="master-key">MASTER_ADMIN_KEY (Solo en memoria RAM)</label>
-          <input
-            id="master-key"
-            type="password"
-            placeholder="Tu llave maestra de Cloudflare"
-            autocomplete="off"
-            required
-          />
+
+        <nav aria-label="Navegación principal">
+          <div class="nav-section-label">Plataforma</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-view="overview" aria-current="page">
+              <span class="nav-item-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                <span>Resumen ejecutivo</span>
+              </span>
+            </button>
+            <button type="button" class="nav-item" data-view="tenants">
+              <span class="nav-item-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+                <span>Empresas y licencias</span>
+              </span>
+              <span id="nav-tenants-count" class="nav-count mono">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="support">
+              <span class="nav-item-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Soporte y accesos</span>
+              </span>
+            </button>
+            <button type="button" class="nav-item" data-view="infra">
+              <span class="nav-item-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                <span>Infraestructura</span>
+              </span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="operator-card">
+          <strong>Administrador SaaS</strong>
+          <div class="operator-meta">
+            <span class="badge-dot" style="color:var(--accent);"></span>
+            <span id="sidebar-health-text" class="mono">PostgreSQL activo</span>
+          </div>
         </div>
-        <button type="submit" class="btn btn-primary" id="btn-connect">
-          Conectar y Cargar Empresas
+        <button type="button" id="btn-logout" class="btn btn-secondary btn-sm" style="inline-size:100%;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Cerrar sesión</span>
         </button>
-      </form>
-    </section>
+      </div>
+    </aside>
 
-    <section class="kpis" aria-label="Indicadores de clientes SaaS">
-      <div class="kpi-card">
-        <div class="kpi-label">Empresas Registradas</div>
-        <div class="kpi-val mono" id="kpi-total">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Licencias Activas</div>
-        <div class="kpi-val mono" style="color:var(--accent);" id="kpi-activas">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Suspendidas / Vencidas</div>
-        <div class="kpi-val mono" style="color:var(--danger);" id="kpi-inactivas">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Registros Contables en Neon</div>
-        <div class="kpi-val mono" id="kpi-registros">0</div>
-      </div>
-    </section>
-
-    <section class="panel" aria-labelledby="tenants-title">
-      <div class="toolbar">
-        <div>
-          <h2 id="tenants-title" style="margin:0;font-size:15px;font-weight:800;">
-            Directorio de Empresas Clientes en Neon PostgreSQL
-          </h2>
-          <p style="margin:3px 0 0;font-size:12px;color:var(--muted);">
-            Suspende o renueva licencias en tiempo real: cualquier cambio bloquea o habilita de inmediato el .exe del cliente.
-          </p>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-mobile-menu" class="btn btn-secondary btn-icon mobile-menu-btn" aria-label="Abrir menú de navegación">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="topbar-title" class="topbar-title">Resumen ejecutivo</h1>
+            <p id="topbar-sub" class="topbar-sub">Estado operativo y métricas consolidadas de clientes</p>
+          </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <input
-            id="search-input"
-            type="search"
-            class="toolbar-search"
-            placeholder="Buscar por NIT, razón social o plan..."
-            aria-label="Buscar empresas"
-          />
-          <button type="button" class="btn btn-secondary" id="btn-refresh" disabled>Actualizar</button>
-          <button type="button" class="btn btn-primary" id="btn-new-tenant" disabled>
-            + Nueva Empresa Cliente
+        <div class="topbar-actions">
+          <span id="sync-badge" class="badge ok">
+            <span class="badge-dot"></span>
+            <span id="sync-badge-text" class="mono">Sincronizado</span>
+          </span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Actualizar</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-new-tenant">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Nuevo cliente</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      <div tabindex="0" role="region" aria-labelledby="tenants-caption" class="table-wrapper">
-        <table>
-          <caption id="tenants-caption" class="sr-only">Listado de empresas clientes y estado de licencia</caption>
-          <thead>
-            <tr>
-              <th>Empresa / NIT</th>
-              <th>Plan y Estado</th>
-              <th>Vencimiento</th>
-              <th>Actividad en Neon</th>
-              <th>Acciones de Control</th>
-            </tr>
-          </thead>
-          <tbody id="tenants-tbody">
-            <tr>
-              <td colspan="5" style="text-align:center;color:var(--muted);padding:32px;">
-                Ingresa tu <span class="mono">MASTER_ADMIN_KEY</span> arriba y presiona <strong>Conectar y Cargar Empresas</strong>.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+      <main class="main-content">
+        <!-- VISTA 1: RESUMEN EJECUTIVO -->
+        <section id="view-overview" aria-label="Resumen ejecutivo">
+          <div class="kpi-grid" style="margin-block-end:18px;">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Licencias activas</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value mono" id="kpi-activas" style="color:var(--accent);">0</div>
+              <div class="kpi-foot" id="kpi-activas-sub">de 0 empresas registradas</div>
+            </article>
 
-  <!-- Dialog: Crear Nueva Empresa Cliente -->
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Ediciones activas</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value mono" id="kpi-ediciones">0 / 0</div>
+              <div class="kpi-foot">Empresarial vs. Sector Público</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Requieren atención</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value mono" id="kpi-inactivas" style="color:var(--danger);">0</div>
+              <div class="kpi-foot" id="kpi-inactivas-sub">Suspendidas, vencidas o por vencer</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Registros consolidados</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value mono" id="kpi-registros">0</div>
+              <div class="kpi-foot" id="kpi-facturas-sub">0 documentos emitidos</div>
+            </article>
+          </div>
+
+          <div class="overview-split">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Distribución por plan comercial</h2>
+                  <p>Proporción de clientes y ocupación de cupos de usuarios</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-go-tenants">Ver directorio</button>
+              </div>
+              <div class="card-body">
+                <div id="plan-breakdown" class="plan-bars"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Actividad reciente y alertas</h2>
+                  <p>Últimos accesos desde escritorio o licencias por revisar</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="recent-activity" class="activity-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 2: EMPRESAS Y LICENCIAS -->
+        <section id="view-tenants" aria-label="Directorio de empresas y licencias" hidden>
+          <div class="card">
+            <div class="filter-toolbar">
+              <div class="segmented" role="group" aria-label="Filtrar empresas por categoría">
+                <button type="button" class="seg-btn" data-filter="ALL" aria-pressed="true">Todas</button>
+                <button type="button" class="seg-btn" data-filter="ACTIVE" aria-pressed="false">Activas</button>
+                <button type="button" class="seg-btn" data-filter="PRIVATE" aria-pressed="false">Empresarial</button>
+                <button type="button" class="seg-btn" data-filter="PUBLIC" aria-pressed="false">Alcaldías</button>
+                <button type="button" class="seg-btn" data-filter="ATTENTION" aria-pressed="false">Suspendidas / Vencidas</button>
+              </div>
+
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input
+                  id="search-input"
+                  type="search"
+                  placeholder="Buscar por NIT, razón social o plan..."
+                  aria-label="Buscar empresas"
+                />
+              </div>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="tenants-caption" class="table-wrapper">
+              <table>
+                <caption id="tenants-caption" class="sr-only">Listado de empresas clientes, plan comercial, estado de licencia y acciones</caption>
+                <thead>
+                  <tr>
+                    <th>Empresa / Entidad</th>
+                    <th>Edición y plan</th>
+                    <th>Estado y vigencia</th>
+                    <th>Actividad y cupo</th>
+                    <th>Gestión</th>
+                  </tr>
+                </thead>
+                <tbody id="tenants-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 3: SOPORTE Y ACCESOS -->
+        <section id="view-support" aria-label="Soporte y control de accesos" hidden>
+          <div class="card" style="margin-block-end:16px;">
+            <div class="card-body" style="display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+              <div class="field" style="flex:1 1 300px;max-inline-size:480px;">
+                <label for="support-tenant-select">Seleccionar cliente para gestionar accesos, comunicados y respaldo</label>
+                <select id="support-tenant-select"></select>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-sup-license">Licencia y avisos</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-sup-password">Restablecer clave</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-sup-backup">Descargar respaldo JSON</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-sup-creds">Credenciales ERP</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="support-grid">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Usuarios habilitados en la nube</h2>
+                  <p id="sup-company-meta">Selecciona un cliente arriba</p>
+                </div>
+                <span id="sup-quota-badge" class="badge ok mono">0 / 10</span>
+              </div>
+              <div class="card-body">
+                <div id="sup-users-list" style="display:grid;gap:8px;max-block-size:320px;overflow-y:auto;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Crear o actualizar usuario del cliente</h2>
+                  <p>Asigna credenciales para contador, administrador o auxiliar</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="sup-add-user-form" style="display:grid;gap:12px;">
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="sup-usr-username">Usuario *</label>
+                      <input id="sup-usr-username" type="text" placeholder="contador" required />
+                    </div>
+                    <div class="field">
+                      <label for="sup-usr-rol">Rol *</label>
+                      <select id="sup-usr-rol">
+                        <option value="ADMIN">ADMIN (Total)</option>
+                        <option value="CONTADOR" selected>CONTADOR (Contable y DIAN)</option>
+                        <option value="AUXILIAR">AUXILIAR (Operativo)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="sup-usr-nombre">Nombre completo *</label>
+                    <input id="sup-usr-nombre" type="text" placeholder="Contador Público" required />
+                  </div>
+                  <div class="field">
+                    <label for="sup-usr-pass">Contraseña *</label>
+                    <div class="input-group">
+                      <input id="sup-usr-pass" type="text" minlength="6" placeholder="Mínimo 6 caracteres" required />
+                      <button type="button" class="btn btn-secondary btn-sm" id="btn-gen-sup-pass">Generar</button>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button type="submit" class="btn btn-primary btn-sm">Guardar usuario</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 4: INFRAESTRUCTURA -->
+        <section id="view-infra" aria-label="Estado de infraestructura" hidden>
+          <div class="overview-split">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Enlace Cloudflare Workers &amp; PostgreSQL</h2>
+                  <p>Diagnóstico en vivo de disponibilidad y latencia</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-run-health">Probar enlace ahora</button>
+              </div>
+              <div class="card-body" style="display:grid;gap:14px;">
+                <div class="field">
+                  <label>Endpoint activo del servidor</label>
+                  <div class="input-group">
+                    <input id="infra-url-display" type="text" class="mono" readonly />
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-worker-url">Copiar</button>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="kpi-card">
+                    <span class="kpi-label">Estado de base de datos</span>
+                    <div class="kpi-value" style="font-size:16px;" id="infra-status-text">En línea</div>
+                  </div>
+                  <div class="kpi-card">
+                    <span class="kpi-label">Latencia medida</span>
+                    <div class="kpi-value mono" style="font-size:18px;" id="infra-ping-text">-- ms</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Guía rápida de entrega al cliente</h2>
+                  <p>Pasos estándar al activar una nueva empresa o alcaldía</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="code-panel">1. Crear el cliente en "Empresas y licencias -> Nuevo cliente".
+2. Elegir edición: PYME / EMPRESARIAL / CONTADOR_MULTI / ALCALDIA_PUBLICO.
+3. Copiar las credenciales generadas desde el botón "Credenciales".
+4. En el ERP de escritorio del cliente:
+   Configuración -> Respaldo en la Nube -> Conectar e Iniciar Sesión.
+5. Si un cliente entra en mora, cambia su estado a SUSPENDIDO para
+   revocar la sesión y bloquear el acceso en la siguiente verificación.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       DIÁLOGOS MODALES NATIVOS (<dialog>)
+  ==================================================================== -->
   <dialog id="modal-new-tenant" closedby="any" aria-labelledby="new-tenant-title">
     <div class="dialog-head">
-      <h1 id="new-tenant-title">Registrar Nueva Empresa Cliente</h1>
-      <button type="button" class="btn btn-sm btn-secondary" data-close="modal-new-tenant">Cerrar</button>
+      <h1 id="new-tenant-title">Registrar nueva empresa cliente</h1>
+      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-new-tenant" aria-label="Cerrar ventana">Cerrar</button>
     </div>
     <form id="new-tenant-form">
       <div class="dialog-body">
-        <div class="form-row-2">
-          <div>
-            <label for="new-nit">NIT Empresa (sin DV o con DV) *</label>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="new-nit">NIT o código entidad *</label>
             <input id="new-nit" type="text" placeholder="901555444-1" required autofocus />
           </div>
-          <div>
-            <label for="new-plan">Plan Comercial *</label>
+          <div class="field">
+            <label for="new-plan">Edición y plan *</label>
             <select id="new-plan">
-              <option value="PYME">PYME</option>
-              <option value="EMPRESARIAL" selected>EMPRESARIAL</option>
-              <option value="CONTADOR_MULTI">CONTADOR MULTI-EMPRESA</option>
-              <option value="ALCALDIA_PUBLICO">ALCALDÍA / SECTOR PÚBLICO</option>
+              <option value="PYME">PyME (Empresarial)</option>
+              <option value="EMPRESARIAL" selected>Empresarial (NIIF completo)</option>
+              <option value="CONTADOR_MULTI">Contador Multi-Empresa</option>
+              <option value="ALCALDIA_PUBLICO">Alcaldía / Sector Público</option>
             </select>
           </div>
         </div>
-        <div>
-          <label for="new-razon">Razón Social *</label>
+        <div class="field">
+          <label for="new-razon">Razón social o entidad *</label>
           <input id="new-razon" type="text" placeholder="COMERCIALIZADORA DEL CARIBE S.A.S." required />
         </div>
-        <div class="form-row-2">
-          <div>
-            <label for="new-user">Usuario Administrador *</label>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="new-user">Usuario administrador *</label>
             <input id="new-user" type="text" value="admin" required />
           </div>
-          <div>
-            <label for="new-expiry">Vencimiento Licencia (Opcional)</label>
+          <div class="field">
+            <label for="new-expiry">Vigencia licencia (opcional)</label>
             <input id="new-expiry" type="date" />
           </div>
         </div>
-        <div>
-          <label for="new-pass">Contraseña Inicial del Cliente *</label>
-          <div style="display:flex;gap:8px;">
+        <div class="field">
+          <label for="new-pass">Contraseña inicial *</label>
+          <div class="input-group">
             <input id="new-pass" type="text" minlength="6" placeholder="Mínimo 8 caracteres" required />
-            <button type="button" class="btn btn-secondary" id="btn-gen-pass">Generar</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-gen-pass">Generar</button>
           </div>
         </div>
-        <div>
-          <label for="new-admin-name">Nombre del Responsable</label>
+        <div class="field">
+          <label for="new-admin-name">Nombre del responsable</label>
           <input id="new-admin-name" type="text" value="Administrador General" />
         </div>
       </div>
       <div class="dialog-foot">
         <button type="button" class="btn btn-secondary" data-close="modal-new-tenant">Cancelar</button>
-        <button type="submit" class="btn btn-primary" id="btn-submit-new">Provisionar Empresa</button>
+        <button type="submit" class="btn btn-primary" id="btn-submit-new">Provisionar empresa</button>
       </div>
     </form>
   </dialog>
 
-  <!-- Dialog: Editar Licencia / Vencimiento / Avisos / Revocación -->
   <dialog id="modal-license" closedby="any" aria-labelledby="license-title">
     <div class="dialog-head">
-      <h1 id="license-title">Control de Licencia, Límites y Avisos</h1>
-      <button type="button" class="btn btn-sm btn-secondary" data-close="modal-license">Cerrar</button>
+      <h1 id="license-title">Licencia, cupos y comunicados</h1>
+      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-license">Cerrar</button>
     </div>
     <form id="license-form">
       <div class="dialog-body">
         <input id="lic-nit" type="hidden" />
-        <p id="lic-company-label" style="margin:0;font-size:13px;font-weight:700;"></p>
-        <div class="form-row-2">
-          <div>
-            <label for="lic-estado">Estado de Acceso</label>
+        <div id="lic-company-label" class="company-banner-pill"></div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="lic-estado">Estado del servicio</label>
             <select id="lic-estado">
               <option value="ACTIVO">ACTIVO (Permitido)</option>
               <option value="SUSPENDIDO">SUSPENDIDO (Bloqueado)</option>
             </select>
           </div>
-          <div>
-            <label for="lic-plan">Plan</label>
+          <div class="field">
+            <label for="lic-plan">Edición y plan</label>
             <select id="lic-plan">
-              <option value="PYME">PYME</option>
-              <option value="EMPRESARIAL">EMPRESARIAL</option>
-              <option value="CONTADOR_MULTI">CONTADOR MULTI-EMPRESA</option>
-              <option value="ALCALDIA_PUBLICO">ALCALDÍA / SECTOR PÚBLICO</option>
+              <option value="PYME">PyME</option>
+              <option value="EMPRESARIAL">Empresarial</option>
+              <option value="CONTADOR_MULTI">Contador Multi-Empresa</option>
+              <option value="ALCALDIA_PUBLICO">Alcaldía / Sector Público</option>
             </select>
           </div>
         </div>
-        <div class="form-row-2">
-          <div>
-            <label for="lic-expiry">Vencimiento (vacío = sin fecha)</label>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="lic-expiry">Fecha de vencimiento</label>
             <input id="lic-expiry" type="date" />
           </div>
-          <div>
-            <label for="lic-max-users">Límite Máximo Usuarios</label>
+          <div class="field">
+            <label for="lic-max-users">Límite máximo de usuarios</label>
             <input id="lic-max-users" type="number" min="1" max="500" value="10" required />
           </div>
         </div>
-        <div class="form-row-2">
-          <div>
-            <label for="lic-aviso-tipo">Tipo de Aviso al Cliente</label>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="lic-aviso-tipo">Prioridad del comunicado</label>
             <select id="lic-aviso-tipo">
               <option value="INFO">Informativo (Verde)</option>
-              <option value="WARNING">Recordatorio Pago (Ámbar)</option>
+              <option value="WARNING">Recordatorio de pago (Ámbar)</option>
               <option value="CRITICAL">Urgente (Rojo)</option>
             </select>
           </div>
-          <div style="display:flex;align-items:flex-end;">
-            <label style="display:flex;align-items:center;gap:8px;margin:0;text-transform:none;font-size:12px;cursor:pointer;">
-              <input id="lic-revocar" type="checkbox" style="width:16px;height:16px;" />
+          <div style="display:flex;align-items:end;padding-block-end:6px;">
+            <label class="checkbox-row">
+              <input id="lic-revocar" type="checkbox" />
               <span>Cerrar sesiones abiertas ahora</span>
             </label>
           </div>
         </div>
-        <div>
-          <label for="lic-aviso-msg">Mensaje / Comunicado en el ERP del Cliente (vacío = quitar)</label>
-          <input id="lic-aviso-msg" type="text" placeholder="Ej. Recordatorio: tu plan vence el 30 de diciembre." />
+        <div class="field">
+          <label for="lic-aviso-msg">Mensaje visible dentro del ERP del cliente</label>
+          <input id="lic-aviso-msg" type="text" placeholder="Ej. Recordatorio: renovación anual disponible. Déjalo vacío para quitar." />
         </div>
       </div>
       <div class="dialog-foot">
         <button type="button" class="btn btn-secondary" data-close="modal-license">Cancelar</button>
-        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
       </div>
     </form>
   </dialog>
 
-  <!-- Dialog: Gestión Remota de Usuarios del Cliente -->
-  <dialog id="modal-users" closedby="any" aria-labelledby="users-title" style="width:min(640px,calc(100vw - 24px));">
+  <dialog id="modal-users" class="dialog-wide" closedby="any" aria-labelledby="users-title">
     <div class="dialog-head">
-      <h1 id="users-title">Usuarios Autorizados de la Empresa</h1>
-      <button type="button" class="btn btn-sm btn-secondary" data-close="modal-users">Cerrar</button>
+      <h1 id="users-title">Usuarios autorizados de la empresa</h1>
+      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-users">Cerrar</button>
     </div>
     <div class="dialog-body">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <p id="usr-company-label" style="margin:0;font-size:13px;font-weight:700;"></p>
-        <span id="usr-quota-pill" class="pill ok mono">0 / 10</span>
+      <div class="company-banner-pill">
+        <span id="usr-company-label"></span>
+        <span id="usr-quota-pill" class="badge ok mono">0 / 10</span>
       </div>
-      <div id="users-list" style="display:grid;gap:8px;max-height:220px;overflow:auto;"></div>
-      <form id="add-user-form" style="border-top:1px solid var(--border);padding-top:14px;display:grid;gap:10px;">
+      <div id="users-list" style="display:grid;gap:8px;max-block-size:220px;overflow-y:auto;"></div>
+      <form id="add-user-form" style="border-block-start:1px solid var(--border);padding-block-start:14px;display:grid;gap:10px;">
         <input id="usr-nit" type="hidden" />
-        <div style="font-size:12px;font-weight:800;color:var(--accent);">Agregar / Actualizar Usuario Adicional</div>
-        <div class="form-row-2">
-          <div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--accent);">Agregar o actualizar usuario</div>
+        <div class="form-grid-2">
+          <div class="field">
             <label for="usr-username">Usuario *</label>
             <input id="usr-username" type="text" placeholder="contador" required />
           </div>
-          <div>
-            <label for="usr-rol">Rol de Acceso *</label>
+          <div class="field">
+            <label for="usr-rol">Rol de acceso *</label>
             <select id="usr-rol">
               <option value="ADMIN">ADMIN (Total)</option>
-              <option value="CONTADOR" selected>CONTADOR (Contable & DIAN)</option>
+              <option value="CONTADOR" selected>CONTADOR (Contable y DIAN)</option>
               <option value="AUXILIAR">AUXILIAR (Operativo)</option>
             </select>
           </div>
         </div>
-        <div class="form-row-2">
-          <div>
-            <label for="usr-nombre">Nombre Completo *</label>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="usr-nombre">Nombre completo *</label>
             <input id="usr-nombre" type="text" placeholder="Contador Público" required />
           </div>
-          <div>
+          <div class="field">
             <label for="usr-pass">Contraseña *</label>
-            <div style="display:flex;gap:6px;">
+            <div class="input-group">
               <input id="usr-pass" type="text" minlength="6" placeholder="Mínimo 6 caracteres" required />
               <button type="button" class="btn btn-secondary btn-sm" id="btn-gen-usr-pass">Gen</button>
             </div>
           </div>
         </div>
         <div style="display:flex;justify-content:flex-end;">
-          <button type="submit" class="btn btn-primary btn-sm">Guardar Usuario en Neon</button>
+          <button type="submit" class="btn btn-primary btn-sm">Guardar usuario</button>
         </div>
       </form>
     </div>
   </dialog>
 
-  <!-- Dialog: Resetear Contraseña -->
   <dialog id="modal-password" closedby="any" aria-labelledby="pass-title">
     <div class="dialog-head">
-      <h1 id="pass-title">Restablecer Contraseña Cloud del Cliente</h1>
-      <button type="button" class="btn btn-sm btn-secondary" data-close="modal-password">Cerrar</button>
+      <h1 id="pass-title">Restablecer contraseña de acceso</h1>
+      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-password">Cerrar</button>
     </div>
     <form id="password-form">
       <div class="dialog-body">
         <input id="pwd-nit" type="hidden" />
-        <p id="pwd-company-label" style="margin:0;font-size:13px;font-weight:700;"></p>
-        <div>
+        <div id="pwd-company-label" class="company-banner-pill"></div>
+        <div class="field">
           <label for="pwd-user">Usuario</label>
           <input id="pwd-user" type="text" value="admin" required />
         </div>
-        <div>
-          <label for="pwd-new">Nueva Contraseña *</label>
-          <div style="display:flex;gap:8px;">
+        <div class="field">
+          <label for="pwd-new">Nueva contraseña *</label>
+          <div class="input-group">
             <input id="pwd-new" type="text" minlength="6" required autofocus />
-            <button type="button" class="btn btn-secondary" id="btn-gen-reset-pass">Generar</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-gen-reset-pass">Generar</button>
           </div>
         </div>
       </div>
       <div class="dialog-foot">
         <button type="button" class="btn btn-secondary" data-close="modal-password">Cancelar</button>
-        <button type="submit" class="btn btn-primary">Actualizar Contraseña</button>
+        <button type="submit" class="btn btn-primary">Actualizar contraseña</button>
       </div>
     </form>
   </dialog>
 
-  <!-- Dialog: Credenciales Listas para Entregar -->
   <dialog id="modal-credentials" closedby="any" aria-labelledby="creds-title">
     <div class="dialog-head">
-      <h1 id="creds-title">Credenciales Listas para Entregar al Cliente</h1>
-      <button type="button" class="btn btn-sm btn-secondary" data-close="modal-credentials">Cerrar</button>
+      <h1 id="creds-title">Credenciales para entregar al cliente</h1>
+      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-credentials">Cerrar</button>
     </div>
     <div class="dialog-body">
       <p style="margin:0;font-size:12.5px;color:var(--muted);">
-        Envía estos datos al cliente para que los ingrese en su <strong>NeuroLabs ERP (Escritorio) → Respaldo en la Nube</strong>.
+        Comparte estos datos con el responsable para que conecte su aplicación de escritorio en
+        <strong>Configuración → Respaldo en la Nube</strong>.
       </p>
-      <div id="creds-preview" class="creds-box"></div>
+      <div id="creds-preview" class="code-panel"></div>
     </div>
     <div class="dialog-foot">
       <button type="button" class="btn btn-secondary" data-close="modal-credentials">Cerrar</button>
@@ -750,34 +2013,141 @@
   </dialog>
 
   <script>
+    // Feature-detect Popover API polyfill only when native support is missing
+    if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+      const s = document.createElement('script');
+      s.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+      document.head.appendChild(s);
+    }
+
+    const SESSION_KEY_STORE = 'nl_ops_session_v1';
+    const DEFAULT_WORKER = 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev';
+
+    const VIEW_META = {
+      overview: {
+        title: 'Resumen ejecutivo',
+        sub: 'Estado operativo y métricas consolidadas de clientes',
+      },
+      tenants: {
+        title: 'Empresas y licencias',
+        sub: 'Control de planes, vencimientos, cupos y suspensión inmediata',
+      },
+      support: {
+        title: 'Soporte y accesos',
+        sub: 'Gestión de usuarios, contraseñas, comunicados y respaldos JSON',
+      },
+      infra: {
+        title: 'Infraestructura',
+        sub: 'Diagnóstico en vivo de Cloudflare Workers y PostgreSQL',
+      },
+    };
+
+    const PLAN_LABELS = {
+      PYME: 'PyME',
+      EMPRESARIAL: 'Empresarial NIIF',
+      CONTADOR_MULTI: 'Contador Multi-Empresa',
+      ALCALDIA_PUBLICO: 'Alcaldía / Sector Público',
+    };
+
     const state = {
-      workerUrl: '',
+      workerUrl: DEFAULT_WORKER,
       masterKey: '',
       tenants: [],
       connected: false,
+      activeView: 'overview',
+      filter: 'ALL',
+      lastPingMs: null,
+      lastSyncAt: null,
     };
 
     const $ = (id) => document.getElementById(id);
 
-    function showAlert(type, msg) {
-      const box = $('alert-box');
-      box.className = `alert show ${type}`;
-      $('alert-text').textContent = msg;
+    // =========================================================================
+    // Persistent accessible toasts (Popover API + ariaNotify/live fallback)
+    // =========================================================================
+    let lastFocusedBeforeToast = null;
+
+    function announceScreenReader(text) {
+      if (typeof document.ariaNotify === 'function') {
+        document.ariaNotify(text);
+        return;
+      }
+      const live = $('toast-live');
+      live.textContent = '';
+      requestAnimationFrame(() => { live.textContent = text; });
     }
 
-    function hideAlert() {
-      $('alert-box').className = 'alert';
+    function showToast(type, message) {
+      const region = $('toast-region');
+      const toast = document.createElement('div');
+      toast.className = `toast-card ${type}`;
+      toast.setAttribute('popover', 'manual');
+      const tid = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      toast.id = tid;
+
+      const msgEl = document.createElement('div');
+      msgEl.className = 'toast-msg';
+      msgEl.textContent = message;
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'btn btn-xs btn-ghost';
+      closeBtn.textContent = 'Cerrar';
+      closeBtn.setAttribute('popovertarget', tid);
+      closeBtn.setAttribute('popovertargetaction', 'hide');
+
+      toast.append(msgEl, closeBtn);
+      region.appendChild(toast);
+
+      let timerId = null;
+      let hoveredOrFocused = false;
+
+      const dismiss = () => {
+        if (timerId) clearTimeout(timerId);
+        try {
+          if (toast.matches(':popover-open') && typeof toast.hidePopover === 'function') {
+            toast.hidePopover();
+          }
+        } catch { /* ignore */ }
+        if (toast.contains(document.activeElement)) {
+          const nextBtn = region.querySelector('.toast-card button');
+          if (nextBtn && nextBtn !== closeBtn) nextBtn.focus();
+          else if (lastFocusedBeforeToast && typeof lastFocusedBeforeToast.focus === 'function') {
+            lastFocusedBeforeToast.focus();
+          }
+        }
+        setTimeout(() => toast.remove(), 220);
+      };
+
+      const startTimer = () => {
+        if (timerId) clearTimeout(timerId);
+        timerId = setTimeout(() => {
+          if (!hoveredOrFocused) dismiss();
+        }, type === 'error' ? 7000 : 4800);
+      };
+
+      toast.addEventListener('pointerenter', () => { hoveredOrFocused = true; });
+      toast.addEventListener('pointerleave', () => { hoveredOrFocused = false; startTimer(); });
+      toast.addEventListener('focusin', () => {
+        lastFocusedBeforeToast = lastFocusedBeforeToast || document.activeElement;
+        hoveredOrFocused = true;
+      });
+      toast.addEventListener('focusout', () => { hoveredOrFocused = false; startTimer(); });
+      closeBtn.addEventListener('click', dismiss);
+
+      if (typeof toast.showPopover === 'function') {
+        toast.showPopover();
+      } else {
+        toast.classList.add(':popover-open');
+      }
+
+      announceScreenReader(message);
+      startTimer();
     }
 
-    $('alert-close').addEventListener('click', hideAlert);
-
-    function randomPassword(len = 12) {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$';
-      const arr = new Uint32Array(len);
-      crypto.getRandomValues(arr);
-      return Array.from(arr, (v) => chars[v % chars.length]).join('');
-    }
-
+    // =========================================================================
+    // Native Dialog helpers + closedby fallback
+    // =========================================================================
     function openDialog(id) {
       const dlg = $(id);
       dlg.returnValue = '';
@@ -788,7 +2158,6 @@
       $(id).close('cancel');
     }
 
-    // Fallback for browsers lacking dialog closedby="any"
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
         const outside = (e) => {
@@ -809,9 +2178,60 @@
       btn.addEventListener('click', () => closeDialog(btn.dataset.close));
     });
 
+    // =========================================================================
+    // Helpers & API client
+    // =========================================================================
+    function randomPassword(len = 12) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$';
+      const arr = new Uint32Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, (v) => chars[v % chars.length]).join('');
+    }
+
+    function isExpired(dateStr) {
+      if (!dateStr) return false;
+      const today = new Date().toISOString().slice(0, 10);
+      return dateStr.slice(0, 10) < today;
+    }
+
+    function daysUntil(dateStr) {
+      if (!dateStr) return null;
+      const target = new Date(`${dateStr.slice(0, 10)}T00:00:00`);
+      const now = new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00`);
+      return Math.round((target - now) / 86400000);
+    }
+
+    function isExpiringSoon(emp) {
+      if (!emp.fecha_vencimiento || emp.estado !== 'ACTIVO') return false;
+      const d = daysUntil(emp.fecha_vencimiento);
+      return d !== null && d >= 0 && d <= 15;
+    }
+
+    function formatPlanLabel(plan) {
+      return PLAN_LABELS[plan] || plan || 'PyME';
+    }
+
+    function formatRelativeDate(isoStr) {
+      if (!isoStr) return 'Sin actividad';
+      return new Date(isoStr).toLocaleString('es-CO', {
+        dateStyle: 'short',
+        timeStyle: 'short',
+      });
+    }
+
+    async function pingServer(baseUrl) {
+      const clean = baseUrl.trim().replace(/\/+$/, '');
+      const res = await fetch(`${clean}/health`);
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'El servidor no respondió correctamente.');
+      }
+      return data;
+    }
+
     async function apiFetch(path, options = {}) {
-      const base = $('worker-url').value.trim().replace(/\/+$/, '');
-      const key = $('master-key').value.trim();
+      const base = (state.workerUrl || $('worker-url').value).trim().replace(/\/+$/, '');
+      const key = (state.masterKey || $('master-key').value).trim();
       const res = await fetch(`${base}${path}`, {
         ...options,
         headers: {
@@ -833,43 +2253,163 @@
       return data;
     }
 
-    function isExpired(dateStr) {
-      if (!dateStr) return false;
-      const today = new Date().toISOString().slice(0, 10);
-      return dateStr.slice(0, 10) < today;
+    // =========================================================================
+    // View switching & mobile drawer
+    // =========================================================================
+    function switchView(viewId) {
+      state.activeView = viewId;
+      for (const id of Object.keys(VIEW_META)) {
+        $(`view-${id}`).hidden = id !== viewId;
+      }
+      document.querySelectorAll('.nav-item[data-view]').forEach((btn) => {
+        if (btn.dataset.view === viewId) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+      $('topbar-title').textContent = VIEW_META[viewId].title;
+      $('topbar-sub').textContent = VIEW_META[viewId].sub;
+      $('app-shell').classList.remove('drawer-open');
     }
 
-    function renderKpis(list) {
+    document.querySelectorAll('.nav-item[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    $('btn-mobile-menu').addEventListener('click', () => {
+      $('app-shell').classList.toggle('drawer-open');
+    });
+
+    $('sidebar-backdrop').addEventListener('click', () => {
+      $('app-shell').classList.remove('drawer-open');
+    });
+
+    $('btn-go-tenants').addEventListener('click', () => switchView('tenants'));
+
+    // =========================================================================
+    // Rendering: Overview, Tenants Table, Support View, Infra View
+    // =========================================================================
+    function renderOverview(list) {
       const total = list.length;
-      const activas = list.filter((t) => t.estado === 'ACTIVO' && !isExpired(t.fecha_vencimiento)).length;
-      const inactivas = total - activas;
+      const activasList = list.filter((t) => t.estado === 'ACTIVO' && !isExpired(t.fecha_vencimiento));
+      const activas = activasList.length;
+      const attentionList = list.filter((t) => t.estado !== 'ACTIVO' || isExpired(t.fecha_vencimiento) || isExpiringSoon(t));
+      const publicCount = list.filter((t) => t.plan === 'ALCALDIA_PUBLICO').length;
+      const privateCount = total - publicCount;
       const registros = list.reduce((sum, t) => sum + Number(t.total_registros || 0), 0);
+      const facturas = list.reduce((sum, t) => sum + Number(t.total_facturas || 0), 0);
 
-      $('kpi-total').textContent = total.toLocaleString('es-CO');
       $('kpi-activas').textContent = activas.toLocaleString('es-CO');
-      $('kpi-inactivas').textContent = inactivas.toLocaleString('es-CO');
+      $('kpi-activas-sub').textContent = `de ${total.toLocaleString('es-CO')} empresas registradas`;
+      $('kpi-ediciones').textContent = `${privateCount} / ${publicCount}`;
+      $('kpi-inactivas').textContent = attentionList.length.toLocaleString('es-CO');
+      $('kpi-inactivas-sub').textContent = attentionList.length === 0
+        ? 'Todas las licencias al día'
+        : 'Suspendidas, vencidas o vencen pronto';
       $('kpi-registros').textContent = registros.toLocaleString('es-CO');
+      $('kpi-facturas-sub').textContent = `${facturas.toLocaleString('es-CO')} facturas registradas`;
+      $('nav-tenants-count').textContent = String(total);
+
+      // Plan distribution
+      const breakdownEl = $('plan-breakdown');
+      breakdownEl.textContent = '';
+      const planKeys = ['EMPRESARIAL', 'ALCALDIA_PUBLICO', 'CONTADOR_MULTI', 'PYME'];
+      for (const pKey of planKeys) {
+        const subset = list.filter((t) => (t.plan || 'PYME') === pKey);
+        const pct = total > 0 ? Math.round((subset.length / total) * 100) : 0;
+        const usedSeats = subset.reduce((s, t) => s + Number(t.total_usuarios || 0), 0);
+        const maxSeats = subset.reduce((s, t) => s + Number(t.max_usuarios || 10), 0);
+
+        const row = document.createElement('div');
+        row.className = 'plan-bar-row';
+
+        const meta = document.createElement('div');
+        meta.className = 'plan-bar-meta';
+        const left = document.createElement('strong');
+        left.textContent = formatPlanLabel(pKey);
+        const right = document.createElement('span');
+        right.className = 'mono';
+        right.style.color = 'var(--muted)';
+        right.style.fontSize = '12px';
+        right.textContent = `${subset.length} emp. · ${usedSeats}/${maxSeats || 0} usr (${pct}%)`;
+        meta.append(left, right);
+
+        const track = document.createElement('div');
+        track.className = 'plan-bar-track';
+        const fill = document.createElement('div');
+        fill.className = 'plan-bar-fill';
+        fill.style.inlineSize = `${pct}%`;
+        if (pKey === 'ALCALDIA_PUBLICO') fill.style.background = '#1D4ED8';
+        track.appendChild(fill);
+
+        row.append(meta, track);
+        breakdownEl.appendChild(row);
+      }
+
+      // Recent activity & alerts
+      const activityEl = $('recent-activity');
+      activityEl.textContent = '';
+      const sorted = [...list].sort((a, b) => {
+        const ta = new Date(a.ultimo_acceso_en || a.ultima_sincronizacion || a.creado_en || 0).getTime();
+        const tb = new Date(b.ultimo_acceso_en || b.ultima_sincronizacion || b.creado_en || 0).getTime();
+        return tb - ta;
+      }).slice(0, 5);
+
+      if (sorted.length === 0) {
+        const empty = document.createElement('p');
+        empty.style.margin = '0';
+        empty.style.fontSize = '13px';
+        empty.style.color = 'var(--muted)';
+        empty.textContent = 'Aún no hay empresas registradas. Usa "+ Nuevo cliente" para crear la primera.';
+        activityEl.appendChild(empty);
+        return;
+      }
+
+      for (const emp of sorted) {
+        const item = document.createElement('div');
+        item.className = 'activity-item';
+
+        const info = document.createElement('div');
+        info.className = 'activity-info';
+        const title = document.createElement('strong');
+        title.textContent = emp.razon_social;
+        const sub = document.createElement('span');
+        sub.className = 'mono';
+        const lastAt = emp.ultimo_acceso_en || emp.ultima_sincronizacion;
+        sub.textContent = `NIT ${emp.nit} · ${lastAt ? formatRelativeDate(lastAt) : 'Sin acceso registrado'}`;
+        info.append(title, sub);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-secondary btn-xs';
+        btn.textContent = 'Gestionar';
+        btn.addEventListener('click', () => {
+          switchView('support');
+          $('support-tenant-select').value = emp.nit;
+          loadSupportTenant(emp.nit);
+        });
+
+        item.append(info, btn);
+        activityEl.appendChild(item);
+      }
     }
 
-    function makeCell(text, className = '') {
-      const td = document.createElement('td');
-      if (className) td.className = className;
-      td.textContent = text;
-      return td;
-    }
-
-    function renderTable() {
+    function renderTenantsTable() {
       const tbody = $('tenants-tbody');
       tbody.textContent = '';
 
       const q = $('search-input').value.trim().toLowerCase();
       const filtered = state.tenants.filter((t) => {
+        const expired = isExpired(t.fecha_vencimiento);
+        const active = t.estado === 'ACTIVO' && !expired;
+        if (state.filter === 'ACTIVE' && !active) return false;
+        if (state.filter === 'PRIVATE' && t.plan === 'ALCALDIA_PUBLICO') return false;
+        if (state.filter === 'PUBLIC' && t.plan !== 'ALCALDIA_PUBLICO') return false;
+        if (state.filter === 'ATTENTION' && active && !isExpiringSoon(t)) return false;
         if (!q) return true;
         return (
           String(t.nit || '').toLowerCase().includes(q) ||
           String(t.razon_social || '').toLowerCase().includes(q) ||
           String(t.plan || '').toLowerCase().includes(q) ||
-          String(t.estado || '').toLowerCase().includes(q)
+          formatPlanLabel(t.plan).toLowerCase().includes(q)
         );
       });
 
@@ -878,141 +2418,347 @@
         const td = document.createElement('td');
         td.colSpan = 5;
         td.style.textAlign = 'center';
-        td.style.padding = '28px';
+        td.style.padding = '36px';
         td.style.color = 'var(--muted)';
-        td.textContent = state.connected
-          ? 'No se encontraron empresas que coincidan con el filtro.'
-          : 'Ingresa tu MASTER_ADMIN_KEY arriba para ver las empresas registradas.';
+        td.textContent = 'No hay empresas que coincidan con el filtro seleccionado.';
         tr.appendChild(td);
         tbody.appendChild(tr);
         return;
       }
 
-      for (const emp of filtered) {
+      filtered.forEach((emp, idx) => {
         const tr = document.createElement('tr');
 
-        // Col 1: Sticky Empresa / NIT (th)
+        // Col 1: Empresa / Entidad (sticky th)
         const th = document.createElement('th');
-        const title = document.createElement('div');
-        title.textContent = emp.razon_social;
-        const sub = document.createElement('div');
-        sub.className = 'mono';
-        sub.style.fontSize = '11px';
-        sub.style.color = 'var(--muted)';
-        sub.style.fontWeight = '500';
-        const ver = emp.ultima_version_app ? ` • ${emp.ultima_version_app}` : '';
-        sub.textContent = `NIT: ${emp.nit}${ver}`;
-        th.append(title, sub);
+        const nameEl = document.createElement('div');
+        nameEl.className = 'company-name';
+        nameEl.textContent = emp.razon_social;
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'company-meta mono';
+        metaEl.textContent = `NIT ${emp.nit}`;
+        if (emp.ultima_version_app) {
+          const vBadge = document.createElement('span');
+          vBadge.className = 'badge';
+          vBadge.style.padding = '1px 6px';
+          vBadge.style.fontSize = '10.5px';
+          vBadge.textContent = emp.ultima_version_app;
+          metaEl.appendChild(vBadge);
+        }
+        th.append(nameEl, metaEl);
         tr.appendChild(th);
 
-        // Col 2: Plan y Estado
+        // Col 2: Edición y plan
+        const tdPlan = document.createElement('td');
+        const planBadge = document.createElement('span');
+        planBadge.className = `badge ${emp.plan === 'ALCALDIA_PUBLICO' ? 'info' : ''}`;
+        planBadge.textContent = formatPlanLabel(emp.plan);
+        tdPlan.appendChild(planBadge);
+
+        if (emp.aviso_mensaje) {
+          const noticeLine = document.createElement('div');
+          noticeLine.style.fontSize = '11px';
+          noticeLine.style.color = 'var(--warn)';
+          noticeLine.style.marginBlockStart = '5px';
+          noticeLine.textContent = 'Aviso ERP publicado';
+          tdPlan.appendChild(noticeLine);
+        }
+        tr.appendChild(tdPlan);
+
+        // Col 3: Estado y vigencia
         const tdStatus = document.createElement('td');
         const expired = isExpired(emp.fecha_vencimiento);
-        const pill = document.createElement('span');
-        const effectiveActive = emp.estado === 'ACTIVO' && !expired;
-        pill.className = `pill ${effectiveActive ? 'ok' : 'bad'}`;
-        const dot = document.createElement('span');
-        dot.className = 'dot';
-        const lbl = document.createElement('span');
-        lbl.textContent = expired && emp.estado === 'ACTIVO' ? 'VENCIDA' : emp.estado;
-        pill.append(dot, lbl);
+        const soon = isExpiringSoon(emp);
+        const dLeft = daysUntil(emp.fecha_vencimiento);
 
-        const planTag = document.createElement('div');
-        planTag.className = 'mono';
-        planTag.style.fontSize = '11px';
-        planTag.style.marginTop = '4px';
-        planTag.style.color = 'var(--muted)';
-        planTag.textContent = `Plan: ${emp.plan || 'PYME'}${emp.aviso_mensaje ? ' • Aviso activo' : ''}`;
-        tdStatus.append(pill, planTag);
+        const statusBadge = document.createElement('span');
+        let badgeCls = 'ok';
+        let statusText = 'Activa';
+        if (emp.estado !== 'ACTIVO') {
+          badgeCls = 'bad';
+          statusText = 'Suspendida';
+        } else if (expired) {
+          badgeCls = 'bad';
+          statusText = 'Vencida';
+        } else if (soon) {
+          badgeCls = 'warn';
+          statusText = `Vence en ${dLeft} d`;
+        }
+        statusBadge.className = `badge ${badgeCls}`;
+        const sDot = document.createElement('span');
+        sDot.className = 'badge-dot';
+        const sTxt = document.createElement('span');
+        sTxt.textContent = statusText;
+        statusBadge.append(sDot, sTxt);
+
+        const expLine = document.createElement('div');
+        expLine.className = 'mono';
+        expLine.style.fontSize = '11.5px';
+        expLine.style.color = 'var(--muted)';
+        expLine.style.marginBlockStart = '5px';
+        expLine.textContent = emp.fecha_vencimiento
+          ? `Hasta ${emp.fecha_vencimiento.slice(0, 10)}`
+          : 'Sin vencimiento';
+        tdStatus.append(statusBadge, expLine);
         tr.appendChild(tdStatus);
 
-        // Col 3: Vencimiento
-        const expText = emp.fecha_vencimiento ? emp.fecha_vencimiento.slice(0, 10) : 'Sin vencimiento';
-        tr.appendChild(makeCell(expText, 'mono'));
+        // Col 4: Actividad y cupo
+        const tdUsage = document.createElement('td');
+        const usrUsed = Number(emp.total_usuarios || 0);
+        const usrMax = Number(emp.max_usuarios || 10);
+        const usrPct = Math.min(100, Math.round((usrUsed / Math.max(1, usrMax)) * 100));
 
-        // Col 4: Actividad en Neon
-        const tdAct = document.createElement('td');
-        const counts = document.createElement('div');
-        counts.className = 'mono';
-        counts.style.fontWeight = '600';
-        counts.textContent = `${emp.total_facturas || 0} fac • ${emp.total_registros || 0} reg • ${emp.total_usuarios || 0}/${emp.max_usuarios || 10} usr`;
-        const sync = document.createElement('div');
-        sync.style.fontSize = '11px';
-        sync.style.color = 'var(--muted)';
-        sync.textContent = emp.ultimo_acceso_en
-          ? `Acceso: ${new Date(emp.ultimo_acceso_en).toLocaleString('es-CO')}`
+        const topMetrics = document.createElement('div');
+        topMetrics.className = 'mono';
+        topMetrics.style.fontSize = '12px';
+        topMetrics.style.fontWeight = '600';
+        topMetrics.textContent = `${usrUsed}/${usrMax} usr · ${emp.total_facturas || 0} fac · ${emp.total_registros || 0} reg`;
+
+        const bar = document.createElement('div');
+        bar.className = 'seat-bar';
+        const barFill = document.createElement('div');
+        barFill.className = 'seat-bar-fill';
+        barFill.style.inlineSize = `${usrPct}%`;
+        if (usrPct >= 90) barFill.style.background = 'var(--warn)';
+        bar.appendChild(barFill);
+
+        const lastSync = document.createElement('div');
+        lastSync.style.fontSize = '11px';
+        lastSync.style.color = 'var(--muted)';
+        lastSync.textContent = emp.ultimo_acceso_en
+          ? `Último acceso: ${formatRelativeDate(emp.ultimo_acceso_en)}`
           : emp.ultima_sincronizacion
-          ? `Sync: ${new Date(emp.ultima_sincronizacion).toLocaleString('es-CO')}`
-          : 'Sin actividad aún';
-        tdAct.append(counts, sync);
-        tr.appendChild(tdAct);
+          ? `Última sync: ${formatRelativeDate(emp.ultima_sincronizacion)}`
+          : 'Sin accesos aún';
 
-        // Col 5: Acciones
+        tdUsage.append(topMetrics, bar, lastSync);
+        tr.appendChild(tdUsage);
+
+        // Col 5: Gestión
         const tdActions = document.createElement('td');
-        const row = document.createElement('div');
-        row.className = 'actions-row';
+        const actionsRow = document.createElement('div');
+        actionsRow.className = 'row-actions';
 
-        const btnToggle = document.createElement('button');
-        btnToggle.type = 'button';
-        btnToggle.className = emp.estado === 'ACTIVO' ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-primary';
-        btnToggle.textContent = emp.estado === 'ACTIVO' ? 'Suspender' : 'Activar';
-        btnToggle.addEventListener('click', () => quickToggleStatus(emp));
+        const btnLic = document.createElement('button');
+        btnLic.type = 'button';
+        btnLic.className = 'btn btn-secondary btn-xs';
+        btnLic.textContent = 'Licencia';
+        btnLic.addEventListener('click', () => openLicenseDialog(emp));
 
-        const btnEdit = document.createElement('button');
-        btnEdit.type = 'button';
-        btnEdit.className = 'btn btn-sm btn-secondary';
-        btnEdit.textContent = 'Licencia';
-        btnEdit.addEventListener('click', () => openLicenseDialog(emp));
+        const btnUsr = document.createElement('button');
+        btnUsr.type = 'button';
+        btnUsr.className = 'btn btn-secondary btn-xs';
+        btnUsr.textContent = 'Usuarios';
+        btnUsr.addEventListener('click', () => openUsersDialog(emp));
 
-        const btnUsers = document.createElement('button');
-        btnUsers.type = 'button';
-        btnUsers.className = 'btn btn-sm btn-secondary';
-        btnUsers.textContent = 'Usuarios';
-        btnUsers.addEventListener('click', () => openUsersDialog(emp));
+        const menuId = `row-menu-${idx}`;
+        const btnMore = document.createElement('button');
+        btnMore.type = 'button';
+        btnMore.className = 'btn btn-ghost btn-xs';
+        btnMore.setAttribute('aria-label', `Más acciones para ${emp.razon_social}`);
+        btnMore.setAttribute('popovertarget', menuId);
+        btnMore.textContent = 'Más ▾';
 
-        const btnPwd = document.createElement('button');
-        btnPwd.type = 'button';
-        btnPwd.className = 'btn btn-sm btn-secondary';
-        btnPwd.textContent = 'Clave';
-        btnPwd.addEventListener('click', () => openPasswordDialog(emp));
+        const menu = document.createElement('div');
+        menu.id = menuId;
+        menu.className = 'action-menu';
+        menu.setAttribute('popover', 'auto');
 
-        const btnBackup = document.createElement('button');
-        btnBackup.type = 'button';
-        btnBackup.className = 'btn btn-sm btn-secondary';
-        btnBackup.textContent = 'Backup';
-        btnBackup.addEventListener('click', () => downloadTenantBackup(emp));
+        const addMenuItem = (label, onClick, isDanger = false) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = `menu-item${isDanger ? ' danger' : ''}`;
+          item.textContent = label;
+          item.addEventListener('click', () => {
+            if (typeof menu.hidePopover === 'function') menu.hidePopover();
+            onClick();
+          });
+          menu.appendChild(item);
+        };
 
-        const btnCreds = document.createElement('button');
-        btnCreds.type = 'button';
-        btnCreds.className = 'btn btn-sm btn-secondary';
-        btnCreds.textContent = 'Creds';
-        btnCreds.addEventListener('click', () => showCredentialsModal({
+        addMenuItem('Restablecer contraseña', () => openPasswordDialog(emp));
+        addMenuItem('Descargar respaldo JSON', () => downloadTenantBackup(emp));
+        addMenuItem('Ver credenciales de entrega', () => showCredentialsModal({
           nit: emp.nit,
           razonSocial: emp.razon_social,
           plan: emp.plan,
           username: emp.admin_username || 'admin',
-          password: '(Mantener actual o restablecer con botón "Clave")',
+          password: '(Mantener actual o restablecer desde "Restablecer contraseña")',
         }));
 
-        row.append(btnToggle, btnEdit, btnUsers, btnPwd, btnBackup, btnCreds);
-        tdActions.appendChild(row);
+        const divider = document.createElement('div');
+        divider.className = 'menu-divider';
+        menu.appendChild(divider);
+
+        addMenuItem(
+          emp.estado === 'ACTIVO' ? 'Suspender licencia ahora' : 'Reactivar licencia ahora',
+          () => quickToggleStatus(emp),
+          emp.estado === 'ACTIVO'
+        );
+
+        // Position popover near trigger gracefully if supported
+        btnMore.addEventListener('click', () => {
+          if (typeof menu.showPopover !== 'function') {
+            menu.classList.toggle(':popover-open');
+          }
+          const rect = btnMore.getBoundingClientRect();
+          menu.style.position = 'fixed';
+          menu.style.insetBlockStart = `${Math.min(window.innerHeight - 210, rect.bottom + 6)}px`;
+          menu.style.insetInlineStart = `${Math.max(12, Math.min(window.innerWidth - 224, rect.right - 210))}px`;
+        });
+
+        actionsRow.append(btnLic, btnUsr, btnMore, menu);
+        tdActions.appendChild(actionsRow);
         tr.appendChild(tdActions);
 
         tbody.appendChild(tr);
+      });
+    }
+
+    function renderSupportSelector() {
+      const sel = $('support-tenant-select');
+      const current = sel.value;
+      sel.textContent = '';
+      if (state.tenants.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Sin empresas registradas';
+        sel.appendChild(opt);
+        $('sup-users-list').textContent = '';
+        $('sup-company-meta').textContent = 'Crea una empresa primero';
+        return;
+      }
+
+      for (const emp of state.tenants) {
+        const opt = document.createElement('option');
+        opt.value = emp.nit;
+        opt.textContent = `${emp.razon_social} (NIT ${emp.nit} · ${formatPlanLabel(emp.plan)})`;
+        sel.appendChild(opt);
+      }
+      if (current && state.tenants.some((t) => t.nit === current)) {
+        sel.value = current;
+      }
+      loadSupportTenant(sel.value);
+    }
+
+    async function loadSupportTenant(nit) {
+      if (!nit) return;
+      const emp = state.tenants.find((t) => t.nit === nit);
+      if (emp) {
+        $('sup-company-meta').textContent = `${formatPlanLabel(emp.plan)} · Estado: ${emp.estado}`;
+      }
+      try {
+        const data = await apiFetch(`/admin/tenants/users?empresaIdOrNit=${encodeURIComponent(nit)}`, { method: 'GET' });
+        renderUsersInto($('sup-users-list'), $('sup-quota-badge'), data, () => loadSupportTenant(nit));
+      } catch (err) {
+        showToast('error', err.message);
       }
     }
 
+    function renderUsersInto(container, quotaEl, data, onReload) {
+      const list = data.usuarios || [];
+      const activos = list.filter((u) => u.activo).length;
+      const maxU = data.empresa?.max_usuarios || 10;
+      quotaEl.textContent = `${activos} / ${maxU} activos`;
+      quotaEl.className = `badge mono ${activos >= maxU ? 'warn' : 'ok'}`;
+
+      container.textContent = '';
+      if (list.length === 0) {
+        const empty = document.createElement('p');
+        empty.style.margin = '0';
+        empty.style.fontSize = '12.5px';
+        empty.style.color = 'var(--muted)';
+        empty.textContent = 'Sin usuarios registrados todavía.';
+        container.appendChild(empty);
+        return;
+      }
+
+      for (const u of list) {
+        const row = document.createElement('div');
+        row.className = 'user-row';
+
+        const info = document.createElement('div');
+        const nameLine = document.createElement('div');
+        nameLine.style.fontSize = '13px';
+        nameLine.style.fontWeight = '600';
+        nameLine.textContent = `${u.nombre_completo} (${u.username})`;
+        const meta = document.createElement('div');
+        meta.className = 'mono';
+        meta.style.fontSize = '11.5px';
+        meta.style.color = 'var(--muted)';
+        meta.textContent = `${u.rol} · ${u.activo ? 'Activo' : 'Inactivo'}`;
+        info.append(nameLine, meta);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn btn-xs ${u.activo ? 'btn-danger' : 'btn-primary'}`;
+        btn.textContent = u.activo ? 'Desactivar' : 'Activar';
+        btn.addEventListener('click', async () => {
+          try {
+            await apiFetch('/admin/tenants/users/toggle', {
+              method: 'POST',
+              body: JSON.stringify({ userId: u.id, activo: !u.activo }),
+            });
+            await onReload();
+            await loadTenants();
+            showToast('ok', `Usuario ${u.username} ${u.activo ? 'desactivado' : 'activado'}.`);
+          } catch (err) {
+            showToast('error', err.message);
+          }
+        });
+
+        row.append(info, btn);
+        container.appendChild(row);
+      }
+    }
+
+    function renderInfraView() {
+      $('infra-url-display').value = state.workerUrl;
+      $('infra-ping-text').textContent = state.lastPingMs !== null ? `${state.lastPingMs} ms` : '-- ms';
+      $('infra-status-text').textContent = state.connected ? 'Conectado y operativo' : 'Sin conexión';
+    }
+
+    // =========================================================================
+    // Data loading & session management
+    // =========================================================================
     async function loadTenants() {
       const data = await apiFetch('/admin/tenants', { method: 'GET' });
       state.tenants = data.empresas || [];
       state.connected = true;
-      $('btn-refresh').disabled = false;
-      $('btn-new-tenant').disabled = false;
-      const pill = $('status-pill');
-      pill.className = 'pill ok';
-      pill.querySelector('span:last-child').textContent = `Conectado • ${state.tenants.length} empresas`;
-      renderKpis(state.tenants);
-      renderTable();
+      state.lastSyncAt = new Date();
+
+      const timeStr = state.lastSyncAt.toLocaleTimeString('es-CO', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      $('sync-badge-text').textContent = `Actualizado ${timeStr}`;
+      $('sidebar-health-text').textContent = state.lastPingMs !== null
+        ? `En línea · ${state.lastPingMs} ms`
+        : 'PostgreSQL activo';
+
+      renderOverview(state.tenants);
+      renderTenantsTable();
+      renderSupportSelector();
+      renderInfraView();
+    }
+
+    function enterWorkspace() {
+      $('auth-screen').hidden = true;
+      $('app-shell').hidden = false;
+      switchView(state.activeView || 'overview');
+    }
+
+    function exitWorkspace() {
+      state.masterKey = '';
+      state.connected = false;
+      state.tenants = [];
+      sessionStorage.removeItem(SESSION_KEY_STORE);
+      $('master-key').value = '';
+      $('login-error').hidden = true;
+      $('app-shell').hidden = true;
+      $('auth-screen').hidden = false;
+      $('master-key').focus();
     }
 
     async function quickToggleStatus(emp) {
@@ -1022,16 +2768,16 @@
           method: 'POST',
           body: JSON.stringify({ empresaIdOrNit: emp.nit, estado: next }),
         });
-        showAlert('ok', `Licencia de ${emp.razon_social} cambiada a ${next}.`);
+        showToast('ok', `Licencia de ${emp.razon_social} actualizada a ${next}.`);
         await loadTenants();
       } catch (err) {
-        showAlert('error', err.message);
+        showToast('error', err.message);
       }
     }
 
     function openLicenseDialog(emp) {
       $('lic-nit').value = emp.nit;
-      $('lic-company-label').textContent = `${emp.razon_social} (NIT: ${emp.nit})`;
+      $('lic-company-label').textContent = `${emp.razon_social} · NIT ${emp.nit}`;
       $('lic-estado').value = emp.estado || 'ACTIVO';
       $('lic-plan').value = emp.plan || 'PYME';
       $('lic-expiry').value = emp.fecha_vencimiento ? emp.fecha_vencimiento.slice(0, 10) : '';
@@ -1042,72 +2788,27 @@
       openDialog('modal-license');
     }
 
-    async function renderTenantUsersList(nit) {
-      const data = await apiFetch(`/admin/tenants/users?empresaIdOrNit=${encodeURIComponent(nit)}`, { method: 'GET' });
-      const list = data.usuarios || [];
-      const activos = list.filter((u) => u.activo).length;
-      const maxU = data.empresa?.max_usuarios || 10;
-      $('usr-quota-pill').textContent = `${activos} / ${maxU} activos`;
-      $('usr-quota-pill').className = `pill mono ${activos >= maxU ? 'warn' : 'ok'}`;
-
-      const container = $('users-list');
-      container.textContent = '';
-      if (list.length === 0) {
-        const empty = document.createElement('p');
-        empty.style.margin = '0';
-        empty.style.fontSize = '12px';
-        empty.style.color = 'var(--muted)';
-        empty.textContent = 'Sin usuarios registrados aún.';
-        container.appendChild(empty);
-        return;
-      }
-
-      for (const u of list) {
-        const card = document.createElement('div');
-        card.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);';
-        const info = document.createElement('div');
-        const nameLine = document.createElement('div');
-        nameLine.style.cssText = 'font-size:12.5px;font-weight:700;';
-        nameLine.textContent = `${u.nombre_completo} (${u.username})`;
-        const meta = document.createElement('div');
-        meta.className = 'mono';
-        meta.style.cssText = 'font-size:11px;color:var(--muted);';
-        meta.textContent = `Rol: ${u.rol} • ${u.activo ? 'ACTIVO' : 'INACTIVO'}`;
-        info.append(nameLine, meta);
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `btn btn-sm ${u.activo ? 'btn-danger' : 'btn-primary'}`;
-        btn.textContent = u.activo ? 'Desactivar' : 'Activar';
-        btn.addEventListener('click', async () => {
-          try {
-            await apiFetch('/admin/tenants/users/toggle', {
-              method: 'POST',
-              body: JSON.stringify({ userId: u.id, activo: !u.activo }),
-            });
-            await renderTenantUsersList(nit);
-            await loadTenants();
-          } catch (err) {
-            showAlert('error', err.message);
-          }
-        });
-        card.append(info, btn);
-        container.appendChild(card);
-      }
-    }
-
     async function openUsersDialog(emp) {
       $('usr-nit').value = emp.nit;
-      $('usr-company-label').textContent = `${emp.razon_social} (NIT: ${emp.nit})`;
+      $('usr-company-label').textContent = `${emp.razon_social} · NIT ${emp.nit}`;
       $('add-user-form').reset();
       $('usr-nit').value = emp.nit;
       $('usr-rol').value = 'CONTADOR';
       try {
-        await renderTenantUsersList(emp.nit);
+        const data = await apiFetch(`/admin/tenants/users?empresaIdOrNit=${encodeURIComponent(emp.nit)}`, { method: 'GET' });
+        renderUsersInto($('users-list'), $('usr-quota-pill'), data, () => openUsersDialog(emp));
         openDialog('modal-users');
       } catch (err) {
-        showAlert('error', err.message);
+        showToast('error', err.message);
       }
+    }
+
+    function openPasswordDialog(emp) {
+      $('pwd-nit').value = emp.nit;
+      $('pwd-company-label').textContent = `${emp.razon_social} · NIT ${emp.nit}`;
+      $('pwd-user').value = emp.admin_username || 'admin';
+      $('pwd-new').value = '';
+      openDialog('modal-password');
     }
 
     async function downloadTenantBackup(emp) {
@@ -1117,74 +2818,154 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `respaldo_neon_${emp.nit}_${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `respaldo_neurolabs_${emp.nit}_${new Date().toISOString().slice(0, 10)}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showAlert('ok', `Respaldo JSON de ${emp.razon_social} descargado (${data.totalRegistros || 0} registros).`);
+        showToast('ok', `Respaldo de ${emp.razon_social} descargado (${data.totalRegistros || 0} registros).`);
       } catch (err) {
-        showAlert('error', err.message);
+        showToast('error', err.message);
       }
     }
 
-    function openPasswordDialog(emp) {
-      $('pwd-nit').value = emp.nit;
-      $('pwd-company-label').textContent = `${emp.razon_social} (NIT: ${emp.nit})`;
-      $('pwd-user').value = emp.admin_username || 'admin';
-      $('pwd-new').value = '';
-      openDialog('modal-password');
-    }
-
     function showCredentialsModal({ nit, razonSocial, plan, username, password }) {
-      const url = $('worker-url').value.trim().replace(/\/+$/, '');
+      const url = (state.workerUrl || $('worker-url').value).trim().replace(/\/+$/, '');
       const text = [
-        `CREDENCIALES NUBE 24/7 — NEUROLABS ERP`,
-        `Empresa: ${razonSocial}`,
-        `Plan: ${plan || 'PYME'}`,
-        `----------------------------------------`,
-        `Servidor Cloud (Worker URL): ${url}`,
+        'CREDENCIALES DE ACCESO — NEUROLABS ERP',
+        `Empresa / Entidad: ${razonSocial}`,
+        `Edición / Plan: ${formatPlanLabel(plan)}`,
+        '----------------------------------------',
+        `Servidor Cloud: ${url}`,
         `NIT / ID Empresa: ${nit}`,
-        `Usuario Cloud: ${username}`,
-        `Contraseña Cloud: ${password}`,
-        `----------------------------------------`,
-        `Ingresa en: Configuración -> Respaldo en la Nube -> Conectar & Iniciar Sesión`,
+        `Usuario: ${username}`,
+        `Contraseña: ${password}`,
+        '----------------------------------------',
+        'Ruta en ERP Escritorio: Configuración -> Respaldo en la Nube -> Conectar e Iniciar Sesión',
       ].join('\n');
       $('creds-preview').textContent = text;
       openDialog('modal-credentials');
     }
 
+    // =========================================================================
+    // Event listeners
+    // =========================================================================
+    $('btn-toggle-key').addEventListener('click', () => {
+      const input = $('master-key');
+      const btn = $('btn-toggle-key');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(show));
+    });
+
     $('connect-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      hideAlert();
-      $('btn-connect').disabled = true;
+      $('login-error').hidden = true;
+      const btn = $('btn-connect');
+      btn.disabled = true;
+
       try {
-        const base = $('worker-url').value.trim().replace(/\/+$/, '');
-        const hRes = await fetch(`${base}/health`);
-        const hData = await hRes.json();
-        if (!hRes.ok || !hData.ok) throw new Error(hData.error || 'El Worker no respondió correctamente.');
+        const url = $('worker-url').value.trim().replace(/\/+$/, '');
+        const key = $('master-key').value.trim();
+        state.workerUrl = url;
+        state.masterKey = key;
+
+        const health = await pingServer(url);
+        state.lastPingMs = health.pingMs ?? null;
         await loadTenants();
-        showAlert('ok', `Consola conectada a Neon PostgreSQL (${hData.pingMs ?? '?'} ms).`);
+
+        if ($('remember-tab').checked) {
+          sessionStorage.setItem(SESSION_KEY_STORE, JSON.stringify({ workerUrl: url, masterKey: key }));
+        } else {
+          sessionStorage.removeItem(SESSION_KEY_STORE);
+        }
+
+        enterWorkspace();
+        showToast('ok', `Sesión iniciada correctamente (${state.tenants.length} clientes cargados).`);
       } catch (err) {
-        const pill = $('status-pill');
-        pill.className = 'pill bad';
-        pill.querySelector('span:last-child').textContent = 'Error de conexión';
-        showAlert('error', err.message);
+        state.masterKey = '';
+        $('login-error-text').textContent = err.message;
+        $('login-error').hidden = false;
       } finally {
-        $('btn-connect').disabled = false;
+        btn.disabled = false;
       }
     });
+
+    $('btn-logout').addEventListener('click', exitWorkspace);
 
     $('btn-refresh').addEventListener('click', async () => {
       try {
+        const health = await pingServer(state.workerUrl);
+        state.lastPingMs = health.pingMs ?? state.lastPingMs;
         await loadTenants();
-        showAlert('ok', 'Listado actualizado desde Neon PostgreSQL.');
+        showToast('ok', 'Datos actualizados desde PostgreSQL.');
       } catch (err) {
-        showAlert('error', err.message);
+        showToast('error', err.message);
       }
     });
 
-    $('search-input').addEventListener('input', renderTable);
+    $('btn-run-health').addEventListener('click', async () => {
+      try {
+        const h = await pingServer(state.workerUrl);
+        state.lastPingMs = h.pingMs ?? null;
+        renderInfraView();
+        showToast('ok', `Servidor y base de datos operativos (${h.pingMs} ms).`);
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('btn-copy-worker-url').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(state.workerUrl);
+      showToast('ok', 'URL del servidor copiada.');
+    });
+
+    document.querySelectorAll('.seg-btn[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll('.seg-btn[data-filter]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        renderTenantsTable();
+      });
+    });
+
+    $('search-input').addEventListener('input', renderTenantsTable);
+
+    $('support-tenant-select').addEventListener('change', (e) => {
+      loadSupportTenant(e.target.value);
+    });
+
+    function getSelectedSupportTenant() {
+      const nit = $('support-tenant-select').value;
+      return state.tenants.find((t) => t.nit === nit) || null;
+    }
+
+    $('btn-sup-license').addEventListener('click', () => {
+      const emp = getSelectedSupportTenant();
+      if (emp) openLicenseDialog(emp);
+    });
+    $('btn-sup-password').addEventListener('click', () => {
+      const emp = getSelectedSupportTenant();
+      if (emp) openPasswordDialog(emp);
+    });
+    $('btn-sup-backup').addEventListener('click', () => {
+      const emp = getSelectedSupportTenant();
+      if (emp) downloadTenantBackup(emp);
+    });
+    $('btn-sup-creds').addEventListener('click', () => {
+      const emp = getSelectedSupportTenant();
+      if (emp) {
+        showCredentialsModal({
+          nit: emp.nit,
+          razonSocial: emp.razon_social,
+          plan: emp.plan,
+          username: emp.admin_username || 'admin',
+          password: '(Mantener actual o restablecer desde "Restablecer clave")',
+        });
+      }
+    });
+
     $('btn-new-tenant').addEventListener('click', () => {
       $('new-tenant-form').reset();
       $('new-user').value = 'admin';
@@ -1196,30 +2977,7 @@
     $('btn-gen-pass').addEventListener('click', () => { $('new-pass').value = randomPassword(12); });
     $('btn-gen-reset-pass').addEventListener('click', () => { $('pwd-new').value = randomPassword(12); });
     $('btn-gen-usr-pass').addEventListener('click', () => { $('usr-pass').value = randomPassword(10); });
-
-    $('add-user-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const nit = $('usr-nit').value;
-      try {
-        await apiFetch('/admin/tenants/users', {
-          method: 'POST',
-          body: JSON.stringify({
-            empresaIdOrNit: nit,
-            username: $('usr-username').value.trim(),
-            rol: $('usr-rol').value,
-            nombreCompleto: $('usr-nombre').value.trim(),
-            password: $('usr-pass').value,
-          }),
-        });
-        $('add-user-form').reset();
-        $('usr-nit').value = nit;
-        await renderTenantUsersList(nit);
-        await loadTenants();
-        showAlert('ok', 'Usuario guardado en Neon PostgreSQL.');
-      } catch (err) {
-        showAlert('error', err.message);
-      }
-    });
+    $('btn-gen-sup-pass').addEventListener('click', () => { $('sup-usr-pass').value = randomPassword(10); });
 
     $('new-tenant-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1246,7 +3004,7 @@
         });
         closeDialog('modal-new-tenant');
         await loadTenants();
-        showAlert('ok', `Empresa ${razonSocial} creada correctamente.`);
+        showToast('ok', `Cliente ${razonSocial} provisionado correctamente.`);
         showCredentialsModal({
           nit: res.nit,
           razonSocial,
@@ -1255,7 +3013,7 @@
           password: adminPassword,
         });
       } catch (err) {
-        showAlert('error', err.message);
+        showToast('error', err.message);
       }
     });
 
@@ -1277,9 +3035,58 @@
         });
         closeDialog('modal-license');
         await loadTenants();
-        showAlert('ok', 'Licencia, límites y comunicados actualizados en tiempo real.');
+        showToast('ok', 'Licencia y configuración actualizadas.');
       } catch (err) {
-        showAlert('error', err.message);
+        showToast('error', err.message);
+      }
+    });
+
+    $('add-user-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nit = $('usr-nit').value;
+      try {
+        await apiFetch('/admin/tenants/users', {
+          method: 'POST',
+          body: JSON.stringify({
+            empresaIdOrNit: nit,
+            username: $('usr-username').value.trim(),
+            rol: $('usr-rol').value,
+            nombreCompleto: $('usr-nombre').value.trim(),
+            password: $('usr-pass').value,
+          }),
+        });
+        $('add-user-form').reset();
+        $('usr-nit').value = nit;
+        const data = await apiFetch(`/admin/tenants/users?empresaIdOrNit=${encodeURIComponent(nit)}`, { method: 'GET' });
+        renderUsersInto($('users-list'), $('usr-quota-pill'), data, () => openUsersDialog(state.tenants.find((t) => t.nit === nit)));
+        await loadTenants();
+        showToast('ok', 'Usuario guardado en PostgreSQL.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('sup-add-user-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nit = $('support-tenant-select').value;
+      if (!nit) return;
+      try {
+        await apiFetch('/admin/tenants/users', {
+          method: 'POST',
+          body: JSON.stringify({
+            empresaIdOrNit: nit,
+            username: $('sup-usr-username').value.trim(),
+            rol: $('sup-usr-rol').value,
+            nombreCompleto: $('sup-usr-nombre').value.trim(),
+            password: $('sup-usr-pass').value,
+          }),
+        });
+        $('sup-add-user-form').reset();
+        await loadTenants();
+        await loadSupportTenant(nit);
+        showToast('ok', 'Usuario del cliente actualizado.');
+      } catch (err) {
+        showToast('error', err.message);
       }
     });
 
@@ -1299,7 +3106,7 @@
         });
         const emp = state.tenants.find((t) => t.nit === nit);
         closeDialog('modal-password');
-        showAlert('ok', `Contraseña actualizada para ${username} (${nit}).`);
+        showToast('ok', `Contraseña actualizada para ${username}.`);
         showCredentialsModal({
           nit,
           razonSocial: emp?.razon_social || nit,
@@ -1308,14 +3115,46 @@
           password: newPassword,
         });
       } catch (err) {
-        showAlert('error', err.message);
+        showToast('error', err.message);
       }
     });
 
     $('btn-copy-creds').addEventListener('click', async () => {
       await navigator.clipboard.writeText($('creds-preview').textContent);
-      showAlert('ok', 'Credenciales copiadas al portapapeles.');
+      showToast('ok', 'Credenciales copiadas al portapapeles.');
     });
+
+    // =========================================================================
+    // Initial boot: silent health check + session restore in current tab
+    // =========================================================================
+    (async function init() {
+      try {
+        const h = await pingServer($('worker-url').value);
+        state.lastPingMs = h.pingMs ?? null;
+        $('login-server-label').textContent = 'Servidor y base de datos en línea';
+        $('login-server-ping').textContent = `${h.pingMs} ms`;
+      } catch {
+        $('login-server-label').textContent = 'No se pudo contactar al servidor';
+        $('login-server-ping').textContent = 'Offline';
+      }
+
+      try {
+        const saved = sessionStorage.getItem(SESSION_KEY_STORE);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed?.workerUrl && parsed?.masterKey) {
+            state.workerUrl = parsed.workerUrl;
+            state.masterKey = parsed.masterKey;
+            $('worker-url').value = parsed.workerUrl;
+            $('master-key').value = parsed.masterKey;
+            await loadTenants();
+            enterWorkspace();
+          }
+        }
+      } catch {
+        sessionStorage.removeItem(SESSION_KEY_STORE);
+      }
+    })();
   </script>
 </body>
 </html>
