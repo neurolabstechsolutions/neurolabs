@@ -1,0 +1,812 @@
+import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
+
+export interface Env {
+  DATABASE_URL: string;
+  AUTH_SECRET: string;
+  MASTER_ADMIN_KEY: string;
+}
+
+interface JwtPayload {
+  sub: string;
+  empresaId: string;
+  nit: string;
+  username: string;
+  rol: string;
+  tokenVersion: number;
+  exp: number;
+}
+
+let schemaUpgraded = false;
+async function ensureSchemaUpgrades(sql: NeonQueryFunction<false, false>) {
+  if (schemaUpgraded) return;
+  await sql`ALTER TABLE empresas ADD COLUMN IF NOT EXISTS token_version INT NOT NULL DEFAULT 1`;
+  await sql`ALTER TABLE empresas ADD COLUMN IF NOT EXISTS aviso_mensaje TEXT`;
+  await sql`ALTER TABLE empresas ADD COLUMN IF NOT EXISTS aviso_tipo TEXT NOT NULL DEFAULT 'INFO'`;
+  await sql`ALTER TABLE empresas ADD COLUMN IF NOT EXISTS ultima_version_app TEXT`;
+  await sql`ALTER TABLE empresas ADD COLUMN IF NOT EXISTS ultimo_acceso_en TIMESTAMPTZ`;
+  schemaUpgraded = true;
+}
+
+const CORS_HEADERS: Record<string, string> = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Master-Key',
+};
+
+function jsonResponse(data: unknown, status = 200): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      ...CORS_HEADERS,
+    },
+  });
+}
+
+function toBase64Url(buf: ArrayBuffer | Uint8Array): string {
+  const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromBase64Url(str: string): Uint8Array {
+  const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+  const b64 = str.replace(/-/g, '+').replace(/_/g, '/') + pad;
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function hashPassword(password: string, existingSaltHex?: string): Promise<string> {
+  const saltBytes = existingSaltHex
+    ? new Uint8Array(existingSaltHex.match(/.{1,2}/g)!.map((b) => parseInt(b, 16)))
+    : crypto.getRandomValues(new Uint8Array(16));
+  const saltHex = Array.from(saltBytes).map((b) => b.toString(16).padStart(2, '0')).join('');
+
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(password),
+    'PBKDF2',
+    false,
+    ['deriveBits']
+  );
+  const derived = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
+    keyMaterial,
+    256
+  );
+  const hashHex = Array.from(new Uint8Array(derived))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+
+  return `pbkdf2$${saltHex}$${hashHex}`;
+}
+
+async function verifyPassword(password: string, stored: string): Promise<boolean> {
+  const parts = stored.split('$');
+  if (parts.length !== 3 || parts[0] !== 'pbkdf2') return false;
+  const computed = await hashPassword(password, parts[1]);
+  return computed === stored;
+}
+
+async function signJwt(payload: JwtPayload, secret: string): Promise<string> {
+  const headerB64 = toBase64Url(new TextEncoder().encode(JSON.stringify({ alg: 'HS256', typ: 'JWT' })));
+  const payloadB64 = toBase64Url(new TextEncoder().encode(JSON.stringify(payload)));
+  const signingInput = `${headerB64}.${payloadB64}`;
+
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(signingInput));
+  return `${signingInput}.${toBase64Url(sig)}`;
+}
+
+async function verifyJwt(token: string, secret: string): Promise<JwtPayload | null> {
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [headerB64, payloadB64, sigB64] = parts;
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['verify']
+  );
+  const valid = await crypto.subtle.verify(
+    'HMAC',
+    key,
+    fromBase64Url(sigB64),
+    new TextEncoder().encode(`${headerB64}.${payloadB64}`)
+  );
+  if (!valid) return null;
+  const payload = JSON.parse(new TextDecoder().decode(fromBase64Url(payloadB64))) as JwtPayload;
+  if (!payload.exp || Date.now() / 1000 > payload.exp) return null;
+  return payload;
+}
+
+async function authenticateRequest(
+  request: Request,
+  env: Env
+): Promise<{
+  auth?: JwtPayload;
+  empresa?: {
+    id: string;
+    nit: string;
+    razonSocial: string;
+    estado: string;
+    plan: string;
+    fechaVencimiento: string | null;
+    maxUsuarios: number;
+    avisoMensaje: string | null;
+    avisoTipo: string;
+  };
+  usuario?: { id: string; username: string; nombreCompleto: string; rol: string };
+  error?: Response;
+}> {
+  const authHeader = request.headers.get('Authorization') || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  if (!token) return { error: jsonResponse({ ok: false, error: 'Token Bearer requerido.' }, 401) };
+
+  const payload = await verifyJwt(token, env.AUTH_SECRET);
+  if (!payload) return { error: jsonResponse({ ok: false, error: 'Sesión expirada o token inválido.' }, 401) };
+
+  const sql = neon(env.DATABASE_URL);
+  await ensureSchemaUpgrades(sql);
+
+  const rows = await sql`
+    SELECT id, nit, razon_social, estado, plan, fecha_vencimiento::TEXT AS fecha_vencimiento,
+           max_usuarios, COALESCE(token_version, 1) AS token_version,
+           aviso_mensaje, COALESCE(aviso_tipo, 'INFO') AS aviso_tipo
+    FROM empresas
+    WHERE id = ${payload.empresaId}
+    LIMIT 1
+  `;
+  if (rows.length === 0) {
+    return { error: jsonResponse({ ok: false, error: 'Empresa no registrada en plataforma.' }, 403) };
+  }
+  const emp = rows[0];
+  if (emp.estado !== 'ACTIVO') {
+    return { error: jsonResponse({ ok: false, error: 'Licencia de empresa suspendida. Contacta a soporte.' }, 403) };
+  }
+  if (emp.fecha_vencimiento && new Date(emp.fecha_vencimiento) < new Date(new Date().toISOString().slice(0, 10))) {
+    return { error: jsonResponse({ ok: false, error: `Licencia vencida el ${emp.fecha_vencimiento}.` }, 403) };
+  }
+  if (Number(emp.token_version || 1) !== Number(payload.tokenVersion || 1)) {
+    return { error: jsonResponse({ ok: false, error: 'Tu sesión fue cerrada remotamente por administración.' }, 401) };
+  }
+
+  const usrRows = await sql`
+    SELECT id, username, nombre_completo, rol, activo
+    FROM empresa_usuarios
+    WHERE id = ${payload.sub} AND empresa_id = ${emp.id}
+    LIMIT 1
+  `;
+  if (usrRows.length === 0 || !usrRows[0].activo) {
+    return { error: jsonResponse({ ok: false, error: 'Tu usuario fue desactivado por administración.' }, 401) };
+  }
+
+  return {
+    auth: payload,
+    empresa: {
+      id: emp.id,
+      nit: emp.nit,
+      razonSocial: emp.razon_social,
+      estado: emp.estado,
+      plan: emp.plan,
+      fechaVencimiento: emp.fecha_vencimiento,
+      maxUsuarios: Number(emp.max_usuarios || 10),
+      avisoMensaje: emp.aviso_mensaje || null,
+      avisoTipo: emp.aviso_tipo || 'INFO',
+    },
+    usuario: {
+      id: usrRows[0].id,
+      username: usrRows[0].username,
+      nombreCompleto: usrRows[0].nombre_completo,
+      rol: usrRows[0].rol,
+    },
+  };
+}
+
+function requireMasterKey(request: Request, env: Env): Response | null {
+  const masterKey = request.headers.get('X-Master-Key') || '';
+  if (!env.MASTER_ADMIN_KEY || masterKey !== env.MASTER_ADMIN_KEY) {
+    return jsonResponse({ ok: false, error: 'X-Master-Key inválida o no autorizada.' }, 403);
+  }
+  return null;
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+
+    try {
+      // 1. Health Check 24/7 (Ping real a Neon)
+      if (request.method === 'GET' && path === '/health') {
+        const start = Date.now();
+        const sql = neon(env.DATABASE_URL);
+        await sql`SELECT 1 AS ok`;
+        return jsonResponse({
+          ok: true,
+          service: 'NeuroLabs ERP Cloud (Neon + Cloudflare Workers)',
+          pingMs: Date.now() - start,
+          timestamp: new Date().toISOString(),
+        });
+      }
+
+      // 2. Onboarding / Alta de Nueva Empresa Cliente (Solo con MASTER_ADMIN_KEY)
+      if (request.method === 'POST' && path === '/auth/bootstrap-tenant') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const body = (await request.json()) as {
+          empresaId?: string;
+          nit: string;
+          razonSocial: string;
+          plan?: string;
+          fechaVencimiento?: string | null;
+          maxUsuarios?: number;
+          adminUsername: string;
+          adminPassword: string;
+          adminNombre?: string;
+        };
+
+        const nitClean = String(body.nit || '').replace(/\D/g, '');
+        if (!nitClean || !body.razonSocial || !body.adminUsername || !body.adminPassword) {
+          return jsonResponse({ ok: false, error: 'Faltan nit, razonSocial, adminUsername o adminPassword.' }, 400);
+        }
+
+        const planNorm = (body.plan || 'EMPRESARIAL').trim();
+        const defaultMaxUsers =
+          planNorm === 'PYME' ? 3 : planNorm === 'CONTADOR_MULTI' ? 25 : 10;
+        const maxUsers = Number(body.maxUsuarios) > 0 ? Number(body.maxUsuarios) : defaultMaxUsers;
+
+        const empresaId = body.empresaId?.trim() || `emp-${nitClean}`;
+        const sql = neon(env.DATABASE_URL);
+        await ensureSchemaUpgrades(sql);
+
+        await sql`
+          INSERT INTO empresas (id, nit, razon_social, plan, estado, fecha_vencimiento, max_usuarios)
+          VALUES (${empresaId}, ${nitClean}, ${body.razonSocial.trim()}, ${planNorm}, 'ACTIVO', ${body.fechaVencimiento || null}, ${maxUsers})
+          ON CONFLICT (id) DO UPDATE SET
+            razon_social = EXCLUDED.razon_social,
+            plan = EXCLUDED.plan,
+            fecha_vencimiento = EXCLUDED.fecha_vencimiento,
+            max_usuarios = EXCLUDED.max_usuarios,
+            actualizado_en = NOW()
+        `;
+
+        const passHash = await hashPassword(body.adminPassword);
+        const userId = `usr-${empresaId}-${body.adminUsername.toLowerCase().trim()}`;
+        await sql`
+          INSERT INTO empresa_usuarios (id, empresa_id, username, password_hash, nombre_completo, rol, activo)
+          VALUES (${userId}, ${empresaId}, ${body.adminUsername.toLowerCase().trim()}, ${passHash}, ${body.adminNombre || 'Administrador'}, 'ADMIN', TRUE)
+          ON CONFLICT (empresa_id, username) DO UPDATE SET
+            password_hash = EXCLUDED.password_hash,
+            nombre_completo = EXCLUDED.nombre_completo,
+            activo = TRUE
+        `;
+
+        return jsonResponse({ ok: true, empresaId, nit: nitClean, username: body.adminUsername.toLowerCase().trim() });
+      }
+
+      // 3. Listado SaaS de Todas las Empresas Clientes (Solo Tecnología / MASTER_ADMIN_KEY)
+      if (request.method === 'GET' && path === '/admin/tenants') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+
+        const sql = neon(env.DATABASE_URL);
+        await ensureSchemaUpgrades(sql);
+        const empresas = await sql`
+          SELECT
+            e.id,
+            e.nit,
+            e.razon_social,
+            e.plan,
+            e.estado,
+            e.fecha_vencimiento::TEXT AS fecha_vencimiento,
+            e.max_usuarios,
+            COALESCE(e.token_version, 1) AS token_version,
+            e.aviso_mensaje,
+            COALESCE(e.aviso_tipo, 'INFO') AS aviso_tipo,
+            e.ultima_version_app,
+            e.ultimo_acceso_en::TEXT AS ultimo_acceso_en,
+            e.creado_en::TEXT AS creado_en,
+            e.actualizado_en::TEXT AS actualizado_en,
+            (SELECT COUNT(*)::INT FROM empresa_usuarios u WHERE u.empresa_id = e.id AND u.activo = TRUE) AS total_usuarios,
+            (SELECT COUNT(*)::INT FROM empresa_registros r WHERE r.empresa_id = e.id AND r.eliminado = FALSE) AS total_registros,
+            (SELECT COUNT(*)::INT FROM empresa_registros r WHERE r.empresa_id = e.id AND r.coleccion = 'facturas' AND r.eliminado = FALSE) AS total_facturas,
+            (SELECT u.username FROM empresa_usuarios u WHERE u.empresa_id = e.id ORDER BY u.creado_en ASC LIMIT 1) AS admin_username,
+            (SELECT c.actualizado_en::TEXT FROM empresa_configs c WHERE c.empresa_id = e.id LIMIT 1) AS ultima_sincronizacion
+          FROM empresas e
+          ORDER BY e.creado_en DESC
+        `;
+        return jsonResponse({ ok: true, empresas });
+      }
+
+      // 3b. Control Remoto de Licencia, Aviso y Revocación de Sesiones (Solo con MASTER_ADMIN_KEY)
+      if (request.method === 'POST' && path === '/admin/tenants/status') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const body = (await request.json()) as {
+          empresaIdOrNit: string;
+          estado: 'ACTIVO' | 'SUSPENDIDO';
+          plan?: string;
+          fechaVencimiento?: string | null;
+          maxUsuarios?: number;
+          avisoMensaje?: string | null;
+          avisoTipo?: 'INFO' | 'WARNING' | 'CRITICAL';
+          revocarSesiones?: boolean;
+        };
+        const cleanKey = String(body.empresaIdOrNit || '').trim();
+        const sql = neon(env.DATABASE_URL);
+        await ensureSchemaUpgrades(sql);
+        const updated = await sql`
+          UPDATE empresas
+          SET estado = ${body.estado},
+              plan = COALESCE(${body.plan?.trim() || null}, plan),
+              fecha_vencimiento = CASE
+                WHEN ${body.fechaVencimiento === ''} THEN NULL
+                ELSE COALESCE(${body.fechaVencimiento ?? null}, fecha_vencimiento)
+              END,
+              max_usuarios = COALESCE(${Number(body.maxUsuarios) > 0 ? Number(body.maxUsuarios) : null}, max_usuarios),
+              aviso_mensaje = CASE
+                WHEN ${body.avisoMensaje === undefined} THEN aviso_mensaje
+                WHEN ${body.avisoMensaje === ''} THEN NULL
+                ELSE ${body.avisoMensaje ?? null}
+              END,
+              aviso_tipo = COALESCE(${body.avisoTipo || null}, aviso_tipo),
+              token_version = CASE
+                WHEN ${Boolean(body.revocarSesiones) || body.estado === 'SUSPENDIDO'} THEN COALESCE(token_version, 1) + 1
+                ELSE COALESCE(token_version, 1)
+              END,
+              actualizado_en = NOW()
+          WHERE id = ${cleanKey} OR nit = ${cleanKey.replace(/\D/g, '')}
+          RETURNING id, nit, razon_social, plan, estado, fecha_vencimiento::TEXT, max_usuarios, token_version, aviso_mensaje, aviso_tipo
+        `;
+        if (updated.length === 0) {
+          return jsonResponse({ ok: false, error: 'Empresa no encontrada.' }, 404);
+        }
+        return jsonResponse({ ok: true, empresa: updated[0] });
+      }
+
+      // 3c. Restablecer Contraseña de Usuario de Empresa Cliente
+      if (request.method === 'POST' && path === '/admin/tenants/reset-password') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const body = (await request.json()) as {
+          empresaIdOrNit: string;
+          username?: string;
+          newPassword: string;
+          nombreCompleto?: string;
+          rol?: 'ADMIN' | 'CONTADOR' | 'AUXILIAR';
+        };
+        const cleanKey = String(body.empresaIdOrNit || '').trim();
+        const userLower = String(body.username || 'admin').toLowerCase().trim();
+        if (!cleanKey || !body.newPassword || body.newPassword.length < 6) {
+          return jsonResponse({ ok: false, error: 'Ingresa empresa y nueva contraseña de al menos 6 caracteres.' }, 400);
+        }
+        const sql = neon(env.DATABASE_URL);
+        await ensureSchemaUpgrades(sql);
+        const empRows = await sql`
+          SELECT id, nit, razon_social
+          FROM empresas
+          WHERE id = ${cleanKey} OR nit = ${cleanKey.replace(/\D/g, '')}
+          LIMIT 1
+        `;
+        if (empRows.length === 0) {
+          return jsonResponse({ ok: false, error: 'Empresa no encontrada.' }, 404);
+        }
+        const emp = empRows[0];
+        const passHash = await hashPassword(body.newPassword);
+        const userId = `usr-${emp.id}-${userLower}`;
+        await sql`
+          INSERT INTO empresa_usuarios (id, empresa_id, username, password_hash, nombre_completo, rol, activo)
+          VALUES (${userId}, ${emp.id}, ${userLower}, ${passHash}, ${body.nombreCompleto?.trim() || 'Administrador'}, ${body.rol || 'ADMIN'}, TRUE)
+          ON CONFLICT (empresa_id, username) DO UPDATE SET
+            password_hash = EXCLUDED.password_hash,
+            activo = TRUE
+        `;
+        return jsonResponse({ ok: true, empresaId: emp.id, nit: emp.nit, username: userLower });
+      }
+
+      // 3d. Gestión Remota de Usuarios por Empresa Cliente
+      if (request.method === 'GET' && path === '/admin/tenants/users') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const cleanKey = String(url.searchParams.get('empresaIdOrNit') || '').trim();
+        if (!cleanKey) return jsonResponse({ ok: false, error: 'empresaIdOrNit requerido.' }, 400);
+
+        const sql = neon(env.DATABASE_URL);
+        const empRows = await sql`
+          SELECT id, nit, razon_social, max_usuarios
+          FROM empresas
+          WHERE id = ${cleanKey} OR nit = ${cleanKey.replace(/\D/g, '')}
+          LIMIT 1
+        `;
+        if (empRows.length === 0) return jsonResponse({ ok: false, error: 'Empresa no encontrada.' }, 404);
+        const emp = empRows[0];
+
+        const usuarios = await sql`
+          SELECT id, username, nombre_completo, rol, activo, creado_en::TEXT AS creado_en
+          FROM empresa_usuarios
+          WHERE empresa_id = ${emp.id}
+          ORDER BY creado_en ASC
+        `;
+        return jsonResponse({ ok: true, empresa: emp, usuarios });
+      }
+
+      if (request.method === 'POST' && path === '/admin/tenants/users') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const body = (await request.json()) as {
+          empresaIdOrNit: string;
+          username: string;
+          password: string;
+          nombreCompleto: string;
+          rol: 'ADMIN' | 'CONTADOR' | 'AUXILIAR';
+        };
+        const cleanKey = String(body.empresaIdOrNit || '').trim();
+        const userLower = String(body.username || '').toLowerCase().trim();
+        if (!cleanKey || !userLower || !body.password || body.password.length < 6) {
+          return jsonResponse({ ok: false, error: 'Usuario y contraseña (mín. 6 caracteres) son obligatorios.' }, 400);
+        }
+        const sql = neon(env.DATABASE_URL);
+        const empRows = await sql`
+          SELECT id, max_usuarios
+          FROM empresas
+          WHERE id = ${cleanKey} OR nit = ${cleanKey.replace(/\D/g, '')}
+          LIMIT 1
+        `;
+        if (empRows.length === 0) return jsonResponse({ ok: false, error: 'Empresa no encontrada.' }, 404);
+        const emp = empRows[0];
+
+        const existing = await sql`
+          SELECT id FROM empresa_usuarios WHERE empresa_id = ${emp.id} AND username = ${userLower} LIMIT 1
+        `;
+        if (existing.length === 0) {
+          const countRows = await sql`
+            SELECT COUNT(*)::INT AS activos FROM empresa_usuarios WHERE empresa_id = ${emp.id} AND activo = TRUE
+          `;
+          if (Number(countRows[0]?.activos || 0) >= Number(emp.max_usuarios || 10)) {
+            return jsonResponse({ ok: false, error: `Límite del plan alcanzado (${emp.max_usuarios} usuarios activos máximo). Aumenta el límite en Licencia primero.` }, 409);
+          }
+        }
+
+        const passHash = await hashPassword(body.password);
+        const userId = `usr-${emp.id}-${userLower}`;
+        await sql`
+          INSERT INTO empresa_usuarios (id, empresa_id, username, password_hash, nombre_completo, rol, activo)
+          VALUES (${userId}, ${emp.id}, ${userLower}, ${passHash}, ${body.nombreCompleto?.trim() || userLower}, ${body.rol || 'CONTADOR'}, TRUE)
+          ON CONFLICT (empresa_id, username) DO UPDATE SET
+            password_hash = EXCLUDED.password_hash,
+            nombre_completo = EXCLUDED.nombre_completo,
+            rol = EXCLUDED.rol,
+            activo = TRUE
+        `;
+        return jsonResponse({ ok: true, id: userId, username: userLower });
+      }
+
+      if (request.method === 'POST' && path === '/admin/tenants/users/toggle') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const body = (await request.json()) as { userId: string; activo: boolean };
+        const sql = neon(env.DATABASE_URL);
+        const updated = await sql`
+          UPDATE empresa_usuarios
+          SET activo = ${Boolean(body.activo)}
+          WHERE id = ${body.userId}
+          RETURNING id, username, activo
+        `;
+        if (updated.length === 0) return jsonResponse({ ok: false, error: 'Usuario no encontrado.' }, 404);
+        return jsonResponse({ ok: true, usuario: updated[0] });
+      }
+
+      // 3e. Respaldo JSON de Emergencia por Empresa Cliente
+      if (request.method === 'GET' && path === '/admin/tenants/backup') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const cleanKey = String(url.searchParams.get('empresaIdOrNit') || '').trim();
+        if (!cleanKey) return jsonResponse({ ok: false, error: 'empresaIdOrNit requerido.' }, 400);
+
+        const sql = neon(env.DATABASE_URL);
+        const empRows = await sql`
+          SELECT id, nit, razon_social, plan, estado, fecha_vencimiento::TEXT AS fecha_vencimiento
+          FROM empresas
+          WHERE id = ${cleanKey} OR nit = ${cleanKey.replace(/\D/g, '')}
+          LIMIT 1
+        `;
+        if (empRows.length === 0) return jsonResponse({ ok: false, error: 'Empresa no encontrada.' }, 404);
+        const emp = empRows[0];
+
+        const configs = await sql`
+          SELECT empresa_json, dian_config_json, fondo_caja_menor_json
+          FROM empresa_configs WHERE empresa_id = ${emp.id} LIMIT 1
+        `;
+        const registros = await sql`
+          SELECT coleccion, registro_id, datos, actualizado_en::TEXT AS actualizado_en
+          FROM empresa_registros
+          WHERE empresa_id = ${emp.id} AND eliminado = FALSE
+        `;
+        return jsonResponse({
+          ok: true,
+          exportedAt: new Date().toISOString(),
+          empresa: emp,
+          configs: configs[0] || null,
+          totalRegistros: registros.length,
+          registros,
+        });
+      }
+
+      // 4. Inicio de Sesión Multi-Empresa (Emite JWT firmado vinculado a empresa_id y token_version)
+      if (request.method === 'POST' && path === '/auth/login') {
+        const body = (await request.json()) as {
+          empresaIdOrNit: string;
+          username: string;
+          password: string;
+          appVersion?: string;
+        };
+        const keyEmpresa = String(body.empresaIdOrNit || '').trim();
+        const nitSolo = keyEmpresa.replace(/\D/g, '');
+        const userLower = String(body.username || '').toLowerCase().trim();
+
+        const sql = neon(env.DATABASE_URL);
+        await ensureSchemaUpgrades(sql);
+        const empresas = await sql`
+          SELECT id, nit, razon_social, estado, plan, fecha_vencimiento::TEXT AS fecha_vencimiento,
+                 max_usuarios, COALESCE(token_version, 1) AS token_version,
+                 aviso_mensaje, COALESCE(aviso_tipo, 'INFO') AS aviso_tipo
+          FROM empresas
+          WHERE id = ${keyEmpresa} OR (nit <> '' AND nit = ${nitSolo})
+          LIMIT 1
+        `;
+        if (empresas.length === 0) {
+          return jsonResponse({ ok: false, error: 'Empresa no registrada en la nube.' }, 404);
+        }
+        const emp = empresas[0];
+        if (emp.estado !== 'ACTIVO') {
+          return jsonResponse({ ok: false, error: 'Licencia suspendida. Comunícate con administración.' }, 403);
+        }
+        if (emp.fecha_vencimiento && new Date(emp.fecha_vencimiento) < new Date(new Date().toISOString().slice(0, 10))) {
+          return jsonResponse({ ok: false, error: `Licencia vencida el ${emp.fecha_vencimiento}.` }, 403);
+        }
+
+        const users = await sql`
+          SELECT id, username, password_hash, nombre_completo, rol, activo
+          FROM empresa_usuarios
+          WHERE empresa_id = ${emp.id} AND username = ${userLower}
+          LIMIT 1
+        `;
+        if (users.length === 0 || !users[0].activo) {
+          return jsonResponse({ ok: false, error: 'Usuario o contraseña incorrectos (o usuario inactivo).' }, 401);
+        }
+        const valid = await verifyPassword(body.password || '', users[0].password_hash);
+        if (!valid) {
+          return jsonResponse({ ok: false, error: 'Usuario o contraseña incorrectos.' }, 401);
+        }
+
+        await sql`
+          UPDATE empresas
+          SET ultimo_acceso_en = NOW(),
+              ultima_version_app = COALESCE(${body.appVersion?.trim() || null}, ultima_version_app)
+          WHERE id = ${emp.id}
+        `;
+
+        const exp = Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 7; // 7 días
+        const token = await signJwt(
+          {
+            sub: users[0].id,
+            empresaId: emp.id,
+            nit: emp.nit,
+            username: users[0].username,
+            rol: users[0].rol,
+            tokenVersion: Number(emp.token_version || 1),
+            exp,
+          },
+          env.AUTH_SECRET
+        );
+
+        return jsonResponse({
+          ok: true,
+          token,
+          empresa: {
+            id: emp.id,
+            nit: emp.nit,
+            razonSocial: emp.razon_social,
+            estado: emp.estado,
+            plan: emp.plan,
+            fechaVencimiento: emp.fecha_vencimiento,
+            maxUsuarios: Number(emp.max_usuarios || 10),
+            avisoMensaje: emp.aviso_mensaje || null,
+            avisoTipo: emp.aviso_tipo || 'INFO',
+          },
+          usuario: {
+            id: users[0].id,
+            username: users[0].username,
+            nombreCompleto: users[0].nombre_completo,
+            rol: users[0].rol,
+          },
+        });
+      }
+
+      // 4b. Heartbeat de Sesión y Licencia en Tiempo Real (GET /auth/session)
+      if (request.method === 'GET' && path === '/auth/session') {
+        const { auth, empresa, usuario, error } = await authenticateRequest(request, env);
+        if (error || !auth || !empresa || !usuario) return error!;
+        const appVer = url.searchParams.get('appVersion') || request.headers.get('X-App-Version') || null;
+        const sql = neon(env.DATABASE_URL);
+        await sql`
+          UPDATE empresas
+          SET ultimo_acceso_en = NOW(),
+              ultima_version_app = COALESCE(${appVer}, ultima_version_app)
+          WHERE id = ${empresa.id}
+        `;
+        return jsonResponse({ ok: true, empresa, usuario });
+      }
+
+      // 5. Descarga Completa del Tenant (GET /sync/pull)
+      if (request.method === 'GET' && path === '/sync/pull') {
+        const { auth, error } = await authenticateRequest(request, env);
+        if (error || !auth) return error!;
+
+        const sql = neon(env.DATABASE_URL);
+        const configs = await sql`
+          SELECT empresa_json, dian_config_json, fondo_caja_menor_json
+          FROM empresa_configs
+          WHERE empresa_id = ${auth.empresaId}
+          LIMIT 1
+        `;
+        const registros = await sql`
+          SELECT coleccion, registro_id, datos
+          FROM empresa_registros
+          WHERE empresa_id = ${auth.empresaId} AND eliminado = FALSE
+        `;
+
+        const collections: Record<string, unknown[]> = {};
+        for (const r of registros) {
+          if (!collections[r.coleccion]) collections[r.coleccion] = [];
+          collections[r.coleccion].push(r.datos);
+        }
+
+        return jsonResponse({
+          ok: true,
+          empresaId: auth.empresaId,
+          configs: configs[0] || null,
+          collections,
+        });
+      }
+
+      // 6. Subida Atómica en Lote del Tenant (POST /sync/push)
+      if (request.method === 'POST' && path === '/sync/push') {
+        const { auth, error } = await authenticateRequest(request, env);
+        if (error || !auth) return error!;
+
+        const body = (await request.json()) as {
+          empresa?: unknown;
+          dianConfig?: unknown;
+          fondoCajaMenor?: unknown;
+          records?: Array<{ coleccion: string; id: string; datos: unknown }>;
+        };
+
+        const sql = neon(env.DATABASE_URL);
+
+        await sql`
+          INSERT INTO empresa_configs (empresa_id, empresa_json, dian_config_json, fondo_caja_menor_json, actualizado_en)
+          VALUES (
+            ${auth.empresaId},
+            ${JSON.stringify(body.empresa || {})}::jsonb,
+            ${JSON.stringify(body.dianConfig || {})}::jsonb,
+            ${JSON.stringify(body.fondoCajaMenor || {})}::jsonb,
+            NOW()
+          )
+          ON CONFLICT (empresa_id) DO UPDATE SET
+            empresa_json = EXCLUDED.empresa_json,
+            dian_config_json = EXCLUDED.dian_config_json,
+            fondo_caja_menor_json = EXCLUDED.fondo_caja_menor_json,
+            actualizado_en = NOW()
+        `;
+
+        const records = Array.isArray(body.records) ? body.records : [];
+        const counts: Record<string, number> = {};
+
+        // Inserción por lotes de 150 para velocidad máxima y sin límite de parámetros SQL
+        const chunkSize = 150;
+        for (let i = 0; i < records.length; i += chunkSize) {
+          const chunk = records.slice(i, i + chunkSize);
+          const empIds = chunk.map(() => auth.empresaId);
+          const cols = chunk.map((r) => r.coleccion);
+          const regIds = chunk.map((r) => String(r.id));
+          const jsonArr = chunk.map((r) => JSON.stringify(r.datos));
+
+          await sql`
+            INSERT INTO empresa_registros (empresa_id, coleccion, registro_id, datos, eliminado, actualizado_en)
+            SELECT t.empresa_id, t.coleccion, t.registro_id, t.datos, FALSE, NOW()
+            FROM UNNEST(
+              ${empIds}::text[],
+              ${cols}::text[],
+              ${regIds}::text[],
+              ${jsonArr}::jsonb[]
+            ) AS t(empresa_id, coleccion, registro_id, datos)
+            ON CONFLICT (empresa_id, coleccion, registro_id) DO UPDATE SET
+              datos = EXCLUDED.datos,
+              eliminado = FALSE,
+              actualizado_en = NOW()
+          `;
+
+          chunk.forEach((r) => {
+            counts[r.coleccion] = (counts[r.coleccion] || 0) + 1;
+          });
+        }
+
+        return jsonResponse({ ok: true, empresaId: auth.empresaId, counts });
+      }
+
+      // 7. Eliminar Registro Individual del Tenant
+      if (request.method === 'DELETE' && path === '/sync/record') {
+        const { auth, error } = await authenticateRequest(request, env);
+        if (error || !auth) return error!;
+
+        const body = (await request.json()) as { coleccion: string; id: string };
+        const sql = neon(env.DATABASE_URL);
+        await sql`
+          UPDATE empresa_registros
+          SET eliminado = TRUE, actualizado_en = NOW()
+          WHERE empresa_id = ${auth.empresaId}
+            AND coleccion = ${body.coleccion}
+            AND registro_id = ${String(body.id)}
+        `;
+        return jsonResponse({ ok: true });
+      }
+
+      // 8. Limpiar Colecciones Transaccionales del Tenant
+      if (request.method === 'POST' && path === '/sync/clear-transactional') {
+        const { auth, error } = await authenticateRequest(request, env);
+        if (error || !auth) return error!;
+
+        const body = (await request.json().catch(() => ({}))) as { colecciones?: string[] };
+        const colecciones = Array.isArray(body.colecciones) && body.colecciones.length > 0
+          ? body.colecciones
+          : [
+              'facturas',
+              'notasCredito',
+              'notasDebito',
+              'eventosRadian',
+              'compras',
+              'documentosSoporte',
+              'nominas',
+              'cotizaciones',
+              'movimientosTesoreria',
+              'ventasRapidas',
+              'gastosCajaMenor',
+              'escenariosSimulador',
+              'actasAsamblea',
+              'kardex',
+              'partidasExtracto',
+              'asientos',
+            ];
+
+        const sql = neon(env.DATABASE_URL);
+        await sql`
+          UPDATE empresa_registros
+          SET eliminado = TRUE, actualizado_en = NOW()
+          WHERE empresa_id = ${auth.empresaId}
+            AND coleccion = ANY(${colecciones}::text[])
+        `;
+        return jsonResponse({ ok: true, cleared: colecciones });
+      }
+
+      return jsonResponse({ ok: false, error: 'Ruta no encontrada.' }, 404);
+    } catch (err: any) {
+      return jsonResponse({ ok: false, error: err?.message || 'Error interno en Cloud Worker.' }, 500);
+    }
+  },
+};

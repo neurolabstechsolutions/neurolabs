@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+cloudflare-worker/node_modules/
+
+# Compilados y empaquetados pesados (instaladores .exe > 100MB)
+dist/
+release/
+
+# Configuración local de Cloudflare Wrangler y secretos
+.wrangler/
+cloudflare-worker/.wrangler/
+.dev.vars
+cloudflare-worker/.dev.vars
+.env
+.env.*
+
+# Certificados digitales DIAN y llaves privadas
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Respaldos de datos reales y logs locales
+backup-*.json
+neurolabs_database.json
+*.log
+*.lnk
+.DS_Store
+Thumbs.db

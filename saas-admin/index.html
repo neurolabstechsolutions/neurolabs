@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroLabs Tecnología — Consola SaaS Multi-Empresa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FAF9F6;
+      --card: #FFFFFF;
+      --border: #E6E3DC;
+      --text: #111827;
+      --muted: #64748B;
+      --accent: #0F5132;
+      --accent-hover: #0B3E26;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --ok-bg: #ECFDF5;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .pill.ok { background: var(--ok-bg); color: var(--accent); border-color: #A7F3D0; }
+    .pill.bad { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
+    .pill.warn { background: var(--warn-bg); color: var(--warn); border-color: #FDE68A; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 860px) {
+      .auth-grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: #EFECE4; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
+    .btn-danger:hover:not(:disabled) { background: #FEE2E2; }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .alert.show { display: flex; }
+    .alert.ok { background: var(--ok-bg); border: 1px solid #A7F3D0; color: var(--accent); }
+    .alert.error { background: var(--danger-bg); border: 1px solid #FECACA; color: var(--danger); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .toolbar-search {
+      flex: 1;
+      min-width: 220px;
+      max-width: 380px;
+    }
+
+    /* Responsive Accessible Data Table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 70vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12.5px;
+      --label-1: "Empresa";
+      --label-2: "Plan y Estado";
+      --label-3: "Vencimiento";
+      --label-4: "Actividad en Neon";
+      --label-5: "Acciones";
+    }
+
+    caption.sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    thead th {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      background: var(--surface);
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: #fff;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    tbody tr:hover td,
+    tbody tr:hover th {
+      background: #FAF9F6;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @container (width < 720px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        margin: 10px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      td { border-bottom: 1px solid #F1F5F9; }
+      td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--muted); display: inline-block; margin-right: 6px; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--muted); display: inline-block; margin-right: 6px; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--muted); display: inline-block; margin-right: 6px; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px; }
+    }
+
+    /* Native Modal Dialogs */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 0;
+      width: min(520px, calc(100vw - 24px));
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialog-head h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .dialog-body {
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+
+    .dialog-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .creds-box {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 14px;
+      border-radius: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">NL</div>
+      <div>
+        <h1>NeuroLabs Tecnología • Control SaaS Multi-Empresa</h1>
+        <p>Administración centralizada de clientes, licencias y accesos (separada del ERP de escritorio)</p>
+      </div>
+    </div>
+    <div id="status-pill" class="pill warn">
+      <span class="dot"></span>
+      <span>Sin autenticar</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="alert-box" class="alert" role="status" aria-live="polite">
+      <span id="alert-text"></span>
+      <button type="button" class="btn btn-sm btn-secondary" id="alert-close">Cerrar</button>
+    </div>
+
+    <section class="panel" aria-labelledby="auth-heading">
+      <h2 id="auth-heading" style="margin:0 0 14px;font-size:14px;font-weight:800;">
+        Conexión Administrativa al Cloudflare Worker (Solo Tecnología)
+      </h2>
+      <form id="connect-form" class="auth-grid">
+        <div>
+          <label for="worker-url">URL del Cloudflare Worker</label>
+          <input
+            id="worker-url"
+            type="url"
+            value="https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev"
+            required
+          />
+        </div>
+        <div>
+          <label for="master-key">MASTER_ADMIN_KEY (Solo en memoria RAM)</label>
+          <input
+            id="master-key"
+            type="password"
+            placeholder="Tu llave maestra de Cloudflare"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-connect">
+          Conectar y Cargar Empresas
+        </button>
+      </form>
+    </section>
+
+    <section class="kpis" aria-label="Indicadores de clientes SaaS">
+      <div class="kpi-card">
+        <div class="kpi-label">Empresas Registradas</div>
+        <div class="kpi-val mono" id="kpi-total">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Licencias Activas</div>
+        <div class="kpi-val mono" style="color:var(--accent);" id="kpi-activas">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Suspendidas / Vencidas</div>
+        <div class="kpi-val mono" style="color:var(--danger);" id="kpi-inactivas">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Registros Contables en Neon</div>
+        <div class="kpi-val mono" id="kpi-registros">0</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="tenants-title">
+      <div class="toolbar">
+        <div>
+          <h2 id="tenants-title" style="margin:0;font-size:15px;font-weight:800;">
+            Directorio de Empresas Clientes en Neon PostgreSQL
+          </h2>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--muted);">
+            Suspende o renueva licencias en tiempo real: cualquier cambio bloquea o habilita de inmediato el .exe del cliente.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <input
+            id="search-input"
+            type="search"
+            class="toolbar-search"
+            placeholder="Buscar por NIT, razón social o plan..."
+            aria-label="Buscar empresas"
+          />
+          <button type="button" class="btn btn-secondary" id="btn-refresh" disabled>Actualizar</button>
+          <button type="button" class="btn btn-primary" id="btn-new-tenant" disabled>
+            + Nueva Empresa Cliente
+          </button>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="tenants-caption" class="table-wrapper">
+        <table>
+          <caption id="tenants-caption" class="sr-only">Listado de empresas clientes y estado de licencia</caption>
+          <thead>
+            <tr>
+              <th>Empresa / NIT</th>
+              <th>Plan y Estado</th>
+              <th>Vencimiento</th>
+              <th>Actividad en Neon</th>
+              <th>Acciones de Control</th>
+            </tr>
+          </thead>
+          <tbody id="tenants-tbody">
+            <tr>
+              <td colspan="5" style="text-align:center;color:var(--muted);padding:32px;">
+                Ingresa tu <span class="mono">MASTER_ADMIN_KEY</span> arriba y presiona <strong>Conectar y Cargar Empresas</strong>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dialog: Crear Nueva Empresa Cliente -->
+  <dialog id="modal-new-tenant" closedby="any" aria-labelledby="new-tenant-title">
+    <div class="dialog-head">
+      <h1 id="new-tenant-title">Registrar Nueva Empresa Cliente</h1>
+      <button type="button" class="btn btn-sm btn-secondary" data-close="modal-new-tenant">Cerrar</button>
+    </div>
+    <form id="new-tenant-form">
+      <div class="dialog-body">
+        <div class="form-row-2">
+          <div>
+            <label for="new-nit">NIT Empresa (sin DV o con DV) *</label>
+            <input id="new-nit" type="text" placeholder="901555444-1" required autofocus />
+          </div>
+          <div>
+            <label for="new-plan">Plan Comercial *</label>
+            <select id="new-plan">
+              <option value="PYME">PYME</option>
+              <option value="EMPRESARIAL" selected>EMPRESARIAL</option>
+              <option value="CONTADOR_MULTI">CONTADOR MULTI-EMPRESA</option>
+              <option value="ALCALDIA_PUBLICO">ALCALDÍA / SECTOR PÚBLICO</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="new-razon">Razón Social *</label>
+          <input id="new-razon" type="text" placeholder="COMERCIALIZADORA DEL CARIBE S.A.S." required />
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label for="new-user">Usuario Administrador *</label>
+            <input id="new-user" type="text" value="admin" required />
+          </div>
+          <div>
+            <label for="new-expiry">Vencimiento Licencia (Opcional)</label>
+            <input id="new-expiry" type="date" />
+          </div>
+        </div>
+        <div>
+          <label for="new-pass">Contraseña Inicial del Cliente *</label>
+          <div style="display:flex;gap:8px;">
+            <input id="new-pass" type="text" minlength="6" placeholder="Mínimo 8 caracteres" required />
+            <button type="button" class="btn btn-secondary" id="btn-gen-pass">Generar</button>
+          </div>
+        </div>
+        <div>
+          <label for="new-admin-name">Nombre del Responsable</label>
+          <input id="new-admin-name" type="text" value="Administrador General" />
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-secondary" data-close="modal-new-tenant">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="btn-submit-new">Provisionar Empresa</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Editar Licencia / Vencimiento / Avisos / Revocación -->
+  <dialog id="modal-license" closedby="any" aria-labelledby="license-title">
+    <div class="dialog-head">
+      <h1 id="license-title">Control de Licencia, Límites y Avisos</h1>
+      <button type="button" class="btn btn-sm btn-secondary" data-close="modal-license">Cerrar</button>
+    </div>
+    <form id="license-form">
+      <div class="dialog-body">
+        <input id="lic-nit" type="hidden" />
+        <p id="lic-company-label" style="margin:0;font-size:13px;font-weight:700;"></p>
+        <div class="form-row-2">
+          <div>
+            <label for="lic-estado">Estado de Acceso</label>
+            <select id="lic-estado">
+              <option value="ACTIVO">ACTIVO (Permitido)</option>
+              <option value="SUSPENDIDO">SUSPENDIDO (Bloqueado)</option>
+            </select>
+          </div>
+          <div>
+            <label for="lic-plan">Plan</label>
+            <select id="lic-plan">
+              <option value="PYME">PYME</option>
+              <option value="EMPRESARIAL">EMPRESARIAL</option>
+              <option value="CONTADOR_MULTI">CONTADOR MULTI-EMPRESA</option>
+              <option value="ALCALDIA_PUBLICO">ALCALDÍA / SECTOR PÚBLICO</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label for="lic-expiry">Vencimiento (vacío = sin fecha)</label>
+            <input id="lic-expiry" type="date" />
+          </div>
+          <div>
+            <label for="lic-max-users">Límite Máximo Usuarios</label>
+            <input id="lic-max-users" type="number" min="1" max="500" value="10" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label for="lic-aviso-tipo">Tipo de Aviso al Cliente</label>
+            <select id="lic-aviso-tipo">
+              <option value="INFO">Informativo (Verde)</option>
+              <option value="WARNING">Recordatorio Pago (Ámbar)</option>
+              <option value="CRITICAL">Urgente (Rojo)</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <label style="display:flex;align-items:center;gap:8px;margin:0;text-transform:none;font-size:12px;cursor:pointer;">
+              <input id="lic-revocar" type="checkbox" style="width:16px;height:16px;" />
+              <span>Cerrar sesiones abiertas ahora</span>
+            </label>
+          </div>
+        </div>
+        <div>
+          <label for="lic-aviso-msg">Mensaje / Comunicado en el ERP del Cliente (vacío = quitar)</label>
+          <input id="lic-aviso-msg" type="text" placeholder="Ej. Recordatorio: tu plan vence el 30 de diciembre." />
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-secondary" data-close="modal-license">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Gestión Remota de Usuarios del Cliente -->
+  <dialog id="modal-users" closedby="any" aria-labelledby="users-title" style="width:min(640px,calc(100vw - 24px));">
+    <div class="dialog-head">
+      <h1 id="users-title">Usuarios Autorizados de la Empresa</h1>
+      <button type="button" class="btn btn-sm btn-secondary" data-close="modal-users">Cerrar</button>
+    </div>
+    <div class="dialog-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <p id="usr-company-label" style="margin:0;font-size:13px;font-weight:700;"></p>
+        <span id="usr-quota-pill" class="pill ok mono">0 / 10</span>
+      </div>
+      <div id="users-list" style="display:grid;gap:8px;max-height:220px;overflow:auto;"></div>
+      <form id="add-user-form" style="border-top:1px solid var(--border);padding-top:14px;display:grid;gap:10px;">
+        <input id="usr-nit" type="hidden" />
+        <div style="font-size:12px;font-weight:800;color:var(--accent);">Agregar / Actualizar Usuario Adicional</div>
+        <div class="form-row-2">
+          <div>
+            <label for="usr-username">Usuario *</label>
+            <input id="usr-username" type="text" placeholder="contador" required />
+          </div>
+          <div>
+            <label for="usr-rol">Rol de Acceso *</label>
+            <select id="usr-rol">
+              <option value="ADMIN">ADMIN (Total)</option>
+              <option value="CONTADOR" selected>CONTADOR (Contable & DIAN)</option>
+              <option value="AUXILIAR">AUXILIAR (Operativo)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label for="usr-nombre">Nombre Completo *</label>
+            <input id="usr-nombre" type="text" placeholder="Contador Público" required />
+          </div>
+          <div>
+            <label for="usr-pass">Contraseña *</label>
+            <div style="display:flex;gap:6px;">
+              <input id="usr-pass" type="text" minlength="6" placeholder="Mínimo 6 caracteres" required />
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-gen-usr-pass">Gen</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="submit" class="btn btn-primary btn-sm">Guardar Usuario en Neon</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Resetear Contraseña -->
+  <dialog id="modal-password" closedby="any" aria-labelledby="pass-title">
+    <div class="dialog-head">
+      <h1 id="pass-title">Restablecer Contraseña Cloud del Cliente</h1>
+      <button type="button" class="btn btn-sm btn-secondary" data-close="modal-password">Cerrar</button>
+    </div>
+    <form id="password-form">
+      <div class="dialog-body">
+        <input id="pwd-nit" type="hidden" />
+        <p id="pwd-company-label" style="margin:0;font-size:13px;font-weight:700;"></p>
+        <div>
+          <label for="pwd-user">Usuario</label>
+          <input id="pwd-user" type="text" value="admin" required />
+        </div>
+        <div>
+          <label for="pwd-new">Nueva Contraseña *</label>
+          <div style="display:flex;gap:8px;">
+            <input id="pwd-new" type="text" minlength="6" required autofocus />
+            <button type="button" class="btn btn-secondary" id="btn-gen-reset-pass">Generar</button>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-secondary" data-close="modal-password">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Actualizar Contraseña</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Credenciales Listas para Entregar -->
+  <dialog id="modal-credentials" closedby="any" aria-labelledby="creds-title">
+    <div class="dialog-head">
+      <h1 id="creds-title">Credenciales Listas para Entregar al Cliente</h1>
+      <button type="button" class="btn btn-sm btn-secondary" data-close="modal-credentials">Cerrar</button>
+    </div>
+    <div class="dialog-body">
+      <p style="margin:0;font-size:12.5px;color:var(--muted);">
+        Envía estos datos al cliente para que los ingrese en su <strong>NeuroLabs ERP (Escritorio) → Respaldo en la Nube</strong>.
+      </p>
+      <div id="creds-preview" class="creds-box"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-close="modal-credentials">Cerrar</button>
+      <button type="button" class="btn btn-primary" id="btn-copy-creds">Copiar para WhatsApp / Correo</button>
+    </div>
+  </dialog>
+
+  <script>
+    const state = {
+      workerUrl: '',
+      masterKey: '',
+      tenants: [],
+      connected: false,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showAlert(type, msg) {
+      const box = $('alert-box');
+      box.className = `alert show ${type}`;
+      $('alert-text').textContent = msg;
+    }
+
+    function hideAlert() {
+      $('alert-box').className = 'alert';
+    }
+
+    $('alert-close').addEventListener('click', hideAlert);
+
+    function randomPassword(len = 12) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$';
+      const arr = new Uint32Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, (v) => chars[v % chars.length]).join('');
+    }
+
+    function openDialog(id) {
+      const dlg = $(id);
+      dlg.returnValue = '';
+      dlg.showModal();
+    }
+
+    function closeDialog(id) {
+      $(id).close('cancel');
+    }
+
+    // Fallback for browsers lacking dialog closedby="any"
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+        const outside = (e) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+        dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) dialog.close('backdrop'); });
+      });
+    }
+
+    document.querySelectorAll('dialog').forEach((dlg) => {
+      dlg.addEventListener('close', () => { dlg.returnValue = ''; });
+    });
+
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => closeDialog(btn.dataset.close));
+    });
+
+    async function apiFetch(path, options = {}) {
+      const base = $('worker-url').value.trim().replace(/\/+$/, '');
+      const key = $('master-key').value.trim();
+      const res = await fetch(`${base}${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Master-Key': key,
+          ...(options.headers || {}),
+        },
+      });
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error(text || `HTTP ${res.status}`);
+      }
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `Error HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function isExpired(dateStr) {
+      if (!dateStr) return false;
+      const today = new Date().toISOString().slice(0, 10);
+      return dateStr.slice(0, 10) < today;
+    }
+
+    function renderKpis(list) {
+      const total = list.length;
+      const activas = list.filter((t) => t.estado === 'ACTIVO' && !isExpired(t.fecha_vencimiento)).length;
+      const inactivas = total - activas;
+      const registros = list.reduce((sum, t) => sum + Number(t.total_registros || 0), 0);
+
+      $('kpi-total').textContent = total.toLocaleString('es-CO');
+      $('kpi-activas').textContent = activas.toLocaleString('es-CO');
+      $('kpi-inactivas').textContent = inactivas.toLocaleString('es-CO');
+      $('kpi-registros').textContent = registros.toLocaleString('es-CO');
+    }
+
+    function makeCell(text, className = '') {
+      const td = document.createElement('td');
+      if (className) td.className = className;
+      td.textContent = text;
+      return td;
+    }
+
+    function renderTable() {
+      const tbody = $('tenants-tbody');
+      tbody.textContent = '';
+
+      const q = $('search-input').value.trim().toLowerCase();
+      const filtered = state.tenants.filter((t) => {
+        if (!q) return true;
+        return (
+          String(t.nit || '').toLowerCase().includes(q) ||
+          String(t.razon_social || '').toLowerCase().includes(q) ||
+          String(t.plan || '').toLowerCase().includes(q) ||
+          String(t.estado || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 5;
+        td.style.textAlign = 'center';
+        td.style.padding = '28px';
+        td.style.color = 'var(--muted)';
+        td.textContent = state.connected
+          ? 'No se encontraron empresas que coincidan con el filtro.'
+          : 'Ingresa tu MASTER_ADMIN_KEY arriba para ver las empresas registradas.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      for (const emp of filtered) {
+        const tr = document.createElement('tr');
+
+        // Col 1: Sticky Empresa / NIT (th)
+        const th = document.createElement('th');
+        const title = document.createElement('div');
+        title.textContent = emp.razon_social;
+        const sub = document.createElement('div');
+        sub.className = 'mono';
+        sub.style.fontSize = '11px';
+        sub.style.color = 'var(--muted)';
+        sub.style.fontWeight = '500';
+        const ver = emp.ultima_version_app ? ` • ${emp.ultima_version_app}` : '';
+        sub.textContent = `NIT: ${emp.nit}${ver}`;
+        th.append(title, sub);
+        tr.appendChild(th);
+
+        // Col 2: Plan y Estado
+        const tdStatus = document.createElement('td');
+        const expired = isExpired(emp.fecha_vencimiento);
+        const pill = document.createElement('span');
+        const effectiveActive = emp.estado === 'ACTIVO' && !expired;
+        pill.className = `pill ${effectiveActive ? 'ok' : 'bad'}`;
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        const lbl = document.createElement('span');
+        lbl.textContent = expired && emp.estado === 'ACTIVO' ? 'VENCIDA' : emp.estado;
+        pill.append(dot, lbl);
+
+        const planTag = document.createElement('div');
+        planTag.className = 'mono';
+        planTag.style.fontSize = '11px';
+        planTag.style.marginTop = '4px';
+        planTag.style.color = 'var(--muted)';
+        planTag.textContent = `Plan: ${emp.plan || 'PYME'}${emp.aviso_mensaje ? ' • Aviso activo' : ''}`;
+        tdStatus.append(pill, planTag);
+        tr.appendChild(tdStatus);
+
+        // Col 3: Vencimiento
+        const expText = emp.fecha_vencimiento ? emp.fecha_vencimiento.slice(0, 10) : 'Sin vencimiento';
+        tr.appendChild(makeCell(expText, 'mono'));
+
+        // Col 4: Actividad en Neon
+        const tdAct = document.createElement('td');
+        const counts = document.createElement('div');
+        counts.className = 'mono';
+        counts.style.fontWeight = '600';
+        counts.textContent = `${emp.total_facturas || 0} fac • ${emp.total_registros || 0} reg • ${emp.total_usuarios || 0}/${emp.max_usuarios || 10} usr`;
+        const sync = document.createElement('div');
+        sync.style.fontSize = '11px';
+        sync.style.color = 'var(--muted)';
+        sync.textContent = emp.ultimo_acceso_en
+          ? `Acceso: ${new Date(emp.ultimo_acceso_en).toLocaleString('es-CO')}`
+          : emp.ultima_sincronizacion
+          ? `Sync: ${new Date(emp.ultima_sincronizacion).toLocaleString('es-CO')}`
+          : 'Sin actividad aún';
+        tdAct.append(counts, sync);
+        tr.appendChild(tdAct);
+
+        // Col 5: Acciones
+        const tdActions = document.createElement('td');
+        const row = document.createElement('div');
+        row.className = 'actions-row';
+
+        const btnToggle = document.createElement('button');
+        btnToggle.type = 'button';
+        btnToggle.className = emp.estado === 'ACTIVO' ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-primary';
+        btnToggle.textContent = emp.estado === 'ACTIVO' ? 'Suspender' : 'Activar';
+        btnToggle.addEventListener('click', () => quickToggleStatus(emp));
+
+        const btnEdit = document.createElement('button');
+        btnEdit.type = 'button';
+        btnEdit.className = 'btn btn-sm btn-secondary';
+        btnEdit.textContent = 'Licencia';
+        btnEdit.addEventListener('click', () => openLicenseDialog(emp));
+
+        const btnUsers = document.createElement('button');
+        btnUsers.type = 'button';
+        btnUsers.className = 'btn btn-sm btn-secondary';
+        btnUsers.textContent = 'Usuarios';
+        btnUsers.addEventListener('click', () => openUsersDialog(emp));
+
+        const btnPwd = document.createElement('button');
+        btnPwd.type = 'button';
+        btnPwd.className = 'btn btn-sm btn-secondary';
+        btnPwd.textContent = 'Clave';
+        btnPwd.addEventListener('click', () => openPasswordDialog(emp));
+
+        const btnBackup = document.createElement('button');
+        btnBackup.type = 'button';
+        btnBackup.className = 'btn btn-sm btn-secondary';
+        btnBackup.textContent = 'Backup';
+        btnBackup.addEventListener('click', () => downloadTenantBackup(emp));
+
+        const btnCreds = document.createElement('button');
+        btnCreds.type = 'button';
+        btnCreds.className = 'btn btn-sm btn-secondary';
+        btnCreds.textContent = 'Creds';
+        btnCreds.addEventListener('click', () => showCredentialsModal({
+          nit: emp.nit,
+          razonSocial: emp.razon_social,
+          plan: emp.plan,
+          username: emp.admin_username || 'admin',
+          password: '(Mantener actual o restablecer con botón "Clave")',
+        }));
+
+        row.append(btnToggle, btnEdit, btnUsers, btnPwd, btnBackup, btnCreds);
+        tdActions.appendChild(row);
+        tr.appendChild(tdActions);
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function loadTenants() {
+      const data = await apiFetch('/admin/tenants', { method: 'GET' });
+      state.tenants = data.empresas || [];
+      state.connected = true;
+      $('btn-refresh').disabled = false;
+      $('btn-new-tenant').disabled = false;
+      const pill = $('status-pill');
+      pill.className = 'pill ok';
+      pill.querySelector('span:last-child').textContent = `Conectado • ${state.tenants.length} empresas`;
+      renderKpis(state.tenants);
+      renderTable();
+    }
+
+    async function quickToggleStatus(emp) {
+      const next = emp.estado === 'ACTIVO' ? 'SUSPENDIDO' : 'ACTIVO';
+      try {
+        await apiFetch('/admin/tenants/status', {
+          method: 'POST',
+          body: JSON.stringify({ empresaIdOrNit: emp.nit, estado: next }),
+        });
+        showAlert('ok', `Licencia de ${emp.razon_social} cambiada a ${next}.`);
+        await loadTenants();
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    }
+
+    function openLicenseDialog(emp) {
+      $('lic-nit').value = emp.nit;
+      $('lic-company-label').textContent = `${emp.razon_social} (NIT: ${emp.nit})`;
+      $('lic-estado').value = emp.estado || 'ACTIVO';
+      $('lic-plan').value = emp.plan || 'PYME';
+      $('lic-expiry').value = emp.fecha_vencimiento ? emp.fecha_vencimiento.slice(0, 10) : '';
+      $('lic-max-users').value = emp.max_usuarios || 10;
+      $('lic-aviso-tipo').value = emp.aviso_tipo || 'INFO';
+      $('lic-aviso-msg').value = emp.aviso_mensaje || '';
+      $('lic-revocar').checked = false;
+      openDialog('modal-license');
+    }
+
+    async function renderTenantUsersList(nit) {
+      const data = await apiFetch(`/admin/tenants/users?empresaIdOrNit=${encodeURIComponent(nit)}`, { method: 'GET' });
+      const list = data.usuarios || [];
+      const activos = list.filter((u) => u.activo).length;
+      const maxU = data.empresa?.max_usuarios || 10;
+      $('usr-quota-pill').textContent = `${activos} / ${maxU} activos`;
+      $('usr-quota-pill').className = `pill mono ${activos >= maxU ? 'warn' : 'ok'}`;
+
+      const container = $('users-list');
+      container.textContent = '';
+      if (list.length === 0) {
+        const empty = document.createElement('p');
+        empty.style.margin = '0';
+        empty.style.fontSize = '12px';
+        empty.style.color = 'var(--muted)';
+        empty.textContent = 'Sin usuarios registrados aún.';
+        container.appendChild(empty);
+        return;
+      }
+
+      for (const u of list) {
+        const card = document.createElement('div');
+        card.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);';
+        const info = document.createElement('div');
+        const nameLine = document.createElement('div');
+        nameLine.style.cssText = 'font-size:12.5px;font-weight:700;';
+        nameLine.textContent = `${u.nombre_completo} (${u.username})`;
+        const meta = document.createElement('div');
+        meta.className = 'mono';
+        meta.style.cssText = 'font-size:11px;color:var(--muted);';
+        meta.textContent = `Rol: ${u.rol} • ${u.activo ? 'ACTIVO' : 'INACTIVO'}`;
+        info.append(nameLine, meta);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn btn-sm ${u.activo ? 'btn-danger' : 'btn-primary'}`;
+        btn.textContent = u.activo ? 'Desactivar' : 'Activar';
+        btn.addEventListener('click', async () => {
+          try {
+            await apiFetch('/admin/tenants/users/toggle', {
+              method: 'POST',
+              body: JSON.stringify({ userId: u.id, activo: !u.activo }),
+            });
+            await renderTenantUsersList(nit);
+            await loadTenants();
+          } catch (err) {
+            showAlert('error', err.message);
+          }
+        });
+        card.append(info, btn);
+        container.appendChild(card);
+      }
+    }
+
+    async function openUsersDialog(emp) {
+      $('usr-nit').value = emp.nit;
+      $('usr-company-label').textContent = `${emp.razon_social} (NIT: ${emp.nit})`;
+      $('add-user-form').reset();
+      $('usr-nit').value = emp.nit;
+      $('usr-rol').value = 'CONTADOR';
+      try {
+        await renderTenantUsersList(emp.nit);
+        openDialog('modal-users');
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    }
+
+    async function downloadTenantBackup(emp) {
+      try {
+        const data = await apiFetch(`/admin/tenants/backup?empresaIdOrNit=${encodeURIComponent(emp.nit)}`, { method: 'GET' });
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `respaldo_neon_${emp.nit}_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showAlert('ok', `Respaldo JSON de ${emp.razon_social} descargado (${data.totalRegistros || 0} registros).`);
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    }
+
+    function openPasswordDialog(emp) {
+      $('pwd-nit').value = emp.nit;
+      $('pwd-company-label').textContent = `${emp.razon_social} (NIT: ${emp.nit})`;
+      $('pwd-user').value = emp.admin_username || 'admin';
+      $('pwd-new').value = '';
+      openDialog('modal-password');
+    }
+
+    function showCredentialsModal({ nit, razonSocial, plan, username, password }) {
+      const url = $('worker-url').value.trim().replace(/\/+$/, '');
+      const text = [
+        `CREDENCIALES NUBE 24/7 — NEUROLABS ERP`,
+        `Empresa: ${razonSocial}`,
+        `Plan: ${plan || 'PYME'}`,
+        `----------------------------------------`,
+        `Servidor Cloud (Worker URL): ${url}`,
+        `NIT / ID Empresa: ${nit}`,
+        `Usuario Cloud: ${username}`,
+        `Contraseña Cloud: ${password}`,
+        `----------------------------------------`,
+        `Ingresa en: Configuración -> Respaldo en la Nube -> Conectar & Iniciar Sesión`,
+      ].join('\n');
+      $('creds-preview').textContent = text;
+      openDialog('modal-credentials');
+    }
+
+    $('connect-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert();
+      $('btn-connect').disabled = true;
+      try {
+        const base = $('worker-url').value.trim().replace(/\/+$/, '');
+        const hRes = await fetch(`${base}/health`);
+        const hData = await hRes.json();
+        if (!hRes.ok || !hData.ok) throw new Error(hData.error || 'El Worker no respondió correctamente.');
+        await loadTenants();
+        showAlert('ok', `Consola conectada a Neon PostgreSQL (${hData.pingMs ?? '?'} ms).`);
+      } catch (err) {
+        const pill = $('status-pill');
+        pill.className = 'pill bad';
+        pill.querySelector('span:last-child').textContent = 'Error de conexión';
+        showAlert('error', err.message);
+      } finally {
+        $('btn-connect').disabled = false;
+      }
+    });
+
+    $('btn-refresh').addEventListener('click', async () => {
+      try {
+        await loadTenants();
+        showAlert('ok', 'Listado actualizado desde Neon PostgreSQL.');
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    });
+
+    $('search-input').addEventListener('input', renderTable);
+    $('btn-new-tenant').addEventListener('click', () => {
+      $('new-tenant-form').reset();
+      $('new-user').value = 'admin';
+      $('new-admin-name').value = 'Administrador General';
+      $('new-plan').value = 'EMPRESARIAL';
+      openDialog('modal-new-tenant');
+    });
+
+    $('btn-gen-pass').addEventListener('click', () => { $('new-pass').value = randomPassword(12); });
+    $('btn-gen-reset-pass').addEventListener('click', () => { $('pwd-new').value = randomPassword(12); });
+    $('btn-gen-usr-pass').addEventListener('click', () => { $('usr-pass').value = randomPassword(10); });
+
+    $('add-user-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nit = $('usr-nit').value;
+      try {
+        await apiFetch('/admin/tenants/users', {
+          method: 'POST',
+          body: JSON.stringify({
+            empresaIdOrNit: nit,
+            username: $('usr-username').value.trim(),
+            rol: $('usr-rol').value,
+            nombreCompleto: $('usr-nombre').value.trim(),
+            password: $('usr-pass').value,
+          }),
+        });
+        $('add-user-form').reset();
+        $('usr-nit').value = nit;
+        await renderTenantUsersList(nit);
+        await loadTenants();
+        showAlert('ok', 'Usuario guardado en Neon PostgreSQL.');
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    });
+
+    $('new-tenant-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nit = $('new-nit').value.trim();
+      const razonSocial = $('new-razon').value.trim();
+      const plan = $('new-plan').value;
+      const fechaVencimiento = $('new-expiry').value || undefined;
+      const adminUsername = $('new-user').value.trim();
+      const adminPassword = $('new-pass').value;
+      const adminNombre = $('new-admin-name').value.trim();
+
+      try {
+        const res = await apiFetch('/auth/bootstrap-tenant', {
+          method: 'POST',
+          body: JSON.stringify({
+            nit,
+            razonSocial,
+            plan,
+            fechaVencimiento,
+            adminUsername,
+            adminPassword,
+            adminNombre,
+          }),
+        });
+        closeDialog('modal-new-tenant');
+        await loadTenants();
+        showAlert('ok', `Empresa ${razonSocial} creada correctamente.`);
+        showCredentialsModal({
+          nit: res.nit,
+          razonSocial,
+          plan,
+          username: res.username,
+          password: adminPassword,
+        });
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    });
+
+    $('license-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await apiFetch('/admin/tenants/status', {
+          method: 'POST',
+          body: JSON.stringify({
+            empresaIdOrNit: $('lic-nit').value,
+            estado: $('lic-estado').value,
+            plan: $('lic-plan').value,
+            fechaVencimiento: $('lic-expiry').value,
+            maxUsuarios: Number($('lic-max-users').value || 10),
+            avisoTipo: $('lic-aviso-tipo').value,
+            avisoMensaje: $('lic-aviso-msg').value.trim(),
+            revocarSesiones: $('lic-revocar').checked,
+          }),
+        });
+        closeDialog('modal-license');
+        await loadTenants();
+        showAlert('ok', 'Licencia, límites y comunicados actualizados en tiempo real.');
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    });
+
+    $('password-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nit = $('pwd-nit').value;
+      const username = $('pwd-user').value.trim();
+      const newPassword = $('pwd-new').value;
+      try {
+        await apiFetch('/admin/tenants/reset-password', {
+          method: 'POST',
+          body: JSON.stringify({
+            empresaIdOrNit: nit,
+            username,
+            newPassword,
+          }),
+        });
+        const emp = state.tenants.find((t) => t.nit === nit);
+        closeDialog('modal-password');
+        showAlert('ok', `Contraseña actualizada para ${username} (${nit}).`);
+        showCredentialsModal({
+          nit,
+          razonSocial: emp?.razon_social || nit,
+          plan: emp?.plan || 'PYME',
+          username,
+          password: newPassword,
+        });
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    });
+
+    $('btn-copy-creds').addEventListener('click', async () => {
+      await navigator.clipboard.writeText($('creds-preview').textContent);
+      showAlert('ok', 'Credenciales copiadas al portapapeles.');
+    });
+  </script>
+</body>
+</html>

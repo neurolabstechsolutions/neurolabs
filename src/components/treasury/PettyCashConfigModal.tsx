@@ -1,0 +1,230 @@
+import React, { useState, useEffect } from 'react';
+import { X, Settings, ShieldCheck, CheckCircle2, DollarSign, UserCheck, CreditCard } from 'lucide-react';
+import { useAppStore } from '../../db/store';
+import { FondoCajaMenor } from '../../types';
+
+interface PettyCashConfigModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
+  isOpen,
+  onClose,
+}) => {
+  const { state, actualizarFondoCajaMenor } = useAppStore();
+  const { fondoCajaMenor, puc } = state;
+
+  const [montoFijo, setMontoFijo] = useState<number>(fondoCajaMenor?.montoFijo || 0);
+  const [responsableNombre, setResponsableNombre] = useState<string>(fondoCajaMenor?.responsableNombre || '');
+  const [responsableDocumento, setResponsableDocumento] = useState<string>(fondoCajaMenor?.responsableDocumento || '');
+  const [cuentaPuc, setCuentaPuc] = useState<string>(fondoCajaMenor?.cuentaPuc || '110510');
+  const [generarAperturaContable, setGenerarAperturaContable] = useState<boolean>(false);
+  const [cuentaBancoOrigen, setCuentaBancoOrigen] = useState<string>('111005');
+
+  useEffect(() => {
+    if (fondoCajaMenor) {
+      setMontoFijo(fondoCajaMenor.montoFijo || 0);
+      setResponsableNombre(fondoCajaMenor.responsableNombre || '');
+      setResponsableDocumento(fondoCajaMenor.responsableDocumento || '');
+      setCuentaPuc(fondoCajaMenor.cuentaPuc || '110510');
+    }
+  }, [fondoCajaMenor, isOpen]);
+
+  if (!isOpen) return null;
+
+  const cuentasBancos = puc.filter(c => c.codigo.startsWith('1110') && c.permiteMovimiento);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (montoFijo <= 0) {
+      alert('Por favor ingresa un monto fijo mayor a $0 COP.');
+      return;
+    }
+    if (!responsableNombre.trim()) {
+      alert('Por favor indica el nombre completo de la persona custodio/responsable.');
+      return;
+    }
+
+    const nuevoFondo: FondoCajaMenor = {
+      montoFijo,
+      responsableNombre: responsableNombre.trim(),
+      responsableDocumento: responsableDocumento.trim(),
+      cuentaPuc: cuentaPuc || '110510',
+      activo: true,
+      fechaApertura: fondoCajaMenor?.fechaApertura || new Date().toISOString().slice(0, 10),
+    };
+
+    actualizarFondoCajaMenor(nuevoFondo, generarAperturaContable, cuentaBancoOrigen);
+    onClose();
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
+      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden flex flex-col">
+        {/* Cabecera */}
+        <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 bg-white/10 rounded-lg">
+              <Settings className="w-5 h-5 text-emerald-400" />
+            </div>
+            <div>
+              <h2 className="text-base font-extrabold tracking-tight">
+                {fondoCajaMenor?.montoFijo ? 'Modificar Parámetros de Caja Menor' : 'Apertura & Configuración de Caja Menor'}
+              </h2>
+              <p className="text-xs text-slate-300">
+                Parámetros contables oficiales y asignación de custodio
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-slate-400 hover:text-white transition p-1 rounded-lg hover:bg-white/10"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Formulario */}
+        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2.5">
+            <ShieldCheck className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
+            <div>
+              <strong>Políticas de Control Interno Contable:</strong> La caja menor debe tener un monto fijo autorizado y un único custodio legalmente responsable con acta de entrega de fondos.
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+              Monto Fijo del Fondo Rotatorio ($ COP) *
+            </label>
+            <div className="relative">
+              <span className="absolute left-3 top-2.5 text-slate-400 font-bold">$</span>
+              <input
+                type="number"
+                min="10000"
+                step="10000"
+                required
+                value={montoFijo || ''}
+                onChange={(e) => setMontoFijo(Number(e.target.value))}
+                placeholder="Ej: 500000"
+                className="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-mono font-bold text-slate-900 focus:outline-none focus:border-slate-900"
+              />
+            </div>
+            <p className="text-[11px] text-slate-500 mt-1">
+              {montoFijo > 0 && `Equivale a: $${montoFijo.toLocaleString('es-CO')} COP`}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                Custodio / Responsable *
+              </label>
+              <div className="relative">
+                <input
+                  type="text"
+                  required
+                  value={responsableNombre}
+                  onChange={(e) => setResponsableNombre(e.target.value)}
+                  placeholder="Nombre y Apellidos"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 focus:outline-none focus:border-slate-900"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                Cédula / Identificación
+              </label>
+              <input
+                type="text"
+                value={responsableDocumento}
+                onChange={(e) => setResponsableDocumento(e.target.value)}
+                placeholder="C.C. No."
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono text-slate-900 focus:outline-none focus:border-slate-900"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+              Cuenta PUC de Caja Menor
+            </label>
+            <input
+              type="text"
+              value={cuentaPuc}
+              onChange={(e) => setCuentaPuc(e.target.value)}
+              className="w-full px-3 py-2 bg-slate-100 border border-slate-300 rounded-lg text-xs font-mono text-slate-700"
+              readOnly
+            />
+            <span className="text-[10px] text-slate-500 mt-0.5 block">
+              110510 - Cajas Menores (Naturaleza Débito)
+            </span>
+          </div>
+
+          {/* Opción de Apertura Contable Automática */}
+          <div className="border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2.5">
+            <label className="flex items-start gap-2.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={generarAperturaContable}
+                onChange={(e) => setGenerarAperturaContable(e.target.checked)}
+                className="mt-1 rounded text-slate-900 focus:ring-slate-900"
+              />
+              <div>
+                <span className="text-xs font-bold text-slate-900">
+                  ¿Generar Comprobante de Egreso Contable de Apertura?
+                </span>
+                <p className="text-[11px] text-slate-500">
+                  Debita la cuenta 110510 y acredita Bancos por el valor del fondo para reflejar el desembolso inicial.
+                </p>
+              </div>
+            </label>
+
+            {generarAperturaContable && (
+              <div className="pl-6 pt-1">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  Cuenta Origen del Desembolso (Traslado Interno):
+                </label>
+                <select
+                  value={cuentaBancoOrigen}
+                  onChange={(e) => setCuentaBancoOrigen(e.target.value)}
+                  className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-mono text-slate-900 focus:outline-none focus:border-slate-900"
+                >
+                  <option value="111005">111005 • Bancos Nacionales</option>
+                  <option value="110505">110505 • Caja General (Efectivo)</option>
+                  {cuentasBancos
+                    .filter(b => b.codigo !== '111005')
+                    .map(b => (
+                      <option key={b.codigo} value={b.codigo}>
+                        {b.codigo} • {b.nombre}
+                      </option>
+                    ))}
+                </select>
+              </div>
+            )}
+          </div>
+
+          {/* Botones de acción */}
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 border border-slate-300 text-slate-700 font-bold rounded-lg hover:bg-slate-100 transition text-xs"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              className="px-5 py-2 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition text-xs flex items-center gap-1.5 shadow-sm"
+            >
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <span>Guardar Configuración</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};

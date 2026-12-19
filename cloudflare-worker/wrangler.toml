@@ -1,0 +1,9 @@
+name = "neurolabs-erp-cloud"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Variables secretas (configurar con `npx wrangler secret put ...`, NUNCA poner claves aquí):
+# npx wrangler secret put DATABASE_URL
+# npx wrangler secret put AUTH_SECRET
+# npx wrangler secret put MASTER_ADMIN_KEY
