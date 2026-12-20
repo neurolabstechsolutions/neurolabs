@@ -1556,9 +1556,9 @@
             </div>
           </div>
 
-          <div class="panel">
+          <div class="panel" style="margin-block-end:16px;">
             <div class="panel-head">
-              <h2>Mapa de subdominios</h2>
+              <h2>Mapa de subdominios de tu marca principal</h2>
             </div>
             <div tabindex="0" role="region" aria-labelledby="domains-caption" class="table-wrapper">
               <table class="dns-table">
@@ -1576,13 +1576,58 @@
               </table>
             </div>
           </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Dominios independientes de clientes (Marca propia)</h2>
+            </div>
+            <div class="panel-body" style="border-block-end:1px solid var(--border);">
+              <form id="client-domain-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+                <div class="field">
+                  <label for="cd-company">Empresa cliente *</label>
+                  <input id="cd-company" type="text" placeholder="Comercializadora Caribe" required />
+                </div>
+                <div class="field">
+                  <label for="cd-domain">Dominio propio *</label>
+                  <input id="cd-domain" type="text" placeholder="caribeservicios.com" required />
+                </div>
+                <div class="field">
+                  <label for="cd-email">Correo corporativo</label>
+                  <input id="cd-email" type="text" placeholder="contacto@caribeservicios.com" />
+                </div>
+                <div class="field">
+                  <label for="cd-db">Base de datos</label>
+                  <select id="cd-db">
+                    <option value="Multi-tenant Neon">Multi-tenant Neon</option>
+                    <option value="Neon dedicado">Neon dedicado</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" style="padding-block:8.5px;">Agregar marca</button>
+              </form>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="client-domains-caption" class="table-wrapper">
+              <table class="dns-table">
+                <caption id="client-domains-caption" class="sr-only">Dominios propios y correos configurados por cliente</caption>
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Dominio propio</th>
+                    <th>Correo y DB</th>
+                    <th>Subdominios sugeridos</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="client-domains-tbody"></tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
         <!-- VISTA 3B: COSTOS Y CAPACIDAD -->
         <section id="view-costs" aria-label="Costos y cupos gratuitos" hidden>
           <div class="metric-strip" style="margin-block-end:16px;">
             <div class="metric-cell">
-              <span class="metric-label">Costo nube estimado</span>
+              <span class="metric-label">Costo nube actual</span>
               <span class="metric-val mono" id="cost-monthly-usd">$0 USD</span>
               <span class="metric-sub" id="cost-tier-label">Plan Gratuito</span>
             </div>
@@ -1597,9 +1642,9 @@
               <span class="metric-sub" id="cost-db-pct">0% de 1.024 MB Free</span>
             </div>
             <div class="metric-cell">
-              <span class="metric-label">Margen mensual proyectado</span>
-              <span class="metric-val mono" id="cost-margin-usd">$0 USD</span>
-              <span class="metric-sub" id="cost-breakeven-sub">Simulación abajo</span>
+              <span class="metric-label">Cupo gratuito libre hoy</span>
+              <span class="metric-val mono" id="cost-free-headroom">100%</span>
+              <span class="metric-sub" id="cost-free-sub">Disponible antes de pagar</span>
             </div>
           </div>
 
@@ -1645,25 +1690,80 @@
 
           <div class="panel" style="margin-block-end:16px;">
             <div class="panel-head">
-              <h2>Proyección de crecimiento y cuándo comprar plan</h2>
-              <span id="sim-summary-tag" class="tag mono">0 clientes</span>
+              <h2>Cotizador comercial: precio al cliente vs. gasto real</h2>
+              <span id="sim-summary-tag" class="tag mono">10 clientes</span>
             </div>
-            <div class="panel-body">
-              <div class="sim-inputs">
+            <div class="panel-body" style="display:grid;gap:16px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;align-items:end;">
                 <div class="field">
-                  <label for="sim-clients">Clientes activos proyectados: <strong id="sim-clients-val" class="mono">25</strong></label>
-                  <input id="sim-clients" type="range" min="1" max="200" value="25" />
+                  <label for="sim-domain-mode">Dominio / Marca</label>
+                  <select id="sim-domain-mode">
+                    <option value="SUBDOMAIN">Subdominio propio ($0)</option>
+                    <option value="OWN_ORG" selected>Dominio propio .com/.org (~$11.20/año)</option>
+                    <option value="OWN_CO">Dominio propio .co (~$28/año)</option>
+                  </select>
                 </div>
                 <div class="field">
-                  <label for="sim-price-usd">Precio promedio por cliente (USD/mes)</label>
-                  <input id="sim-price-usd" type="number" min="5" max="500" value="20" />
+                  <label for="sim-email-mode">Correo corporativo</label>
+                  <select id="sim-email-mode">
+                    <option value="ROUTING">Email Routing ($0/mes)</option>
+                    <option value="ZOHO" selected>Zoho Mail ($1/buzón/mes)</option>
+                    <option value="WORKSPACE">Google Workspace ($7/buzón/mes)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sim-mailboxes">Buzones por cliente</label>
+                  <input id="sim-mailboxes" type="number" min="0" max="50" value="2" />
+                </div>
+                <div class="field">
+                  <label for="sim-db-mode">Base de datos</label>
+                  <select id="sim-db-mode">
+                    <option value="SHARED" selected>Multi-empresa en tu Neon</option>
+                    <option value="DEDICATED">Proyecto Neon dedicado</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sim-price-usd">Precio cobrado/cliente (USD/mes)</label>
+                  <input id="sim-price-usd" type="number" min="5" max="1000" value="25" />
+                </div>
+                <div class="field">
+                  <label for="sim-trm">TRM (COP por 1 USD)</label>
+                  <input id="sim-trm" type="number" min="1000" max="10000" step="50" value="4200" />
                 </div>
               </div>
 
-              <svg id="chart-scale" class="chart-svg" viewBox="0 0 680 165" role="img" aria-label="Curva de ingresos proyectados frente al costo mensual de infraestructura"></svg>
-              <div class="chart-legend" style="margin-block-end:14px;">
+              <div class="field">
+                <label for="sim-clients">Clientes activos proyectados con este paquete: <strong id="sim-clients-val" class="mono">10</strong></label>
+                <input id="sim-clients" type="range" min="1" max="200" value="10" />
+              </div>
+
+              <div class="metric-strip">
+                <div class="metric-cell">
+                  <span class="metric-label">Costo real / cliente</span>
+                  <span class="metric-val mono" id="unit-cost-usd">$0 USD</span>
+                  <span class="metric-sub mono" id="unit-cost-cop">$0 COP/mes</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">Ganancia / cliente</span>
+                  <span class="metric-val mono" id="unit-profit-usd" style="color:var(--ok);">$0 USD</span>
+                  <span class="metric-sub mono" id="unit-profit-cop">Margen 0%</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">Ingresos vs. Gasto real</span>
+                  <span class="metric-val mono" id="total-rev-cost">$0 / $0</span>
+                  <span class="metric-sub" id="total-cost-breakdown">Dominio + Correo + Nube</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">Utilidad neta mensual</span>
+                  <span class="metric-val mono" id="cost-margin-usd">$0 USD</span>
+                  <span class="metric-sub mono" id="cost-breakeven-sub">$0 COP/mes</span>
+                </div>
+              </div>
+
+              <svg id="chart-scale" class="chart-svg" viewBox="0 0 680 165" role="img" aria-label="Curva de ingresos proyectados frente al costo real de nube, dominios y correos"></svg>
+              <div class="chart-legend">
                 <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span>Ingresos mensuales</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:#111827;"></span>Costo nube (Cloudflare + Neon)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#111827;"></span>Gasto total (Nube + Dominios + Correos)</span>
               </div>
 
               <div id="tier-recommendations" class="tier-grid"></div>
@@ -2152,6 +2252,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     const SESSION_KEY_STORE = 'nl_cpanel_session_v2';
     const SERVICES_CATALOG_KEY = 'nl_cpanel_services_v1';
     const DOMAIN_PLAN_KEY = 'nl_cpanel_domain_v1';
+    const CLIENT_DOMAINS_KEY = 'nl_cpanel_client_domains_v1';
     const DEFAULT_WORKER = 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev';
 
     const DEFAULT_SERVICES = [
@@ -2192,6 +2293,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       serviceStatus: {},
       telemetryByService: {},
       domainConfig: { rootDomain: 'neurolabstech.org', provider: 'CLOUDFLARE' },
+      clientDomains: [],
       tenants: [],
       tenantsCompatible: true,
       tenantsCompatMsg: '',
@@ -2229,6 +2331,14 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           if (dParsed?.rootDomain) state.domainConfig = dParsed;
         }
       } catch { /* ignore */ }
+
+      try {
+        const cdRaw = localStorage.getItem(CLIENT_DOMAINS_KEY);
+        const cdParsed = cdRaw ? JSON.parse(cdRaw) : null;
+        state.clientDomains = Array.isArray(cdParsed) ? cdParsed : [];
+      } catch {
+        state.clientDomains = [];
+      }
     }
 
     function saveCatalogToStorage() {
@@ -2237,6 +2347,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
 
     function saveDomainToStorage() {
       localStorage.setItem(DOMAIN_PLAN_KEY, JSON.stringify(state.domainConfig));
+    }
+
+    function saveClientDomainsToStorage() {
+      localStorage.setItem(CLIENT_DOMAINS_KEY, JSON.stringify(state.clientDomains));
     }
 
     // Persistent Toasts
@@ -2820,6 +2934,61 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         tr.append(th, tdSub, tdTarget, tdRole, tdStatus);
         tbody.appendChild(tr);
       }
+
+      // Render independent client brand domains
+      const cdBody = $('client-domains-tbody');
+      cdBody.textContent = '';
+      if (state.clientDomains.length === 0) {
+        const emptyTr = document.createElement('tr');
+        const emptyTd = document.createElement('td');
+        emptyTd.colSpan = 5;
+        emptyTd.style.textAlign = 'center';
+        emptyTd.style.padding = '24px';
+        emptyTd.style.color = 'var(--muted)';
+        emptyTd.textContent = 'Sin dominios propios de clientes aún. Agrega arriba cuando vendas una implementación con marca independiente.';
+        emptyTr.appendChild(emptyTd);
+        cdBody.appendChild(emptyTr);
+        return;
+      }
+
+      for (const cd of state.clientDomains) {
+        const tr = document.createElement('tr');
+
+        const th = document.createElement('th');
+        th.textContent = cd.company;
+
+        const tdDom = document.createElement('td');
+        tdDom.className = 'mono';
+        tdDom.textContent = cd.domain;
+
+        const tdMailDb = document.createElement('td');
+        tdMailDb.className = 'mono';
+        tdMailDb.style.fontSize = '12px';
+        tdMailDb.textContent = `${cd.email || `contacto@${cd.domain}`} · ${cd.dbMode || 'Multi-tenant Neon'}`;
+
+        const tdSubs = document.createElement('td');
+        tdSubs.className = 'mono';
+        tdSubs.style.fontSize = '11.5px';
+        tdSubs.style.color = 'var(--muted)';
+        tdSubs.textContent = `app.${cd.domain} · api.${cd.domain}`;
+
+        const tdAct = document.createElement('td');
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'btn btn-ghost btn-xs';
+        btnDel.style.color = 'var(--danger)';
+        btnDel.textContent = 'Quitar';
+        btnDel.addEventListener('click', () => {
+          state.clientDomains = state.clientDomains.filter((x) => x.id !== cd.id);
+          saveClientDomainsToStorage();
+          renderDomainsView();
+          showToast('ok', `Dominio ${cd.domain} retirado.`);
+        });
+        tdAct.appendChild(btnDel);
+
+        tr.append(th, tdDom, tdMailDb, tdSubs, tdAct);
+        cdBody.appendChild(tr);
+      }
     }
 
     function renderTenantsTable() {
@@ -3231,9 +3400,55 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       };
     }
 
+    function computePackageExpenses(clients, mbPerClient, reqDayPerClient) {
+      const domainMode = $('sim-domain-mode')?.value || 'OWN_ORG';
+      const emailMode = $('sim-email-mode')?.value || 'ZOHO';
+      const mailboxes = Math.max(0, Number($('sim-mailboxes')?.value ?? 2));
+      const dbMode = $('sim-db-mode')?.value || 'SHARED';
+
+      const domainAnnualUsd = domainMode === 'OWN_ORG' ? 11.20 : domainMode === 'OWN_CO' ? 28.00 : 0;
+      const domainPerClientMo = domainAnnualUsd / 12;
+      const emailPerMailboxMo = emailMode === 'WORKSPACE' ? 7 : emailMode === 'ZOHO' ? 1 : 0;
+      const emailPerClientMo = emailMode === 'ROUTING' ? 0 : mailboxes * emailPerMailboxMo;
+
+      const projReqDay = Math.round(clients * reqDayPerClient);
+      const projDbMb = Math.round(clients * mbPerClient);
+      const cloudShared = computeMonthlyInfraCost(projReqDay, projDbMb, clients);
+
+      // Dedicated Neon project per client stays Free until client exceeds 1 GB or needs 7d PITR ($19/client)
+      const dedicatedNeonUsd = dbMode === 'DEDICATED'
+        ? (mbPerClient > 820 ? clients * 19 : 0)
+        : cloudShared.neonCost;
+
+      const totalCloudUsd = cloudShared.workersCost + dedicatedNeonUsd;
+      const totalDomainsUsd = clients * domainPerClientMo;
+      const totalEmailsUsd = clients * emailPerClientMo;
+      const totalExpenseUsd = totalCloudUsd + totalDomainsUsd + totalEmailsUsd;
+
+      return {
+        domainPerClientMo,
+        emailPerClientMo,
+        totalCloudUsd,
+        totalDomainsUsd,
+        totalEmailsUsd,
+        totalExpenseUsd,
+        unitCostUsd: totalExpenseUsd / Math.max(1, clients),
+        cloudInfo: {
+          ...cloudShared,
+          neonCost: dedicatedNeonUsd,
+          needsNeonLaunch: dedicatedNeonUsd > 0,
+          totalUsd: totalCloudUsd,
+        },
+      };
+    }
+
     function renderScaleSimulator(tel) {
-      const clients = Math.max(1, Number($('sim-clients').value || 25));
-      const priceUsd = Math.max(1, Number($('sim-price-usd').value || 20));
+      const clients = Math.max(1, Number($('sim-clients').value || 10));
+      const priceUsd = Math.max(1, Number($('sim-price-usd').value || 25));
+      const trm = Math.max(1000, Number($('sim-trm').value || 4200));
+      const emailMode = $('sim-email-mode').value;
+      $('sim-mailboxes').disabled = emailMode === 'ROUTING';
+
       $('sim-clients-val').textContent = String(clients);
       $('sim-summary-tag').textContent = `${clients} clientes`;
 
@@ -3241,27 +3456,38 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       const measuredDbMb = tel ? (tel.database.totalBytes / 1048576) : 2.5;
       const measuredReqToday = tel ? tel.requests.today : 40;
 
-      // Observed footprint per client (with realistic minimum floor for active daily usage)
       const mbPerClient = Math.max(4, measuredDbMb / activeTenantsCount);
       const reqDayPerClient = Math.max(180, measuredReqToday / activeTenantsCount);
 
+      const exp = computePackageExpenses(clients, mbPerClient, reqDayPerClient);
       const projRevenue = clients * priceUsd;
-      const projReqDay = Math.round(clients * reqDayPerClient);
-      const projDbMb = Math.round(clients * mbPerClient);
-      const costInfo = computeMonthlyInfraCost(projReqDay, projDbMb, clients);
-      const margin = projRevenue - costInfo.totalUsd;
+      const totalMarginUsd = projRevenue - exp.totalExpenseUsd;
+      const unitProfitUsd = priceUsd - exp.unitCostUsd;
+      const marginPct = priceUsd > 0 ? Math.round((unitProfitUsd / priceUsd) * 100) : 0;
 
-      $('cost-margin-usd').textContent = `$${margin.toLocaleString('es-CO')} USD`;
-      $('cost-breakeven-sub').textContent = `Ingreso $${projRevenue.toLocaleString('es-CO')} − Nube $${costInfo.totalUsd}`;
+      $('unit-cost-usd').textContent = `$${exp.unitCostUsd.toFixed(2)} USD`;
+      $('unit-cost-cop').textContent = `$${Math.round(exp.unitCostUsd * trm).toLocaleString('es-CO')} COP/mes`;
+
+      $('unit-profit-usd').textContent = `$${unitProfitUsd.toFixed(2)} USD`;
+      $('unit-profit-usd').style.color = unitProfitUsd >= 0 ? 'var(--ok)' : 'var(--danger)';
+      $('unit-profit-cop').textContent = `$${Math.round(unitProfitUsd * trm).toLocaleString('es-CO')} COP · ${marginPct}%`;
+
+      $('total-rev-cost').textContent = `$${Math.round(projRevenue)} / $${exp.totalExpenseUsd.toFixed(1)}`;
+      $('total-cost-breakdown').textContent = `Dom $${exp.totalDomainsUsd.toFixed(1)} · Correo $${exp.totalEmailsUsd.toFixed(1)} · Nube $${exp.totalCloudUsd}`;
+
+      $('cost-margin-usd').textContent = `$${Math.round(totalMarginUsd).toLocaleString('es-CO')} USD`;
+      $('cost-margin-usd').style.color = totalMarginUsd >= 0 ? 'var(--ok)' : 'var(--danger)';
+      $('cost-breakeven-sub').textContent = `$${Math.round(totalMarginUsd * trm).toLocaleString('es-CO')} COP/mes`;
 
       // Draw SVG projection curve from 1..200 clients
       const svg = $('chart-scale');
       svg.textContent = '';
-      const W = 680, H = 165, padL = 48, padR = 14, padT = 14, padB = 24;
+      const W = 680, H = 165, padL = 52, padR = 14, padT = 14, padB = 24;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
       const maxClients = 200;
-      const maxY = Math.max(100, maxClients * priceUsd);
+      const maxExpense = computePackageExpenses(maxClients, mbPerClient, reqDayPerClient).totalExpenseUsd;
+      const maxY = Math.max(100, maxClients * priceUsd, maxExpense);
 
       [0, 0.5, 1].forEach((f) => {
         const y = padT + plotH * (1 - f);
@@ -3279,7 +3505,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       for (const c of steps) {
         const x = padL + ((c - 1) / (maxClients - 1)) * plotW;
         const rY = padT + plotH * (1 - Math.min(1, (c * priceUsd) / maxY));
-        const cCost = computeMonthlyInfraCost(c * reqDayPerClient, c * mbPerClient, c).totalUsd;
+        const cCost = computePackageExpenses(c, mbPerClient, reqDayPerClient).totalExpenseUsd;
         const cY = padT + plotH * (1 - Math.min(1, cCost / maxY));
         revPts.push(`${x.toFixed(1)},${rY.toFixed(1)}`);
         costPts.push(`${x.toFixed(1)},${cY.toFixed(1)}`);
@@ -3288,7 +3514,6 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       svg.appendChild(svgEl('polyline', { fill: 'none', stroke: '#059669', 'stroke-width': 2.2, points: revPts.join(' ') }));
       svg.appendChild(svgEl('polyline', { fill: 'none', stroke: '#111827', 'stroke-width': 2, 'stroke-dasharray': '4 3', points: costPts.join(' ') }));
 
-      // Selected marker line
       const curX = padL + ((clients - 1) / (maxClients - 1)) * plotW;
       svg.appendChild(svgEl('line', { x1: curX, y1: padT, x2: curX, y2: padT + plotH, stroke: '#111827', 'stroke-width': 1, opacity: 0.35 }));
       const curRevY = padT + plotH * (1 - Math.min(1, projRevenue / maxY));
@@ -3304,7 +3529,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         svg.appendChild(t);
       });
 
-      // Tier cards
+      const costInfo = exp.cloudInfo;
       const tiersEl = $('tier-recommendations');
       tiersEl.textContent = '';
       const tiers = [
@@ -3390,6 +3615,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       $('cost-req-pct').textContent = `${reqPct.toFixed(2)}% de 100.000/día`;
       $('cost-db-mb').textContent = `${dbMb.toFixed(2)} MB`;
       $('cost-db-pct').textContent = `${dbPct.toFixed(2)}% de 1.024 MB Free`;
+      const maxUsedPct = Math.max(reqPct, dbPct);
+      const freeLeftPct = Math.max(0, 100 - maxUsedPct);
+      $('cost-free-headroom').textContent = `${freeLeftPct.toFixed(1)}%`;
+      $('cost-free-sub').textContent = `${Math.max(0, 100000 - totalReqToday).toLocaleString('es-CO')} req/día disponibles hoy`;
       $('cost-month-total').textContent = `${totalReq30d.toLocaleString('es-CO')} / 30d`;
       $('neon-mb-badge').textContent = `${dbMb.toFixed(2)} / 1.024 MB`;
       $('neon-gauge-fill').style.inlineSize = `${Math.max(2, dbPct).toFixed(1)}%`;
@@ -3828,8 +4057,38 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     });
 
     $('search-input').addEventListener('input', renderTenantsTable);
-    $('sim-clients').addEventListener('input', () => renderScaleSimulator(state.telemetryByService[getActiveService()?.id]));
-    $('sim-price-usd').addEventListener('input', () => renderScaleSimulator(state.telemetryByService[getActiveService()?.id]));
+
+    const refreshSim = () => renderScaleSimulator(state.telemetryByService[getActiveService()?.id]);
+    ['sim-clients', 'sim-price-usd', 'sim-trm', 'sim-mailboxes'].forEach((id) => {
+      $(id).addEventListener('input', refreshSim);
+    });
+    ['sim-domain-mode', 'sim-email-mode', 'sim-db-mode'].forEach((id) => {
+      $(id).addEventListener('change', refreshSim);
+    });
+
+    $('client-domain-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const company = $('cd-company').value.trim();
+      const domain = $('cd-domain').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      if (!domain.includes('.')) {
+        showToast('error', 'Ingresa un dominio válido.');
+        return;
+      }
+      const email = $('cd-email').value.trim();
+      const dbMode = $('cd-db').value;
+      state.clientDomains.push({
+        id: `cd-${Date.now()}`,
+        company,
+        domain,
+        email,
+        dbMode,
+      });
+      saveClientDomainsToStorage();
+      $('client-domain-form').reset();
+      renderDomainsView();
+      showToast('ok', `Marca "${company}" (${domain}) agregada.`);
+    });
+
     $('support-tenant-select').addEventListener('change', (e) => loadSupportTenant(e.target.value));
 
     function getSelectedSupportTenant() {
