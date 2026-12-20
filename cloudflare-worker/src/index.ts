@@ -4,6 +4,8 @@ export interface Env {
   DATABASE_URL: string;
   AUTH_SECRET: string;
   MASTER_ADMIN_KEY: string;
+  CLOUDFLARE_ACCOUNT_ID?: string;
+  CLOUDFLARE_API_TOKEN?: string;
 }
 
 interface JwtPayload {
@@ -254,6 +256,38 @@ function requireMasterKey(request: Request, env: Env): Response | null {
     return jsonResponse({ ok: false, error: 'X-Master-Key inválida o no autorizada.' }, 403);
   }
   return null;
+}
+
+async function callCloudflareRegistrar(
+  env: Env,
+  endpointPath: string,
+  init: RequestInit = {}
+): Promise<Record<string, unknown>> {
+  const accountId = env.CLOUDFLARE_ACCOUNT_ID?.trim();
+  const apiToken = env.CLOUDFLARE_API_TOKEN?.trim();
+  if (!accountId || !apiToken) {
+    throw new Error('Faltan los secrets CLOUDFLARE_ACCOUNT_ID o CLOUDFLARE_API_TOKEN en el Worker.');
+  }
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}${endpointPath}`, {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${apiToken}`,
+      'Content-Type': 'application/json',
+      ...(init.headers || {}),
+    },
+  });
+  const text = await res.text();
+  let data: { success?: boolean; errors?: Array<{ message?: string }>; result?: unknown };
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error(text || `Cloudflare HTTP ${res.status}`);
+  }
+  if (!res.ok || data.success === false) {
+    const msg = data.errors?.[0]?.message || `Error Cloudflare API (${res.status}).`;
+    throw new Error(msg);
+  }
+  return (data.result as Record<string, unknown>) || {};
 }
 
 async function handleRoute(request: Request, env: Env, url: URL, path: string): Promise<Response> {
@@ -665,6 +699,91 @@ async function handleRoute(request: Request, env: Env, url: URL, path: string): 
             neonLaunch: { monthlyUsd: 19, storageLimitBytes: 10737418240, cuHoursIncluded: 300 },
           },
         });
+      }
+
+      // 3g. Cloudflare Registrar API (Estado, Búsqueda, Disponibilidad/Precio y Registro)
+      if (request.method === 'GET' && path === '/admin/domains/status') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const hasAccountId = Boolean(env.CLOUDFLARE_ACCOUNT_ID?.trim());
+        const hasApiToken = Boolean(env.CLOUDFLARE_API_TOKEN?.trim());
+        return jsonResponse({
+          ok: true,
+          configured: hasAccountId && hasApiToken,
+          hasAccountId,
+          hasApiToken,
+        });
+      }
+
+      if (request.method === 'GET' && path === '/admin/domains/search') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const q = String(url.searchParams.get('q') || '').trim();
+        const limit = Math.min(20, Math.max(1, Number(url.searchParams.get('limit') || 8)));
+        if (!q) return jsonResponse({ ok: false, error: 'Ingresa un nombre o dominio a buscar.' }, 400);
+
+        const result = await callCloudflareRegistrar(
+          env,
+          `/registrar/domain-search?q=${encodeURIComponent(q)}&limit=${limit}`,
+          { method: 'GET' }
+        );
+        return jsonResponse({ ok: true, domains: Array.isArray(result.domains) ? result.domains : [] });
+      }
+
+      if (request.method === 'POST' && path === '/admin/domains/check') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const body = (await request.json()) as { domains?: string[] };
+        const domains = Array.isArray(body.domains)
+          ? body.domains.map((d) => String(d).trim().toLowerCase()).filter(Boolean).slice(0, 20)
+          : [];
+        if (domains.length === 0) {
+          return jsonResponse({ ok: false, error: 'Envía al menos un dominio a verificar.' }, 400);
+        }
+
+        const result = await callCloudflareRegistrar(env, '/registrar/domain-check', {
+          method: 'POST',
+          body: JSON.stringify({ domains }),
+        });
+        return jsonResponse({ ok: true, domains: Array.isArray(result.domains) ? result.domains : [] });
+      }
+
+      if (request.method === 'POST' && path === '/admin/domains/register') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+        const body = (await request.json()) as { domainName?: string; autoRenew?: boolean };
+        const domainName = String(body.domainName || '').trim().toLowerCase();
+        if (!domainName || !domainName.includes('.')) {
+          return jsonResponse({ ok: false, error: 'Dominio inválido para registrar.' }, 400);
+        }
+
+        // Verificación obligatoria en tiempo real antes de registrar
+        const checkRes = await callCloudflareRegistrar(env, '/registrar/domain-check', {
+          method: 'POST',
+          body: JSON.stringify({ domains: [domainName] }),
+        });
+        const checked = Array.isArray(checkRes.domains)
+          ? (checkRes.domains[0] as { registrable?: boolean; reason?: string; pricing?: unknown } | undefined)
+          : undefined;
+        if (!checked || !checked.registrable) {
+          return jsonResponse(
+            {
+              ok: false,
+              error: `El dominio ${domainName} no se puede registrar por API (${checked?.reason || 'no disponible'}).`,
+              reason: checked?.reason || null,
+            },
+            409
+          );
+        }
+
+        const regResult = await callCloudflareRegistrar(env, '/registrar/registrations', {
+          method: 'POST',
+          body: JSON.stringify({
+            domain_name: domainName,
+            auto_renew: Boolean(body.autoRenew),
+          }),
+        });
+        return jsonResponse({ ok: true, registration: regResult, pricing: checked.pricing || null });
       }
 
       // 4. Inicio de Sesión Multi-Empresa (Emite JWT firmado vinculado a empresa_id y token_version)

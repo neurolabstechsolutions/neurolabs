@@ -1535,6 +1535,48 @@
         <section id="view-domains" aria-label="Dominios" hidden>
           <div class="panel" style="margin-block-end:16px;">
             <div class="panel-head">
+              <h2>Buscador y compra de dominios (Cloudflare Registrar)</h2>
+              <span id="cf-reg-status-badge" class="status-inline mono" style="font-size:12px;">
+                <span id="cf-reg-dot" class="dot"></span>
+                <span id="cf-reg-status-text">Verificando API...</span>
+              </span>
+            </div>
+            <div class="panel-body" style="display:grid;gap:12px;">
+              <div id="cf-reg-setup-note" class="inline-notice warn" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div>
+                  Configura <code>CLOUDFLARE_ACCOUNT_ID</code> y <code>CLOUDFLARE_API_TOKEN</code> (permiso <strong>Registrar: Edit</strong>) con
+                  <code>npx wrangler secret put</code> en <code>cloudflare-worker</code> para consultar precios y registrar dominios desde aquí.
+                </div>
+              </div>
+
+              <form id="domain-search-form" style="display:flex;align-items:end;gap:10px;flex-wrap:wrap;">
+                <div class="field" style="flex:1 1 260px;max-inline-size:400px;">
+                  <label for="cf-domain-query">Nombre o dominio a consultar en Cloudflare</label>
+                  <input id="cf-domain-query" type="text" placeholder="ej. cilacol o cilacol.org" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-cf-search" style="padding-block:8.5px;">Buscar opciones</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-cf-check" style="padding-block:8.5px;">Verificar exacto</button>
+              </form>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="cf-results-caption" class="table-wrapper">
+              <table class="dns-table">
+                <caption id="cf-results-caption" class="sr-only">Resultados de disponibilidad y precio de dominios en Cloudflare Registrar</caption>
+                <thead>
+                  <tr>
+                    <th>Dominio</th>
+                    <th>Disponibilidad</th>
+                    <th>Registro / Renovación</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="cf-domain-results-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-block-end:16px;">
+            <div class="panel-head">
               <h2>Dominio principal</h2>
             </div>
             <div class="panel-body" style="display:grid;gap:12px;">
@@ -2249,6 +2291,38 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     </div>
   </dialog>
 
+  <dialog id="modal-buy-domain" closedby="any" aria-labelledby="buy-domain-title">
+    <div class="dialog-head">
+      <h1 id="buy-domain-title">Confirmar compra de dominio</h1>
+      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-buy-domain">Cerrar</button>
+    </div>
+    <form id="buy-domain-form">
+      <div class="dialog-body">
+        <div id="buy-domain-banner" class="company-banner-pill mono"></div>
+        <div class="inline-notice warn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>El registro se cobra de inmediato al método de pago de tu cuenta Cloudflare y no es reembolsable.</span>
+        </div>
+        <div class="field">
+          <label for="buy-domain-client">Asignar a empresa cliente (opcional)</label>
+          <input id="buy-domain-client" type="text" placeholder="Ej. Cilacol S.A.S." />
+        </div>
+        <label class="checkbox-row">
+          <input id="buy-domain-autorenew" type="checkbox" />
+          <span>Activar renovación automática en Cloudflare</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="buy-domain-confirm-chk" type="checkbox" required />
+          <span>Confirmo que revisé el nombre y el precio en USD para proceder con el registro</span>
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-secondary" data-close="modal-buy-domain" autofocus>Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="btn-confirm-buy-domain">Confirmar y registrar</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
       const s = document.createElement('script');
@@ -2301,6 +2375,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       telemetryByService: {},
       domainConfig: { rootDomain: 'neurolabstech.org', provider: 'CLOUDFLARE' },
       clientDomains: [],
+      registrarConfigured: false,
+      registrarResults: [],
+      pendingBuyDomain: null,
       tenants: [],
       tenantsCompatible: true,
       tenantsCompatMsg: '',
@@ -2942,6 +3019,12 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         tbody.appendChild(tr);
       }
 
+      // Cloudflare Registrar API status & results
+      $('cf-reg-dot').className = `dot ${state.registrarConfigured ? 'ok' : 'warn'}`;
+      $('cf-reg-status-text').textContent = state.registrarConfigured ? 'API Cloudflare lista' : 'Falta token Cloudflare';
+      $('cf-reg-setup-note').hidden = state.registrarConfigured;
+      renderRegistrarResults();
+
       // Render independent client brand domains
       const cdBody = $('client-domains-tbody');
       cdBody.textContent = '';
@@ -2996,6 +3079,113 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         tr.append(th, tdDom, tdMailDb, tdSubs, tdAct);
         cdBody.appendChild(tr);
       }
+    }
+
+    function renderRegistrarResults() {
+      const tbody = $('cf-domain-results-tbody');
+      tbody.textContent = '';
+
+      if (state.registrarResults.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 4;
+        td.style.textAlign = 'center';
+        td.style.padding = '22px';
+        td.style.color = 'var(--muted)';
+        td.textContent = state.registrarConfigured
+          ? 'Escribe un nombre arriba (ej. cilacol o cilacol.org) para consultar disponibilidad y precios en vivo.'
+          : 'Configura el API Token arriba para consultar disponibilidad y registrar dominios directo desde aquí.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      const trm = Math.max(1000, Number($('sim-trm')?.value || 4200));
+
+      for (const item of state.registrarResults) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.className = 'mono';
+        th.textContent = item.name;
+
+        const tdAvail = document.createElement('td');
+        const stWrap = document.createElement('span');
+        stWrap.className = 'status-inline';
+        const dot = document.createElement('span');
+        const lbl = document.createElement('span');
+        if (item.registrable) {
+          dot.className = 'dot ok';
+          lbl.textContent = 'Disponible';
+        } else if (item.reason === 'extension_not_supported_via_api') {
+          dot.className = 'dot warn';
+          lbl.textContent = 'Solo compra web';
+        } else {
+          dot.className = 'dot bad';
+          lbl.textContent = item.reason === 'domain_unavailable' ? 'Ocupado' : (item.reason || 'No disponible');
+        }
+        stWrap.append(dot, lbl);
+        tdAvail.appendChild(stWrap);
+
+        const tdPrice = document.createElement('td');
+        tdPrice.className = 'mono';
+        if (item.pricing?.registration_cost) {
+          const regUsd = Number(item.pricing.registration_cost);
+          const renUsd = Number(item.pricing.renewal_cost || regUsd);
+          tdPrice.textContent = `$${regUsd.toFixed(2)} USD (~$${Math.round(regUsd * trm).toLocaleString('es-CO')} COP) · renueva $${renUsd.toFixed(2)}`;
+        } else {
+          tdPrice.style.color = 'var(--muted)';
+          tdPrice.textContent = '—';
+        }
+
+        const tdAct = document.createElement('td');
+        const row = document.createElement('div');
+        row.className = 'row-actions';
+
+        const btnUse = document.createElement('button');
+        btnUse.type = 'button';
+        btnUse.className = 'btn btn-secondary btn-xs';
+        btnUse.textContent = 'Usar para cliente';
+        btnUse.addEventListener('click', () => {
+          $('cd-domain').value = item.name;
+          if (!$('cd-email').value) $('cd-email').value = `contacto@${item.name}`;
+          $('cd-company').focus();
+          showToast('ok', `${item.name} cargado en el formulario de marcas abajo.`);
+        });
+        row.appendChild(btnUse);
+
+        if (item.registrable) {
+          const btnBuy = document.createElement('button');
+          btnBuy.type = 'button';
+          btnBuy.className = 'btn btn-primary btn-xs';
+          btnBuy.textContent = 'Comprar';
+          btnBuy.addEventListener('click', () => openBuyDomainDialog(item));
+          row.appendChild(btnBuy);
+        } else if (item.reason === 'extension_not_supported_via_api') {
+          const a = document.createElement('a');
+          a.className = 'btn btn-secondary btn-xs';
+          a.href = 'https://dash.cloudflare.com/?to=/:account/registrar/register';
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = 'Abrir Cloudflare';
+          row.appendChild(a);
+        }
+
+        tdAct.appendChild(row);
+        tr.append(th, tdAvail, tdPrice, tdAct);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function openBuyDomainDialog(item) {
+      state.pendingBuyDomain = item;
+      const trm = Math.max(1000, Number($('sim-trm')?.value || 4200));
+      const regUsd = Number(item.pricing?.registration_cost || 0);
+      const renUsd = Number(item.pricing?.renewal_cost || regUsd);
+      $('buy-domain-banner').textContent = `${item.name} — $${regUsd.toFixed(2)} USD (~$${Math.round(regUsd * trm).toLocaleString('es-CO')} COP) · Renueva $${renUsd.toFixed(2)}/año`;
+      $('buy-domain-client').value = $('cd-company').value.trim();
+      $('buy-domain-autorenew').checked = false;
+      $('buy-domain-confirm-chk').checked = false;
+      openDialog('modal-buy-domain');
     }
 
     function renderTenantsTable() {
@@ -3761,10 +3951,17 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         state.tenants = data.empresas || [];
         state.tenantsCompatible = true;
         state.tenantsCompatMsg = '';
+        try {
+          const regSt = await apiFetch('/admin/domains/status', { method: 'GET' });
+          state.registrarConfigured = Boolean(regSt?.configured);
+        } catch {
+          state.registrarConfigured = false;
+        }
       } else {
         state.tenants = [];
         state.tenantsCompatible = false;
         state.tenantsCompatMsg = st?.error || 'Servicio sin rutas /admin/tenants.';
+        state.registrarConfigured = false;
       }
 
       state.connected = true;
@@ -4281,6 +4478,81 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     $('btn-copy-creds').addEventListener('click', async () => {
       await navigator.clipboard.writeText($('creds-preview').textContent);
       showToast('ok', 'Copiado.');
+    });
+
+    async function runDomainSearch(exactOnly = false) {
+      const q = $('cf-domain-query').value.trim().toLowerCase();
+      if (!q) return;
+      $('btn-cf-search').disabled = true;
+      $('btn-cf-check').disabled = true;
+      try {
+        if (exactOnly || q.includes('.')) {
+          const target = q.includes('.') ? q : `${q}.com`;
+          const checkRes = await apiFetch('/admin/domains/check', {
+            method: 'POST',
+            body: JSON.stringify({ domains: [target] }),
+          });
+          if (exactOnly) {
+            state.registrarResults = checkRes.domains || [];
+          } else {
+            const searchRes = await apiFetch(`/admin/domains/search?q=${encodeURIComponent(q.split('.')[0])}&limit=8`, { method: 'GET' });
+            const extra = (searchRes.domains || []).filter((d) => d.name !== target);
+            state.registrarResults = [...(checkRes.domains || []), ...extra];
+          }
+        } else {
+          const searchRes = await apiFetch(`/admin/domains/search?q=${encodeURIComponent(q)}&limit=8`, { method: 'GET' });
+          state.registrarResults = searchRes.domains || [];
+        }
+        renderRegistrarResults();
+        showToast('ok', `${state.registrarResults.length} resultado(s) obtenidos de Cloudflare.`);
+      } catch (err) {
+        showToast('error', err.message);
+      } finally {
+        $('btn-cf-search').disabled = false;
+        $('btn-cf-check').disabled = false;
+      }
+    }
+
+    $('domain-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runDomainSearch(false);
+    });
+
+    $('btn-cf-check').addEventListener('click', () => runDomainSearch(true));
+
+    $('buy-domain-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.pendingBuyDomain) return;
+      const btn = $('btn-confirm-buy-domain');
+      btn.disabled = true;
+      try {
+        const domainName = state.pendingBuyDomain.name;
+        const autoRenew = $('buy-domain-autorenew').checked;
+        const res = await apiFetch('/admin/domains/register', {
+          method: 'POST',
+          body: JSON.stringify({ domainName, autoRenew }),
+        });
+
+        const clientName = $('buy-domain-client').value.trim();
+        if (clientName) {
+          state.clientDomains.push({
+            id: `cd-${Date.now()}`,
+            company: clientName,
+            domain: domainName,
+            email: `contacto@${domainName}`,
+            dbMode: 'Multi-tenant Neon',
+          });
+          saveClientDomainsToStorage();
+        }
+        closeDialog('modal-buy-domain');
+        renderDomainsView();
+        await runDomainSearch(true);
+        showToast('ok', `Dominio ${domainName} registrado (${res.registration?.status || 'activo'}).`);
+      } catch (err) {
+        showToast('error', err.message);
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     // Boot
