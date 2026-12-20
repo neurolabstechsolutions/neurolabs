@@ -1,7 +1,27 @@
-import React, { useState } from 'react';
-import { PlusCircle, LogOut, ChevronRight, RefreshCw, Cloud, Check, Menu, Clock } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  Plus,
+  ChevronDown,
+  LogOut,
+  ChevronRight,
+  RefreshCw,
+  Cloud,
+  Check,
+  Menu,
+  Clock,
+  FileText,
+  ShoppingBag,
+  FileSpreadsheet,
+  Users,
+  Wallet,
+  Layers,
+  Landmark,
+  Receipt,
+  ShieldCheck
+} from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { Usuario } from '../../types';
+import { TabActiva } from './Sidebar';
 import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
 
@@ -9,6 +29,7 @@ interface HeaderProps {
   titulo: string;
   subtitulo: string;
   onNuevaFactura: () => void;
+  onNavegar?: (tab: TabActiva) => void;
   usuarioActual?: Usuario | null;
   onCerrarSesion?: () => void;
   onToggleMenuMovil?: () => void;
@@ -17,7 +38,8 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ 
   titulo, 
   subtitulo, 
-  onNuevaFactura, 
+  onNuevaFactura,
+  onNavegar,
   usuarioActual, 
   onCerrarSesion,
   onToggleMenuMovil
@@ -25,7 +47,31 @@ export const Header: React.FC<HeaderProps> = ({
   const { state, sincronizarConSupabase, sincronizarConNeon, actualizarTiempoInactividad } = useAppStore();
   const [sincronizando, setSincronizando] = useState(false);
   const [sincronizadoOk, setSincronizadoOk] = useState(false);
+  const [crearAbierto, setCrearAbierto] = useState(false);
+  const crearWrapRef = useRef<HTMLDivElement>(null);
+  const crearBtnRef = useRef<HTMLButtonElement>(null);
   const tiempoInactividad = state.inactividadMinutos || 15;
+
+  useEffect(() => {
+    if (!crearAbierto) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (crearWrapRef.current && !crearWrapRef.current.contains(e.target as Node)) {
+        setCrearAbierto(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setCrearAbierto(false);
+        crearBtnRef.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [crearAbierto]);
 
   const esAlcaldia = state.empresa?.perfilNormativo === 'PUBLICO_ALCALDIA';
   const esNeonActivo = state.cloudProvider === 'NEON_WORKER' && Boolean(state.cloudNeonConfig?.conectado && state.cloudNeonConfig?.jwtToken);
@@ -52,10 +98,26 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
+  const accionesRapidas = esAlcaldia
+    ? [
+        { label: 'Presupuesto CCPET / CDP / RP', sub: 'Cadena presupuestal', icon: Landmark, action: () => onNavegar?.('pub_presupuesto') },
+        { label: 'Liquidación Predial & Rentas', sub: 'Catastro e ICA municipal', icon: Receipt, action: () => onNavegar?.('pub_tributario') },
+        { label: 'SECOP II & Entes de Control', sub: 'CHIP / FUT / SIA Observa', icon: ShieldCheck, action: () => onNavegar?.('pub_control') },
+        { label: 'Tercero / Contratista', sub: 'Registro único de terceros', icon: Users, action: () => onNavegar?.('terceros') },
+      ]
+    : [
+        { label: 'Factura Electrónica DIAN', sub: 'Emisión inmediata con CUFE', icon: FileText, action: () => onNuevaFactura(), destacado: true },
+        { label: 'Compra / Gasto a Proveedor', sub: 'Causación contable e IVA', icon: ShoppingBag, action: () => onNavegar?.('compras') },
+        { label: 'Cotización Comercial', sub: 'Propuesta y conversión a venta', icon: FileSpreadsheet, action: () => onNavegar?.('cotizaciones') },
+        { label: 'Tercero (Cliente / Prov.)', sub: 'Directorio fiscal y DIAN', icon: Users, action: () => onNavegar?.('terceros') },
+        { label: 'Movimiento de Tesorería', sub: 'Bancos, caja menor y egresos', icon: Wallet, action: () => onNavegar?.('tesoreria') },
+        { label: 'Asiento Contable Manual', sub: 'Comprobante de diario NIIF', icon: Layers, action: () => onNavegar?.('asientos') },
+      ];
+
   return (
-    <header className="h-14 bg-white border-b border-slate-200/80 px-3 sm:px-6 flex items-center justify-between z-10 select-none">
+    <header className="h-15 min-h-[60px] bg-white border-b border-slate-200/90 px-3 sm:px-6 flex items-center justify-between gap-3 z-30 select-none">
       {/* Botón de Menú Móvil + Migas de Pan Institucionales */}
-      <div className="flex items-center gap-2 min-w-0">
+      <div className="flex items-center gap-2.5 min-w-0">
         <button
           type="button"
           onClick={onToggleMenuMovil}
@@ -65,47 +127,83 @@ export const Header: React.FC<HeaderProps> = ({
           <Menu className="w-5 h-5" />
         </button>
 
-        <span className="hidden sm:inline text-xs font-semibold text-slate-400 shrink-0">NeuroLabs</span>
-        <span className="hidden sm:inline px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">
-          v3.4.1
-        </span>
-        <ChevronRight className="hidden sm:inline w-3.5 h-3.5 text-slate-300 shrink-0" />
+        <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+          <span className="text-xs font-semibold text-slate-400">NeuroLabs</span>
+          <span className="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-50 text-[#0F5132] border border-emerald-200">
+            v3.4.1
+          </span>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+        </div>
+
         <div className="min-w-0">
-          <h2 className="text-xs font-bold text-slate-900 tracking-tight truncate">
+          <h2 className="text-[13.5px] font-extrabold text-slate-900 tracking-tight truncate">
             {titulo}
           </h2>
-          <p className="hidden md:block text-[10.5px] text-slate-400 font-medium truncate">
+          <p className="hidden md:block text-[11px] text-slate-500 font-medium truncate">
             {subtitulo}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5">
-        {/* Selector de Tiempo de Cierre Automático por Inactividad */}
-        <label
-          className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E3DC] text-[10.5px] font-mono text-slate-700"
-          title="Tiempo máximo de inactividad antes de cerrar sesión automáticamente"
-        >
-          <Clock className="w-3 h-3 text-[#0F5132]" />
-          <select
-            value={tiempoInactividad}
-            onChange={(e) => actualizarTiempoInactividad(Number(e.target.value))}
-            aria-label="Tiempo de bloqueo por inactividad"
-            className="bg-transparent font-bold text-slate-800 focus:outline-none cursor-pointer"
-          >
-            <option value={5}>Auto-cierre: 5 min</option>
-            <option value={10}>Auto-cierre: 10 min</option>
-            <option value={15}>Auto-cierre: 15 min</option>
-            <option value={30}>Auto-cierre: 30 min</option>
-            <option value={60}>Auto-cierre: 60 min</option>
-          </select>
-        </label>
+      <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Franja Consolidada de Estado Fiscal y Seguridad */}
+        <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-50/90 border border-slate-200/90 text-[10.5px]">
+          {/* Estado Conexión DIAN */}
+          <div className="flex items-center gap-1.5" title="Estado actual del conector DIAN">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-slate-500 font-medium">DIAN:</span>
+            <span className="font-bold text-slate-800">
+              {state.dianConfig.usarSimuladorDian
+                ? 'Pruebas'
+                : state.dianConfig.ambiente === '1'
+                  ? 'En Vivo'
+                  : 'Habilitación'}
+            </span>
+          </div>
 
-        {/* Badge Estado Contable */}
-        <Badge variant="outline" className="hidden lg:inline-flex gap-1.5 py-1 px-2.5 font-mono text-[10px] bg-[#FAF9F6] border-[#E6E3DC]">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-          <span className="font-sans font-bold text-slate-700">Contabilidad en Línea</span>
-        </Badge>
+          <span className="h-3.5 w-px bg-slate-200" aria-hidden="true" />
+
+          {/* Folios Restantes de Resolución DIAN */}
+          {(() => {
+            const restantes = state.dianConfig.rangoHasta - state.dianConfig.consecutivoActual;
+            const fechaVence = new Date(state.dianConfig.resolucionFechaHasta);
+            const hoy = new Date();
+            const diasRestantes = Math.ceil((fechaVence.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24));
+            const alerta = restantes < 100 || diasRestantes < 30;
+
+            return (
+              <div
+                className={`flex items-center gap-1 font-mono ${alerta ? 'text-amber-700 font-bold' : 'text-slate-700 font-semibold'}`}
+                title={`Resolución ${state.dianConfig.resolucionNumero}: Vigente hasta ${state.dianConfig.resolucionFechaHasta} (${diasRestantes} días restantes)`}
+              >
+                <span className="font-sans font-medium text-slate-500">Folios:</span>
+                <span>{restantes}</span>
+              </div>
+            );
+          })()}
+
+          <span className="hidden xl:inline-block h-3.5 w-px bg-slate-200" aria-hidden="true" />
+
+          {/* Selector de Tiempo de Cierre Automático por Inactividad */}
+          <label
+            className="hidden xl:inline-flex items-center gap-1 font-mono text-slate-700"
+            title="Tiempo máximo de inactividad antes de cerrar sesión automáticamente"
+          >
+            <Clock className="w-3 h-3 text-[#0F5132]" />
+            <select
+              value={tiempoInactividad}
+              onChange={(e) => actualizarTiempoInactividad(Number(e.target.value))}
+              aria-label="Tiempo de bloqueo por inactividad"
+              className="bg-transparent font-bold text-slate-700 focus:outline-none cursor-pointer"
+            >
+              <option value={5}>5 min</option>
+              <option value={10}>10 min</option>
+              <option value={15}>15 min</option>
+              <option value={30}>30 min</option>
+              <option value={60}>60 min</option>
+            </select>
+          </label>
+        </div>
 
         {/* Botón de Sincronización en Tiempo Real con la Nube (Neon 24/7 o Supabase) */}
         {puedeSincronizarNube && (
@@ -134,67 +232,85 @@ export const Header: React.FC<HeaderProps> = ({
               </>
             ) : (
               <>
-                <Cloud className="w-3.5 h-3.5 text-emerald-600" />
+                <Cloud className="w-3.5 h-3.5 text-[#0F5132]" />
                 <span className="hidden sm:inline text-slate-800">{esNeonActivo ? 'Neon Cloud 24/7' : 'Supabase Cloud'}</span>
               </>
             )}
           </Button>
         )}
-        {/* Folios Restantes de Resolución DIAN */}
-        {(() => {
-          const restantes = state.dianConfig.rangoHasta - state.dianConfig.consecutivoActual;
-          const fechaVence = new Date(state.dianConfig.resolucionFechaHasta);
-          const hoy = new Date();
-          const diasRestantes = Math.ceil((fechaVence.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24));
-          const alerta = restantes < 100 || diasRestantes < 30;
 
-          return (
-            <Badge 
-              variant={alerta ? 'warning' : 'secondary'}
-              className="hidden sm:inline-flex gap-1.5 font-mono text-[10.5px] py-1 px-2.5"
-              title={`Resolución ${state.dianConfig.resolucionNumero}: Vigente hasta ${state.dianConfig.resolucionFechaHasta} (${diasRestantes} días restantes)`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full ${alerta ? 'bg-amber-600 animate-ping' : 'bg-emerald-600'}`} />
-              <span className="font-sans font-medium text-slate-500">Folios:</span>
-              <span>{restantes}</span>
-            </Badge>
-          );
-        })()}
-
-        {/* Estado Conexión DIAN */}
-        <Badge variant="outline" className="hidden md:inline-flex gap-1.5 py-1 px-2.5 font-medium text-[10.5px]">
-          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-slate-500">DIAN:</span>
-          <span className="font-bold text-slate-800">
-            {state.dianConfig.usarSimuladorDian
-              ? 'Pruebas'
-              : state.dianConfig.ambiente === '1'
-                ? 'En Vivo'
-                : 'Habilitación'}
-          </span>
-        </Badge>
-
-        {/* Botón Primario de Emisión (solo modo empresarial privado) o Badge Sector Público */}
-        {esAlcaldia ? (
-          <Badge variant="outline" className="hidden sm:inline-flex gap-1.5 py-1 px-2.5 bg-emerald-50 border-emerald-200 text-[#0F5132] font-bold text-[10.5px]">
+        {/* Badge Sector Público (solo en modo Alcaldía) */}
+        {esAlcaldia && (
+          <Badge variant="default" className="hidden md:inline-flex gap-1.5 py-1 px-2.5 text-[10px]">
             <span>Entidad Territorial • NICSP</span>
           </Badge>
-        ) : (
-          <Button
-            onClick={onNuevaFactura}
-            size="sm"
-            className="gap-1.5 shadow-2xs font-semibold"
-          >
-            <PlusCircle className="w-3.5 h-3.5" />
-            <span>Nueva Factura</span>
-          </Button>
         )}
+
+        {/* Botón Maestro "+ Crear" (Estilo SaaS Contable con Panel de Accesos Directos) */}
+        <div ref={crearWrapRef} className="relative">
+          <Button
+            ref={crearBtnRef}
+            size="sm"
+            aria-expanded={crearAbierto}
+            onClick={() => setCrearAbierto((prev) => !prev)}
+            className="h-8 gap-1.5 px-3 shadow-xs font-bold bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>{esAlcaldia ? 'Gestión' : 'Crear'}</span>
+            <ChevronDown className={`w-3 h-3 opacity-85 transition-transform ${crearAbierto ? 'rotate-180' : ''}`} />
+          </Button>
+
+          {crearAbierto && (
+            <div className="absolute right-0 mt-2 w-72 rounded-xl bg-white border border-slate-200 shadow-[var(--shadow-elevated)] p-2 z-50 animate-fade-in">
+              <div className="px-2.5 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  {esAlcaldia ? 'Accesos Sector Público' : 'Creación Rápida'}
+                </span>
+                <span className="text-[10px] font-semibold text-[#0F5132]">
+                  {esAlcaldia ? 'CCPET / NICSP' : 'NIIF / DIAN'}
+                </span>
+              </div>
+              <div className="space-y-0.5">
+                {accionesRapidas.map((acc) => {
+                  const Icon = acc.icon;
+                  return (
+                    <button
+                      key={acc.label}
+                      type="button"
+                      onClick={() => {
+                        setCrearAbierto(false);
+                        acc.action();
+                      }}
+                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition cursor-pointer ${
+                        (acc as { destacado?: boolean }).destacado
+                          ? 'bg-emerald-50/70 hover:bg-emerald-100/70 text-[#0F5132]'
+                          : 'hover:bg-slate-50 text-slate-700'
+                      }`}
+                    >
+                      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${
+                        (acc as { destacado?: boolean }).destacado
+                          ? 'bg-[#0F5132] text-white border-[#0F5132]'
+                          : 'bg-white text-slate-600 border-slate-200'
+                      }`}>
+                        <Icon className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-slate-900 truncate">{acc.label}</div>
+                        <div className="text-[10.5px] text-slate-500 truncate">{acc.sub}</div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* Perfil del Usuario Autenticado */}
         {usuarioActual && (
-          <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-            <div className="flex items-center gap-2 px-2 py-1 rounded-md bg-slate-50 border border-slate-200/80">
-              <div className="w-6 h-6 rounded bg-slate-900 text-white flex items-center justify-center font-bold text-[10px] uppercase shadow-2xs">
+          <div className="flex items-center gap-1.5 pl-2 border-l border-slate-200">
+            <div className="flex items-center gap-2 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80">
+              <div className="w-6 h-6 rounded-full bg-[#0F5132] text-white flex items-center justify-center font-bold text-[10px] uppercase shadow-2xs">
                 {usuarioActual.username.slice(0, 2)}
               </div>
               <div className="hidden xl:block text-left">

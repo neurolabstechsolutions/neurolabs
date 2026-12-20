@@ -145,9 +145,9 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
         <div className="w-full max-w-sm mx-auto my-auto py-8">
           <div className="mb-5">
             <div className="flex items-center gap-2 mb-2">
-              <Badge variant="secondary" className="gap-1 font-semibold uppercase text-[10px]">
-                <ShieldCheck className="w-3.5 h-3.5 text-slate-800" />
-                <span>Acceso Protegido Contable</span>
+              <Badge variant="default" className="gap-1.5 font-semibold uppercase text-[10px]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0F5132]" />
+                <span>Suite Contable &amp; DIAN</span>
               </Badge>
             </div>
             <h2 className="text-2xl font-bold text-slate-900 tracking-tight" style={{ textWrap: 'balance' }}>
@@ -299,20 +299,20 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
 
       {/* =========================================================================
           COLUMNA DERECHA: PANEL INSTITUCIONAL & CERTIFICACIÓN DIAN (55% ancho)
-          Fondo slate-950 de alta tecnología corporativa, tipografía nítida
+          Gradiente corporativo verde-slate NeuroLabs, alta legibilidad
           ========================================================================= */}
-      <div className="hidden lg:flex lg:col-span-7 xl:col-span-7 min-h-screen bg-slate-950 text-white flex-col justify-between p-10 lg:p-14 relative overflow-hidden">
+      <div className="hidden lg:flex lg:col-span-7 xl:col-span-7 min-h-screen bg-gradient-to-br from-[#071E15] via-[#0B2220] to-[#0F172A] text-white flex-col justify-between p-10 lg:p-14 relative overflow-hidden">
         {/* Marca de Agua Sutil de Fondo */}
-        <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
+        <div className="absolute inset-0 opacity-[0.04] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         {/* Cabecera de Estado y Certificación */}
         <div className="relative z-10 flex items-center justify-between">
-          <Badge variant="outline" className="gap-2 border-slate-800 text-slate-300 bg-slate-900/90 py-1 px-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <Badge variant="outline" className="gap-2 border-emerald-800/70 text-emerald-100 bg-emerald-950/60 py-1 px-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>Motor DIAN UBL 2.1 • Habilitado en Producción</span>
           </Badge>
 
-          <span className="text-[11px] font-mono text-slate-400">
+          <span className="text-[11px] font-mono text-emerald-200/70">
             Res. 000042 / 000165
           </span>
         </div>

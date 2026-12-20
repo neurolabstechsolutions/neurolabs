@@ -371,7 +371,7 @@ export const App: React.FC = () => {
   const avisoRemoto = state.cloudNeonConfig?.avisoMensaje;
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#F6F5F1] text-slate-900 font-sans">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#F3F6FA] text-slate-900 font-sans">
       {/* Barra Lateral Izquierda (Escritorio + Drawer Móvil) */}
       <Sidebar 
         tabActiva={tabActiva} 
@@ -388,6 +388,7 @@ export const App: React.FC = () => {
           titulo={titulosTabs[tabActiva].titulo}
           subtitulo={titulosTabs[tabActiva].subtitulo}
           onNuevaFactura={() => setModalNuevaFacturaAbierto(true)}
+          onNavegar={cambiarTab}
           usuarioActual={usuarioActual}
           onCerrarSesion={() => handleCerrarSesion()}
           onToggleMenuMovil={() => setMenuMovilAbierto(!menuMovilAbierto)}

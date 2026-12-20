@@ -3,16 +3,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-semibold ring-offset-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0 cursor-pointer active:scale-[0.98]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-semibold ring-offset-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5132] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0 cursor-pointer active:scale-[0.98]',
   {
     variants: {
       variant: {
-        default: 'bg-slate-900 text-white shadow-xs hover:bg-slate-800',
+        default: 'bg-[#0F5132] text-white shadow-xs hover:bg-[#0B3D26]',
+        dark: 'bg-slate-900 text-white shadow-xs hover:bg-slate-800',
         destructive: 'bg-rose-600 text-white shadow-xs hover:bg-rose-700',
-        outline: 'border border-slate-200 bg-white text-slate-800 shadow-xs hover:bg-slate-100/90 hover:text-slate-900',
-        secondary: 'bg-slate-100 text-slate-800 hover:bg-slate-200/90 border border-slate-200/60',
+        outline: 'border border-slate-200 bg-white text-slate-700 shadow-2xs hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900',
+        secondary: 'bg-slate-100 text-slate-800 hover:bg-slate-200/80 border border-slate-200/70',
         ghost: 'hover:bg-slate-100 hover:text-slate-900 text-slate-600',
-        link: 'text-slate-900 underline-offset-4 hover:underline p-0 h-auto',
+        link: 'text-[#0F5132] underline-offset-4 hover:underline p-0 h-auto',
       },
       size: {
         default: 'h-9 px-3.5 py-2',

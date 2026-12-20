@@ -30,7 +30,10 @@ import {
   X,
   Presentation,
   TrendingUp,
-  Landmark
+  Landmark,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Search
 } from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { verificarPermisoModulo } from '../../services/auth/rbac';
@@ -88,6 +91,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const { state } = useAppStore();
   const { empresa, dianConfig } = state;
   const [busqueda, setBusqueda] = useState('');
+  const [colapsada, setColapsada] = useState(false);
 
   const handleSeleccionarTab = (tab: TabActiva) => {
     setTabActiva(tab);
@@ -218,36 +222,40 @@ export const Sidebar: React.FC<SidebarProps> = ({
       .filter((g) => g.items.length > 0);
   }, [busqueda, gruposMenu, rolUsuario]);
 
-  const renderContenido = (esMovil: boolean = false) => (
-    <div className="flex flex-col justify-between h-full select-none">
-      <div className="flex-1 overflow-y-auto">
+  const renderContenido = (esMovil: boolean = false) => {
+    const compacta = colapsada && !esMovil;
+    return (
+    <div className="flex flex-col justify-between h-full select-none bg-white">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden">
         {/* Cabecera con Logotipo Oficial NeuroLabs */}
-        <div className="p-4 border-b border-slate-200/70 bg-white sticky top-0 z-20">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-white p-1 flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
+        <div className={`border-b border-slate-100 bg-white sticky top-0 z-20 ${compacta ? 'p-3' : 'p-4'}`}>
+          <div className={`flex items-center ${compacta ? 'flex-col gap-2.5' : 'justify-between gap-2'}`}>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center shrink-0 border border-slate-200/90 shadow-2xs">
                 <img
                   src={LOGO_NEUROLABS_BASE64}
                   alt="Logo NeuroLabs"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div className="overflow-hidden">
-                <div className="flex items-center gap-1.5">
-                  <h1 className="text-xs font-black tracking-tight text-slate-900 leading-none">
-                    NeuroLabs
-                  </h1>
-                  <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 border border-slate-200">
-                    ERP
-                  </span>
+              {!compacta && (
+                <div className="overflow-hidden">
+                  <div className="flex items-center gap-1.5">
+                    <h1 className="text-[13px] font-extrabold tracking-tight text-slate-900 leading-none">
+                      NeuroLabs
+                    </h1>
+                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-[#0F5132] border border-emerald-200">
+                      ERP
+                    </span>
+                  </div>
+                  <p className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mt-1 truncate max-w-[132px]">
+                    {empresa?.razonSocial || 'NEUROLABS ERP'}
+                  </p>
                 </div>
-                <p className="text-[9.5px] uppercase tracking-wider text-slate-500 font-semibold mt-1 truncate max-w-[140px]">
-                  {empresa?.razonSocial || 'NEUROLABS ERP'}
-                </p>
-              </div>
+              )}
             </div>
 
-            {esMovil && (
+            {esMovil ? (
               <button
                 type="button"
                 onClick={onCerrarMenuMovil}
@@ -256,36 +264,56 @@ export const Sidebar: React.FC<SidebarProps> = ({
               >
                 <X className="w-5 h-5" />
               </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setColapsada((v) => !v)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-[#0F5132] hover:bg-emerald-50/70 transition cursor-pointer shrink-0"
+                title={compacta ? 'Expandir menú lateral' : 'Colapsar menú lateral'}
+                aria-label={compacta ? 'Expandir menú lateral' : 'Colapsar menú lateral'}
+              >
+                {compacta ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
+              </button>
             )}
           </div>
 
-          <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-500 font-mono">
-            <span>NIT: {empresa.nit}-{empresa.dv}</span>
-            <span className="flex items-center gap-1 text-[10px] text-slate-400 font-sans">
-              <MapPin className="w-3 h-3 text-slate-400" />
-              {empresa.ciudad}
-            </span>
-          </div>
+          {!compacta && (
+            <>
+              <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-500 font-mono">
+                <span>NIT: {empresa.nit}-{empresa.dv}</span>
+                <span className="flex items-center gap-1 text-[10px] text-slate-400 font-sans truncate max-w-[95px]">
+                  <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                  <span className="truncate">{empresa.ciudad}</span>
+                </span>
+              </div>
 
-          {/* Buscador Rápido de Módulos */}
-          <div className="mt-3">
-            <input
-              type="text"
-              value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Filtrar módulos..."
-              className="w-full px-2.5 py-1.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-md text-[11px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition"
-            />
-          </div>
+              {/* Buscador Rápido de Módulos */}
+              <div className="mt-2.5 relative">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={busqueda}
+                  onChange={(e) => setBusqueda(e.target.value)}
+                  placeholder="Buscar módulo..."
+                  aria-label="Buscar módulo en navegación"
+                  className="w-full pl-8 pr-2.5 py-1.5 bg-slate-50/90 hover:bg-white focus:bg-white border border-slate-200 rounded-lg text-[11px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0F5132] focus:border-[#0F5132] transition"
+                />
+              </div>
+            </>
+          )}
         </div>
 
         {/* Grupos de Navegación Ejecutiva */}
-        <nav className="p-2 space-y-4">
+        <nav className={`space-y-4 ${compacta ? 'p-1.5' : 'p-2.5'}`} aria-label="Menú principal del sistema">
           {gruposFiltrados.map((grupo, gIdx) => (
             <div key={gIdx} className="space-y-0.5">
-              <p className="px-2.5 text-[9.5px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                {grupo.titulo}
-              </p>
+              {!compacta ? (
+                <p className="px-2.5 text-[9.5px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                  {grupo.titulo}
+                </p>
+              ) : (
+                gIdx > 0 && <div className="my-1.5 mx-2 border-t border-slate-100" />
+              )}
               {grupo.items.map((item) => {
                 const Icon = item.icon;
                 const esActivo = tabActiva === item.id;
@@ -293,20 +321,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 return (
                   <button
                     key={item.id}
+                    type="button"
                     onClick={() => handleSeleccionarTab(item.id as TabActiva)}
-                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors cursor-pointer group ${
+                    title={compacta ? item.label : undefined}
+                    aria-current={esActivo ? 'page' : undefined}
+                    className={`w-full flex items-center ${
+                      compacta ? 'justify-center px-0 py-2 rounded-lg' : 'justify-between px-2.5 py-1.5 rounded-r-lg rounded-l-[4px]'
+                    } text-xs transition-all cursor-pointer group border-l-[3px] ${
                       esActivo
-                        ? 'bg-slate-900 text-white font-semibold shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 font-medium'
+                        ? 'bg-emerald-50/90 text-[#0F5132] font-bold border-[#0F5132]'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-transparent font-medium'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 truncate">
-                      <Icon className={`w-3.5 h-3.5 shrink-0 ${esActivo ? 'text-white' : 'text-slate-400 group-hover:text-slate-600'}`} />
-                      <span className="truncate">{item.label}</span>
+                    <div className={`flex items-center ${compacta ? 'justify-center' : 'gap-2.5 truncate'}`}>
+                      <Icon className={`w-4 h-4 shrink-0 ${esActivo ? 'text-[#0F5132]' : 'text-slate-400 group-hover:text-slate-600'}`} />
+                      {!compacta && <span className="truncate">{item.label}</span>}
                     </div>
-                    {item.badge && (
-                      <span className={`text-[9.5px] px-1.5 py-0.2 rounded font-mono font-bold shrink-0 ${
-                        esActivo ? 'bg-white/20 text-white' : 'bg-slate-200/70 text-slate-700'
+                    {!compacta && item.badge && (
+                      <span className={`text-[9.5px] px-1.5 py-0.5 rounded-full font-mono font-bold shrink-0 ${
+                        esActivo ? 'bg-[#0F5132] text-white' : 'bg-slate-100 text-slate-600 border border-slate-200/80'
                       }`}>
                         {item.badge}
                       </span>
@@ -320,34 +353,45 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Pie con Estado DIAN y Versión */}
-      <div className="p-3 m-2 rounded-xl bg-white border border-[#E6E3DC] text-xs shrink-0 shadow-2xs">
-        <div className="flex items-center justify-between mb-1.5">
-          <span className="text-[10.5px] font-semibold text-slate-600">Conexión DIAN</span>
-          {dianConfig.usarSimuladorDian ? (
-            <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-              Pruebas
-            </span>
-          ) : (
-            <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-              {dianConfig.ambiente === '1' ? 'Producción' : 'Habilitación'}
-            </span>
-          )}
+      {compacta ? (
+        <div
+          className="p-2 m-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center shrink-0"
+          title={`DIAN: ${dianConfig.usarSimuladorDian ? 'Pruebas' : dianConfig.ambiente === '1' ? 'Producción' : 'Habilitación'} • v3.4.1`}
+        >
+          <span className={`inline-block w-2 h-2 rounded-full ${dianConfig.usarSimuladorDian ? 'bg-amber-500' : 'bg-emerald-600'}`} />
+          <div className="text-[9px] font-mono font-bold text-[#0F5132] mt-0.5">v3.4</div>
         </div>
-        <div className="text-[10px] text-slate-500 flex items-center justify-between font-mono">
-          <span>Prefijo: {dianConfig.prefijo}</span>
-          <span className="text-slate-900 font-bold"># {dianConfig.consecutivoActual}</span>
+      ) : (
+        <div className="p-3 m-2.5 rounded-xl bg-slate-50/90 border border-slate-200/80 text-xs shrink-0">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[10.5px] font-semibold text-slate-600">Conexión DIAN</span>
+            {dianConfig.usarSimuladorDian ? (
+              <span className="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                Pruebas
+              </span>
+            ) : (
+              <span className="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-50 text-[#0F5132] border border-emerald-200">
+                {dianConfig.ambiente === '1' ? 'Producción' : 'Habilitación'}
+              </span>
+            )}
+          </div>
+          <div className="text-[10px] text-slate-500 flex items-center justify-between font-mono">
+            <span>Prefijo: {dianConfig.prefijo}</span>
+            <span className="text-slate-900 font-bold"># {dianConfig.consecutivoActual}</span>
+          </div>
+          <div className="mt-2 pt-1.5 border-t border-slate-200/70 text-[9.5px] text-[#0F5132] text-center font-bold">
+            NeuroLabs ERP • {esAlcaldia ? 'Sector Público' : 'Edición Ejecutiva'} v3.4.1
+          </div>
         </div>
-        <div className="mt-2 pt-1.5 border-t border-slate-100 text-[9.5px] text-emerald-800 text-center font-bold">
-          NeuroLabs ERP • {esAlcaldia ? 'Sector Público' : 'Edición Ejecutiva'} v3.4.1
-        </div>
-      </div>
+      )}
     </div>
   );
+  };
 
   return (
     <>
       {/* 1. Sidebar de Escritorio */}
-      <aside className="hidden md:flex w-64 shrink-0 bg-[#FAF9F6] border-r border-[#E6E3DC] flex-col justify-between select-none h-screen transition-all">
+      <aside className={`hidden md:flex ${colapsada ? 'w-[72px]' : 'w-64'} shrink-0 bg-white border-r border-slate-200/90 flex-col justify-between select-none h-screen transition-all duration-200`}>
         {renderContenido(false)}
       </aside>
 

@@ -19,7 +19,9 @@ import {
   PieChart,
   Users,
   Landmark,
-  Briefcase
+  Briefcase,
+  Plus,
+  BookOpen
 } from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { Factura } from '../../types';
@@ -313,72 +315,143 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     },
   ];
 
+  const esAlcaldia = empresa?.perfilNormativo === 'PUBLICO_ALCALDIA';
+
+  const accesosRapidos = esAlcaldia
+    ? [
+        { label: 'Presupuesto CCPET', sub: 'CDP, RP y Órdenes', icon: Landmark, onClick: () => onIrAModulo?.('pub_presupuesto'), primary: true },
+        { label: 'Predial & Rentas', sub: 'Catastro e ICA', icon: FileSpreadsheet, onClick: () => onIrAModulo?.('pub_tributario') },
+        { label: 'SECOP II & Control', sub: 'CHIP / FUT / SIA', icon: ShieldCheck, onClick: () => onIrAModulo?.('pub_control') },
+        { label: 'Tesorería PAC', sub: 'Cuentas y bancos', icon: Wallet, onClick: () => onIrAModulo?.('tesoreria') },
+        { label: 'Estados NICSP', sub: 'Balance y libros', icon: PieChart, onClick: () => onIrAModulo?.('reportes') },
+        { label: 'Terceros', sub: 'Contratistas', icon: Users, onClick: () => onIrAModulo?.('terceros') },
+      ]
+    : [
+        { label: 'Emitir Factura', sub: 'Electrónica DIAN', icon: Plus, onClick: onNuevaFactura, primary: true },
+        { label: 'Registrar Compra', sub: 'Proveedores y gastos', icon: ShoppingBag, onClick: () => onIrAModulo?.('compras') },
+        { label: 'Tesorería y Caja', sub: 'Bancos y egresos', icon: Wallet, onClick: () => onIrAModulo?.('tesoreria') },
+        { label: 'Nuevo Tercero', sub: 'Clientes / Proveedores', icon: Users, onClick: () => onIrAModulo?.('terceros') },
+        { label: 'Estados NIIF', sub: 'Balance y PyG', icon: PieChart, onClick: () => onIrAModulo?.('reportes') },
+        { label: 'Asientos Diario', sub: 'Libro contable', icon: BookOpen, onClick: () => onIrAModulo?.('asientos') },
+      ];
+
   return (
-    <div className="space-y-5 sm:space-y-6 animate-fade-in" style={{ containerType: 'inline-size' }}>
-      {/* Cabecera Institucional Corporativa */}
-      <div className="bg-white border border-[#E6E3DC] rounded-2xl p-5 sm:p-6 shadow-[var(--shadow-card)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="w-13 h-13 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 border border-[#E6E3DC] shadow-2xs">
-            <img
-              src={LOGO_NEUROLABS_BASE64}
-              alt="Logo Corporativo"
-              className="w-10 h-10 object-contain"
-            />
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <Badge variant="outline" className="gap-1.5 font-semibold text-[10px] tracking-wide bg-[#FAF9F6] border-[#E6E3DC] text-slate-700">
-                <ShieldCheck className="w-3 h-3 text-emerald-700" />
-                <span>
-                  {dianConfig.usarSimuladorDian
-                    ? 'DIAN: Entorno de Pruebas'
-                    : dianConfig.ambiente === '1'
-                      ? 'DIAN: Producción Directa'
-                      : 'DIAN: Habilitación Directa'}
-                </span>
-              </Badge>
-              <span className="text-[10.5px] text-slate-400 font-medium">
-                {new Date().toLocaleDateString('es-CO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-              </span>
+    <div className="space-y-5 animate-fade-in" style={{ containerType: 'inline-size' }}>
+      {/* Cabecera Institucional + Accesos Rápidos Estilo Suite SaaS */}
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[var(--shadow-card)] space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
+              <img
+                src={LOGO_NEUROLABS_BASE64}
+                alt="Logo Corporativo"
+                className="w-9 h-9 object-contain"
+              />
             </div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
-              {empresa.razonSocial}
-            </h2>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
-              NIT <span className="font-mono text-slate-800 font-semibold">{empresa.nit}-{empresa.dv}</span> • {empresa.ciudad}, {empresa.departamento}
-            </p>
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-1">
+                <Badge variant="default" className="gap-1.5 font-semibold text-[10px] tracking-wide">
+                  <ShieldCheck className="w-3 h-3 text-[#0F5132]" />
+                  <span>
+                    {dianConfig.usarSimuladorDian
+                      ? 'DIAN: Entorno de Pruebas'
+                      : dianConfig.ambiente === '1'
+                        ? 'DIAN: Producción Directa'
+                        : 'DIAN: Habilitación Directa'}
+                  </span>
+                </Badge>
+                <span className="text-[11px] text-slate-400 font-medium capitalize">
+                  {new Date().toLocaleDateString('es-CO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                </span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                {empresa.razonSocial}
+              </h2>
+              <p className="text-xs text-slate-500 font-medium mt-0.5">
+                NIT <span className="font-mono text-slate-800 font-semibold">{empresa.nit}-{empresa.dv}</span> • {empresa.ciudad}, {empresa.departamento}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {onIrAModulo && (
+              <Button
+                variant="outline"
+                onClick={() => onIrAModulo('reportes')}
+                className="gap-2 font-semibold border-slate-200 hover:bg-slate-50"
+              >
+                <PieChart className="w-3.5 h-3.5 text-[#0F5132]" />
+                <span>Estados Financieros</span>
+              </Button>
+            )}
+            {!esAlcaldia && (
+              <Button
+                onClick={onNuevaFactura}
+                className="gap-2 font-bold shadow-2xs"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Emitir Factura Electrónica</span>
+              </Button>
+            )}
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {onIrAModulo && (
-            <Button
-              variant="outline"
-              onClick={() => onIrAModulo('reportes')}
-              className="gap-2 font-semibold border-[#D3CEC3] hover:bg-[#FAF9F6]"
-            >
-              <PieChart className="w-3.5 h-3.5 text-emerald-800" />
-              <span>Estados Financieros</span>
-            </Button>
-          )}
-          <Button
-            onClick={onNuevaFactura}
-            className="gap-2 font-semibold shadow-2xs bg-slate-900 hover:bg-slate-800"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Emitir Factura Electrónica</span>
-          </Button>
+        {/* Barra de Accesos Rápidos "¿Qué deseas hacer hoy?" */}
+        <div className="pt-3 border-t border-slate-100">
+          <div className="flex items-center justify-between mb-2.5">
+            <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+              Accesos Rápidos de Operación
+            </span>
+            <span className="text-[10.5px] font-medium text-slate-400 hidden sm:inline">
+              Flujo contable y tributario en un clic
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            {accesosRapidos.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={item.onClick}
+                  className={`group flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                    item.primary
+                      ? 'bg-[#0F5132] border-[#0F5132] text-white hover:bg-[#0B3D26] shadow-2xs'
+                      : 'bg-slate-50/80 border-slate-200/80 hover:bg-white hover:border-[#0F5132]/40 hover:shadow-2xs text-slate-800'
+                  }`}
+                >
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition ${
+                    item.primary
+                      ? 'bg-white/15 text-white'
+                      : 'bg-white border border-slate-200 text-[#0F5132] group-hover:bg-emerald-50'
+                  }`}>
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className={`text-xs font-bold truncate ${item.primary ? 'text-white' : 'text-slate-900'}`}>
+                      {item.label}
+                    </div>
+                    <div className={`text-[10px] truncate ${item.primary ? 'text-emerald-100' : 'text-slate-500'}`}>
+                      {item.sub}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Franja Ejecutiva de Pulso Financiero */}
-      <div className="bg-white border border-[#E6E3DC] rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[#E6E3DC] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 shadow-[var(--shadow-card)]">
-        <div className="p-4 sm:p-5 flex flex-col justify-between">
+      {/* Tarjetas de Pulso Financiero con Indicador Superior por Categoría */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="bg-white border border-slate-200/90 border-t-[3px] border-t-[#0F5132] rounded-xl p-4 sm:p-5 shadow-[var(--shadow-card)] flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">
               Liquidez Real Disponible
             </span>
-            <Wallet className="w-4 h-4 text-emerald-700" />
+            <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#0F5132] flex items-center justify-center">
+              <Wallet className="w-3.5 h-3.5" />
+            </div>
           </div>
           <div className="text-2xl font-extrabold font-mono text-slate-900 tracking-tight mt-2">
             ${peritaje.indicadores.disponibleTesoreria.toLocaleString('es-CO')}
@@ -388,28 +461,32 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 flex flex-col justify-between">
+        <div className="bg-white border border-slate-200/90 border-t-[3px] border-t-sky-600 rounded-xl p-4 sm:p-5 shadow-[var(--shadow-card)] flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">
               Total Facturado
             </span>
-            <DollarSign className="w-4 h-4 text-slate-400" />
+            <div className="w-7 h-7 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center">
+              <DollarSign className="w-3.5 h-3.5" />
+            </div>
           </div>
           <div className="text-2xl font-extrabold font-mono text-slate-900 tracking-tight mt-2">
             ${totalFacturado.toLocaleString('es-CO')}
           </div>
           <div className="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1 font-medium">
-            <TrendingUp className="w-3 h-3 text-emerald-700" />
+            <TrendingUp className="w-3 h-3 text-sky-700" />
             <span>IVA generado: ${totalIvaRecaudado.toLocaleString('es-CO')}</span>
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 flex flex-col justify-between">
+        <div className="bg-white border border-slate-200/90 border-t-[3px] border-t-amber-500 rounded-xl p-4 sm:p-5 shadow-[var(--shadow-card)] flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">
               Cartera vs Cuentas x Pagar
             </span>
-            <Clock className="w-4 h-4 text-slate-400" />
+            <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
+              <Clock className="w-3.5 h-3.5" />
+            </div>
           </div>
           <div className="text-2xl font-extrabold font-mono text-slate-900 tracking-tight mt-2">
             ${carteraPendiente.toLocaleString('es-CO')}
@@ -419,12 +496,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 flex flex-col justify-between">
+        <div className="bg-white border border-slate-200/90 border-t-[3px] border-t-teal-600 rounded-xl p-4 sm:p-5 shadow-[var(--shadow-card)] flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">
               Integridad &amp; DIAN
             </span>
-            <FileCheck2 className="w-4 h-4 text-emerald-700" />
+            <div className="w-7 h-7 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center">
+              <FileCheck2 className="w-3.5 h-3.5" />
+            </div>
           </div>
           <div className="text-2xl font-extrabold font-mono text-slate-900 tracking-tight mt-2">
             {peritaje.puntajeIntegridadPct}% • {facturasAceptadas}/{facturas.length}
@@ -438,8 +517,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </div>
 
       {/* Centro de Informes de Alta Dirección — Todas las Dependencias */}
-      <div className="bg-white border border-[#E6E3DC] rounded-2xl p-5 shadow-[var(--shadow-card)] space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EFECE6] pb-3">
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[var(--shadow-card)] space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 className="text-sm font-extrabold text-slate-900">
               Centro de Informes de Alta Dirección por Dependencia
@@ -448,7 +527,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               Genera los reportes ejecutivos certificados en PDF de cada área operativa con cifras reales en tiempo real.
             </p>
           </div>
-          <span className="text-[10.5px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg self-start sm:self-auto">
+          <span className="text-[10.5px] font-bold text-[#0F5132] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto">
             8 Dependencias Activas
           </span>
         </div>
@@ -460,14 +539,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             return (
               <div
                 key={dep.key}
-                className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#E6E3DC] hover:border-slate-400 transition flex flex-col justify-between gap-3"
+                className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-white hover:border-[#0F5132]/40 transition flex flex-col justify-between gap-3"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0F5132]">
                       {dep.dependencia}
                     </span>
-                    <div className="w-7 h-7 rounded-lg bg-white border border-[#E6E3DC] flex items-center justify-center text-slate-700">
+                    <div className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                   </div>
@@ -476,12 +555,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <div className="text-[10.5px] text-slate-500 truncate mt-0.5">{dep.detalle}</div>
                 </div>
 
-                <div className="flex items-center gap-1.5 pt-2 border-t border-[#E6E3DC]">
+                <div className="flex items-center gap-1.5 pt-2 border-t border-slate-200/70">
                   <button
                     type="button"
                     disabled={cargando}
                     onClick={() => descargarInformeDependencia(dep.key)}
-                    className="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-900 hover:bg-black text-white font-bold text-[10.5px] flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                    className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold text-[10.5px] flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer transition"
                   >
                     <Download className="w-3 h-3" />
                     <span>{cargando ? 'Generando...' : 'Informe PDF'}</span>
@@ -490,7 +569,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onIrAModulo(dep.tab)}
-                      className="py-1.5 px-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-[#D3CEC3] font-semibold text-[10.5px] cursor-pointer"
+                      className="py-1.5 px-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-[10.5px] cursor-pointer transition"
                       title={`Ir a ${dep.dependencia}`}
                     >
                       Abrir
@@ -504,13 +583,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </div>
 
       {/* Franja de Indicadores Operativos */}
-      <div className="bg-white border border-[#E6E3DC] rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[#E6E3DC] grid grid-cols-1 sm:grid-cols-3 shadow-2xs">
+      <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 grid grid-cols-1 sm:grid-cols-3 shadow-[var(--shadow-card)]">
         <div className="p-4 flex items-center justify-between">
           <div>
             <p className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">Talento Humano</p>
             <p className="text-base font-bold font-mono text-slate-900 mt-0.5">{empleados.length} Colaboradores</p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-[#FAF9F6] text-slate-700 flex items-center justify-center border border-[#E6E3DC]">
+          <div className="w-9 h-9 rounded-xl bg-slate-50 text-[#0F5132] flex items-center justify-center border border-slate-200/80">
             <Users2 className="w-4 h-4" />
           </div>
         </div>
@@ -520,7 +599,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <p className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">Gestión Comercial</p>
             <p className="text-base font-bold font-mono text-slate-900 mt-0.5">{cotizaciones.length} Cotizaciones</p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-[#FAF9F6] text-slate-700 flex items-center justify-center border border-[#E6E3DC]">
+          <div className="w-9 h-9 rounded-xl bg-slate-50 text-sky-700 flex items-center justify-center border border-slate-200/80">
             <FileSpreadsheet className="w-4 h-4" />
           </div>
         </div>
@@ -532,15 +611,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {inventarioBajoStock.length} {inventarioBajoStock.length === 1 ? 'Producto bajo mínimo' : 'Productos bajo mínimo'}
             </p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-[#FAF9F6] text-slate-700 flex items-center justify-center border border-[#E6E3DC]">
+          <div className="w-9 h-9 rounded-xl bg-slate-50 text-amber-700 flex items-center justify-center border border-slate-200/80">
             <Package className="w-4 h-4" />
           </div>
         </div>
       </div>
 
       {/* Tabla de Facturas Recientes */}
-      <Card className="border-[#E6E3DC] rounded-2xl shadow-[var(--shadow-card)]">
-        <CardHeader className="flex flex-row items-center justify-between border-b border-[#EFECE6]">
+      <Card className="border-slate-200/90 rounded-2xl shadow-[var(--shadow-card)]">
+        <CardHeader className="flex flex-row items-center justify-between border-b border-slate-100">
           <div>
             <CardTitle className="text-sm font-extrabold">Últimas Facturas Electrónicas Emitidas</CardTitle>
             <CardDescription>Documentos electrónicos emitidos y sincronizados contablemente ({totalCompras > 0 ? `Compras causadas: $${totalCompras.toLocaleString('es-CO')}` : 'Registro comercial al día'})</CardDescription>
@@ -549,7 +628,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             variant="ghost"
             size="sm"
             onClick={onIrAFacturacion}
-            className="text-xs font-semibold gap-1 text-slate-700"
+            className="text-xs font-semibold gap-1 text-[#0F5132] hover:bg-emerald-50"
           >
             <span>Ver directorio completo</span>
             <ArrowRight className="w-3.5 h-3.5" />
