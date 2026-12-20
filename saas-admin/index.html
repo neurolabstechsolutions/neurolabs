@@ -1048,6 +1048,100 @@
       word-break: break-word;
     }
 
+    /* Charts & Cost Simulator */
+    .chart-svg {
+      inline-size: 100%;
+      block-size: auto;
+      display: block;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-block-start: 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      inline-size: 9px;
+      block-size: 9px;
+      border-radius: 2px;
+      flex: none;
+    }
+
+    .gauge-track {
+      block-size: 8px;
+      border-radius: 999px;
+      background: #ECEEF2;
+      overflow: hidden;
+    }
+
+    .gauge-fill {
+      block-size: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: inline-size 0.2s ease;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) { .tier-grid { grid-template-columns: 1fr; } }
+
+    .tier-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--surface-subtle);
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+
+    .tier-box.is-recommended {
+      background: var(--surface);
+      border-color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tier-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tier-box-head strong { font-size: 13px; font-weight: 600; }
+    .tier-price { font-size: 16px; font-weight: 600; color: var(--ink); }
+
+    .sim-inputs {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 14px;
+      align-items: end;
+      margin-block-end: 14px;
+    }
+
+    @media (max-width: 640px) { .sim-inputs { grid-template-columns: 1fr; } }
+
+    input[type="range"] {
+      inline-size: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
     /* Dialogs */
     dialog {
       border: 1px solid var(--border);
@@ -1298,6 +1392,12 @@
                   <span>Dominios</span>
                 </span>
               </button>
+              <button type="button" class="nav-item" data-view="costs">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                  <span>Costos y cupos</span>
+                </span>
+              </button>
             </div>
           </div>
 
@@ -1473,6 +1573,120 @@
                   </tr>
                 </thead>
                 <tbody id="domains-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 3B: COSTOS Y CAPACIDAD -->
+        <section id="view-costs" aria-label="Costos y cupos gratuitos" hidden>
+          <div class="metric-strip" style="margin-block-end:16px;">
+            <div class="metric-cell">
+              <span class="metric-label">Costo nube estimado</span>
+              <span class="metric-val mono" id="cost-monthly-usd">$0 USD</span>
+              <span class="metric-sub" id="cost-tier-label">Plan Gratuito</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Peticiones hoy (Workers)</span>
+              <span class="metric-val mono" id="cost-req-today">0</span>
+              <span class="metric-sub" id="cost-req-pct">0% de 100.000/día</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Espacio Neon PostgreSQL</span>
+              <span class="metric-val mono" id="cost-db-mb">0 MB</span>
+              <span class="metric-sub" id="cost-db-pct">0% de 1.024 MB Free</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Margen mensual proyectado</span>
+              <span class="metric-val mono" id="cost-margin-usd">$0 USD</span>
+              <span class="metric-sub" id="cost-breakeven-sub">Simulación abajo</span>
+            </div>
+          </div>
+
+          <div class="split-2" style="margin-block-end:16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Peticiones API (últimos 14 días)</h2>
+                <span id="cost-month-total" class="mono" style="font-size:12px;color:var(--muted);">0 / 30d</span>
+              </div>
+              <div class="panel-body">
+                <svg id="chart-traffic" class="chart-svg" viewBox="0 0 540 185" role="img" aria-label="Tráfico diario de peticiones en Cloudflare Workers"></svg>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-swatch" style="background:#111827;"></span>Sync</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span>Auth</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#2563EB;"></span>Admin</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#9CA3AF;"></span>Health</span>
+                </div>
+                <div id="chart-traffic-note" class="field-hint" style="margin-block-start:8px;"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Capacidad Neon PostgreSQL (1 GB Free)</h2>
+                <span id="neon-mb-badge" class="mono" style="font-size:12px;color:var(--muted);">0 / 1.024 MB</span>
+              </div>
+              <div class="panel-body" style="display:grid;gap:14px;">
+                <div>
+                  <div class="gauge-track">
+                    <div id="neon-gauge-fill" class="gauge-fill" style="inline-size:2%;"></div>
+                  </div>
+                  <div class="field-hint" style="margin-block-start:6px;" id="neon-gauge-hint">
+                    Límite gratuito por proyecto: 1.024 MB y 100 CU-horas/mes.
+                  </div>
+                </div>
+                <div>
+                  <div class="nav-label" style="padding-inline:0;margin-block-end:6px;">Peso real por cliente (datos JSON)</div>
+                  <div id="neon-tenants-bars" style="display:grid;gap:8px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-block-end:16px;">
+            <div class="panel-head">
+              <h2>Proyección de crecimiento y cuándo comprar plan</h2>
+              <span id="sim-summary-tag" class="tag mono">0 clientes</span>
+            </div>
+            <div class="panel-body">
+              <div class="sim-inputs">
+                <div class="field">
+                  <label for="sim-clients">Clientes activos proyectados: <strong id="sim-clients-val" class="mono">25</strong></label>
+                  <input id="sim-clients" type="range" min="1" max="200" value="25" />
+                </div>
+                <div class="field">
+                  <label for="sim-price-usd">Precio promedio por cliente (USD/mes)</label>
+                  <input id="sim-price-usd" type="number" min="5" max="500" value="20" />
+                </div>
+              </div>
+
+              <svg id="chart-scale" class="chart-svg" viewBox="0 0 680 165" role="img" aria-label="Curva de ingresos proyectados frente al costo mensual de infraestructura"></svg>
+              <div class="chart-legend" style="margin-block-end:14px;">
+                <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span>Ingresos mensuales</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#111827;"></span>Costo nube (Cloudflare + Neon)</span>
+              </div>
+
+              <div id="tier-recommendations" class="tier-grid"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Consumo por servicio registrado</h2>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="costs-caption" class="table-wrapper">
+              <table>
+                <caption id="costs-caption" class="sr-only">Resumen de peticiones, espacio en base de datos y plan recomendado por servicio</caption>
+                <thead>
+                  <tr>
+                    <th>Servicio</th>
+                    <th>Peticiones hoy</th>
+                    <th>Base de datos</th>
+                    <th>% Cupo Free</th>
+                    <th>Plan recomendado</th>
+                  </tr>
+                </thead>
+                <tbody id="costs-services-tbody"></tbody>
               </table>
             </div>
           </div>
@@ -1957,6 +2171,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       overview: 'Resumen',
       systems: 'Sistemas',
       domains: 'Dominios',
+      costs: 'Costos y cupos',
       tenants: 'Clientes',
       support: 'Usuarios',
       infra: 'Estado API',
@@ -1975,6 +2190,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       services: [],
       activeServiceId: 'svc-neurolabs-erp',
       serviceStatus: {},
+      telemetryByService: {},
       domainConfig: { rootDomain: 'neurolabstech.org', provider: 'CLOUDFLARE' },
       tenants: [],
       tenantsCompatible: true,
@@ -2208,6 +2424,17 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       } catch (err) {
         entry.saasCompatible = false;
         entry.error = err.status === 404 ? 'Solo /health (sin /admin/tenants)' : err.message;
+      }
+
+      if (entry.saasCompatible) {
+        try {
+          const tel = await apiFetchForService(svc, '/admin/telemetry', { method: 'GET' });
+          state.telemetryByService[svc.id] = tel;
+        } catch {
+          state.telemetryByService[svc.id] = null;
+        }
+      } else {
+        state.telemetryByService[svc.id] = null;
       }
 
       state.serviceStatus[svc.id] = entry;
@@ -2891,6 +3118,382 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       $('infra-status-text').textContent = st?.online ? 'Operativo' : 'Sin conexión';
     }
 
+    // =========================================================================
+    // Costos, Capacidad y Gráficas SVG
+    // =========================================================================
+    function formatBytes(bytes) {
+      const b = Number(bytes || 0);
+      if (b < 1024) return `${b} B`;
+      if (b < 1048576) return `${(b / 1024).toFixed(1)} KB`;
+      return `${(b / 1048576).toFixed(2)} MB`;
+    }
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      return el;
+    }
+
+    function build14DaySeries(rawSeries) {
+      const byDate = new Map((rawSeries || []).map((d) => [d.fecha, d]));
+      const out = [];
+      const today = new Date();
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(today.getTime() - i * 86400000);
+        const iso = d.toISOString().slice(0, 10);
+        const row = byDate.get(iso) || { fecha: iso, total: 0, sync: 0, auth: 0, admin: 0, health: 0, otros: 0 };
+        out.push(row);
+      }
+      return out;
+    }
+
+    function renderTrafficChart(tel) {
+      const svg = $('chart-traffic');
+      svg.textContent = '';
+
+      const series = build14DaySeries(tel?.requests?.dailySeries);
+      const maxVal = Math.max(10, ...series.map((d) => Number(d.total || 0)));
+      const W = 540, H = 185, padL = 36, padR = 10, padT = 14, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Grid lines
+      [0, 0.5, 1].forEach((frac) => {
+        const y = padT + plotH * (1 - frac);
+        svg.appendChild(svgEl('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: '#E5E7EB', 'stroke-width': 1 }));
+        const lbl = svgEl('text', {
+          x: padL - 6, y: y + 4, 'text-anchor': 'end', fill: '#71717A', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
+        });
+        lbl.textContent = String(Math.round(maxVal * frac));
+        svg.appendChild(lbl);
+      });
+
+      const slotW = plotW / series.length;
+      const barW = Math.min(20, Math.max(8, slotW * 0.58));
+
+      series.forEach((d, idx) => {
+        const x = padL + idx * slotW + (slotW - barW) / 2;
+        const segments = [
+          { val: Number(d.sync || 0), color: '#111827' },
+          { val: Number(d.auth || 0), color: '#059669' },
+          { val: Number(d.admin || 0), color: '#2563EB' },
+          { val: Number(d.health || 0) + Number(d.otros || 0), color: '#9CA3AF' },
+        ];
+
+        let curY = padT + plotH;
+        const g = svgEl('g');
+        const title = svgEl('title');
+        title.textContent = `${d.fecha}: ${d.total || 0} peticiones (Sync ${d.sync || 0}, Auth ${d.auth || 0}, Admin ${d.admin || 0}, Health ${d.health || 0})`;
+        g.appendChild(title);
+
+        if ((d.total || 0) === 0) {
+          g.appendChild(svgEl('rect', { x, y: curY - 2, width: barW, height: 2, rx: 1, fill: '#E5E7EB' }));
+        } else {
+          for (const seg of segments) {
+            if (seg.val <= 0) continue;
+            const h = Math.max(2, (seg.val / maxVal) * plotH);
+            curY -= h;
+            g.appendChild(svgEl('rect', { x, y: curY, width: barW, height: h, fill: seg.color }));
+          }
+        }
+        svg.appendChild(g);
+
+        if (idx === 0 || idx === 4 || idx === 9 || idx === 13) {
+          const xLbl = svgEl('text', {
+            x: x + barW / 2, y: H - 6, 'text-anchor': 'middle', fill: '#71717A', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
+          });
+          xLbl.textContent = d.fecha.slice(5);
+          svg.appendChild(xLbl);
+        }
+      });
+
+      const hasReal = (tel?.requests?.dailySeries || []).length > 0;
+      $('chart-traffic-note').textContent = tel
+        ? hasReal
+          ? 'Conteo real persistido en Neon por cada petición recibida.'
+          : 'Telemetría recién activada: las barras irán creciendo con el tráfico diario.'
+        : 'Este servicio aún no expone /admin/telemetry.';
+    }
+
+    function computeMonthlyInfraCost(reqPerDayTotal, dbMbTotal, clientCount) {
+      // Real Cloudflare & Neon Free tier thresholds
+      const needsWorkersPaid = reqPerDayTotal > 85000;
+      const estimatedCuHours = Math.max(2, clientCount * 3.5);
+      const needsNeonLaunch = dbMbTotal > 820 || estimatedCuHours > 85;
+      const workersCost = needsWorkersPaid ? 5 : 0;
+      const neonCost = needsNeonLaunch ? 19 : 0;
+      return {
+        workersCost,
+        neonCost,
+        totalUsd: workersCost + neonCost,
+        needsWorkersPaid,
+        needsNeonLaunch,
+      };
+    }
+
+    function renderScaleSimulator(tel) {
+      const clients = Math.max(1, Number($('sim-clients').value || 25));
+      const priceUsd = Math.max(1, Number($('sim-price-usd').value || 20));
+      $('sim-clients-val').textContent = String(clients);
+      $('sim-summary-tag').textContent = `${clients} clientes`;
+
+      const activeTenantsCount = Math.max(1, state.tenants.length);
+      const measuredDbMb = tel ? (tel.database.totalBytes / 1048576) : 2.5;
+      const measuredReqToday = tel ? tel.requests.today : 40;
+
+      // Observed footprint per client (with realistic minimum floor for active daily usage)
+      const mbPerClient = Math.max(4, measuredDbMb / activeTenantsCount);
+      const reqDayPerClient = Math.max(180, measuredReqToday / activeTenantsCount);
+
+      const projRevenue = clients * priceUsd;
+      const projReqDay = Math.round(clients * reqDayPerClient);
+      const projDbMb = Math.round(clients * mbPerClient);
+      const costInfo = computeMonthlyInfraCost(projReqDay, projDbMb, clients);
+      const margin = projRevenue - costInfo.totalUsd;
+
+      $('cost-margin-usd').textContent = `$${margin.toLocaleString('es-CO')} USD`;
+      $('cost-breakeven-sub').textContent = `Ingreso $${projRevenue.toLocaleString('es-CO')} − Nube $${costInfo.totalUsd}`;
+
+      // Draw SVG projection curve from 1..200 clients
+      const svg = $('chart-scale');
+      svg.textContent = '';
+      const W = 680, H = 165, padL = 48, padR = 14, padT = 14, padB = 24;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxClients = 200;
+      const maxY = Math.max(100, maxClients * priceUsd);
+
+      [0, 0.5, 1].forEach((f) => {
+        const y = padT + plotH * (1 - f);
+        svg.appendChild(svgEl('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: '#E5E7EB', 'stroke-width': 1 }));
+        const lbl = svgEl('text', {
+          x: padL - 6, y: y + 4, 'text-anchor': 'end', fill: '#71717A', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
+        });
+        lbl.textContent = `$${Math.round(maxY * f)}`;
+        svg.appendChild(lbl);
+      });
+
+      const revPts = [];
+      const costPts = [];
+      const steps = [1, 10, 25, 50, 75, 100, 125, 150, 175, 200];
+      for (const c of steps) {
+        const x = padL + ((c - 1) / (maxClients - 1)) * plotW;
+        const rY = padT + plotH * (1 - Math.min(1, (c * priceUsd) / maxY));
+        const cCost = computeMonthlyInfraCost(c * reqDayPerClient, c * mbPerClient, c).totalUsd;
+        const cY = padT + plotH * (1 - Math.min(1, cCost / maxY));
+        revPts.push(`${x.toFixed(1)},${rY.toFixed(1)}`);
+        costPts.push(`${x.toFixed(1)},${cY.toFixed(1)}`);
+      }
+
+      svg.appendChild(svgEl('polyline', { fill: 'none', stroke: '#059669', 'stroke-width': 2.2, points: revPts.join(' ') }));
+      svg.appendChild(svgEl('polyline', { fill: 'none', stroke: '#111827', 'stroke-width': 2, 'stroke-dasharray': '4 3', points: costPts.join(' ') }));
+
+      // Selected marker line
+      const curX = padL + ((clients - 1) / (maxClients - 1)) * plotW;
+      svg.appendChild(svgEl('line', { x1: curX, y1: padT, x2: curX, y2: padT + plotH, stroke: '#111827', 'stroke-width': 1, opacity: 0.35 }));
+      const curRevY = padT + plotH * (1 - Math.min(1, projRevenue / maxY));
+      svg.appendChild(svgEl('circle', { cx: curX, cy: curRevY, r: 4, fill: '#059669' }));
+
+      [1, 50, 100, 150, 200].forEach((c) => {
+        const x = padL + ((c - 1) / (maxClients - 1)) * plotW;
+        const t = svgEl('text', {
+          x, y: H - 6, 'text-anchor': c === 1 ? 'start' : c === 200 ? 'end' : 'middle',
+          fill: '#71717A', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
+        });
+        t.textContent = `${c} emp`;
+        svg.appendChild(t);
+      });
+
+      // Tier cards
+      const tiersEl = $('tier-recommendations');
+      tiersEl.textContent = '';
+      const tiers = [
+        {
+          name: 'Plan Gratuito',
+          price: '$0 / mes',
+          active: costInfo.totalUsd === 0,
+          limits: '100.000 req/día en Cloudflare · 1 GB y 100 CU-h/mes en Neon.',
+          when: 'Ideal hasta ~10 clientes activos con respaldo básico (6 h historial).',
+        },
+        {
+          name: 'Cloudflare Workers Paid',
+          price: '$5 USD / mes',
+          active: costInfo.needsWorkersPaid && !costInfo.needsNeonLaunch,
+          limits: '10 millones req/mes (+ $0.30/M extra) en todos tus Workers.',
+          when: 'Activar al pasar de ~80.000 req/día globales o si usas Containers.',
+        },
+        {
+          name: 'Neon Launch (Producción)',
+          price: '$19 USD / mes',
+          active: costInfo.needsNeonLaunch,
+          limits: '10 GB almacenamiento, 300 CU-h/mes y backups automáticos 7 días.',
+          when: 'Activar al superar ~800 MB, ~85 CU-h o al querer backups PITR de 7 días.',
+        },
+      ];
+
+      for (const tier of tiers) {
+        const box = document.createElement('div');
+        box.className = `tier-box${tier.active ? ' is-recommended' : ''}`;
+        const head = document.createElement('div');
+        head.className = 'tier-box-head';
+        const nm = document.createElement('strong');
+        nm.textContent = tier.name;
+        const tag = document.createElement('span');
+        tag.className = 'tag mono';
+        tag.textContent = tier.active ? 'Recomendado' : 'Escalamiento';
+        head.append(nm, tag);
+
+        const pr = document.createElement('div');
+        pr.className = 'tier-price mono';
+        pr.textContent = tier.price;
+
+        const lim = document.createElement('div');
+        lim.className = 'field-hint';
+        lim.textContent = tier.limits;
+
+        const wh = document.createElement('div');
+        wh.style.fontSize = '12px';
+        wh.style.color = 'var(--ink-secondary)';
+        wh.textContent = tier.when;
+
+        box.append(head, pr, lim, wh);
+        tiersEl.appendChild(box);
+      }
+    }
+
+    function renderCostsView() {
+      const activeSvc = getActiveService();
+      const activeTel = activeSvc ? state.telemetryByService[activeSvc.id] : null;
+
+      // Aggregate known telemetry across registered services
+      let totalReqToday = 0;
+      let totalReq30d = 0;
+      let totalDbBytes = 0;
+      for (const svc of state.services) {
+        const t = state.telemetryByService[svc.id];
+        if (!t) continue;
+        totalReqToday += Number(t.requests?.today || 0);
+        totalReq30d += Number(t.requests?.last30Days || 0);
+        totalDbBytes += Number(t.database?.totalBytes || 0);
+      }
+
+      const dbMb = activeTel ? (activeTel.database.totalBytes / 1048576) : 0;
+      const dbPct = Math.min(100, (dbMb / 1024) * 100);
+      const reqPct = Math.min(100, (totalReqToday / 100000) * 100);
+      const currentCost = computeMonthlyInfraCost(totalReqToday, dbMb, Math.max(1, state.tenants.length));
+
+      $('cost-monthly-usd').textContent = `$${currentCost.totalUsd} USD`;
+      $('cost-tier-label').textContent = currentCost.totalUsd === 0
+        ? 'Cloudflare Free + Neon Free'
+        : `${currentCost.needsWorkersPaid ? 'Workers $5' : 'CF Free'} · ${currentCost.needsNeonLaunch ? 'Neon $19' : 'Neon Free'}`;
+      $('cost-req-today').textContent = totalReqToday.toLocaleString('es-CO');
+      $('cost-req-pct').textContent = `${reqPct.toFixed(2)}% de 100.000/día`;
+      $('cost-db-mb').textContent = `${dbMb.toFixed(2)} MB`;
+      $('cost-db-pct').textContent = `${dbPct.toFixed(2)}% de 1.024 MB Free`;
+      $('cost-month-total').textContent = `${totalReq30d.toLocaleString('es-CO')} / 30d`;
+      $('neon-mb-badge').textContent = `${dbMb.toFixed(2)} / 1.024 MB`;
+      $('neon-gauge-fill').style.inlineSize = `${Math.max(2, dbPct).toFixed(1)}%`;
+
+      // Neon footprint per tenant
+      const tenantsBars = $('neon-tenants-bars');
+      tenantsBars.textContent = '';
+      const footprints = activeTel?.database?.topTenants || [];
+      if (footprints.length === 0) {
+        const empty = document.createElement('span');
+        empty.className = 'field-hint';
+        empty.textContent = activeTel ? 'Sin registros de clientes aún.' : 'Activa /admin/telemetry en este servicio para medir MB por cliente.';
+        tenantsBars.appendChild(empty);
+      } else {
+        const maxFp = Math.max(1, ...footprints.map((f) => Number(f.payloadBytes || 0)));
+        for (const f of footprints.slice(0, 5)) {
+          const box = document.createElement('div');
+          box.className = 'plan-stat';
+          const top = document.createElement('div');
+          top.className = 'plan-stat-top';
+          const nm = document.createElement('span');
+          nm.textContent = f.razonSocial;
+          const val = document.createElement('span');
+          val.className = 'mono';
+          val.style.color = 'var(--muted)';
+          val.textContent = `${formatBytes(f.payloadBytes)} · ${f.registros} reg`;
+          top.append(nm, val);
+
+          const bar = document.createElement('div');
+          bar.className = 'plan-bar';
+          const fill = document.createElement('div');
+          fill.style.inlineSize = `${Math.max(4, Math.round((Number(f.payloadBytes || 0) / maxFp) * 100))}%`;
+          bar.appendChild(fill);
+          box.append(top, bar);
+          tenantsBars.appendChild(box);
+        }
+      }
+
+      renderTrafficChart(activeTel);
+      renderScaleSimulator(activeTel);
+
+      // Per-service costs table
+      const tbody = $('costs-services-tbody');
+      tbody.textContent = '';
+      for (const svc of state.services) {
+        const t = state.telemetryByService[svc.id];
+        const st = state.serviceStatus[svc.id] || {};
+        const tr = document.createElement('tr');
+
+        const th = document.createElement('th');
+        const nm = document.createElement('div');
+        nm.className = 'company-name';
+        nm.textContent = svc.name;
+        const sub = document.createElement('div');
+        sub.className = 'company-meta mono';
+        sub.textContent = svc.workerUrl.replace(/^https?:\/\//, '');
+        th.append(nm, sub);
+
+        const tdReq = document.createElement('td');
+        tdReq.className = 'mono';
+        tdReq.textContent = t ? `${Number(t.requests.today || 0).toLocaleString('es-CO')} hoy` : 'Sin telemetría';
+
+        const tdDb = document.createElement('td');
+        tdDb.className = 'mono';
+        tdDb.textContent = t ? formatBytes(t.database.totalBytes) : '—';
+
+        const tdPct = document.createElement('td');
+        tdPct.className = 'mono';
+        if (t) {
+          const pReq = (Number(t.requests.today || 0) / 100000) * 100;
+          const pDb = (Number(t.database.totalBytes || 0) / 1073741824) * 100;
+          tdPct.textContent = `${Math.max(pReq, pDb).toFixed(2)}%`;
+        } else {
+          tdPct.textContent = st.online ? 'Solo /health' : 'Offline';
+        }
+
+        const tdRec = document.createElement('td');
+        const span = document.createElement('span');
+        span.className = 'status-inline';
+        const dot = document.createElement('span');
+        let recText = 'Pendiente';
+        if (t) {
+          const svcCost = computeMonthlyInfraCost(t.requests.today, t.database.totalBytes / 1048576, st.count || 1);
+          if (svcCost.totalUsd === 0) {
+            dot.className = 'dot ok';
+            recText = '$0/mes (Plan Free suficiente)';
+          } else {
+            dot.className = 'dot warn';
+            recText = `Subir a $${svcCost.totalUsd}/mes`;
+          }
+        } else {
+          dot.className = st.online ? 'dot info' : 'dot';
+          recText = st.online ? 'Agregar /admin/telemetry' : 'Sin enlace';
+        }
+        const lbl = document.createElement('span');
+        lbl.textContent = recText;
+        span.append(dot, lbl);
+        tdRec.appendChild(span);
+
+        tr.append(th, tdReq, tdDb, tdPct, tdRec);
+        tbody.appendChild(tr);
+      }
+    }
+
     // Sync
     async function loadActiveServiceData(probeAll = false) {
       const svc = getActiveService();
@@ -2923,6 +3526,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       renderOverview();
       renderSystemsView();
       renderDomainsView();
+      renderCostsView();
       renderTenantsTable();
       renderSupportSelector();
       renderInfraView();
@@ -3224,6 +3828,8 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     });
 
     $('search-input').addEventListener('input', renderTenantsTable);
+    $('sim-clients').addEventListener('input', () => renderScaleSimulator(state.telemetryByService[getActiveService()?.id]));
+    $('sim-price-usd').addEventListener('input', () => renderScaleSimulator(state.telemetryByService[getActiveService()?.id]));
     $('support-tenant-select').addEventListener('change', (e) => loadSupportTenant(e.target.value));
 
     function getSelectedSupportTenant() {

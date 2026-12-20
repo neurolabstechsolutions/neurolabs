@@ -24,7 +24,42 @@ async function ensureSchemaUpgrades(sql: NeonQueryFunction<false, false>) {
   await sql`ALTER TABLE empresas ADD COLUMN IF NOT EXISTS aviso_tipo TEXT NOT NULL DEFAULT 'INFO'`;
   await sql`ALTER TABLE empresas ADD COLUMN IF NOT EXISTS ultima_version_app TEXT`;
   await sql`ALTER TABLE empresas ADD COLUMN IF NOT EXISTS ultimo_acceso_en TIMESTAMPTZ`;
+  await sql`
+    CREATE TABLE IF NOT EXISTS api_metricas_diarias (
+      fecha DATE NOT NULL,
+      categoria TEXT NOT NULL,
+      peticiones BIGINT NOT NULL DEFAULT 0,
+      errores BIGINT NOT NULL DEFAULT 0,
+      PRIMARY KEY (fecha, categoria)
+    )
+  `;
   schemaUpgraded = true;
+}
+
+function classifyPath(path: string): string {
+  if (path === '/health') return 'health';
+  if (path.startsWith('/auth')) return 'auth';
+  if (path.startsWith('/sync')) return 'sync';
+  if (path.startsWith('/admin')) return 'admin';
+  return 'otros';
+}
+
+async function recordRequestMetric(env: Env, path: string, ok: boolean): Promise<void> {
+  try {
+    const sql = neon(env.DATABASE_URL);
+    await ensureSchemaUpgrades(sql);
+    const categoria = classifyPath(path);
+    const errInc = ok ? 0 : 1;
+    await sql`
+      INSERT INTO api_metricas_diarias (fecha, categoria, peticiones, errores)
+      VALUES (CURRENT_DATE, ${categoria}, 1, ${errInc})
+      ON CONFLICT (fecha, categoria) DO UPDATE SET
+        peticiones = api_metricas_diarias.peticiones + 1,
+        errores = api_metricas_diarias.errores + ${errInc}
+    `;
+  } catch {
+    // La telemetría nunca debe interrumpir peticiones de producción
+  }
 }
 
 const CORS_HEADERS: Record<string, string> = {
@@ -221,28 +256,19 @@ function requireMasterKey(request: Request, env: Env): Response | null {
   return null;
 }
 
-export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: CORS_HEADERS });
-    }
-
-    const url = new URL(request.url);
-    const path = url.pathname.replace(/\/+$/, '') || '/';
-
-    try {
-      // 1. Health Check 24/7 (Ping real a Neon)
-      if (request.method === 'GET' && path === '/health') {
-        const start = Date.now();
-        const sql = neon(env.DATABASE_URL);
-        await sql`SELECT 1 AS ok`;
-        return jsonResponse({
-          ok: true,
-          service: 'NeuroLabs ERP Cloud (Neon + Cloudflare Workers)',
-          pingMs: Date.now() - start,
-          timestamp: new Date().toISOString(),
-        });
-      }
+async function handleRoute(request: Request, env: Env, url: URL, path: string): Promise<Response> {
+  // 1. Health Check 24/7 (Ping real a Neon)
+  if (request.method === 'GET' && path === '/health') {
+    const start = Date.now();
+    const sql = neon(env.DATABASE_URL);
+    await sql`SELECT 1 AS ok`;
+    return jsonResponse({
+      ok: true,
+      service: 'NeuroLabs ERP Cloud (Neon + Cloudflare Workers)',
+      pingMs: Date.now() - start,
+      timestamp: new Date().toISOString(),
+    });
+  }
 
       // 2. Onboarding / Alta de Nueva Empresa Cliente (Solo con MASTER_ADMIN_KEY)
       if (request.method === 'POST' && path === '/auth/bootstrap-tenant') {
@@ -547,6 +573,100 @@ export default {
         });
       }
 
+      // 3f. Telemetría Real de Almacenamiento Neon y Tráfico API (Solo con MASTER_ADMIN_KEY)
+      if (request.method === 'GET' && path === '/admin/telemetry') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+
+        const sql = neon(env.DATABASE_URL);
+        await ensureSchemaUpgrades(sql);
+
+        const dbSizeRows = await sql`SELECT pg_database_size(current_database())::BIGINT AS db_bytes`;
+        const tableRows = await sql`
+          SELECT
+            tablename AS nombre,
+            pg_total_relation_size(quote_ident(tablename))::BIGINT AS bytes
+          FROM pg_tables
+          WHERE schemaname = 'public'
+          ORDER BY bytes DESC
+        `;
+        const tenantFootprintRows = await sql`
+          SELECT
+            e.nit,
+            e.razon_social,
+            COUNT(r.registro_id)::INT AS registros,
+            COALESCE(SUM(pg_column_size(r.datos)), 0)::BIGINT AS payload_bytes
+          FROM empresas e
+          LEFT JOIN empresa_registros r ON r.empresa_id = e.id AND r.eliminado = FALSE
+          GROUP BY e.id, e.nit, e.razon_social
+          ORDER BY payload_bytes DESC
+          LIMIT 10
+        `;
+        const seriesRows = await sql`
+          SELECT
+            fecha::TEXT AS fecha,
+            categoria,
+            peticiones::BIGINT AS peticiones,
+            errores::BIGINT AS errores
+          FROM api_metricas_diarias
+          WHERE fecha >= CURRENT_DATE - INTERVAL '13 days'
+          ORDER BY fecha ASC
+        `;
+        const summaryRows = await sql`
+          SELECT
+            COALESCE(SUM(CASE WHEN fecha = CURRENT_DATE THEN peticiones ELSE 0 END), 0)::BIGINT AS today_reqs,
+            COALESCE(SUM(CASE WHEN fecha = CURRENT_DATE THEN errores ELSE 0 END), 0)::BIGINT AS today_errs,
+            COALESCE(SUM(CASE WHEN fecha >= CURRENT_DATE - INTERVAL '29 days' THEN peticiones ELSE 0 END), 0)::BIGINT AS month_reqs
+          FROM api_metricas_diarias
+        `;
+
+        const dayMap = new Map<string, { fecha: string; total: number; errores: number; sync: number; auth: number; admin: number; health: number; otros: number }>();
+        for (const r of seriesRows) {
+          const f = String(r.fecha).slice(0, 10);
+          const cur = dayMap.get(f) || { fecha: f, total: 0, errores: 0, sync: 0, auth: 0, admin: 0, health: 0, otros: 0 };
+          const p = Number(r.peticiones || 0);
+          const er = Number(r.errores || 0);
+          cur.total += p;
+          cur.errores += er;
+          if (r.categoria === 'sync') cur.sync += p;
+          else if (r.categoria === 'auth') cur.auth += p;
+          else if (r.categoria === 'admin') cur.admin += p;
+          else if (r.categoria === 'health') cur.health += p;
+          else cur.otros += p;
+          dayMap.set(f, cur);
+        }
+
+        return jsonResponse({
+          ok: true,
+          measuredAt: new Date().toISOString(),
+          database: {
+            totalBytes: Number(dbSizeRows[0]?.db_bytes || 0),
+            limitBytes: 1073741824, // 1 GB Neon Free
+            cuHoursLimitMonthly: 100,
+            tables: tableRows.map((t) => ({ nombre: String(t.nombre), bytes: Number(t.bytes || 0) })),
+            topTenants: tenantFootprintRows.map((t) => ({
+              nit: String(t.nit),
+              razonSocial: String(t.razon_social),
+              registros: Number(t.registros || 0),
+              payloadBytes: Number(t.payload_bytes || 0),
+            })),
+          },
+          requests: {
+            today: Number(summaryRows[0]?.today_reqs || 0),
+            todayErrors: Number(summaryRows[0]?.today_errs || 0),
+            last30Days: Number(summaryRows[0]?.month_reqs || 0),
+            workersDailyLimit: 100000,
+            dailySeries: Array.from(dayMap.values()),
+          },
+          plans: {
+            cloudflareFree: { monthlyUsd: 0, dailyRequestsLimit: 100000 },
+            cloudflareWorkersPaid: { monthlyUsd: 5, monthlyRequestsIncluded: 10000000, extraPerMillionUsd: 0.3 },
+            neonFree: { monthlyUsd: 0, storageLimitBytes: 1073741824, cuHoursLimit: 100 },
+            neonLaunch: { monthlyUsd: 19, storageLimitBytes: 10737418240, cuHoursIncluded: 300 },
+          },
+        });
+      }
+
       // 4. Inicio de Sesión Multi-Empresa (Emite JWT firmado vinculado a empresa_id y token_version)
       if (request.method === 'POST' && path === '/auth/login') {
         const body = (await request.json()) as {
@@ -805,8 +925,27 @@ export default {
       }
 
       return jsonResponse({ ok: false, error: 'Ruta no encontrada.' }, 404);
-    } catch (err: any) {
-      return jsonResponse({ ok: false, error: err?.message || 'Error interno en Cloud Worker.' }, 500);
+}
+
+export default {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
+
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+
+    let res: Response;
+    try {
+      res = await handleRoute(request, env, url, path);
+    } catch (err: any) {
+      res = jsonResponse({ ok: false, error: err?.message || 'Error interno en Cloud Worker.' }, 500);
+    }
+
+    if (env.DATABASE_URL) {
+      ctx.waitUntil(recordRequestMetric(env, path, res.status < 400));
+    }
+    return res;
   },
 };
