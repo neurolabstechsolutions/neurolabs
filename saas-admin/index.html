@@ -1723,8 +1723,15 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="sim-price-usd">Precio cobrado/cliente (USD/mes)</label>
-                  <input id="sim-price-usd" type="number" min="5" max="1000" value="25" />
+                  <label for="sim-billing-cycle">Modalidad de cobro</label>
+                  <select id="sim-billing-cycle">
+                    <option value="ANNUAL" selected>Anual (contrato por año)</option>
+                    <option value="MONTHLY">Mensual (suscripción)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sim-price-usd" id="sim-price-label">Precio cobrado/cliente (USD/año)</label>
+                  <input id="sim-price-usd" type="number" min="5" max="10000" value="250" />
                 </div>
                 <div class="field">
                   <label for="sim-trm">TRM (COP por 1 USD)</label>
@@ -1741,7 +1748,7 @@
                 <div class="metric-cell">
                   <span class="metric-label">Costo real / cliente</span>
                   <span class="metric-val mono" id="unit-cost-usd">$0 USD</span>
-                  <span class="metric-sub mono" id="unit-cost-cop">$0 COP/mes</span>
+                  <span class="metric-sub mono" id="unit-cost-cop">$0 COP/año</span>
                 </div>
                 <div class="metric-cell">
                   <span class="metric-label">Ganancia / cliente</span>
@@ -1754,16 +1761,16 @@
                   <span class="metric-sub" id="total-cost-breakdown">Dominio + Correo + Nube</span>
                 </div>
                 <div class="metric-cell">
-                  <span class="metric-label">Utilidad neta mensual</span>
+                  <span class="metric-label" id="net-margin-label">Utilidad neta anual</span>
                   <span class="metric-val mono" id="cost-margin-usd">$0 USD</span>
-                  <span class="metric-sub mono" id="cost-breakeven-sub">$0 COP/mes</span>
+                  <span class="metric-sub mono" id="cost-breakeven-sub">$0 COP/año</span>
                 </div>
               </div>
 
               <svg id="chart-scale" class="chart-svg" viewBox="0 0 680 165" role="img" aria-label="Curva de ingresos proyectados frente al costo real de nube, dominios y correos"></svg>
               <div class="chart-legend">
-                <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span>Ingresos mensuales</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:#111827;"></span>Gasto total (Nube + Dominios + Correos)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span><span id="legend-rev-text">Ingresos anuales</span></span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#111827;"></span><span id="legend-cost-text">Gasto total anual (Nube + Dominios + Correos)</span></span>
               </div>
 
               <div id="tier-recommendations" class="tier-grid"></div>
@@ -3401,56 +3408,70 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     }
 
     function computePackageExpenses(clients, mbPerClient, reqDayPerClient) {
+      const cycle = $('sim-billing-cycle')?.value || 'ANNUAL';
+      const factor = cycle === 'ANNUAL' ? 12 : 1;
       const domainMode = $('sim-domain-mode')?.value || 'OWN_ORG';
       const emailMode = $('sim-email-mode')?.value || 'ZOHO';
       const mailboxes = Math.max(0, Number($('sim-mailboxes')?.value ?? 2));
       const dbMode = $('sim-db-mode')?.value || 'SHARED';
 
       const domainAnnualUsd = domainMode === 'OWN_ORG' ? 11.20 : domainMode === 'OWN_CO' ? 28.00 : 0;
-      const domainPerClientMo = domainAnnualUsd / 12;
+      const domainPerClientPeriod = cycle === 'ANNUAL' ? domainAnnualUsd : domainAnnualUsd / 12;
       const emailPerMailboxMo = emailMode === 'WORKSPACE' ? 7 : emailMode === 'ZOHO' ? 1 : 0;
-      const emailPerClientMo = emailMode === 'ROUTING' ? 0 : mailboxes * emailPerMailboxMo;
+      const emailPerClientPeriod = (emailMode === 'ROUTING' ? 0 : mailboxes * emailPerMailboxMo) * factor;
 
       const projReqDay = Math.round(clients * reqDayPerClient);
       const projDbMb = Math.round(clients * mbPerClient);
       const cloudShared = computeMonthlyInfraCost(projReqDay, projDbMb, clients);
 
-      // Dedicated Neon project per client stays Free until client exceeds 1 GB or needs 7d PITR ($19/client)
-      const dedicatedNeonUsd = dbMode === 'DEDICATED'
+      const dedicatedNeonMoUsd = dbMode === 'DEDICATED'
         ? (mbPerClient > 820 ? clients * 19 : 0)
         : cloudShared.neonCost;
 
-      const totalCloudUsd = cloudShared.workersCost + dedicatedNeonUsd;
-      const totalDomainsUsd = clients * domainPerClientMo;
-      const totalEmailsUsd = clients * emailPerClientMo;
-      const totalExpenseUsd = totalCloudUsd + totalDomainsUsd + totalEmailsUsd;
+      const totalCloudPeriodUsd = (cloudShared.workersCost + dedicatedNeonMoUsd) * factor;
+      const totalDomainsPeriodUsd = clients * domainPerClientPeriod;
+      const totalEmailsPeriodUsd = clients * emailPerClientPeriod;
+      const totalExpensePeriodUsd = totalCloudPeriodUsd + totalDomainsPeriodUsd + totalEmailsPeriodUsd;
 
       return {
-        domainPerClientMo,
-        emailPerClientMo,
-        totalCloudUsd,
-        totalDomainsUsd,
-        totalEmailsUsd,
-        totalExpenseUsd,
-        unitCostUsd: totalExpenseUsd / Math.max(1, clients),
+        cycle,
+        factor,
+        domainPerClientPeriod,
+        emailPerClientPeriod,
+        totalCloudUsd: totalCloudPeriodUsd,
+        totalDomainsUsd: totalDomainsPeriodUsd,
+        totalEmailsUsd: totalEmailsPeriodUsd,
+        totalExpenseUsd: totalExpensePeriodUsd,
+        unitCostUsd: totalExpensePeriodUsd / Math.max(1, clients),
         cloudInfo: {
           ...cloudShared,
-          neonCost: dedicatedNeonUsd,
-          needsNeonLaunch: dedicatedNeonUsd > 0,
-          totalUsd: totalCloudUsd,
+          neonCost: dedicatedNeonMoUsd,
+          needsNeonLaunch: dedicatedNeonMoUsd > 0,
+          totalUsd: cloudShared.workersCost + dedicatedNeonMoUsd,
         },
       };
     }
 
     function renderScaleSimulator(tel) {
+      const cycle = $('sim-billing-cycle')?.value || 'ANNUAL';
+      const isAnnual = cycle === 'ANNUAL';
+      const periodTag = isAnnual ? 'año' : 'mes';
+
+      $('sim-price-label').textContent = `Precio cobrado/cliente (USD/${periodTag})`;
+      $('net-margin-label').textContent = isAnnual ? 'Utilidad neta anual' : 'Utilidad neta mensual';
+      $('legend-rev-text').textContent = isAnnual ? 'Ingresos anuales' : 'Ingresos mensuales';
+      $('legend-cost-text').textContent = isAnnual
+        ? 'Gasto total anual (Nube + Dominios + Correos)'
+        : 'Gasto total mensual (Nube + Dominios + Correos)';
+
       const clients = Math.max(1, Number($('sim-clients').value || 10));
-      const priceUsd = Math.max(1, Number($('sim-price-usd').value || 25));
+      const priceUsd = Math.max(1, Number($('sim-price-usd').value || (isAnnual ? 250 : 25)));
       const trm = Math.max(1000, Number($('sim-trm').value || 4200));
       const emailMode = $('sim-email-mode').value;
       $('sim-mailboxes').disabled = emailMode === 'ROUTING';
 
       $('sim-clients-val').textContent = String(clients);
-      $('sim-summary-tag').textContent = `${clients} clientes`;
+      $('sim-summary-tag').textContent = `${clients} clientes · ${isAnnual ? 'Anual' : 'Mensual'}`;
 
       const activeTenantsCount = Math.max(1, state.tenants.length);
       const measuredDbMb = tel ? (tel.database.totalBytes / 1048576) : 2.5;
@@ -3466,18 +3487,19 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       const marginPct = priceUsd > 0 ? Math.round((unitProfitUsd / priceUsd) * 100) : 0;
 
       $('unit-cost-usd').textContent = `$${exp.unitCostUsd.toFixed(2)} USD`;
-      $('unit-cost-cop').textContent = `$${Math.round(exp.unitCostUsd * trm).toLocaleString('es-CO')} COP/mes`;
+      $('unit-cost-cop').textContent = `$${Math.round(exp.unitCostUsd * trm).toLocaleString('es-CO')} COP/${periodTag}`;
 
       $('unit-profit-usd').textContent = `$${unitProfitUsd.toFixed(2)} USD`;
       $('unit-profit-usd').style.color = unitProfitUsd >= 0 ? 'var(--ok)' : 'var(--danger)';
       $('unit-profit-cop').textContent = `$${Math.round(unitProfitUsd * trm).toLocaleString('es-CO')} COP · ${marginPct}%`;
 
-      $('total-rev-cost').textContent = `$${Math.round(projRevenue)} / $${exp.totalExpenseUsd.toFixed(1)}`;
-      $('total-cost-breakdown').textContent = `Dom $${exp.totalDomainsUsd.toFixed(1)} · Correo $${exp.totalEmailsUsd.toFixed(1)} · Nube $${exp.totalCloudUsd}`;
+      $('total-rev-cost').textContent = `$${Math.round(projRevenue).toLocaleString('es-CO')} / $${Math.round(exp.totalExpenseUsd).toLocaleString('es-CO')}`;
+      $('total-cost-breakdown').textContent = `Dom $${exp.totalDomainsUsd.toFixed(0)} · Correo $${exp.totalEmailsUsd.toFixed(0)} · Nube $${exp.totalCloudUsd}`;
 
       $('cost-margin-usd').textContent = `$${Math.round(totalMarginUsd).toLocaleString('es-CO')} USD`;
       $('cost-margin-usd').style.color = totalMarginUsd >= 0 ? 'var(--ok)' : 'var(--danger)';
-      $('cost-breakeven-sub').textContent = `$${Math.round(totalMarginUsd * trm).toLocaleString('es-CO')} COP/mes`;
+      const monthlyEq = isAnnual ? totalMarginUsd / 12 : totalMarginUsd;
+      $('cost-breakeven-sub').textContent = `$${Math.round(totalMarginUsd * trm).toLocaleString('es-CO')} COP/${periodTag}${isAnnual ? ` (~$${Math.round(monthlyEq)}/mes)` : ''}`;
 
       // Draw SVG projection curve from 1..200 clients
       const svg = $('chart-scale');
@@ -4064,6 +4086,15 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     });
     ['sim-domain-mode', 'sim-email-mode', 'sim-db-mode'].forEach((id) => {
       $(id).addEventListener('change', refreshSim);
+    });
+    $('sim-billing-cycle').addEventListener('change', () => {
+      const cur = Number($('sim-price-usd').value || 0);
+      if ($('sim-billing-cycle').value === 'ANNUAL' && cur > 0 && cur <= 100) {
+        $('sim-price-usd').value = String(Math.round(cur * 10));
+      } else if ($('sim-billing-cycle').value === 'MONTHLY' && cur >= 100) {
+        $('sim-price-usd').value = String(Math.max(5, Math.round(cur / 10)));
+      }
+      refreshSim();
     });
 
     $('client-domain-form').addEventListener('submit', (e) => {
