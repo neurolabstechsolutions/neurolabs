@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NeuroLabs — Consola de Operaciones SaaS</title>
+  <title>NeuroLabs cPanel — Control Central SaaS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -22,7 +22,6 @@
       --accent-soft: #ECFDF5;
       --accent-border: #A7F3D0;
       --forest-deep: #0B2519;
-      --forest-mid: #123826;
       --danger: #B42318;
       --danger-soft: #FEF3F2;
       --danger-border: #FECDCA;
@@ -42,9 +41,7 @@
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -57,9 +54,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    [hidden] {
-      display: none !important;
-    }
+    [hidden] { display: none !important; }
 
     .mono {
       font-family: var(--font-mono);
@@ -183,9 +178,7 @@
       align-items: center;
     }
 
-    .input-with-btn input {
-      padding-inline-end: 40px;
-    }
+    .input-with-btn input { padding-inline-end: 40px; }
 
     .input-eye {
       position: absolute;
@@ -206,7 +199,7 @@
       background: rgba(15, 23, 42, 0.05);
     }
 
-    /* Status indicators */
+    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -235,7 +228,7 @@
     .badge.info { background: var(--info-soft); color: var(--info); border-color: var(--info-border); }
 
     /* =====================================================================
-       SIGN-IN VIEW (Unauthenticated Gate)
+       SIGN-IN VIEW
     ===================================================================== */
     .auth-screen {
       min-block-size: 100dvh;
@@ -259,9 +252,7 @@
     }
 
     @media (max-width: 780px) {
-      .auth-frame {
-        grid-template-columns: 1fr;
-      }
+      .auth-frame { grid-template-columns: 1fr; }
     }
 
     .auth-aside {
@@ -272,7 +263,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 28px;
-      position: relative;
     }
 
     .auth-brand {
@@ -298,17 +288,8 @@
       border-color: var(--accent);
     }
 
-    .auth-brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: #FFFFFF;
-    }
-
-    .auth-brand-sub {
-      font-size: 12px;
-      color: rgba(236, 253, 245, 0.7);
-    }
+    .auth-brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #FFFFFF; }
+    .auth-brand-sub { font-size: 12px; color: rgba(236, 253, 245, 0.7); }
 
     .auth-copy h1 {
       margin: 0 0 10px;
@@ -369,25 +350,12 @@
       gap: 20px;
     }
 
-    .auth-main-head h2 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
+    .auth-main-head h2 { margin: 0 0 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+    .auth-main-head p { margin: 0; font-size: 13px; color: var(--muted); }
 
-    .auth-main-head p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .inline-error {
+    .inline-notice {
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      background: var(--danger-soft);
-      border: 1px solid var(--danger-border);
-      color: var(--danger);
       font-size: 12.5px;
       font-weight: 500;
       display: flex;
@@ -395,7 +363,19 @@
       gap: 8px;
     }
 
-    .inline-error svg {
+    .inline-notice.error {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .inline-notice.warn {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+    }
+
+    .inline-notice svg {
       inline-size: 16px;
       block-size: 16px;
       flex: none;
@@ -451,7 +431,7 @@
     .app-shell {
       min-block-size: 100dvh;
       display: grid;
-      grid-template-columns: 256px minmax(0, 1fr);
+      grid-template-columns: 262px minmax(0, 1fr);
     }
 
     .sidebar {
@@ -481,33 +461,22 @@
       padding-inline: 4px;
     }
 
-    .sidebar-brand-text strong {
-      display: block;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+    .sidebar-brand-text strong { display: block; font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .sidebar-brand-text span { display: block; font-size: 11.5px; color: var(--muted); }
 
-    .sidebar-brand-text span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .nav-group { display: grid; gap: 14px; }
 
     .nav-section-label {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--muted);
       padding-inline: 10px;
-      margin-block-end: 6px;
+      margin-block-end: 5px;
     }
 
-    .nav-list {
-      display: grid;
-      gap: 3px;
-    }
+    .nav-list { display: grid; gap: 3px; }
 
     .nav-item {
       inline-size: 100%;
@@ -515,7 +484,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 10px;
+      padding: 8.5px 10px;
       border: 1px solid transparent;
       border-radius: var(--radius-sm);
       background: transparent;
@@ -535,17 +504,8 @@
       min-inline-size: 0;
     }
 
-    .nav-item svg {
-      inline-size: 16px;
-      block-size: 16px;
-      flex: none;
-      color: var(--muted);
-    }
-
-    .nav-item:hover {
-      background: rgba(15, 23, 42, 0.04);
-      color: var(--ink);
-    }
+    .nav-item svg { inline-size: 16px; block-size: 16px; flex: none; color: var(--muted); }
+    .nav-item:hover { background: rgba(15, 23, 42, 0.04); color: var(--ink); }
 
     .nav-item[aria-current="page"] {
       background: var(--card);
@@ -555,9 +515,7 @@
       box-shadow: var(--shadow-xs);
     }
 
-    .nav-item[aria-current="page"] svg {
-      color: var(--accent);
-    }
+    .nav-item[aria-current="page"] svg { color: var(--accent); }
 
     .nav-count {
       font-size: 11px;
@@ -584,10 +542,7 @@
       gap: 4px;
     }
 
-    .operator-card strong {
-      font-size: 12.5px;
-      font-weight: 600;
-    }
+    .operator-card strong { font-size: 12.5px; font-weight: 600; }
 
     .operator-meta {
       display: flex;
@@ -607,7 +562,7 @@
       position: sticky;
       inset-block-start: 0;
       z-index: 15;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border-block-end: 1px solid var(--border);
       padding: 12px 24px;
@@ -625,22 +580,10 @@
       min-inline-size: 0;
     }
 
-    .mobile-menu-btn {
-      display: none;
-    }
+    .mobile-menu-btn { display: none; }
 
-    .topbar-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-
-    .topbar-sub {
-      margin: 1px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .topbar-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+    .topbar-sub { margin: 1px 0 0; font-size: 12px; color: var(--muted); }
 
     .topbar-actions {
       display: flex;
@@ -648,6 +591,37 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
+    .service-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+    }
+
+    .service-switcher span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .service-switcher select {
+      border: none;
+      background: transparent;
+      padding: 4px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      inline-size: auto;
+      max-inline-size: 210px;
+      box-shadow: none;
+    }
+
+    .service-switcher select:focus { box-shadow: none; }
 
     .main-content {
       padding: 24px;
@@ -658,18 +632,11 @@
       gap: 20px;
     }
 
-    .sidebar-backdrop {
-      display: none;
-    }
+    .sidebar-backdrop { display: none; }
 
     @media (max-width: 960px) {
-      .app-shell {
-        grid-template-columns: 1fr;
-      }
-
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
+      .app-shell { grid-template-columns: 1fr; }
+      .mobile-menu-btn { display: inline-flex; }
 
       .sidebar {
         position: fixed;
@@ -682,10 +649,7 @@
         box-shadow: var(--shadow-lg);
       }
 
-      .app-shell.drawer-open .sidebar {
-        transform: translateX(0);
-      }
-
+      .app-shell.drawer-open .sidebar { transform: translateX(0); }
       .app-shell.drawer-open .sidebar-backdrop {
         display: block;
         position: fixed;
@@ -694,17 +658,12 @@
         background: rgba(15, 23, 42, 0.42);
       }
 
-      .main-content {
-        padding: 16px;
-      }
-
-      .topbar {
-        padding: 12px 16px;
-      }
+      .main-content { padding: 16px; }
+      .topbar { padding: 12px 16px; }
     }
 
     /* =====================================================================
-       PANELS, KPI CARDS & OVERVIEW GRID
+       PANELS, KPI CARDS & SYSTEMS GRID
     ===================================================================== */
     .kpi-grid {
       display: grid;
@@ -712,13 +671,8 @@
       gap: 14px;
     }
 
-    @media (max-width: 1100px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 540px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
 
     .kpi-card {
       background: var(--card);
@@ -730,18 +684,8 @@
       gap: 8px;
     }
 
-    .kpi-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
 
     .kpi-icon {
       inline-size: 28px;
@@ -754,22 +698,9 @@
       color: var(--ink-soft);
     }
 
-    .kpi-icon svg {
-      inline-size: 15px;
-      block-size: 15px;
-    }
-
-    .kpi-value {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-    }
-
-    .kpi-foot {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .kpi-icon svg { inline-size: 15px; block-size: 15px; }
+    .kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+    .kpi-foot { font-size: 12px; color: var(--muted); }
 
     .overview-split {
       display: grid;
@@ -777,9 +708,7 @@
       gap: 16px;
     }
 
-    @media (max-width: 960px) {
-      .overview-split { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 960px) { .overview-split { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card);
@@ -799,59 +728,17 @@
       flex-wrap: wrap;
     }
 
-    .card-head h2 {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+    .card-head h2 { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .card-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .card-body { padding: 18px; }
 
-    .card-head p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .plan-bars { display: grid; gap: 14px; }
+    .plan-bar-row { display: grid; gap: 6px; }
+    .plan-bar-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; }
+    .plan-bar-track { block-size: 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+    .plan-bar-fill { block-size: 100%; background: var(--accent); border-radius: 999px; transition: inline-size 0.25s ease; }
 
-    .card-body {
-      padding: 18px;
-    }
-
-    .plan-bars {
-      display: grid;
-      gap: 14px;
-    }
-
-    .plan-bar-row {
-      display: grid;
-      gap: 6px;
-    }
-
-    .plan-bar-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-    }
-
-    .plan-bar-track {
-      block-size: 7px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .plan-bar-fill {
-      block-size: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: inline-size 0.25s ease;
-    }
-
-    .activity-list {
-      display: grid;
-      gap: 10px;
-    }
+    .activity-list { display: grid; gap: 10px; }
 
     .activity-item {
       display: flex;
@@ -864,23 +751,90 @@
       background: var(--surface);
     }
 
-    .activity-info {
+    .activity-info { min-inline-size: 0; }
+    .activity-info strong { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .activity-info span { display: block; font-size: 11.5px; color: var(--muted); }
+
+    /* Systems / cPanel Grid */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .system-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-xs);
+      display: grid;
+      gap: 14px;
+      align-content: space-between;
+    }
+
+    .system-card.is-active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow-xs);
+    }
+
+    .system-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .system-card-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .system-meta-grid {
+      display: grid;
+      gap: 8px;
+      padding: 11px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+    }
+
+    .system-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       min-inline-size: 0;
     }
 
-    .activity-info strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .system-meta-row span:first-child {
+      color: var(--muted);
+      flex: none;
     }
 
-    .activity-info span {
-      display: block;
+    .system-meta-row code,
+    .system-meta-row a {
+      font-family: var(--font-mono);
       font-size: 11.5px;
-      color: var(--muted);
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .system-meta-row a:hover { color: var(--accent); text-decoration: underline; }
+
+    .system-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-block-start: 4px;
     }
 
     /* =====================================================================
@@ -946,9 +900,7 @@
       pointer-events: none;
     }
 
-    .search-wrap input {
-      padding-inline-start: 32px;
-    }
+    .search-wrap input { padding-inline-start: 32px; }
 
     .table-wrapper {
       overflow: auto;
@@ -969,6 +921,13 @@
       --label-3: "Estado y vigencia";
       --label-4: "Actividad y cupo";
       --label-5: "Gestión";
+    }
+
+    table.dns-table {
+      --label-2: "Subdominio";
+      --label-3: "Destino en Cloudflare";
+      --label-4: "Función";
+      --label-5: "Estado";
     }
 
     thead {
@@ -1001,24 +960,16 @@
       background: var(--card);
       z-index: 2;
       font-weight: 600;
-      min-inline-size: 220px;
+      min-inline-size: 200px;
     }
 
     tbody tr:hover td,
-    tbody tr:hover th {
-      background: #FAF9F6;
-    }
+    tbody tr:hover th { background: #FAF9F6; }
 
     tbody tr:last-child th,
-    tbody tr:last-child td {
-      border-block-end: none;
-    }
+    tbody tr:last-child td { border-block-end: none; }
 
-    .company-name {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
+    .company-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
 
     .company-meta {
       margin-block-start: 3px;
@@ -1039,20 +990,10 @@
       margin-block: 5px 4px;
     }
 
-    .seat-bar-fill {
-      block-size: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-    }
+    .seat-bar-fill { block-size: 100%; background: var(--accent); border-radius: 999px; }
 
-    .row-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .row-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    /* Row action popover menu */
     .action-menu {
       margin: 0;
       padding: 6px;
@@ -1065,15 +1006,10 @@
     }
 
     @supports not selector(:popover-open) {
-      [popover]:not(.\:popover-open) {
-        display: none;
-      }
+      [popover]:not(.\:popover-open) { display: none; }
     }
 
-    .action-menu:is(:popover-open, .\:popover-open) {
-      display: grid;
-      gap: 2px;
-    }
+    .action-menu:is(:popover-open, .\:popover-open) { display: grid; gap: 2px; }
 
     .menu-item {
       inline-size: 100%;
@@ -1092,31 +1028,9 @@
       cursor: pointer;
     }
 
-    .menu-item svg {
-      inline-size: 15px;
-      block-size: 15px;
-      flex: none;
-      color: var(--muted);
-    }
-
-    .menu-item:hover {
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    .menu-item.danger {
-      color: var(--danger);
-    }
-
-    .menu-item.danger svg {
-      color: var(--danger);
-    }
-
-    .menu-divider {
-      block-size: 1px;
-      background: var(--border);
-      margin-block: 4px;
-    }
+    .menu-item:hover { background: var(--surface); color: var(--ink); }
+    .menu-item.danger { color: var(--danger); }
+    .menu-divider { block-size: 1px; background: var(--border); margin-block: 4px; }
 
     @container (width < 760px) {
       table, thead, tbody, tr, th, td { display: block; }
@@ -1142,18 +1056,9 @@
       td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 6px; font-size: 11px; text-transform: uppercase; }
     }
 
-    /* =====================================================================
-       SUPPORT & INFRASTRUCTURE VIEWS
-    ===================================================================== */
-    .support-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 900px) {
-      .support-grid { grid-template-columns: 1fr; }
-    }
+    /* Support & Infrastructure */
+    .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .support-grid { grid-template-columns: 1fr; } }
 
     .user-row {
       display: flex;
@@ -1178,9 +1083,7 @@
       word-break: break-word;
     }
 
-    /* =====================================================================
-       MODALS (<dialog>)
-    ===================================================================== */
+    /* Modals */
     dialog {
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -1191,14 +1094,8 @@
       box-shadow: var(--shadow-lg);
     }
 
-    dialog.dialog-wide {
-      inline-size: min(660px, calc(100vw - 24px));
-    }
-
-    dialog:modal {
-      overscroll-behavior: contain;
-    }
-
+    dialog.dialog-wide { inline-size: min(660px, calc(100vw - 24px)); }
+    dialog:modal { overscroll-behavior: contain; }
     dialog::backdrop {
       background: rgba(15, 23, 42, 0.54);
       backdrop-filter: blur(2px);
@@ -1216,28 +1113,10 @@
       gap: 12px;
     }
 
-    .dialog-head h1 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .dialog-body {
-      padding: 20px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 560px) {
-      .form-grid-2 { grid-template-columns: 1fr; }
-    }
+    .dialog-head h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .dialog-body { padding: 20px; display: grid; gap: 14px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .form-grid-2 { grid-template-columns: 1fr; } }
 
     .dialog-foot {
       padding: 14px 20px;
@@ -1263,9 +1142,7 @@
       flex-wrap: wrap;
     }
 
-    /* =====================================================================
-       PERSISTENT TOAST NOTIFICATIONS (Popover API)
-    ===================================================================== */
+    /* Toasts */
     .toast-region {
       position: fixed;
       inset-block-end: 20px;
@@ -1300,27 +1177,15 @@
       transition-behavior: allow-discrete;
     }
 
-    .toast-card[popover]:is(:popover-open, .\:popover-open) {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast-card[popover]:is(:popover-open, .\:popover-open) { opacity: 1; transform: translateY(0); }
 
     @starting-style {
-      .toast-card[popover]:is(:popover-open, .\:popover-open) {
-        opacity: 0;
-        transform: translateY(8px);
-      }
+      .toast-card[popover]:is(:popover-open, .\:popover-open) { opacity: 0; transform: translateY(8px); }
     }
 
     .toast-card.ok { border-inline-start: 4px solid var(--accent); }
     .toast-card.error { border-inline-start: 4px solid var(--danger); }
-
-    .toast-msg {
-      font-size: 12.5px;
-      font-weight: 500;
-      line-height: 1.4;
-      color: var(--ink);
-    }
+    .toast-msg { font-size: 12.5px; font-weight: 500; line-height: 1.4; color: var(--ink); }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1352,35 +1217,35 @@
             </div>
             <div>
               <div class="auth-brand-title">NeuroLabs Tech Solutions</div>
-              <div class="auth-brand-sub">Infraestructura &amp; Licenciamiento</div>
+              <div class="auth-brand-sub">cPanel Central &amp; Infraestructura SaaS</div>
             </div>
           </div>
 
           <div class="auth-copy" style="margin-block-start:28px;">
-            <h1>Consola de Operaciones SaaS</h1>
+            <h1>Centro de Control Multi-Sistema</h1>
             <p>
-              Centro de control unificado para aprovisionar empresas clientes, gestionar vigencias
-              y supervisar el almacenamiento multi-tenant de NeuroLabs ERP.
+              Panel maestro para gobernar todas tus plataformas en la nube, planificar tu dominio
+              principal y administrar licencias y accesos de clientes desde un solo lugar.
             </p>
             <ul class="auth-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Alta inmediata de clientes en edición Empresarial NIIF y Sector Público (Alcaldías).</span>
+                <span>Directorio unificado de productos (ERP Contable, Cultura y nuevos sistemas).</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Suspensión, renovación de planes, cupos de usuarios y cierre remoto de sesiones.</span>
+                <span>Control de vigencias, cupos, suspensión remota, usuarios y respaldos JSON.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Comunicados en el ERP de escritorio y descarga de respaldos JSON bajo demanda.</span>
+                <span>Planificador de subdominios y registros DNS listo para Cloudflare.</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div class="auth-telemetry">
-          <span id="login-server-label">Verificando enlace con servidor...</span>
+          <span id="login-server-label">Verificando enlace principal...</span>
           <span id="login-server-ping" class="mono">-- ms</span>
         </div>
       </div>
@@ -1388,17 +1253,17 @@
       <div class="auth-main">
         <div class="auth-main-head">
           <h2 id="login-heading">Iniciar sesión administrativa</h2>
-          <p>Introduce la llave maestra configurada en tu servidor Cloudflare para desbloquear el panel.</p>
+          <p>Introduce tu llave maestra para desbloquear tu panel cPanel y clientes activos.</p>
         </div>
 
-        <div id="login-error" class="inline-error" hidden>
+        <div id="login-error" class="inline-notice error" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           <span id="login-error-text"></span>
         </div>
 
         <form id="connect-form" style="display:grid;gap:14px;">
           <div class="field">
-            <label for="master-key">Clave maestra de administración</label>
+            <label for="master-key">Clave maestra principal</label>
             <div class="input-with-btn">
               <input
                 id="master-key"
@@ -1427,24 +1292,24 @@
 
           <details class="advanced-box">
             <summary>
-              <span>Configuración del servidor API</span>
+              <span>Endpoint principal del panel</span>
               <span class="mono" style="font-size:11px;color:var(--muted);">Cloudflare Worker</span>
             </summary>
             <div class="field">
-              <label for="worker-url">Endpoint del servicio</label>
+              <label for="worker-url">URL base del primer servicio</label>
               <input
                 id="worker-url"
                 type="url"
                 value="https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev"
                 required
               />
-              <span class="field-hint">Solo modifícalo si conectas un dominio propio o entorno alterno.</span>
+              <span class="field-hint">Luego podrás agregar más sistemas dentro de "Mis sistemas".</span>
             </div>
           </details>
 
           <button type="submit" class="btn btn-primary" id="btn-connect" style="padding-block:10px;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>Ingresar a la consola</span>
+            <span>Ingresar al cPanel</span>
           </button>
         </form>
       </div>
@@ -1468,49 +1333,70 @@
             </svg>
           </div>
           <div class="sidebar-brand-text">
-            <strong>NeuroLabs</strong>
-            <span>Operaciones SaaS</span>
+            <strong>NeuroLabs cPanel</strong>
+            <span>Control Multi-Sistema</span>
           </div>
         </div>
 
-        <nav aria-label="Navegación principal">
-          <div class="nav-section-label">Plataforma</div>
-          <div class="nav-list">
-            <button type="button" class="nav-item" data-view="overview" aria-current="page">
-              <span class="nav-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-                <span>Resumen ejecutivo</span>
-              </span>
-            </button>
-            <button type="button" class="nav-item" data-view="tenants">
-              <span class="nav-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
-                <span>Empresas y licencias</span>
-              </span>
-              <span id="nav-tenants-count" class="nav-count mono">0</span>
-            </button>
-            <button type="button" class="nav-item" data-view="support">
-              <span class="nav-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                <span>Soporte y accesos</span>
-              </span>
-            </button>
-            <button type="button" class="nav-item" data-view="infra">
-              <span class="nav-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-                <span>Infraestructura</span>
-              </span>
-            </button>
+        <nav class="nav-group" aria-label="Navegación principal">
+          <div>
+            <div class="nav-section-label">Centro Maestro</div>
+            <div class="nav-list">
+              <button type="button" class="nav-item" data-view="overview" aria-current="page">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                  <span>Resumen global</span>
+                </span>
+              </button>
+              <button type="button" class="nav-item" data-view="systems">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  <span>Mis sistemas</span>
+                </span>
+                <span id="nav-systems-count" class="nav-count mono">1</span>
+              </button>
+              <button type="button" class="nav-item" data-view="domains">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <span>Dominios y DNS</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="nav-section-label">Sistema Activo</div>
+            <div class="nav-list">
+              <button type="button" class="nav-item" data-view="tenants">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+                  <span>Empresas y licencias</span>
+                </span>
+                <span id="nav-tenants-count" class="nav-count mono">0</span>
+              </button>
+              <button type="button" class="nav-item" data-view="support">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span>Soporte y accesos</span>
+                </span>
+              </button>
+              <button type="button" class="nav-item" data-view="infra">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                  <span>Infraestructura</span>
+                </span>
+              </button>
+            </div>
           </div>
         </nav>
       </div>
 
       <div class="sidebar-foot">
         <div class="operator-card">
-          <strong>Administrador SaaS</strong>
+          <strong>Administrador General</strong>
           <div class="operator-meta">
             <span class="badge-dot" style="color:var(--accent);"></span>
-            <span id="sidebar-health-text" class="mono">PostgreSQL activo</span>
+            <span id="sidebar-health-text" class="mono">En línea</span>
           </div>
         </div>
         <button type="button" id="btn-logout" class="btn btn-secondary btn-sm" style="inline-size:100%;">
@@ -1527,12 +1413,16 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <div>
-            <h1 id="topbar-title" class="topbar-title">Resumen ejecutivo</h1>
-            <p id="topbar-sub" class="topbar-sub">Estado operativo y métricas consolidadas de clientes</p>
+            <h1 id="topbar-title" class="topbar-title">Resumen global</h1>
+            <p id="topbar-sub" class="topbar-sub">Estado de tus plataformas y clientes registrados</p>
           </div>
         </div>
 
         <div class="topbar-actions">
+          <label class="service-switcher" aria-label="Sistema activo">
+            <span>Sistema</span>
+            <select id="active-service-select"></select>
+          </label>
           <span id="sync-badge" class="badge ok">
             <span class="badge-dot"></span>
             <span id="sync-badge-text" class="mono">Sincronizado</span>
@@ -1549,9 +1439,20 @@
       </header>
 
       <main class="main-content">
-        <!-- VISTA 1: RESUMEN EJECUTIVO -->
-        <section id="view-overview" aria-label="Resumen ejecutivo">
+        <!-- VISTA 1: RESUMEN GLOBAL -->
+        <section id="view-overview" aria-label="Resumen global">
           <div class="kpi-grid" style="margin-block-end:18px;">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Sistemas en el cPanel</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value mono" id="kpi-systems-online">1</div>
+              <div class="kpi-foot" id="kpi-systems-sub">1 plataforma activa</div>
+            </article>
+
             <article class="kpi-card">
               <div class="kpi-head">
                 <span class="kpi-label">Licencias activas</span>
@@ -1560,18 +1461,7 @@
                 </span>
               </div>
               <div class="kpi-value mono" id="kpi-activas" style="color:var(--accent);">0</div>
-              <div class="kpi-foot" id="kpi-activas-sub">de 0 empresas registradas</div>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-head">
-                <span class="kpi-label">Ediciones activas</span>
-                <span class="kpi-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
-                </span>
-              </div>
-              <div class="kpi-value mono" id="kpi-ediciones">0 / 0</div>
-              <div class="kpi-foot">Empresarial vs. Sector Público</div>
+              <div class="kpi-foot" id="kpi-activas-sub">de 0 empresas en sistema activo</div>
             </article>
 
             <article class="kpi-card">
@@ -1597,36 +1487,128 @@
             </article>
           </div>
 
-          <div class="overview-split">
+          <div class="overview-split" style="margin-block-end:16px;">
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2>Distribución por plan comercial</h2>
-                  <p>Proporción de clientes y ocupación de cupos de usuarios</p>
+                  <h2>Ecosistema de sistemas conectados</h2>
+                  <p>Disponibilidad en tiempo real de tus proyectos en Cloudflare</p>
                 </div>
-                <button type="button" class="btn btn-secondary btn-xs" id="btn-go-tenants">Ver directorio</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-go-systems">Gestionar sistemas</button>
               </div>
               <div class="card-body">
-                <div id="plan-breakdown" class="plan-bars"></div>
+                <div id="overview-services-list" class="activity-list"></div>
               </div>
             </div>
 
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2>Actividad reciente y alertas</h2>
-                  <p>Últimos accesos desde escritorio o licencias por revisar</p>
+                  <h2>Actividad reciente en sistema activo</h2>
+                  <p id="overview-active-name">Últimos accesos desde escritorio o web</p>
                 </div>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-go-tenants">Ver directorio</button>
               </div>
               <div class="card-body">
                 <div id="recent-activity" class="activity-list"></div>
               </div>
             </div>
           </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Distribución por plan comercial (<span id="plan-system-label">Sistema activo</span>)</h2>
+                <p>Empresarial NIIF, Sector Público (Alcaldías), Contadores y PyME</p>
+              </div>
+              <span id="kpi-ediciones" class="badge mono">0 Priv. · 0 Púb.</span>
+            </div>
+            <div class="card-body">
+              <div id="plan-breakdown" class="plan-bars"></div>
+            </div>
+          </div>
         </section>
 
-        <!-- VISTA 2: EMPRESAS Y LICENCIAS -->
+        <!-- VISTA 2: MIS SISTEMAS (CPANEL DE PRODUCTOS) -->
+        <section id="view-systems" aria-label="Mis sistemas y plataformas" hidden>
+          <div class="card" style="margin-block-end:16px;">
+            <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin:0;font-size:15px;font-weight:700;">Catálogo de sistemas administrados</h2>
+                <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">
+                  Agrega cada proyecto nuevo (por ejemplo Cultura, App Web o próximos SaaS) para supervisar su salud, clientes y dominio desde aquí.
+                </p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-probe-all">Verificar todos (/health)</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-service">+ Registrar sistema</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="systems-grid" class="systems-grid"></div>
+        </section>
+
+        <!-- VISTA 3: DOMINIOS Y SUBDOMINIOS -->
+        <section id="view-domains" aria-label="Planificador de dominio y subdominios" hidden>
+          <div class="card" style="margin-block-end:16px;">
+            <div class="card-head">
+              <div>
+                <h2>Dominio principal y arquitectura de subdominios</h2>
+                <p>Prepara la estructura exacta para conectar tu dominio en Cloudflare apenas lo compres</p>
+              </div>
+            </div>
+            <div class="card-body" style="display:grid;gap:14px;">
+              <form id="domain-form" style="display:flex;align-items:end;gap:12px;flex-wrap:wrap;">
+                <div class="field" style="flex:1 1 240px;max-inline-size:340px;">
+                  <label for="domain-root-input">Tu dominio principal pensado</label>
+                  <input id="domain-root-input" type="text" placeholder="ej. neurolabstech.org" required />
+                </div>
+                <div class="field" style="flex:0 1 220px;">
+                  <label for="domain-provider-select">Dónde lo registrarás</label>
+                  <select id="domain-provider-select">
+                    <option value="CLOUDFLARE">Cloudflare Registrar (Recomendado)</option>
+                    <option value="GODADDY">GoDaddy conectado a Cloudflare DNS</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" style="padding-block:9px;">Guardar arquitectura DNS</button>
+              </form>
+              <div id="domain-checklist-note" class="field-hint"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Mapa automático de subdominios y destinos</h2>
+                <p>Se genera automáticamente según los sistemas que tengas registrados en "Mis sistemas"</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="domains-caption" class="table-wrapper">
+              <table class="dns-table">
+                <caption id="domains-caption" class="sr-only">Mapa de subdominios y registros DNS propuestos para Cloudflare</caption>
+                <thead>
+                  <tr>
+                    <th>Dirección final</th>
+                    <th>Subdominio</th>
+                    <th>Destino actual en Cloudflare</th>
+                    <th>Función</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="domains-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 4: EMPRESAS Y LICENCIAS -->
         <section id="view-tenants" aria-label="Directorio de empresas y licencias" hidden>
+          <div id="tenants-compat-banner" class="inline-notice warn" style="margin-block-end:14px;" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="tenants-compat-text"></span>
+          </div>
+
           <div class="card">
             <div class="filter-toolbar">
               <div class="segmented" role="group" aria-label="Filtrar empresas por categoría">
@@ -1666,19 +1648,19 @@
           </div>
         </section>
 
-        <!-- VISTA 3: SOPORTE Y ACCESOS -->
+        <!-- VISTA 5: SOPORTE Y ACCESOS -->
         <section id="view-support" aria-label="Soporte y control de accesos" hidden>
           <div class="card" style="margin-block-end:16px;">
             <div class="card-body" style="display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;">
               <div class="field" style="flex:1 1 300px;max-inline-size:480px;">
-                <label for="support-tenant-select">Seleccionar cliente para gestionar accesos, comunicados y respaldo</label>
+                <label for="support-tenant-select">Seleccionar cliente del sistema activo</label>
                 <select id="support-tenant-select"></select>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-sup-license">Licencia y avisos</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-sup-password">Restablecer clave</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-sup-backup">Descargar respaldo JSON</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="btn-sup-creds">Credenciales ERP</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-sup-creds">Credenciales</button>
               </div>
             </div>
           </div>
@@ -1701,7 +1683,7 @@
               <div class="card-head">
                 <div>
                   <h2>Crear o actualizar usuario del cliente</h2>
-                  <p>Asigna credenciales para contador, administrador o auxiliar</p>
+                  <p>Asigna credenciales para administrador, contador o auxiliar</p>
                 </div>
               </div>
               <div class="card-body">
@@ -1740,20 +1722,20 @@
           </div>
         </section>
 
-        <!-- VISTA 4: INFRAESTRUCTURA -->
+        <!-- VISTA 6: INFRAESTRUCTURA -->
         <section id="view-infra" aria-label="Estado de infraestructura" hidden>
           <div class="overview-split">
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2>Enlace Cloudflare Workers &amp; PostgreSQL</h2>
-                  <p>Diagnóstico en vivo de disponibilidad y latencia</p>
+                  <h2>Enlace del sistema activo</h2>
+                  <p>Diagnóstico de disponibilidad y latencia</p>
                 </div>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-run-health">Probar enlace ahora</button>
               </div>
               <div class="card-body" style="display:grid;gap:14px;">
                 <div class="field">
-                  <label>Endpoint activo del servidor</label>
+                  <label>Endpoint activo del Worker</label>
                   <div class="input-group">
                     <input id="infra-url-display" type="text" class="mono" readonly />
                     <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-worker-url">Copiar</button>
@@ -1775,18 +1757,23 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2>Guía rápida de entrega al cliente</h2>
-                  <p>Pasos estándar al activar una nueva empresa o alcaldía</p>
+                  <h2>Contrato estándar para nuevos sistemas</h2>
+                  <p>Rutas requeridas para administrar un proyecto desde este cPanel</p>
                 </div>
               </div>
               <div class="card-body">
-                <div class="code-panel">1. Crear el cliente en "Empresas y licencias -> Nuevo cliente".
-2. Elegir edición: PYME / EMPRESARIAL / CONTADOR_MULTI / ALCALDIA_PUBLICO.
-3. Copiar las credenciales generadas desde el botón "Credenciales".
-4. En el ERP de escritorio del cliente:
-   Configuración -> Respaldo en la Nube -> Conectar e Iniciar Sesión.
-5. Si un cliente entra en mora, cambia su estado a SUSPENDIDO para
-   revocar la sesión y bloquear el acceso en la siguiente verificación.</div>
+                <div class="code-panel">GET  /health
+GET  /admin/tenants
+POST /auth/bootstrap-tenant
+POST /admin/tenants/status
+POST /admin/tenants/reset-password
+GET  /admin/tenants/users?empresaIdOrNit=...
+POST /admin/tenants/users
+POST /admin/tenants/users/toggle
+GET  /admin/tenants/backup?empresaIdOrNit=...
+
+Header requerido: X-Master-Key
+Origen CORS: https://neurolabs-saas-admin.pages.dev</div>
               </div>
             </div>
           </div>
@@ -1798,10 +1785,83 @@
   <!-- ===================================================================
        DIÁLOGOS MODALES NATIVOS (<dialog>)
   ==================================================================== -->
+  <dialog id="modal-service" closedby="any" aria-labelledby="service-modal-title">
+    <div class="dialog-head">
+      <h1 id="service-modal-title">Registrar sistema en el cPanel</h1>
+      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-service">Cerrar</button>
+    </div>
+    <form id="service-form">
+      <div class="dialog-body">
+        <input id="svc-id" type="hidden" />
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="field-hint">Configura un proyecto Worker/Pages para controlarlo aquí.</span>
+          <button type="button" class="btn btn-secondary btn-xs" id="btn-preset-cultura">Cargar plantilla SICP Cultura</button>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="svc-name">Nombre del sistema *</label>
+            <input id="svc-name" type="text" placeholder="Ej. SICP Secretaría de Cultura" required autofocus />
+          </div>
+          <div class="field">
+            <label for="svc-category">Categoría *</label>
+            <select id="svc-category">
+              <option value="ERP & Contabilidad">ERP &amp; Contabilidad</option>
+              <option value="Sector Público">Sector Público</option>
+              <option value="Plataforma Web">Plataforma Web</option>
+              <option value="Otro Servicio">Otro Servicio</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="svc-worker-url">URL del Cloudflare Worker (API) *</label>
+          <input id="svc-worker-url" type="url" placeholder="https://cultura-inventario-api.tu-subdominio.workers.dev" required />
+        </div>
+        <div class="field">
+          <label for="svc-web-url">URL Web / Pages (Opcional)</label>
+          <input id="svc-web-url" type="url" placeholder="https://cultura-inventario-web.pages.dev" />
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="svc-sub-api">Subdominio API deseado</label>
+            <input id="svc-sub-api" type="text" placeholder="cultura-api" />
+          </div>
+          <div class="field">
+            <label for="svc-sub-web">Subdominio Web deseado</label>
+            <input id="svc-sub-web" type="text" placeholder="cultura" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="svc-custom-key">Llave maestra específica (opcional)</label>
+          <input id="svc-custom-key" type="password" autocomplete="off" placeholder="Déjalo vacío si usa la misma clave maestra con la que entraste" />
+          <span class="field-hint">Si la pones, solo vive temporalmente en esta pestaña (nunca en disco).</span>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-secondary" data-close="modal-service">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar sistema</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modal-confirm-delete" closedby="any" aria-labelledby="confirm-del-title">
+    <div class="dialog-head">
+      <h1 id="confirm-del-title">Quitar sistema del catálogo</h1>
+      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-confirm-delete">Cerrar</button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirm-del-text" style="margin:0;font-size:13px;color:var(--ink-soft);"></p>
+      <p class="field-hint" style="margin:0;">Esto solo lo quita de tu lista local del cPanel; no borra datos ni el Worker en Cloudflare.</p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-close="modal-confirm-delete" autofocus>Cancelar</button>
+      <button type="button" class="btn btn-danger" id="btn-confirm-del-svc">Quitar del catálogo</button>
+    </div>
+  </dialog>
+
   <dialog id="modal-new-tenant" closedby="any" aria-labelledby="new-tenant-title">
     <div class="dialog-head">
       <h1 id="new-tenant-title">Registrar nueva empresa cliente</h1>
-      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-new-tenant" aria-label="Cerrar ventana">Cerrar</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-new-tenant">Cerrar</button>
     </div>
     <form id="new-tenant-form">
       <div class="dialog-body">
@@ -1907,7 +1967,7 @@
           </div>
         </div>
         <div class="field">
-          <label for="lic-aviso-msg">Mensaje visible dentro del ERP del cliente</label>
+          <label for="lic-aviso-msg">Mensaje visible dentro del sistema del cliente</label>
           <input id="lic-aviso-msg" type="text" placeholder="Ej. Recordatorio: renovación anual disponible. Déjalo vacío para quitar." />
         </div>
       </div>
@@ -2001,8 +2061,7 @@
     </div>
     <div class="dialog-body">
       <p style="margin:0;font-size:12.5px;color:var(--muted);">
-        Comparte estos datos con el responsable para que conecte su aplicación de escritorio en
-        <strong>Configuración → Respaldo en la Nube</strong>.
+        Comparte estos datos con el responsable para que conecte su plataforma al servidor asignado.
       </p>
       <div id="creds-preview" class="code-panel"></div>
     </div>
@@ -2013,33 +2072,37 @@
   </dialog>
 
   <script>
-    // Feature-detect Popover API polyfill only when native support is missing
     if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
       const s = document.createElement('script');
       s.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
       document.head.appendChild(s);
     }
 
-    const SESSION_KEY_STORE = 'nl_ops_session_v1';
+    const SESSION_KEY_STORE = 'nl_cpanel_session_v2';
+    const SERVICES_CATALOG_KEY = 'nl_cpanel_services_v1';
+    const DOMAIN_PLAN_KEY = 'nl_cpanel_domain_v1';
     const DEFAULT_WORKER = 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev';
 
+    const DEFAULT_SERVICES = [
+      {
+        id: 'svc-neurolabs-erp',
+        name: 'NeuroLabs ERP Contable',
+        category: 'ERP & Contabilidad',
+        workerUrl: DEFAULT_WORKER,
+        webUrl: 'https://neurolabs-saas-admin.pages.dev',
+        subApi: 'api',
+        subWeb: 'admin',
+        builtin: true,
+      },
+    ];
+
     const VIEW_META = {
-      overview: {
-        title: 'Resumen ejecutivo',
-        sub: 'Estado operativo y métricas consolidadas de clientes',
-      },
-      tenants: {
-        title: 'Empresas y licencias',
-        sub: 'Control de planes, vencimientos, cupos y suspensión inmediata',
-      },
-      support: {
-        title: 'Soporte y accesos',
-        sub: 'Gestión de usuarios, contraseñas, comunicados y respaldos JSON',
-      },
-      infra: {
-        title: 'Infraestructura',
-        sub: 'Diagnóstico en vivo de Cloudflare Workers y PostgreSQL',
-      },
+      overview: { title: 'Resumen global', sub: 'Estado de tus plataformas y clientes registrados' },
+      systems: { title: 'Mis sistemas (cPanel)', sub: 'Directorio de proyectos en Cloudflare conectados al panel maestro' },
+      domains: { title: 'Dominios y DNS', sub: 'Planificación de dominio principal y subdominios en Cloudflare' },
+      tenants: { title: 'Empresas y licencias', sub: 'Control de planes, vencimientos, cupos y suspensión inmediata' },
+      support: { title: 'Soporte y accesos', sub: 'Gestión de usuarios, contraseñas, comunicados y respaldos JSON' },
+      infra: { title: 'Infraestructura', sub: 'Diagnóstico en vivo y contrato estándar de integración' },
     };
 
     const PLAN_LABELS = {
@@ -2050,17 +2113,62 @@
     };
 
     const state = {
-      workerUrl: DEFAULT_WORKER,
       masterKey: '',
+      serviceKeys: {}, // session-only optional keys per service id
+      services: [],
+      activeServiceId: 'svc-neurolabs-erp',
+      serviceStatus: {}, // { [id]: { online, pingMs, saasCompatible, count, error } }
+      domainConfig: { rootDomain: 'neurolabstech.org', provider: 'CLOUDFLARE' },
       tenants: [],
+      tenantsCompatible: true,
+      tenantsCompatMsg: '',
       connected: false,
       activeView: 'overview',
       filter: 'ALL',
-      lastPingMs: null,
       lastSyncAt: null,
+      pendingDeleteServiceId: null,
     };
 
     const $ = (id) => document.getElementById(id);
+
+    function getActiveService() {
+      return state.services.find((s) => s.id === state.activeServiceId) || state.services[0];
+    }
+
+    function getKeyForService(svc) {
+      if (!svc) return state.masterKey;
+      return state.serviceKeys[svc.id] || state.masterKey;
+    }
+
+    function loadCatalogFromStorage() {
+      try {
+        const raw = localStorage.getItem(SERVICES_CATALOG_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          state.services = parsed;
+        } else {
+          state.services = [...DEFAULT_SERVICES];
+        }
+      } catch {
+        state.services = [...DEFAULT_SERVICES];
+      }
+
+      try {
+        const dRaw = localStorage.getItem(DOMAIN_PLAN_KEY);
+        if (dRaw) {
+          const dParsed = JSON.parse(dRaw);
+          if (dParsed?.rootDomain) state.domainConfig = dParsed;
+        }
+      } catch { /* ignore */ }
+    }
+
+    function saveCatalogToStorage() {
+      localStorage.setItem(SERVICES_CATALOG_KEY, JSON.stringify(state.services));
+    }
+
+    function saveDomainToStorage() {
+      localStorage.setItem(DOMAIN_PLAN_KEY, JSON.stringify(state.domainConfig));
+    }
 
     // =========================================================================
     // Persistent accessible toasts (Popover API + ariaNotify/live fallback)
@@ -2135,18 +2243,15 @@
       toast.addEventListener('focusout', () => { hoveredOrFocused = false; startTimer(); });
       closeBtn.addEventListener('click', dismiss);
 
-      if (typeof toast.showPopover === 'function') {
-        toast.showPopover();
-      } else {
-        toast.classList.add(':popover-open');
-      }
+      if (typeof toast.showPopover === 'function') toast.showPopover();
+      else toast.classList.add(':popover-open');
 
       announceScreenReader(message);
       startTimer();
     }
 
     // =========================================================================
-    // Native Dialog helpers + closedby fallback
+    // Dialog helpers + closedby fallback
     // =========================================================================
     function openDialog(id) {
       const dlg = $(id);
@@ -2179,7 +2284,7 @@
     });
 
     // =========================================================================
-    // Helpers & API client
+    // Helpers & API Client
     // =========================================================================
     function randomPassword(len = 12) {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$';
@@ -2190,8 +2295,7 @@
 
     function isExpired(dateStr) {
       if (!dateStr) return false;
-      const today = new Date().toISOString().slice(0, 10);
-      return dateStr.slice(0, 10) < today;
+      return dateStr.slice(0, 10) < new Date().toISOString().slice(0, 10);
     }
 
     function daysUntil(dateStr) {
@@ -2213,25 +2317,20 @@
 
     function formatRelativeDate(isoStr) {
       if (!isoStr) return 'Sin actividad';
-      return new Date(isoStr).toLocaleString('es-CO', {
-        dateStyle: 'short',
-        timeStyle: 'short',
-      });
+      return new Date(isoStr).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' });
     }
 
     async function pingServer(baseUrl) {
       const clean = baseUrl.trim().replace(/\/+$/, '');
       const res = await fetch(`${clean}/health`);
       const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'El servidor no respondió correctamente.');
-      }
+      if (!res.ok || !data.ok) throw new Error(data.error || 'El servidor no respondió correctamente.');
       return data;
     }
 
-    async function apiFetch(path, options = {}) {
-      const base = (state.workerUrl || $('worker-url').value).trim().replace(/\/+$/, '');
-      const key = (state.masterKey || $('master-key').value).trim();
+    async function apiFetchForService(svc, path, options = {}) {
+      const base = svc.workerUrl.trim().replace(/\/+$/, '');
+      const key = getKeyForService(svc);
       const res = await fetch(`${base}${path}`, {
         ...options,
         headers: {
@@ -2242,19 +2341,48 @@
       });
       const text = await res.text();
       let data;
-      try {
-        data = JSON.parse(text);
-      } catch {
-        throw new Error(text || `HTTP ${res.status}`);
-      }
+      try { data = JSON.parse(text); } catch { throw new Error(text || `HTTP ${res.status}`); }
       if (!res.ok || data.ok === false) {
-        throw new Error(data.error || `Error HTTP ${res.status}`);
+        const err = new Error(data.error || `Error HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
       }
       return data;
     }
 
+    async function apiFetch(path, options = {}) {
+      return apiFetchForService(getActiveService(), path, options);
+    }
+
+    async function probeService(svc) {
+      const entry = { online: false, pingMs: null, saasCompatible: false, count: 0, error: '' };
+      try {
+        const h = await pingServer(svc.workerUrl);
+        entry.online = true;
+        entry.pingMs = h.pingMs ?? null;
+      } catch (err) {
+        entry.error = err.message || 'Sin conexión';
+        state.serviceStatus[svc.id] = entry;
+        return entry;
+      }
+
+      try {
+        const t = await apiFetchForService(svc, '/admin/tenants', { method: 'GET' });
+        entry.saasCompatible = true;
+        entry.count = (t.empresas || []).length;
+      } catch (err) {
+        entry.saasCompatible = false;
+        entry.error = err.status === 404
+          ? 'Solo /health activo (faltan rutas /admin/tenants)'
+          : err.message;
+      }
+
+      state.serviceStatus[svc.id] = entry;
+      return entry;
+    }
+
     // =========================================================================
-    // View switching & mobile drawer
+    // View switching & service switcher
     // =========================================================================
     function switchView(viewId) {
       state.activeView = viewId;
@@ -2274,39 +2402,84 @@
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
 
-    $('btn-mobile-menu').addEventListener('click', () => {
-      $('app-shell').classList.toggle('drawer-open');
-    });
-
-    $('sidebar-backdrop').addEventListener('click', () => {
-      $('app-shell').classList.remove('drawer-open');
-    });
-
+    $('btn-mobile-menu').addEventListener('click', () => $('app-shell').classList.toggle('drawer-open'));
+    $('sidebar-backdrop').addEventListener('click', () => $('app-shell').classList.remove('drawer-open'));
     $('btn-go-tenants').addEventListener('click', () => switchView('tenants'));
+    $('btn-go-systems').addEventListener('click', () => switchView('systems'));
+
+    function renderServiceSwitcher() {
+      const sel = $('active-service-select');
+      sel.textContent = '';
+      for (const svc of state.services) {
+        const opt = document.createElement('option');
+        opt.value = svc.id;
+        opt.textContent = svc.name;
+        sel.appendChild(opt);
+      }
+      sel.value = state.activeServiceId;
+      $('nav-systems-count').textContent = String(state.services.length);
+    }
 
     // =========================================================================
-    // Rendering: Overview, Tenants Table, Support View, Infra View
+    // Render: Overview, Systems cPanel, Domains DNS, Tenants, Support, Infra
     // =========================================================================
-    function renderOverview(list) {
+    function renderOverview() {
+      const list = state.tenants;
       const total = list.length;
-      const activasList = list.filter((t) => t.estado === 'ACTIVO' && !isExpired(t.fecha_vencimiento));
-      const activas = activasList.length;
-      const attentionList = list.filter((t) => t.estado !== 'ACTIVO' || isExpired(t.fecha_vencimiento) || isExpiringSoon(t));
+      const activas = list.filter((t) => t.estado === 'ACTIVO' && !isExpired(t.fecha_vencimiento)).length;
+      const attention = list.filter((t) => t.estado !== 'ACTIVO' || isExpired(t.fecha_vencimiento) || isExpiringSoon(t)).length;
       const publicCount = list.filter((t) => t.plan === 'ALCALDIA_PUBLICO').length;
       const privateCount = total - publicCount;
       const registros = list.reduce((sum, t) => sum + Number(t.total_registros || 0), 0);
       const facturas = list.reduce((sum, t) => sum + Number(t.total_facturas || 0), 0);
 
+      const onlineCount = state.services.filter((s) => state.serviceStatus[s.id]?.online).length;
+      $('kpi-systems-online').textContent = `${onlineCount} / ${state.services.length}`;
+      $('kpi-systems-sub').textContent = onlineCount === state.services.length
+        ? 'Todos los sistemas respondiendo'
+        : `${state.services.length - onlineCount} pendientes de enlace`;
+
+      const svc = getActiveService();
       $('kpi-activas').textContent = activas.toLocaleString('es-CO');
-      $('kpi-activas-sub').textContent = `de ${total.toLocaleString('es-CO')} empresas registradas`;
-      $('kpi-ediciones').textContent = `${privateCount} / ${publicCount}`;
-      $('kpi-inactivas').textContent = attentionList.length.toLocaleString('es-CO');
-      $('kpi-inactivas-sub').textContent = attentionList.length === 0
-        ? 'Todas las licencias al día'
-        : 'Suspendidas, vencidas o vencen pronto';
+      $('kpi-activas-sub').textContent = `de ${total} en ${svc?.name || 'sistema activo'}`;
+      $('kpi-ediciones').textContent = `${privateCount} Priv. · ${publicCount} Púb.`;
+      $('kpi-inactivas').textContent = attention.toLocaleString('es-CO');
+      $('kpi-inactivas-sub').textContent = attention === 0 ? 'Todas las licencias al día' : 'Suspendidas, vencidas o por vencer';
       $('kpi-registros').textContent = registros.toLocaleString('es-CO');
       $('kpi-facturas-sub').textContent = `${facturas.toLocaleString('es-CO')} facturas registradas`;
       $('nav-tenants-count').textContent = String(total);
+      $('overview-active-name').textContent = `Actividad en ${svc?.name || 'sistema activo'}`;
+      $('plan-system-label').textContent = svc?.name || 'Sistema activo';
+
+      // Registered systems summary list
+      const svcListEl = $('overview-services-list');
+      svcListEl.textContent = '';
+      for (const itemSvc of state.services) {
+        const st = state.serviceStatus[itemSvc.id] || {};
+        const row = document.createElement('div');
+        row.className = 'activity-item';
+
+        const info = document.createElement('div');
+        info.className = 'activity-info';
+        const strong = document.createElement('strong');
+        strong.textContent = itemSvc.name;
+        const span = document.createElement('span');
+        span.className = 'mono';
+        span.textContent = st.online
+          ? `En línea · ${st.pingMs ?? '--'} ms · ${st.saasCompatible ? `${st.count} clientes` : 'Solo /health'}`
+          : st.error || 'Sin verificar aún';
+        info.append(strong, span);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-secondary btn-xs';
+        btn.textContent = itemSvc.id === state.activeServiceId ? 'Activo' : 'Abrir';
+        btn.disabled = itemSvc.id === state.activeServiceId;
+        btn.addEventListener('click', () => selectActiveService(itemSvc.id, 'tenants'));
+
+        row.append(info, btn);
+        svcListEl.appendChild(row);
+      }
 
       // Plan distribution
       const breakdownEl = $('plan-breakdown');
@@ -2344,21 +2517,23 @@
         breakdownEl.appendChild(row);
       }
 
-      // Recent activity & alerts
+      // Recent activity
       const activityEl = $('recent-activity');
       activityEl.textContent = '';
       const sorted = [...list].sort((a, b) => {
         const ta = new Date(a.ultimo_acceso_en || a.ultima_sincronizacion || a.creado_en || 0).getTime();
         const tb = new Date(b.ultimo_acceso_en || b.ultima_sincronizacion || b.creado_en || 0).getTime();
         return tb - ta;
-      }).slice(0, 5);
+      }).slice(0, 4);
 
       if (sorted.length === 0) {
         const empty = document.createElement('p');
         empty.style.margin = '0';
         empty.style.fontSize = '13px';
         empty.style.color = 'var(--muted)';
-        empty.textContent = 'Aún no hay empresas registradas. Usa "+ Nuevo cliente" para crear la primera.';
+        empty.textContent = state.tenantsCompatible
+          ? 'No hay clientes aún en este sistema. Usa "+ Nuevo cliente" para crear el primero.'
+          : 'Este sistema aún no expone las rutas /admin/tenants del contrato SaaS.';
         activityEl.appendChild(empty);
         return;
       }
@@ -2392,9 +2567,233 @@
       }
     }
 
+    function renderSystemsView() {
+      const grid = $('systems-grid');
+      grid.textContent = '';
+      const rootDom = state.domainConfig.rootDomain || 'tudominio.org';
+
+      for (const svc of state.services) {
+        const st = state.serviceStatus[svc.id] || {};
+        const card = document.createElement('article');
+        card.className = `system-card${svc.id === state.activeServiceId ? ' is-active' : ''}`;
+
+        const head = document.createElement('div');
+        head.className = 'system-card-head';
+
+        const titleWrap = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.textContent = svc.name;
+        const cat = document.createElement('span');
+        cat.className = 'field-hint';
+        cat.textContent = svc.category || 'Servicio';
+        titleWrap.append(h3, cat);
+
+        const badge = document.createElement('span');
+        let bCls = 'warn';
+        let bText = 'Pendiente';
+        if (st.online && st.saasCompatible) {
+          bCls = 'ok';
+          bText = `SaaS OK · ${st.pingMs ?? '--'} ms`;
+        } else if (st.online) {
+          bCls = 'info';
+          bText = `Solo /health · ${st.pingMs ?? '--'} ms`;
+        } else if (st.error) {
+          bCls = 'bad';
+          bText = 'Sin conexión';
+        }
+        badge.className = `badge ${bCls} mono`;
+        const dot = document.createElement('span');
+        dot.className = 'badge-dot';
+        const txt = document.createElement('span');
+        txt.textContent = bText;
+        badge.append(dot, txt);
+        head.append(titleWrap, badge);
+
+        const meta = document.createElement('div');
+        meta.className = 'system-meta-grid';
+
+        const addRow = (label, value, isLink = false) => {
+          const row = document.createElement('div');
+          row.className = 'system-meta-row';
+          const lbl = document.createElement('span');
+          lbl.textContent = label;
+          let valEl;
+          if (isLink && value) {
+            valEl = document.createElement('a');
+            valEl.href = value;
+            valEl.target = '_blank';
+            valEl.rel = 'noopener noreferrer';
+            valEl.textContent = value.replace(/^https?:\/\//, '');
+          } else {
+            valEl = document.createElement('code');
+            valEl.textContent = value || '—';
+          }
+          row.append(lbl, valEl);
+          meta.appendChild(row);
+        };
+
+        addRow('API Worker', svc.workerUrl.replace(/^https?:\/\//, ''));
+        if (svc.webUrl) addRow('Web / Pages', svc.webUrl, true);
+        addRow('Dominio planeado', `${svc.subApi || 'api'}.${rootDom}`);
+        if (st.saasCompatible) addRow('Clientes', `${st.count} registrados`);
+        else if (st.error) addRow('Detalle', st.error);
+
+        const foot = document.createElement('div');
+        foot.className = 'system-card-foot';
+
+        const leftBtns = document.createElement('div');
+        leftBtns.style.display = 'flex';
+        leftBtns.style.gap = '6px';
+
+        const btnSelect = document.createElement('button');
+        btnSelect.type = 'button';
+        btnSelect.className = svc.id === state.activeServiceId ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
+        btnSelect.textContent = svc.id === state.activeServiceId ? 'Administrar clientes' : 'Seleccionar';
+        btnSelect.addEventListener('click', () => selectActiveService(svc.id, 'tenants'));
+
+        const btnProbe = document.createElement('button');
+        btnProbe.type = 'button';
+        btnProbe.className = 'btn btn-secondary btn-xs';
+        btnProbe.textContent = 'Probar';
+        btnProbe.addEventListener('click', async () => {
+          btnProbe.disabled = true;
+          const res = await probeService(svc);
+          renderSystemsView();
+          renderOverview();
+          showToast(res.online ? 'ok' : 'error', res.online
+            ? `${svc.name}: ${res.saasCompatible ? 'Control SaaS activo' : 'Worker en línea'} (${res.pingMs} ms).`
+            : `${svc.name}: ${res.error}`);
+        });
+
+        leftBtns.append(btnSelect, btnProbe);
+
+        const rightBtns = document.createElement('div');
+        rightBtns.style.display = 'flex';
+        rightBtns.style.gap = '6px';
+
+        const btnEdit = document.createElement('button');
+        btnEdit.type = 'button';
+        btnEdit.className = 'btn btn-ghost btn-xs';
+        btnEdit.textContent = 'Editar';
+        btnEdit.addEventListener('click', () => openServiceDialog(svc));
+        rightBtns.appendChild(btnEdit);
+
+        if (!svc.builtin) {
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'btn btn-ghost btn-xs';
+          btnDel.style.color = 'var(--danger)';
+          btnDel.textContent = 'Quitar';
+          btnDel.addEventListener('click', () => {
+            state.pendingDeleteServiceId = svc.id;
+            $('confirm-del-text').textContent = `¿Seguro que deseas quitar "${svc.name}" del catálogo de tu cPanel?`;
+            openDialog('modal-confirm-delete');
+          });
+          rightBtns.appendChild(btnDel);
+        }
+
+        foot.append(leftBtns, rightBtns);
+        card.append(head, meta, foot);
+        grid.appendChild(card);
+      }
+    }
+
+    function renderDomainsView() {
+      const root = (state.domainConfig.rootDomain || 'neurolabstech.org').trim().toLowerCase();
+      const provider = state.domainConfig.provider || 'CLOUDFLARE';
+      $('domain-root-input').value = root;
+      $('domain-provider-select').value = provider;
+
+      $('domain-checklist-note').textContent = provider === 'CLOUDFLARE'
+        ? `Al registrar ${root} directo en Cloudflare Registrar, activas estos subdominios gratis desde Custom Domains en Pages/Workers sin configurar servidores externos.`
+        : `Si compras ${root} en GoDaddy, solo cambia los 2 Nameservers en GoDaddy por los de Cloudflare (plan Free) y luego conecta cada subdominio gratis desde Cloudflare.`;
+
+      const rows = [
+        {
+          full: `${root} / www.${root}`,
+          sub: '@ y www',
+          target: 'Nuevo proyecto Cloudflare Pages (Web comercial)',
+          role: 'Página principal de NeuroLabs Tech Solutions',
+          ready: false,
+        },
+        {
+          full: `admin.${root}`,
+          sub: 'admin',
+          target: 'neurolabs-saas-admin.pages.dev',
+          role: 'Consola cPanel Central SaaS',
+          ready: true,
+        },
+      ];
+
+      for (const svc of state.services) {
+        if (svc.subApi) {
+          rows.push({
+            full: `${svc.subApi}.${root}`,
+            sub: svc.subApi,
+            target: svc.workerUrl.replace(/^https?:\/\//, ''),
+            role: `API Backend — ${svc.name}`,
+            ready: true,
+          });
+        }
+        if (svc.subWeb && svc.subWeb !== 'admin') {
+          rows.push({
+            full: `${svc.subWeb}.${root}`,
+            sub: svc.subWeb,
+            target: (svc.webUrl || 'Proyecto Pages correspondiente').replace(/^https?:\/\//, ''),
+            role: `Aplicación Web — ${svc.name}`,
+            ready: Boolean(svc.webUrl),
+          });
+        }
+      }
+
+      rows.push({
+        full: `contacto@${root}`,
+        sub: 'Email Routing',
+        target: 'Reenvío gratuito a tu correo principal',
+        role: 'Correo corporativo comercial',
+        ready: true,
+      });
+
+      const tbody = $('domains-tbody');
+      tbody.textContent = '';
+
+      for (const r of rows) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.className = 'mono';
+        th.textContent = r.full;
+
+        const tdSub = document.createElement('td');
+        tdSub.className = 'mono';
+        tdSub.textContent = r.sub;
+
+        const tdTarget = document.createElement('td');
+        tdTarget.className = 'mono';
+        tdTarget.style.fontSize = '12px';
+        tdTarget.textContent = r.target;
+
+        const tdRole = document.createElement('td');
+        tdRole.textContent = r.role;
+
+        const tdStatus = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = `badge ${r.ready ? 'ok' : 'warn'}`;
+        badge.textContent = r.ready ? 'Listo para enlazar' : 'Por publicar';
+        tdStatus.appendChild(badge);
+
+        tr.append(th, tdSub, tdTarget, tdRole, tdStatus);
+        tbody.appendChild(tr);
+      }
+    }
+
     function renderTenantsTable() {
       const tbody = $('tenants-tbody');
       tbody.textContent = '';
+
+      $('tenants-compat-banner').hidden = state.tenantsCompatible;
+      if (!state.tenantsCompatible) {
+        $('tenants-compat-text').textContent = state.tenantsCompatMsg || 'Este sistema aún no implementa las rutas /admin/tenants.';
+      }
 
       const q = $('search-input').value.trim().toLowerCase();
       const filtered = state.tenants.filter((t) => {
@@ -2420,7 +2819,9 @@
         td.style.textAlign = 'center';
         td.style.padding = '36px';
         td.style.color = 'var(--muted)';
-        td.textContent = 'No hay empresas que coincidan con el filtro seleccionado.';
+        td.textContent = state.tenantsCompatible
+          ? 'No hay empresas que coincidan con el filtro seleccionado.'
+          : 'Conecta los endpoints /admin/tenants en este proyecto para administrar sus clientes desde aquí.';
         tr.appendChild(td);
         tbody.appendChild(tr);
         return;
@@ -2429,7 +2830,6 @@
       filtered.forEach((emp, idx) => {
         const tr = document.createElement('tr');
 
-        // Col 1: Empresa / Entidad (sticky th)
         const th = document.createElement('th');
         const nameEl = document.createElement('div');
         nameEl.className = 'company-name';
@@ -2449,7 +2849,6 @@
         th.append(nameEl, metaEl);
         tr.appendChild(th);
 
-        // Col 2: Edición y plan
         const tdPlan = document.createElement('td');
         const planBadge = document.createElement('span');
         planBadge.className = `badge ${emp.plan === 'ALCALDIA_PUBLICO' ? 'info' : ''}`;
@@ -2466,7 +2865,6 @@
         }
         tr.appendChild(tdPlan);
 
-        // Col 3: Estado y vigencia
         const tdStatus = document.createElement('td');
         const expired = isExpired(emp.fecha_vencimiento);
         const soon = isExpiringSoon(emp);
@@ -2475,16 +2873,10 @@
         const statusBadge = document.createElement('span');
         let badgeCls = 'ok';
         let statusText = 'Activa';
-        if (emp.estado !== 'ACTIVO') {
-          badgeCls = 'bad';
-          statusText = 'Suspendida';
-        } else if (expired) {
-          badgeCls = 'bad';
-          statusText = 'Vencida';
-        } else if (soon) {
-          badgeCls = 'warn';
-          statusText = `Vence en ${dLeft} d`;
-        }
+        if (emp.estado !== 'ACTIVO') { badgeCls = 'bad'; statusText = 'Suspendida'; }
+        else if (expired) { badgeCls = 'bad'; statusText = 'Vencida'; }
+        else if (soon) { badgeCls = 'warn'; statusText = `Vence en ${dLeft} d`; }
+
         statusBadge.className = `badge ${badgeCls}`;
         const sDot = document.createElement('span');
         sDot.className = 'badge-dot';
@@ -2497,13 +2889,10 @@
         expLine.style.fontSize = '11.5px';
         expLine.style.color = 'var(--muted)';
         expLine.style.marginBlockStart = '5px';
-        expLine.textContent = emp.fecha_vencimiento
-          ? `Hasta ${emp.fecha_vencimiento.slice(0, 10)}`
-          : 'Sin vencimiento';
+        expLine.textContent = emp.fecha_vencimiento ? `Hasta ${emp.fecha_vencimiento.slice(0, 10)}` : 'Sin vencimiento';
         tdStatus.append(statusBadge, expLine);
         tr.appendChild(tdStatus);
 
-        // Col 4: Actividad y cupo
         const tdUsage = document.createElement('td');
         const usrUsed = Number(emp.total_usuarios || 0);
         const usrMax = Number(emp.max_usuarios || 10);
@@ -2535,7 +2924,6 @@
         tdUsage.append(topMetrics, bar, lastSync);
         tr.appendChild(tdUsage);
 
-        // Col 5: Gestión
         const tdActions = document.createElement('td');
         const actionsRow = document.createElement('div');
         actionsRow.className = 'row-actions';
@@ -2597,11 +2985,8 @@
           emp.estado === 'ACTIVO'
         );
 
-        // Position popover near trigger gracefully if supported
         btnMore.addEventListener('click', () => {
-          if (typeof menu.showPopover !== 'function') {
-            menu.classList.toggle(':popover-open');
-          }
+          if (typeof menu.showPopover !== 'function') menu.classList.toggle(':popover-open');
           const rect = btnMore.getBoundingClientRect();
           menu.style.position = 'fixed';
           menu.style.insetBlockStart = `${Math.min(window.innerHeight - 210, rect.bottom + 6)}px`;
@@ -2623,10 +3008,10 @@
       if (state.tenants.length === 0) {
         const opt = document.createElement('option');
         opt.value = '';
-        opt.textContent = 'Sin empresas registradas';
+        opt.textContent = 'Sin empresas disponibles';
         sel.appendChild(opt);
         $('sup-users-list').textContent = '';
-        $('sup-company-meta').textContent = 'Crea una empresa primero';
+        $('sup-company-meta').textContent = 'Selecciona un sistema compatible';
         return;
       }
 
@@ -2636,18 +3021,14 @@
         opt.textContent = `${emp.razon_social} (NIT ${emp.nit} · ${formatPlanLabel(emp.plan)})`;
         sel.appendChild(opt);
       }
-      if (current && state.tenants.some((t) => t.nit === current)) {
-        sel.value = current;
-      }
+      if (current && state.tenants.some((t) => t.nit === current)) sel.value = current;
       loadSupportTenant(sel.value);
     }
 
     async function loadSupportTenant(nit) {
       if (!nit) return;
       const emp = state.tenants.find((t) => t.nit === nit);
-      if (emp) {
-        $('sup-company-meta').textContent = `${formatPlanLabel(emp.plan)} · Estado: ${emp.estado}`;
-      }
+      if (emp) $('sup-company-meta').textContent = `${formatPlanLabel(emp.plan)} · Estado: ${emp.estado}`;
       try {
         const data = await apiFetch(`/admin/tenants/users?empresaIdOrNit=${encodeURIComponent(nit)}`, { method: 'GET' });
         renderUsersInto($('sup-users-list'), $('sup-quota-badge'), data, () => loadSupportTenant(nit));
@@ -2701,7 +3082,7 @@
               body: JSON.stringify({ userId: u.id, activo: !u.activo }),
             });
             await onReload();
-            await loadTenants();
+            await loadActiveServiceData(false);
             showToast('ok', `Usuario ${u.username} ${u.activo ? 'desactivado' : 'activado'}.`);
           } catch (err) {
             showToast('error', err.message);
@@ -2714,33 +3095,60 @@
     }
 
     function renderInfraView() {
-      $('infra-url-display').value = state.workerUrl;
-      $('infra-ping-text').textContent = state.lastPingMs !== null ? `${state.lastPingMs} ms` : '-- ms';
-      $('infra-status-text').textContent = state.connected ? 'Conectado y operativo' : 'Sin conexión';
+      const svc = getActiveService();
+      const st = svc ? state.serviceStatus[svc.id] : null;
+      $('infra-url-display').value = svc ? svc.workerUrl : '';
+      $('infra-ping-text').textContent = st?.pingMs !== null && st?.pingMs !== undefined ? `${st.pingMs} ms` : '-- ms';
+      $('infra-status-text').textContent = st?.online ? 'Conectado y operativo' : 'Sin conexión';
     }
 
     // =========================================================================
-    // Data loading & session management
+    // Active service synchronization
     // =========================================================================
-    async function loadTenants() {
-      const data = await apiFetch('/admin/tenants', { method: 'GET' });
-      state.tenants = data.empresas || [];
+    async function loadActiveServiceData(probeAll = false) {
+      const svc = getActiveService();
+      if (!svc) return;
+
+      if (probeAll) {
+        await Promise.all(state.services.map((s) => probeService(s)));
+      } else {
+        await probeService(svc);
+      }
+
+      const st = state.serviceStatus[svc.id];
+      $('btn-new-tenant').disabled = !st?.saasCompatible;
+
+      if (st?.saasCompatible) {
+        const data = await apiFetch('/admin/tenants', { method: 'GET' });
+        state.tenants = data.empresas || [];
+        state.tenantsCompatible = true;
+        state.tenantsCompatMsg = '';
+      } else {
+        state.tenants = [];
+        state.tenantsCompatible = false;
+        state.tenantsCompatMsg = st?.error || 'Este sistema aún no expone las rutas /admin/tenants.';
+      }
+
       state.connected = true;
       state.lastSyncAt = new Date();
-
-      const timeStr = state.lastSyncAt.toLocaleTimeString('es-CO', {
-        hour: '2-digit',
-        minute: '2-digit',
-      });
+      const timeStr = state.lastSyncAt.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
       $('sync-badge-text').textContent = `Actualizado ${timeStr}`;
-      $('sidebar-health-text').textContent = state.lastPingMs !== null
-        ? `En línea · ${state.lastPingMs} ms`
-        : 'PostgreSQL activo';
+      $('sidebar-health-text').textContent = st?.online ? `En línea · ${st.pingMs ?? '--'} ms` : 'Sin conexión';
 
-      renderOverview(state.tenants);
+      renderServiceSwitcher();
+      renderOverview();
+      renderSystemsView();
+      renderDomainsView();
       renderTenantsTable();
       renderSupportSelector();
       renderInfraView();
+    }
+
+    async function selectActiveService(serviceId, targetView = null) {
+      state.activeServiceId = serviceId;
+      $('active-service-select').value = serviceId;
+      await loadActiveServiceData(false);
+      if (targetView) switchView(targetView);
     }
 
     function enterWorkspace() {
@@ -2751,6 +3159,7 @@
 
     function exitWorkspace() {
       state.masterKey = '';
+      state.serviceKeys = {};
       state.connected = false;
       state.tenants = [];
       sessionStorage.removeItem(SESSION_KEY_STORE);
@@ -2761,6 +3170,25 @@
       $('master-key').focus();
     }
 
+    // =========================================================================
+    // Dialog openers & CRUD actions
+    // =========================================================================
+    function openServiceDialog(svc = null) {
+      $('service-form').reset();
+      $('svc-id').value = svc ? svc.id : '';
+      $('service-modal-title').textContent = svc ? `Editar ${svc.name}` : 'Registrar nuevo sistema en cPanel';
+      if (svc) {
+        $('svc-name').value = svc.name;
+        $('svc-category').value = svc.category || 'Otro Servicio';
+        $('svc-worker-url').value = svc.workerUrl;
+        $('svc-web-url').value = svc.webUrl || '';
+        $('svc-sub-api').value = svc.subApi || '';
+        $('svc-sub-web').value = svc.subWeb || '';
+        $('svc-custom-key').value = state.serviceKeys[svc.id] || '';
+      }
+      openDialog('modal-service');
+    }
+
     async function quickToggleStatus(emp) {
       const next = emp.estado === 'ACTIVO' ? 'SUSPENDIDO' : 'ACTIVO';
       try {
@@ -2769,7 +3197,7 @@
           body: JSON.stringify({ empresaIdOrNit: emp.nit, estado: next }),
         });
         showToast('ok', `Licencia de ${emp.razon_social} actualizada a ${next}.`);
-        await loadTenants();
+        await loadActiveServiceData(false);
       } catch (err) {
         showToast('error', err.message);
       }
@@ -2818,7 +3246,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `respaldo_neurolabs_${emp.nit}_${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `respaldo_${emp.nit}_${new Date().toISOString().slice(0, 10)}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -2830,18 +3258,18 @@
     }
 
     function showCredentialsModal({ nit, razonSocial, plan, username, password }) {
-      const url = (state.workerUrl || $('worker-url').value).trim().replace(/\/+$/, '');
+      const svc = getActiveService();
       const text = [
-        'CREDENCIALES DE ACCESO — NEUROLABS ERP',
+        `CREDENCIALES DE ACCESO — ${svc?.name || 'NEUROLABS'}`,
         `Empresa / Entidad: ${razonSocial}`,
         `Edición / Plan: ${formatPlanLabel(plan)}`,
         '----------------------------------------',
-        `Servidor Cloud: ${url}`,
-        `NIT / ID Empresa: ${nit}`,
+        `Servidor API: ${svc?.workerUrl || DEFAULT_WORKER}`,
+        `NIT / ID Entidad: ${nit}`,
         `Usuario: ${username}`,
         `Contraseña: ${password}`,
         '----------------------------------------',
-        'Ruta en ERP Escritorio: Configuración -> Respaldo en la Nube -> Conectar e Iniciar Sesión',
+        svc?.webUrl ? `Acceso Web: ${svc.webUrl}` : 'Ingresa desde tu aplicación de escritorio en Respaldo en la Nube.',
       ].join('\n');
       $('creds-preview').textContent = text;
       openDialog('modal-credentials');
@@ -2867,21 +3295,34 @@
       try {
         const url = $('worker-url').value.trim().replace(/\/+$/, '');
         const key = $('master-key').value.trim();
-        state.workerUrl = url;
         state.masterKey = key;
 
-        const health = await pingServer(url);
-        state.lastPingMs = health.pingMs ?? null;
-        await loadTenants();
+        // Sync primary service URL if edited
+        const primary = state.services[0];
+        if (primary) {
+          primary.workerUrl = url;
+          saveCatalogToStorage();
+        }
+        state.activeServiceId = primary?.id || 'svc-neurolabs-erp';
+
+        const probe = await probeService(primary);
+        if (!probe.online) throw new Error(probe.error || 'No se pudo conectar con el servidor.');
+        if (!probe.saasCompatible) throw new Error(probe.error || 'Clave maestra inválida.');
+
+        await loadActiveServiceData(true);
 
         if ($('remember-tab').checked) {
-          sessionStorage.setItem(SESSION_KEY_STORE, JSON.stringify({ workerUrl: url, masterKey: key }));
+          sessionStorage.setItem(SESSION_KEY_STORE, JSON.stringify({
+            workerUrl: url,
+            masterKey: key,
+            serviceKeys: state.serviceKeys,
+          }));
         } else {
           sessionStorage.removeItem(SESSION_KEY_STORE);
         }
 
         enterWorkspace();
-        showToast('ok', `Sesión iniciada correctamente (${state.tenants.length} clientes cargados).`);
+        showToast('ok', `cPanel conectado (${state.services.length} sistemas, ${state.tenants.length} clientes).`);
       } catch (err) {
         state.masterKey = '';
         $('login-error-text').textContent = err.message;
@@ -2892,31 +3333,114 @@
     });
 
     $('btn-logout').addEventListener('click', exitWorkspace);
+    $('active-service-select').addEventListener('change', (e) => selectActiveService(e.target.value));
 
     $('btn-refresh').addEventListener('click', async () => {
       try {
-        const health = await pingServer(state.workerUrl);
-        state.lastPingMs = health.pingMs ?? state.lastPingMs;
-        await loadTenants();
-        showToast('ok', 'Datos actualizados desde PostgreSQL.');
+        await loadActiveServiceData(true);
+        showToast('ok', 'Todos los sistemas actualizados.');
       } catch (err) {
         showToast('error', err.message);
       }
+    });
+
+    $('btn-probe-all').addEventListener('click', async () => {
+      await loadActiveServiceData(true);
+      showToast('ok', 'Diagnóstico de todos los sistemas completado.');
+    });
+
+    $('btn-add-service').addEventListener('click', () => openServiceDialog(null));
+
+    $('btn-preset-cultura').addEventListener('click', () => {
+      $('svc-name').value = 'SICP Secretaría de Cultura';
+      $('svc-category').value = 'Sector Público';
+      $('svc-worker-url').value = 'https://cultura-inventario-api.neurolabs-tech-solutions.workers.dev';
+      $('svc-web-url').value = 'https://cultura-inventario-web.pages.dev';
+      $('svc-sub-api').value = 'cultura-api';
+      $('svc-sub-web').value = 'cultura';
+    });
+
+    $('service-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = $('svc-id').value.trim() || `svc-${Date.now()}`;
+      const existing = state.services.find((s) => s.id === id);
+      const customKey = $('svc-custom-key').value.trim();
+
+      const payload = {
+        id,
+        name: $('svc-name').value.trim(),
+        category: $('svc-category').value,
+        workerUrl: $('svc-worker-url').value.trim().replace(/\/+$/, ''),
+        webUrl: $('svc-web-url').value.trim().replace(/\/+$/, ''),
+        subApi: $('svc-sub-api').value.trim().toLowerCase(),
+        subWeb: $('svc-sub-web').value.trim().toLowerCase(),
+        builtin: Boolean(existing?.builtin),
+      };
+
+      if (customKey) state.serviceKeys[id] = customKey;
+      else delete state.serviceKeys[id];
+
+      if (existing) {
+        Object.assign(existing, payload);
+      } else {
+        state.services.push(payload);
+      }
+
+      saveCatalogToStorage();
+      if ($('remember-tab').checked && state.masterKey) {
+        sessionStorage.setItem(SESSION_KEY_STORE, JSON.stringify({
+          workerUrl: state.services[0]?.workerUrl || DEFAULT_WORKER,
+          masterKey: state.masterKey,
+          serviceKeys: state.serviceKeys,
+        }));
+      }
+
+      closeDialog('modal-service');
+      await selectActiveService(id);
+      showToast('ok', `Sistema "${payload.name}" guardado en el cPanel.`);
+    });
+
+    $('btn-confirm-del-svc').addEventListener('click', async () => {
+      const delId = state.pendingDeleteServiceId;
+      state.services = state.services.filter((s) => s.id !== delId);
+      delete state.serviceKeys[delId];
+      if (state.activeServiceId === delId) {
+        state.activeServiceId = state.services[0]?.id || 'svc-neurolabs-erp';
+      }
+      saveCatalogToStorage();
+      closeDialog('modal-confirm-delete');
+      await loadActiveServiceData(false);
+      showToast('ok', 'Sistema retirado del catálogo.');
+    });
+
+    $('domain-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = $('domain-root-input').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      if (!raw.includes('.')) {
+        showToast('error', 'Ingresa un dominio válido (ej. neurolabstech.org).');
+        return;
+      }
+      state.domainConfig = {
+        rootDomain: raw,
+        provider: $('domain-provider-select').value,
+      };
+      saveDomainToStorage();
+      renderDomainsView();
+      showToast('ok', `Mapa DNS guardado para ${raw}.`);
     });
 
     $('btn-run-health').addEventListener('click', async () => {
-      try {
-        const h = await pingServer(state.workerUrl);
-        state.lastPingMs = h.pingMs ?? null;
-        renderInfraView();
-        showToast('ok', `Servidor y base de datos operativos (${h.pingMs} ms).`);
-      } catch (err) {
-        showToast('error', err.message);
-      }
+      const svc = getActiveService();
+      const res = await probeService(svc);
+      renderInfraView();
+      renderSystemsView();
+      showToast(res.online ? 'ok' : 'error', res.online
+        ? `Servidor operativo (${res.pingMs} ms).`
+        : res.error);
     });
 
     $('btn-copy-worker-url').addEventListener('click', async () => {
-      await navigator.clipboard.writeText(state.workerUrl);
+      await navigator.clipboard.writeText(getActiveService()?.workerUrl || '');
       showToast('ok', 'URL del servidor copiada.');
     });
 
@@ -2931,28 +3455,16 @@
     });
 
     $('search-input').addEventListener('input', renderTenantsTable);
-
-    $('support-tenant-select').addEventListener('change', (e) => {
-      loadSupportTenant(e.target.value);
-    });
+    $('support-tenant-select').addEventListener('change', (e) => loadSupportTenant(e.target.value));
 
     function getSelectedSupportTenant() {
       const nit = $('support-tenant-select').value;
       return state.tenants.find((t) => t.nit === nit) || null;
     }
 
-    $('btn-sup-license').addEventListener('click', () => {
-      const emp = getSelectedSupportTenant();
-      if (emp) openLicenseDialog(emp);
-    });
-    $('btn-sup-password').addEventListener('click', () => {
-      const emp = getSelectedSupportTenant();
-      if (emp) openPasswordDialog(emp);
-    });
-    $('btn-sup-backup').addEventListener('click', () => {
-      const emp = getSelectedSupportTenant();
-      if (emp) downloadTenantBackup(emp);
-    });
+    $('btn-sup-license').addEventListener('click', () => { const emp = getSelectedSupportTenant(); if (emp) openLicenseDialog(emp); });
+    $('btn-sup-password').addEventListener('click', () => { const emp = getSelectedSupportTenant(); if (emp) openPasswordDialog(emp); });
+    $('btn-sup-backup').addEventListener('click', () => { const emp = getSelectedSupportTenant(); if (emp) downloadTenantBackup(emp); });
     $('btn-sup-creds').addEventListener('click', () => {
       const emp = getSelectedSupportTenant();
       if (emp) {
@@ -2970,7 +3482,7 @@
       $('new-tenant-form').reset();
       $('new-user').value = 'admin';
       $('new-admin-name').value = 'Administrador General';
-      $('new-plan').value = 'EMPRESARIAL';
+      $('new-plan').value = getActiveService()?.category === 'Sector Público' ? 'ALCALDIA_PUBLICO' : 'EMPRESARIAL';
       openDialog('modal-new-tenant');
     });
 
@@ -2992,26 +3504,12 @@
       try {
         const res = await apiFetch('/auth/bootstrap-tenant', {
           method: 'POST',
-          body: JSON.stringify({
-            nit,
-            razonSocial,
-            plan,
-            fechaVencimiento,
-            adminUsername,
-            adminPassword,
-            adminNombre,
-          }),
+          body: JSON.stringify({ nit, razonSocial, plan, fechaVencimiento, adminUsername, adminPassword, adminNombre }),
         });
         closeDialog('modal-new-tenant');
-        await loadTenants();
+        await loadActiveServiceData(false);
         showToast('ok', `Cliente ${razonSocial} provisionado correctamente.`);
-        showCredentialsModal({
-          nit: res.nit,
-          razonSocial,
-          plan,
-          username: res.username,
-          password: adminPassword,
-        });
+        showCredentialsModal({ nit: res.nit, razonSocial, plan, username: res.username, password: adminPassword });
       } catch (err) {
         showToast('error', err.message);
       }
@@ -3034,7 +3532,7 @@
           }),
         });
         closeDialog('modal-license');
-        await loadTenants();
+        await loadActiveServiceData(false);
         showToast('ok', 'Licencia y configuración actualizadas.');
       } catch (err) {
         showToast('error', err.message);
@@ -3059,7 +3557,7 @@
         $('usr-nit').value = nit;
         const data = await apiFetch(`/admin/tenants/users?empresaIdOrNit=${encodeURIComponent(nit)}`, { method: 'GET' });
         renderUsersInto($('users-list'), $('usr-quota-pill'), data, () => openUsersDialog(state.tenants.find((t) => t.nit === nit)));
-        await loadTenants();
+        await loadActiveServiceData(false);
         showToast('ok', 'Usuario guardado en PostgreSQL.');
       } catch (err) {
         showToast('error', err.message);
@@ -3082,7 +3580,7 @@
           }),
         });
         $('sup-add-user-form').reset();
-        await loadTenants();
+        await loadActiveServiceData(false);
         await loadSupportTenant(nit);
         showToast('ok', 'Usuario del cliente actualizado.');
       } catch (err) {
@@ -3098,11 +3596,7 @@
       try {
         await apiFetch('/admin/tenants/reset-password', {
           method: 'POST',
-          body: JSON.stringify({
-            empresaIdOrNit: nit,
-            username,
-            newPassword,
-          }),
+          body: JSON.stringify({ empresaIdOrNit: nit, username, newPassword }),
         });
         const emp = state.tenants.find((t) => t.nit === nit);
         closeDialog('modal-password');
@@ -3125,13 +3619,16 @@
     });
 
     // =========================================================================
-    // Initial boot: silent health check + session restore in current tab
+    // Initial boot
     // =========================================================================
     (async function init() {
+      loadCatalogFromStorage();
+      const primaryUrl = state.services[0]?.workerUrl || DEFAULT_WORKER;
+      $('worker-url').value = primaryUrl;
+
       try {
-        const h = await pingServer($('worker-url').value);
-        state.lastPingMs = h.pingMs ?? null;
-        $('login-server-label').textContent = 'Servidor y base de datos en línea';
+        const h = await pingServer(primaryUrl);
+        $('login-server-label').textContent = 'Servidor principal operativo';
         $('login-server-ping').textContent = `${h.pingMs} ms`;
       } catch {
         $('login-server-label').textContent = 'No se pudo contactar al servidor';
@@ -3142,12 +3639,11 @@
         const saved = sessionStorage.getItem(SESSION_KEY_STORE);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed?.workerUrl && parsed?.masterKey) {
-            state.workerUrl = parsed.workerUrl;
+          if (parsed?.masterKey) {
             state.masterKey = parsed.masterKey;
-            $('worker-url').value = parsed.workerUrl;
+            state.serviceKeys = parsed.serviceKeys || {};
             $('master-key').value = parsed.masterKey;
-            await loadTenants();
+            await loadActiveServiceData(true);
             enterWorkspace();
           }
         }
