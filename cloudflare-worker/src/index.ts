@@ -42,11 +42,32 @@ async function ensureSchemaUpgrades(sql: NeonQueryFunction<false, false>) {
       actualizado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS web_metricas_diarias (
+      fecha DATE NOT NULL,
+      site_id TEXT NOT NULL,
+      ruta TEXT NOT NULL,
+      pais TEXT NOT NULL DEFAULT 'XX',
+      evento TEXT NOT NULL DEFAULT 'pageview',
+      visitas BIGINT NOT NULL DEFAULT 0,
+      PRIMARY KEY (fecha, site_id, ruta, pais, evento)
+    )
+  `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS web_referrers_diarios (
+      fecha DATE NOT NULL,
+      site_id TEXT NOT NULL,
+      origen TEXT NOT NULL,
+      visitas BIGINT NOT NULL DEFAULT 0,
+      PRIMARY KEY (fecha, site_id, origen)
+    )
+  `;
   schemaUpgraded = true;
 }
 
 function classifyPath(path: string): string {
   if (path === '/health') return 'health';
+  if (path.startsWith('/public')) return 'web';
   if (path.startsWith('/auth')) return 'auth';
   if (path.startsWith('/sync')) return 'sync';
   if (path.startsWith('/admin')) return 'admin';
@@ -309,6 +330,77 @@ async function handleRoute(request: Request, env: Env, url: URL, path: string): 
       pingMs: Date.now() - start,
       timestamp: new Date().toISOString(),
     });
+  }
+
+  // 1b. Telemetría Pública de Visitas y Demanda Web (sin cookies ni datos personales)
+  if (request.method === 'POST' && path === '/public/web-hit') {
+    const ua = (request.headers.get('User-Agent') || '').toLowerCase();
+    if (/googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot|semrushbot|ahrefsbot|mj12bot/.test(ua)) {
+      return jsonResponse({ ok: true, ignored: 'bot' });
+    }
+
+    const raw = await request.text().catch(() => '');
+    let body: { siteId?: string; path?: string; ruta?: string; event?: string; evento?: string; referrer?: string } = {};
+    try {
+      body = raw ? (JSON.parse(raw) as typeof body) : {};
+    } catch {
+      body = {};
+    }
+
+    const siteId = String(body.siteId || 'neurolabs-web')
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]/g, '')
+      .slice(0, 64) || 'neurolabs-web';
+
+    let ruta = String(body.ruta || body.path || '/').split('?')[0].split('#')[0].trim();
+    if (!ruta.startsWith('/')) ruta = `/${ruta}`;
+    if (ruta.length > 1 && ruta.endsWith('/')) ruta = ruta.slice(0, -1);
+    ruta = ruta.slice(0, 120) || '/';
+
+    const evento = String(body.evento || body.event || 'pageview')
+      .toLowerCase()
+      .replace(/[^a-z0-9:_-]/g, '')
+      .slice(0, 60) || 'pageview';
+
+    const cfCountry = (request as unknown as { cf?: { country?: string } }).cf?.country;
+    const pais = String(cfCountry || 'XX').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2) || 'XX';
+
+    let origen = 'directo';
+    if (body.referrer && typeof body.referrer === 'string') {
+      try {
+        const refHost = new URL(body.referrer).hostname.toLowerCase().replace(/^www\./, '');
+        if (
+          refHost &&
+          !refHost.includes('neurolabs-web.neurolabs-tech-solutions.workers.dev') &&
+          !refHost.includes('neurolabs.com.co') &&
+          !refHost.includes('solutionsneurolabs.com') &&
+          !refHost.includes('localhost')
+        ) {
+          origen = refHost.slice(0, 80);
+        }
+      } catch {
+        // Ignorar referrers malformados
+      }
+    }
+
+    const sql = neon(env.DATABASE_URL);
+    await ensureSchemaUpgrades(sql);
+    await sql`
+      INSERT INTO web_metricas_diarias (fecha, site_id, ruta, pais, evento, visitas)
+      VALUES (CURRENT_DATE, ${siteId}, ${ruta}, ${pais}, ${evento}, 1)
+      ON CONFLICT (fecha, site_id, ruta, pais, evento) DO UPDATE SET
+        visitas = web_metricas_diarias.visitas + 1
+    `;
+    if (evento === 'pageview') {
+      await sql`
+        INSERT INTO web_referrers_diarios (fecha, site_id, origen, visitas)
+        VALUES (CURRENT_DATE, ${siteId}, ${origen}, 1)
+        ON CONFLICT (fecha, site_id, origen) DO UPDATE SET
+          visitas = web_referrers_diarios.visitas + 1
+      `;
+    }
+
+    return jsonResponse({ ok: true });
   }
 
       // 2. Onboarding / Alta de Nueva Empresa Cliente (Solo con MASTER_ADMIN_KEY)
@@ -705,6 +797,121 @@ async function handleRoute(request: Request, env: Env, url: URL, path: string): 
             neonFree: { monthlyUsd: 0, storageLimitBytes: 1073741824, cuHoursLimit: 100 },
             neonLaunch: { monthlyUsd: 19, storageLimitBytes: 10737418240, cuHoursIncluded: 300 },
           },
+        });
+      }
+
+      // 3f-bis. Analítica de Visitas y Demanda del Sitio Web Corporativo (Solo con MASTER_ADMIN_KEY)
+      if (request.method === 'GET' && path === '/admin/web-analytics') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+
+        const siteId = (url.searchParams.get('siteId') || 'neurolabs-web')
+          .toLowerCase()
+          .replace(/[^a-z0-9_-]/g, '')
+          .slice(0, 64) || 'neurolabs-web';
+        const daysParam = Number(url.searchParams.get('days') || 30);
+        const days = Math.min(Math.max(Number.isFinite(daysParam) ? daysParam : 30, 7), 90);
+        const startOffset = days - 1;
+
+        const sql = neon(env.DATABASE_URL);
+        await ensureSchemaUpgrades(sql);
+
+        const summaryRows = await sql`
+          SELECT
+            COALESCE(SUM(CASE WHEN fecha = CURRENT_DATE AND evento = 'pageview' THEN visitas ELSE 0 END), 0)::BIGINT AS today_visits,
+            COALESCE(SUM(CASE WHEN fecha = CURRENT_DATE AND evento <> 'pageview' THEN visitas ELSE 0 END), 0)::BIGINT AS today_ctas,
+            COALESCE(SUM(CASE WHEN fecha >= CURRENT_DATE - INTERVAL '6 days' AND evento = 'pageview' THEN visitas ELSE 0 END), 0)::BIGINT AS last7_visits,
+            COALESCE(SUM(CASE WHEN evento = 'pageview' THEN visitas ELSE 0 END), 0)::BIGINT AS period_visits,
+            COALESCE(SUM(CASE WHEN evento <> 'pageview' THEN visitas ELSE 0 END), 0)::BIGINT AS period_ctas,
+            COUNT(DISTINCT CASE WHEN evento = 'pageview' AND pais <> 'XX' THEN pais END)::INT AS countries_count
+          FROM web_metricas_diarias
+          WHERE site_id = ${siteId}
+            AND fecha >= CURRENT_DATE - (${startOffset} * INTERVAL '1 day')
+        `;
+
+        const seriesRows = await sql`
+          SELECT
+            fecha::TEXT AS fecha,
+            COALESCE(SUM(CASE WHEN evento = 'pageview' THEN visitas ELSE 0 END), 0)::BIGINT AS pageviews,
+            COALESCE(SUM(CASE WHEN evento <> 'pageview' THEN visitas ELSE 0 END), 0)::BIGINT AS ctas
+          FROM web_metricas_diarias
+          WHERE site_id = ${siteId}
+            AND fecha >= CURRENT_DATE - INTERVAL '13 days'
+          GROUP BY fecha
+          ORDER BY fecha ASC
+        `;
+
+        const topPagesRows = await sql`
+          SELECT ruta, SUM(visitas)::BIGINT AS visitas
+          FROM web_metricas_diarias
+          WHERE site_id = ${siteId}
+            AND evento = 'pageview'
+            AND fecha >= CURRENT_DATE - (${startOffset} * INTERVAL '1 day')
+          GROUP BY ruta
+          ORDER BY visitas DESC
+          LIMIT 12
+        `;
+
+        const topCountriesRows = await sql`
+          SELECT pais, SUM(visitas)::BIGINT AS visitas
+          FROM web_metricas_diarias
+          WHERE site_id = ${siteId}
+            AND evento = 'pageview'
+            AND fecha >= CURRENT_DATE - (${startOffset} * INTERVAL '1 day')
+          GROUP BY pais
+          ORDER BY visitas DESC
+          LIMIT 10
+        `;
+
+        const topReferrersRows = await sql`
+          SELECT origen, SUM(visitas)::BIGINT AS visitas
+          FROM web_referrers_diarios
+          WHERE site_id = ${siteId}
+            AND fecha >= CURRENT_DATE - (${startOffset} * INTERVAL '1 day')
+          GROUP BY origen
+          ORDER BY visitas DESC
+          LIMIT 10
+        `;
+
+        const topEventsRows = await sql`
+          SELECT evento, ruta, SUM(visitas)::BIGINT AS visitas
+          FROM web_metricas_diarias
+          WHERE site_id = ${siteId}
+            AND evento <> 'pageview'
+            AND fecha >= CURRENT_DATE - (${startOffset} * INTERVAL '1 day')
+          GROUP BY evento, ruta
+          ORDER BY visitas DESC
+          LIMIT 12
+        `;
+
+        const s = summaryRows[0] || {};
+        return jsonResponse({
+          ok: true,
+          siteId,
+          days,
+          measuredAt: new Date().toISOString(),
+          summary: {
+            todayVisits: Number(s.today_visits || 0),
+            todayCtas: Number(s.today_ctas || 0),
+            last7DaysVisits: Number(s.last7_visits || 0),
+            periodVisits: Number(s.period_visits || 0),
+            periodCtas: Number(s.period_ctas || 0),
+            countriesCount: Number(s.countries_count || 0),
+            topPath: topPagesRows[0]?.ruta ? String(topPagesRows[0].ruta) : '/',
+          },
+          dailySeries: seriesRows.map((r) => ({
+            fecha: String(r.fecha).slice(0, 10),
+            pageviews: Number(r.pageviews || 0),
+            ctas: Number(r.ctas || 0),
+          })),
+          topPages: topPagesRows.map((r) => ({ ruta: String(r.ruta), visitas: Number(r.visitas || 0) })),
+          topCountries: topCountriesRows.map((r) => ({ pais: String(r.pais), visitas: Number(r.visitas || 0) })),
+          topReferrers: topReferrersRows.map((r) => ({ origen: String(r.origen), visitas: Number(r.visitas || 0) })),
+          topDemandEvents: topEventsRows.map((r) => ({
+            evento: String(r.evento),
+            ruta: String(r.ruta),
+            visitas: Number(r.visitas || 0),
+          })),
         });
       }
 

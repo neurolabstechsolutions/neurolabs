@@ -1159,7 +1159,7 @@
       .toast-card[popover] { inline-size: 100%; }
       .mobile-bottom-nav {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         position: fixed;
         inset-block-end: 0;
         inset-inline: 0;
@@ -1544,6 +1544,13 @@
                   <span>Sistemas</span>
                 </span>
                 <span id="nav-systems-count" class="nav-count mono">1</span>
+              </button>
+              <button type="button" class="nav-item" data-view="web_demand">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  <span>Demanda Web</span>
+                </span>
+                <span id="nav-web-visits-badge" class="nav-count mono">0</span>
               </button>
               <button type="button" class="nav-item" data-view="domains">
                 <span class="nav-item-main">
@@ -2163,6 +2170,110 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             </div>
           </div>
         </section>
+        <!-- VISTA 7: DEMANDA WEB -->
+        <section id="view-web_demand" aria-label="Demanda y visitas del sitio web" hidden>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block-end:14px;">
+            <span class="field-hint">Tráfico real, páginas más consultadas y señales de interés comercial de la página de la empresa.</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <select id="web-demand-site" aria-label="Sitio web" style="font-size:12.5px;padding:6px 10px;"></select>
+              <select id="web-demand-days" aria-label="Período" style="font-size:12.5px;padding:6px 10px;">
+                <option value="7">Últimos 7 días</option>
+                <option value="30" selected>Últimos 30 días</option>
+                <option value="90">Últimos 90 días</option>
+              </select>
+              <a id="btn-open-web-site" href="https://neurolabs-web.neurolabs-tech-solutions.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Abrir web</a>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-refresh-web-demand">Actualizar</button>
+            </div>
+          </div>
+
+          <div class="metric-strip" style="margin-block-end:16px;">
+            <div class="metric-cell">
+              <span class="metric-label">Visitas hoy</span>
+              <span class="metric-val mono" id="web-kpi-today">0</span>
+              <span class="metric-sub" id="web-kpi-today-ctas">0 señales CTA hoy</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Últimos 7 días</span>
+              <span class="metric-val mono" id="web-kpi-7d">0</span>
+              <span class="metric-sub" id="web-kpi-status">Sin probar</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label" id="web-kpi-period-label">Visitas (30 días)</span>
+              <span class="metric-val mono" id="web-kpi-period">0</span>
+              <span class="metric-sub" id="web-kpi-countries">0 países</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Señales de demanda</span>
+              <span class="metric-val mono" id="web-kpi-ctas">0</span>
+              <span class="metric-sub" id="web-kpi-ctr">Conversión CTA: 0%</span>
+            </div>
+          </div>
+
+          <div class="split-2" style="margin-block-end:16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Visitas y demanda diaria (últimos 14 días)</h2>
+                <span id="web-top-route-pill" class="tag mono">/</span>
+              </div>
+              <div class="panel-body">
+                <svg id="chart-web-demand" class="chart-svg" viewBox="0 0 540 185" role="img" aria-label="Visitas y señales CTA diarias en el sitio web"></svg>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-swatch" style="background:#111827;"></span>Visitas (páginas vistas)</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span>Clics de demanda (CTA)</span>
+                </div>
+                <div id="chart-web-note" class="field-hint" style="margin-block-start:8px;"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Páginas más consultadas</h2>
+                <span class="mono" style="font-size:12px;color:var(--muted);">Top rutas</span>
+              </div>
+              <div class="panel-body">
+                <div id="web-top-pages-bars" style="display:grid;gap:9px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Señales de demanda e interés</h2>
+                <span class="mono" style="font-size:12px;color:var(--muted);">Clics comerciales</span>
+              </div>
+              <div tabindex="0" role="region" aria-label="Señales de demanda comercial" class="table-wrapper">
+                <table class="reg-table">
+                  <thead>
+                    <tr>
+                      <th>Acción / Interés</th>
+                      <th>Página</th>
+                      <th>Cantidad</th>
+                    </tr>
+                  </thead>
+                  <tbody id="web-demand-events-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Países y fuentes de origen</h2>
+                <span class="mono" style="font-size:12px;color:var(--muted);">Cloudflare Edge</span>
+              </div>
+              <div class="panel-body" style="display:grid;gap:14px;">
+                <div>
+                  <div class="nav-label" style="padding-inline:0;margin-block-end:6px;">Países</div>
+                  <div id="web-countries-bars" style="display:grid;gap:8px;"></div>
+                </div>
+                <div>
+                  <div class="nav-label" style="padding-inline:0;margin-block-end:6px;">Fuentes de tráfico</div>
+                  <div id="web-referrers-bars" style="display:grid;gap:8px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -2174,6 +2285,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       <button type="button" class="mbn-btn" data-view="systems">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
         <span>Sistemas</span>
+      </button>
+      <button type="button" class="mbn-btn" data-view="web_demand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Demanda</span>
       </button>
       <button type="button" class="mbn-btn" data-view="domains">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -2215,6 +2330,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             <select id="svc-category">
               <option value="ERP & Contabilidad">ERP &amp; Contabilidad</option>
               <option value="Sector Público">Sector Público</option>
+              <option value="Sitio Web Corporativo">Sitio Web Corporativo</option>
               <option value="Plataforma Web">Plataforma Web</option>
               <option value="Otro Servicio">Otro Servicio</option>
             </select>
@@ -2524,10 +2640,23 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         id: 'svc-neurolabs-erp',
         name: 'NeuroLabs ERP Contable',
         category: 'ERP & Contabilidad',
+        serviceType: 'SAAS',
         workerUrl: DEFAULT_WORKER,
         webUrl: 'https://neurolabs-saas-admin.pages.dev',
         subApi: 'api',
         subWeb: 'admin',
+        builtin: true,
+      },
+      {
+        id: 'svc-neurolabs-web',
+        name: 'NeuroLabs Web Corporativa',
+        category: 'Sitio Web Corporativo',
+        serviceType: 'WEB',
+        siteId: 'neurolabs-web',
+        workerUrl: DEFAULT_WORKER,
+        webUrl: 'https://neurolabs-web.neurolabs-tech-solutions.workers.dev',
+        subApi: 'web-analytics',
+        subWeb: 'www',
         builtin: true,
       },
     ];
@@ -2535,6 +2664,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     const VIEW_TITLES = {
       overview: 'Resumen',
       systems: 'Sistemas',
+      web_demand: 'Demanda Web',
       domains: 'Dominios',
       costs: 'Costos y cupos',
       tenants: 'Clientes',
@@ -2556,6 +2686,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       activeServiceId: 'svc-neurolabs-erp',
       serviceStatus: {},
       telemetryByService: {},
+      webAnalyticsByService: {},
+      selectedWebServiceId: 'svc-neurolabs-web',
+      webDemandDays: 30,
       domainConfig: { rootDomain: 'neurolabstech.org', provider: 'CLOUDFLARE' },
       clientDomains: [],
       registrarConfigured: false,
@@ -2573,6 +2706,21 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
 
     const $ = (id) => document.getElementById(id);
 
+    function isWebService(svc) {
+      return Boolean(svc && (svc.serviceType === 'WEB' || svc.category === 'Sitio Web Corporativo'));
+    }
+
+    function ensureDefaultServices() {
+      let added = false;
+      for (const def of DEFAULT_SERVICES) {
+        if (!state.services.some((s) => s.id === def.id)) {
+          state.services.push({ ...def });
+          added = true;
+        }
+      }
+      return added;
+    }
+
     function getActiveService() {
       return state.services.find((s) => s.id === state.activeServiceId) || state.services[0];
     }
@@ -2586,10 +2734,11 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       try {
         const raw = localStorage.getItem(SERVICES_CATALOG_KEY);
         const parsed = raw ? JSON.parse(raw) : null;
-        state.services = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_SERVICES];
+        state.services = Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_SERVICES.map((d) => ({ ...d }));
       } catch {
-        state.services = [...DEFAULT_SERVICES];
+        state.services = DEFAULT_SERVICES.map((d) => ({ ...d }));
       }
+      ensureDefaultServices();
 
       try {
         const dRaw = localStorage.getItem(DOMAIN_PLAN_KEY);
@@ -2786,14 +2935,45 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
 
     async function apiFetch(path, options = {}) { return apiFetchForService(getActiveService(), path, options); }
 
+    async function pingWebTarget(webUrl) {
+      const target = (webUrl || '').trim().replace(/\/+$/, '');
+      if (!target) throw new Error('Sin URL web configurada.');
+      const t0 = Date.now();
+      await fetch(`${target}/`, { mode: 'no-cors', cache: 'no-store' });
+      return { ok: true, pingMs: Date.now() - t0 };
+    }
+
+    async function fetchWebAnalyticsForService(svc, days = state.webDemandDays || 30) {
+      const siteId = (svc.siteId || svc.id || 'neurolabs-web').replace(/^svc-/, '');
+      const data = await apiFetchForService(
+        svc,
+        `/admin/web-analytics?siteId=${encodeURIComponent(siteId)}&days=${encodeURIComponent(days)}`,
+        { method: 'GET' }
+      );
+      state.webAnalyticsByService[svc.id] = data;
+      return data;
+    }
+
     async function probeService(svc) {
-      const entry = { online: false, pingMs: null, saasCompatible: false, count: 0, error: '' };
+      const isWeb = isWebService(svc);
+      const entry = { online: false, pingMs: null, saasCompatible: false, webOnly: isWeb, count: 0, error: '' };
       try {
-        const h = await pingServer(svc.workerUrl);
+        const h = isWeb && svc.webUrl ? await pingWebTarget(svc.webUrl) : await pingServer(svc.workerUrl);
         entry.online = true;
         entry.pingMs = h.pingMs ?? null;
       } catch (err) {
         entry.error = err.message || 'Sin conexión';
+        state.serviceStatus[svc.id] = entry;
+        return entry;
+      }
+
+      if (isWeb) {
+        try {
+          await fetchWebAnalyticsForService(svc, state.webDemandDays || 30);
+        } catch (err) {
+          entry.error = err.message || 'Sin analítica web';
+        }
+        state.telemetryByService[svc.id] = null;
         state.serviceStatus[svc.id] = entry;
         return entry;
       }
@@ -2898,8 +3078,12 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         strong.textContent = itemSvc.name;
         const span = document.createElement('span');
         span.className = 'mono';
+        const itemWeb = isWebService(itemSvc);
+        const itemWa = itemWeb ? state.webAnalyticsByService[itemSvc.id] : null;
         span.textContent = st.online
-          ? `${st.pingMs ?? '--'} ms · ${st.saasCompatible ? `${st.count} clientes` : 'Solo /health'}`
+          ? itemWeb
+            ? `${st.pingMs ?? '--'} ms · ${Number(itemWa?.summary?.todayVisits || 0).toLocaleString('es-CO')} visitas hoy`
+            : `${st.pingMs ?? '--'} ms · ${st.saasCompatible ? `${st.count} clientes` : 'Solo /health'}`
           : st.error || 'Sin comprobar';
         main.append(strong, span);
 
@@ -2909,14 +3093,23 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         right.style.gap = '10px';
 
         const dot = document.createElement('span');
-        dot.className = `dot ${st.online ? (st.saasCompatible ? 'ok' : 'info') : 'bad'}`;
+        dot.className = `dot ${st.online ? ((st.saasCompatible || itemWeb) ? 'ok' : 'info') : 'bad'}`;
 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn btn-ghost btn-xs';
-        btn.textContent = itemSvc.id === state.activeServiceId ? 'Activo' : 'Abrir';
-        btn.disabled = itemSvc.id === state.activeServiceId;
-        btn.addEventListener('click', () => selectActiveService(itemSvc.id, 'tenants'));
+        if (itemWeb) {
+          btn.textContent = 'Ver demanda';
+          btn.addEventListener('click', () => {
+            state.selectedWebServiceId = itemSvc.id;
+            renderWebDemandView();
+            switchView('web_demand');
+          });
+        } else {
+          btn.textContent = itemSvc.id === state.activeServiceId ? 'Activo' : 'Abrir';
+          btn.disabled = itemSvc.id === state.activeServiceId;
+          btn.addEventListener('click', () => selectActiveService(itemSvc.id, 'tenants'));
+        }
 
         right.append(dot, btn);
         row.append(main, right);
@@ -3024,8 +3217,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         status.className = 'status-inline mono';
         status.style.fontSize = '12px';
         const dot = document.createElement('span');
+        const isWeb = isWebService(svc);
+        const wa = isWeb ? state.webAnalyticsByService[svc.id] : null;
         let txtLabel = 'Sin probar';
-        if (st.online && st.saasCompatible) {
+        if (st.online && (st.saasCompatible || isWeb)) {
           dot.className = 'dot ok';
           txtLabel = `${st.pingMs ?? '--'} ms`;
         } else if (st.online) {
@@ -3064,11 +3259,17 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           kv.appendChild(row);
         };
 
-        addRow('Worker', svc.workerUrl.replace(/^https?:\/\//, ''));
-        if (svc.webUrl) addRow('Web', svc.webUrl, true);
-        addRow('Subdominio', `${svc.subApi || 'api'}.${rootDom}`);
-        if (st.saasCompatible) addRow('Clientes', `${st.count} activos`);
-        else if (st.error) addRow('Estado', st.error);
+        if (isWeb) {
+          if (svc.webUrl) addRow('Sitio Web', svc.webUrl, true);
+          addRow('Visitas hoy', `${Number(wa?.summary?.todayVisits || 0).toLocaleString('es-CO')} visitas`);
+          addRow('Últimos 30 días', `${Number(wa?.summary?.periodVisits || 0).toLocaleString('es-CO')} visitas · ${Number(wa?.summary?.periodCtas || 0)} CTA`);
+        } else {
+          addRow('Worker', svc.workerUrl.replace(/^https?:\/\//, ''));
+          if (svc.webUrl) addRow('Web', svc.webUrl, true);
+          addRow('Subdominio', `${svc.subApi || 'api'}.${rootDom}`);
+          if (st.saasCompatible) addRow('Clientes', `${st.count} activos`);
+          else if (st.error) addRow('Estado', st.error);
+        }
 
         const foot = document.createElement('div');
         foot.className = 'system-card-foot';
@@ -3079,9 +3280,18 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
 
         const btnSelect = document.createElement('button');
         btnSelect.type = 'button';
-        btnSelect.className = svc.id === state.activeServiceId ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs';
-        btnSelect.textContent = svc.id === state.activeServiceId ? 'Ver clientes' : 'Seleccionar';
-        btnSelect.addEventListener('click', () => selectActiveService(svc.id, 'tenants'));
+        btnSelect.className = isWeb ? 'btn btn-primary btn-xs' : (svc.id === state.activeServiceId ? 'btn btn-primary btn-xs' : 'btn btn-secondary btn-xs');
+        if (isWeb) {
+          btnSelect.textContent = 'Ver demanda';
+          btnSelect.addEventListener('click', () => {
+            state.selectedWebServiceId = svc.id;
+            renderWebDemandView();
+            switchView('web_demand');
+          });
+        } else {
+          btnSelect.textContent = svc.id === state.activeServiceId ? 'Ver clientes' : 'Seleccionar';
+          btnSelect.addEventListener('click', () => selectActiveService(svc.id, 'tenants'));
+        }
 
         const btnProbe = document.createElement('button');
         btnProbe.type = 'button';
@@ -4062,6 +4272,8 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       for (const svc of state.services) {
         const t = state.telemetryByService[svc.id];
         const st = state.serviceStatus[svc.id] || {};
+        const isWeb = isWebService(svc);
+        const wa = isWeb ? state.webAnalyticsByService[svc.id] : null;
         const tr = document.createElement('tr');
 
         const th = document.createElement('th');
@@ -4070,20 +4282,25 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         nm.textContent = svc.name;
         const sub = document.createElement('div');
         sub.className = 'company-meta mono';
-        sub.textContent = svc.workerUrl.replace(/^https?:\/\//, '');
+        sub.textContent = (isWeb && svc.webUrl ? svc.webUrl : svc.workerUrl).replace(/^https?:\/\//, '');
         th.append(nm, sub);
 
         const tdReq = document.createElement('td');
         tdReq.className = 'mono';
-        tdReq.textContent = t ? `${Number(t.requests.today || 0).toLocaleString('es-CO')} hoy` : 'Sin telemetría';
+        tdReq.textContent = isWeb
+          ? `${Number(wa?.summary?.todayVisits || 0).toLocaleString('es-CO')} visitas hoy`
+          : (t ? `${Number(t.requests.today || 0).toLocaleString('es-CO')} hoy` : 'Sin telemetría');
 
         const tdDb = document.createElement('td');
         tdDb.className = 'mono';
-        tdDb.textContent = t ? formatBytes(t.database.totalBytes) : '—';
+        tdDb.textContent = isWeb ? 'Workers Assets' : (t ? formatBytes(t.database.totalBytes) : '—');
 
         const tdPct = document.createElement('td');
         tdPct.className = 'mono';
-        if (t) {
+        if (isWeb) {
+          const vToday = Number(wa?.summary?.todayVisits || 0);
+          tdPct.textContent = `${((vToday / 100000) * 100).toFixed(2)}%`;
+        } else if (t) {
           const pReq = (Number(t.requests.today || 0) / 100000) * 100;
           const pDb = (Number(t.database.totalBytes || 0) / 1073741824) * 100;
           tdPct.textContent = `${Math.max(pReq, pDb).toFixed(2)}%`;
@@ -4096,7 +4313,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         span.className = 'status-inline';
         const dot = document.createElement('span');
         let recText = 'Pendiente';
-        if (t) {
+        if (isWeb) {
+          dot.className = st.online ? 'dot ok' : 'dot';
+          recText = st.online ? '$0/mes (Static Assets Free)' : 'Sin enlace';
+        } else if (t) {
           const svcCost = computeMonthlyInfraCost(t.requests.today, t.database.totalBytes / 1048576, st.count || 1);
           if (svcCost.totalUsd === 0) {
             dot.className = 'dot ok';
@@ -4116,6 +4336,239 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
 
         tr.append(th, tdReq, tdDb, tdPct, tdRec);
         tbody.appendChild(tr);
+      }
+    }
+
+    const CTA_EVENT_LABELS = {
+      'cta:whatsapp': 'Clic en WhatsApp',
+      'cta:solicitar_demo': 'Solicitar Demo / Cotizar',
+      'cta:ver_agentes': 'Explorar Agentes IA',
+      'cta:portafolio': 'Ir a Portafolio',
+      'cta:chat_ia': 'Abrir Asistente IA',
+      'cta:contacto_directo': 'Contacto directo (Email / Tel)',
+    };
+
+    function formatDemandEventLabel(ev) {
+      if (CTA_EVENT_LABELS[ev]) return CTA_EVENT_LABELS[ev];
+      return String(ev || 'evento').replace(/^cta:/, '').replace(/_/g, ' ');
+    }
+
+    function renderProgressBarList(container, items, getLeft, getRight, getVal, emptyMsg) {
+      container.textContent = '';
+      if (!Array.isArray(items) || items.length === 0) {
+        const p = document.createElement('span');
+        p.className = 'field-hint';
+        p.textContent = emptyMsg;
+        container.appendChild(p);
+        return;
+      }
+      const maxV = Math.max(1, ...items.map((it) => Number(getVal(it) || 0)));
+      for (const item of items) {
+        const box = document.createElement('div');
+        box.className = 'plan-stat';
+        const top = document.createElement('div');
+        top.className = 'plan-stat-top';
+        const leftEl = document.createElement('span');
+        leftEl.textContent = getLeft(item);
+        const rightEl = document.createElement('span');
+        rightEl.className = 'mono';
+        rightEl.style.color = 'var(--muted)';
+        rightEl.textContent = getRight(item);
+        top.append(leftEl, rightEl);
+
+        const bar = document.createElement('div');
+        bar.className = 'plan-bar';
+        const fill = document.createElement('div');
+        fill.style.inlineSize = `${Math.max(4, Math.round((Number(getVal(item) || 0) / maxV) * 100))}%`;
+        bar.appendChild(fill);
+        box.append(top, bar);
+        container.appendChild(box);
+      }
+    }
+
+    function renderWebDemandChart(wa) {
+      const svg = $('chart-web-demand');
+      svg.textContent = '';
+
+      const byDate = new Map((wa?.dailySeries || []).map((d) => [d.fecha, d]));
+      const series = [];
+      const today = new Date();
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(today.getTime() - i * 86400000);
+        const iso = d.toISOString().slice(0, 10);
+        series.push(byDate.get(iso) || { fecha: iso, pageviews: 0, ctas: 0 });
+      }
+
+      const maxVal = Math.max(10, ...series.map((d) => Number(d.pageviews || 0) + Number(d.ctas || 0)));
+      const W = 540, H = 185, padL = 36, padR = 10, padT = 14, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      [0, 0.5, 1].forEach((frac) => {
+        const y = padT + plotH * (1 - frac);
+        svg.appendChild(svgEl('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: '#E5E7EB', 'stroke-width': 1 }));
+        const lbl = svgEl('text', {
+          x: padL - 6, y: y + 4, 'text-anchor': 'end', fill: '#71717A', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
+        });
+        lbl.textContent = String(Math.round(maxVal * frac));
+        svg.appendChild(lbl);
+      });
+
+      const slotW = plotW / series.length;
+      const barW = Math.min(20, Math.max(8, slotW * 0.58));
+
+      series.forEach((d, idx) => {
+        const x = padL + idx * slotW + (slotW - barW) / 2;
+        const pv = Number(d.pageviews || 0);
+        const ctas = Number(d.ctas || 0);
+        const total = pv + ctas;
+        let curY = padT + plotH;
+        const g = svgEl('g');
+        const title = svgEl('title');
+        title.textContent = `${d.fecha}: ${pv} visitas, ${ctas} clics de demanda`;
+        g.appendChild(title);
+
+        if (total === 0) {
+          g.appendChild(svgEl('rect', { x, y: curY - 2, width: barW, height: 2, rx: 1, fill: '#E5E7EB' }));
+        } else {
+          if (pv > 0) {
+            const h = Math.max(2, (pv / maxVal) * plotH);
+            curY -= h;
+            g.appendChild(svgEl('rect', { x, y: curY, width: barW, height: h, fill: '#111827' }));
+          }
+          if (ctas > 0) {
+            const h = Math.max(2, (ctas / maxVal) * plotH);
+            curY -= h;
+            g.appendChild(svgEl('rect', { x, y: curY, width: barW, height: h, fill: '#059669' }));
+          }
+        }
+        svg.appendChild(g);
+
+        if (idx === 0 || idx === 4 || idx === 9 || idx === 13) {
+          const xLbl = svgEl('text', {
+            x: x + barW / 2, y: H - 6, 'text-anchor': 'middle', fill: '#71717A', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
+          });
+          xLbl.textContent = d.fecha.slice(5);
+          svg.appendChild(xLbl);
+        }
+      });
+
+      const hasReal = (wa?.dailySeries || []).length > 0;
+      $('chart-web-note').textContent = wa
+        ? (hasReal
+          ? 'Visitas reales registradas desde la página web en Cloudflare hacia Neon.'
+          : 'Tracker activo: las barras crecerán automáticamente con cada visita en la web.')
+        : 'Haz clic en Actualizar para cargar la analítica web.';
+    }
+
+    function renderWebDemandView() {
+      const webServices = state.services.filter((s) => isWebService(s));
+      const siteSelect = $('web-demand-site');
+      siteSelect.textContent = '';
+
+      const pool = webServices.length > 0 ? webServices : state.services;
+      for (const s of pool) {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = s.name;
+        siteSelect.appendChild(opt);
+      }
+
+      if (!pool.some((s) => s.id === state.selectedWebServiceId)) {
+        state.selectedWebServiceId = pool[0]?.id || 'svc-neurolabs-web';
+      }
+      siteSelect.value = state.selectedWebServiceId;
+
+      const selectedSvc = pool.find((s) => s.id === state.selectedWebServiceId) || pool[0];
+      const wa = selectedSvc ? state.webAnalyticsByService[selectedSvc.id] : null;
+      const st = selectedSvc ? (state.serviceStatus[selectedSvc.id] || {}) : {};
+
+      const openBtn = $('btn-open-web-site');
+      if (selectedSvc?.webUrl) {
+        openBtn.href = selectedSvc.webUrl;
+        openBtn.style.display = '';
+      } else {
+        openBtn.style.display = 'none';
+      }
+
+      const todayVisits = Number(wa?.summary?.todayVisits || 0);
+      const todayCtas = Number(wa?.summary?.todayCtas || 0);
+      const last7 = Number(wa?.summary?.last7DaysVisits || 0);
+      const periodVisits = Number(wa?.summary?.periodVisits || 0);
+      const periodCtas = Number(wa?.summary?.periodCtas || 0);
+      const countriesCount = Number(wa?.summary?.countriesCount || 0);
+      const days = Number(wa?.days || state.webDemandDays || 30);
+      const ctr = periodVisits > 0 ? ((periodCtas / periodVisits) * 100).toFixed(1) : '0.0';
+
+      const totalWebToday = webServices.reduce((acc, s) => acc + Number(state.webAnalyticsByService[s.id]?.summary?.todayVisits || 0), 0);
+      $('nav-web-visits-badge').textContent = String(totalWebToday);
+
+      $('web-kpi-today').textContent = todayVisits.toLocaleString('es-CO');
+      $('web-kpi-today-ctas').textContent = `${todayCtas.toLocaleString('es-CO')} señales CTA hoy`;
+      $('web-kpi-7d').textContent = last7.toLocaleString('es-CO');
+      $('web-kpi-status').textContent = st.online ? `En línea (${st.pingMs ?? '--'} ms)` : (st.error || 'Sin probar');
+      $('web-kpi-period-label').textContent = `Visitas (${days} días)`;
+      $('web-kpi-period').textContent = periodVisits.toLocaleString('es-CO');
+      $('web-kpi-countries').textContent = `${countriesCount} ${countriesCount === 1 ? 'país' : 'países'}`;
+      $('web-kpi-ctas').textContent = periodCtas.toLocaleString('es-CO');
+      $('web-kpi-ctr').textContent = `Conversión CTA: ${ctr}%`;
+      $('web-top-route-pill').textContent = `Top: ${wa?.summary?.topPath || '/'}`;
+
+      renderWebDemandChart(wa);
+
+      const totalPages = Math.max(1, periodVisits);
+      renderProgressBarList(
+        $('web-top-pages-bars'),
+        wa?.topPages || [],
+        (r) => r.ruta,
+        (r) => `${Number(r.visitas).toLocaleString('es-CO')} (${Math.round((Number(r.visitas) / totalPages) * 100)}%)`,
+        (r) => r.visitas,
+        'Sin visitas registradas todavía en este período.'
+      );
+
+      renderProgressBarList(
+        $('web-countries-bars'),
+        wa?.topCountries || [],
+        (c) => c.pais === 'XX' ? 'Otros / Sin país' : c.pais,
+        (c) => `${Number(c.visitas).toLocaleString('es-CO')} visitas`,
+        (c) => c.visitas,
+        'Sin datos de países todavía.'
+      );
+
+      renderProgressBarList(
+        $('web-referrers-bars'),
+        wa?.topReferrers || [],
+        (r) => r.origen === 'directo' ? 'Tráfico directo' : r.origen,
+        (r) => `${Number(r.visitas).toLocaleString('es-CO')} visitas`,
+        (r) => r.visitas,
+        'Sin fuentes externas todavía.'
+      );
+
+      const evTbody = $('web-demand-events-tbody');
+      evTbody.textContent = '';
+      const events = wa?.topDemandEvents || [];
+      if (events.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 3;
+        td.className = 'field-hint';
+        td.textContent = 'Aún no hay clics de demanda comercial registrados en este período.';
+        tr.appendChild(td);
+        evTbody.appendChild(tr);
+      } else {
+        for (const ev of events) {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.textContent = formatDemandEventLabel(ev.evento);
+          const tdRoute = document.createElement('td');
+          tdRoute.className = 'mono';
+          tdRoute.textContent = ev.ruta;
+          const tdCnt = document.createElement('td');
+          tdCnt.className = 'mono';
+          tdCnt.textContent = Number(ev.visitas || 0).toLocaleString('es-CO');
+          tr.append(th, tdRoute, tdCnt);
+          evTbody.appendChild(tr);
+        }
       }
     }
 
@@ -4171,6 +4624,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         const mergedClientDomains = [...(remote.clientDomains || []), ...extraClientDomains];
 
         state.services = mergedServices;
+        const addedDefaults = ensureDefaultServices();
         if (remote.domainConfig?.rootDomain) {
           state.domainConfig = remote.domainConfig;
         }
@@ -4183,7 +4637,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         saveDomainToStorage();
         saveClientDomainsToStorage();
 
-        if (extrasLocales.length > 0 || extraClientDomains.length > 0) {
+        if (extrasLocales.length > 0 || extraClientDomains.length > 0 || addedDefaults) {
           await syncCpanelStateToCloud();
         }
       } catch (err) {
@@ -4232,6 +4686,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       renderServiceSwitcher();
       renderOverview();
       renderSystemsView();
+      renderWebDemandView();
       renderDomainsView();
       renderCostsView();
       renderTenantsTable();
@@ -4242,8 +4697,16 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     async function selectActiveService(serviceId, targetView = null) {
       state.activeServiceId = serviceId;
       $('active-service-select').value = serviceId;
+      const chosen = state.services.find((s) => s.id === serviceId);
+      if (isWebService(chosen)) {
+        state.selectedWebServiceId = chosen.id;
+      }
       await loadActiveServiceData(false);
-      if (targetView) switchView(targetView);
+      if (targetView) {
+        switchView(targetView);
+      } else if (isWebService(chosen) && (state.activeView === 'tenants' || state.activeView === 'support')) {
+        switchView('web_demand');
+      }
     }
 
     function enterWorkspace() {
@@ -4425,6 +4888,35 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     $('btn-logout').addEventListener('click', exitWorkspace);
     $('active-service-select').addEventListener('change', (e) => selectActiveService(e.target.value));
 
+    async function refreshWebDemandOnly() {
+      const pool = state.services.filter((s) => isWebService(s));
+      const target = pool.find((s) => s.id === state.selectedWebServiceId) || pool[0] || getPrimaryService();
+      if (!target) return;
+      try {
+        await probeService(target);
+        renderWebDemandView();
+        renderSystemsView();
+        renderOverview();
+      } catch (err) {
+        showToast('error', err.message || 'No se pudo cargar la analítica web.');
+      }
+    }
+
+    $('web-demand-site').addEventListener('change', async (e) => {
+      state.selectedWebServiceId = e.target.value;
+      await refreshWebDemandOnly();
+    });
+
+    $('web-demand-days').addEventListener('change', async (e) => {
+      state.webDemandDays = Number(e.target.value || 30);
+      await refreshWebDemandOnly();
+    });
+
+    $('btn-refresh-web-demand').addEventListener('click', async () => {
+      await refreshWebDemandOnly();
+      showToast('ok', 'Demanda web actualizada.');
+    });
+
     $('btn-refresh').addEventListener('click', async () => {
       try {
         await loadActiveServiceData(true);
@@ -4463,10 +4955,14 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       const existing = state.services.find((s) => s.id === id);
       const customKey = $('svc-custom-key').value.trim();
 
+      const catVal = $('svc-category').value;
+      const isWeb = catVal === 'Sitio Web Corporativo' || existing?.serviceType === 'WEB';
       const payload = {
         id,
         name: $('svc-name').value.trim(),
-        category: $('svc-category').value,
+        category: catVal,
+        serviceType: isWeb ? 'WEB' : 'SAAS',
+        siteId: existing?.siteId || (isWeb ? id.replace(/^svc-/, '') : undefined),
         workerUrl: $('svc-worker-url').value.trim().replace(/\/+$/, ''),
         webUrl: $('svc-web-url').value.trim().replace(/\/+$/, ''),
         subApi: $('svc-sub-api').value.trim().toLowerCase(),
