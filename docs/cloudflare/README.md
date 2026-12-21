@@ -18,10 +18,11 @@
 
 ---
 
-## 2. Inventario Real de Proyectos Desplegados (5 Proyectos)
+## 2. Inventario Real del Software Principal y Proyectos Desplegados
 
-| # | Proyecto | Tipo Cloudflare | URL Pública / Endpoint | Repositorio / Código Fuente | Estado Verificado | Documento |
+| # | Proyecto / Sistema | Tipo | URL Pública / Runtime | Repositorio / Código Fuente | Estado Verificado | Documento |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **00** | `NeuroLabs ERP Contable (v3.4.1)` | Software Contable Desktop (Electron + React + DIAN) | App Windows (`dist/` + `electron/main.js`) conectada a `neurolabs-erp-cloud` | `src/`, `electron/`, `package.json` (este repo) | En producción (`31` módulos privados + sector público) | [00-neurolabs-erp-desktop.md](./00-neurolabs-erp-desktop.md) |
 | **01** | `neurolabs-erp-cloud` | Cloudflare Worker (API Edge) | `https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev` | `cloudflare-worker/` (este repo) | En línea (`bd1c4979-6706-424c-96e0-588db00dddf3`) | [01-neurolabs-erp-cloud.md](./01-neurolabs-erp-cloud.md) |
 | **02** | `neurolabs-web` | Cloudflare Worker Static Assets (SPA) | `https://neurolabs-web.neurolabs-tech-solutions.workers.dev` | `website/` (este repo) | En línea (`2a2438c1-fa41-40a3-8d36-e9bbb2be6622`) | [02-neurolabs-web.md](./02-neurolabs-web.md) |
 | **03** | `neurolabs-saas-admin` | Cloudflare Pages (cPanel) | `https://neurolabs-saas-admin.pages.dev` | `saas-admin/` (este repo) | En línea (Git Provider `Yes`, rama `main`) | [03-neurolabs-saas-admin.md](./03-neurolabs-saas-admin.md) |

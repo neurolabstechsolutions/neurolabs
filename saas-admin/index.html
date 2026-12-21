@@ -1789,7 +1789,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                   <span>Documentación</span>
                 </span>
-                <span id="nav-docs-count" class="nav-count mono">5</span>
+                <span id="nav-docs-count" class="nav-count mono">6</span>
               </button>
             </div>
           </div>
@@ -2507,8 +2507,8 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h2>Documentación Real — Ecosistema Cloudflare NeuroLabs</h2>
-                <p>Inventario técnico privado por proyecto (sin omitir rutas, tablas, módulos ni limitaciones observadas). Cuenta <span class="mono">293804fd29a27ee7eb8a8afa5a716493</span>.</p>
+                <h2>Documentación Oficial — Software Contable y Ecosistema Cloudflare</h2>
+                <p>Guía técnica y funcional privada del ERP (<span class="mono">v3.4.1</span>) y de los 5 proyectos en Cloudflare (<span class="mono">293804fd29a27ee7eb8a8afa5a716493</span>).</p>
               </div>
               <div class="docs-actions">
                 <select id="docs-project-select" class="select" aria-label="Seleccionar proyecto documentado" style="min-inline-size:210px;"></select>
@@ -4153,10 +4153,11 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         ],
         sections: [
           {
-            title: 'Proyectos desplegados en Cloudflare (5)',
+            title: 'Software Principal y Proyectos Desplegados en Cloudflare',
             table: {
-              headers: ['Proyecto', 'Tipo', 'URL Productiva', 'Origen / Estado'],
+              headers: ['Sistema / Proyecto', 'Tipo / Runtime', 'URL / Endpoint', 'Origen / Estado'],
               rows: [
+                ['NeuroLabs ERP Contable (v3.4.1)', 'Electron + React + DIAN', 'App Windows (sincroniza con neurolabs-erp-cloud)', 'src/ + electron/ · 31 módulos (privado + sector público)'],
                 ['neurolabs-erp-cloud', 'Cloudflare Worker', 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev', 'cloudflare-worker/ · En línea (bd1c4979-6706-424c-96e0-588db00dddf3)'],
                 ['neurolabs-web', 'Worker Static Assets', 'https://neurolabs-web.neurolabs-tech-solutions.workers.dev', 'website/ · En línea (2a2438c1-fa41-40a3-8d36-e9bbb2be6622)'],
                 ['neurolabs-saas-admin', 'Cloudflare Pages', 'https://neurolabs-saas-admin.pages.dev', 'saas-admin/ · En línea (Git Provider Yes, rama main)'],
@@ -4177,7 +4178,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           {
             title: 'Alcance de privacidad y evidencia',
             bullets: [
-              'La ruta pública /docs del sitio web permanece generalizada por privacidad; este módulo del cPanel contiene el mapa técnico completo detrás de X-Master-Key.',
+              'La ruta pública /docs del sitio web permanece generalizada por privacidad; este módulo del cPanel contiene el mapa técnico y funcional completo detrás de X-Master-Key.',
               'Los dos proyectos de Cultura pertenecen a un workspace externo (C:\\Users\\jafet\\Pictures\\Cultura): su ficha documenta únicamente lo verificado en Cloudflare, /health, HTML en vivo y la plantilla del cPanel.',
             ],
           },
@@ -4192,6 +4193,115 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           '',
           '# cPanel SaaS Admin (Pages)',
           '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd pages deploy saas-admin --project-name=neurolabs-saas-admin --branch=main --commit-dirty=true',
+        ].join('\n'),
+      },
+      {
+        id: 'neurolabs-erp-desktop',
+        filename: '00-neurolabs-erp-desktop.md',
+        title: '00. NeuroLabs ERP Contable (v3.4.1)',
+        shortType: 'Software Oficial (31 Módulos)',
+        serviceMatch: { id: 'svc-neurolabs-erp', host: 'neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev' },
+        url: 'App Windows Electron (com.neurolabs.erp) -> neurolabs-erp-cloud',
+        repoPath: 'src/ · electron/ · package.json (v3.4.1)',
+        summary: 'Documentación oficial técnica y funcional del Software Contable y Facturación Electrónica DIAN. Arquitectura en 4 capas, motor estricto de partida doble (12 asientos automáticos), firma nativa XAdES-BES/SOAP, control RBAC, 17 generadores PDF y catálogo completo de los 31 módulos (PRIVADO_PYME + PUBLICO_ALCALDIA).',
+        meta: [
+          { label: 'Versión / App ID', value: 'v3.4.1 · com.neurolabs.erp (NSIS + Portable)', mono: true },
+          { label: 'Stack Desktop / UI', value: 'Electron ^34.2.0 · React ^19.0.0 · TypeScript ^5.7.3 · Vite ^6.1.0', mono: true },
+          { label: 'Perfiles Normativos', value: 'PRIVADO_PYME (PUC + NIIF) y PUBLICO_ALCALDIA (CGN Res. 533 + NICSP + CCPET)' },
+          { label: 'Seguridad Sesión', value: 'Inactividad auto (15 min defecto) + Heartbeat SaaS cada 3 min + RBAC 3 roles' },
+          { label: 'Persistencia Local', value: 'localStorage (neurolabs_erp_state_v2) + AppData/NeurolabsData/neurolabs_database.json', mono: true },
+          { label: 'Criptografía & PDF', value: 'node-forge ^1.3.1 · fast-xml-parser ^4.5.1 · jspdf ^2.5.2 · qrcode ^1.5.4', mono: true },
+        ],
+        sections: [
+          {
+            title: 'Arquitectura Oficial en 4 Capas Reales',
+            table: {
+              headers: ['Capa', 'Componentes / Archivos clave', 'Responsabilidad técnica y funcional'],
+              rows: [
+                ['1. Interfaz y RBAC', 'LoginView.tsx, App.tsx, Sidebar.tsx, Header.tsx, rbac.ts', 'Autenticación local/cloud, cierre por inactividad configurable, heartbeat SaaS cada 3 min y filtro de 31 módulos según rol (ADMIN, CONTADOR, AUXILIAR) y perfilNormativo.'],
+                ['2. Estado y Motores', 'store.ts, doubleEntry.ts, reports.ts, financialForensics.ts, taxFormsEngine.ts, exogenaExport.ts, investmentSimulator.ts, profitProjection.ts, publicBudgetEngine.ts, publicReportsExport.ts', 'Store único AppState con 12 generadores de asientos balanceados (Debe=Haber), balances/PyG, peritaje forense 60/40, formularios 300/350/ICA, exógena 1001-1009, simulador de inversión y motores públicos CCPET/NICSP.'],
+                ['3. Electron Main & DIAN', 'electron/main.js, electron/preload.js, electron/dianClient.js, dianBridge.ts, ublBuilder.ts, creditNoteBuilder.ts, debitNoteBuilder.ts, documentoSoporteBuilder.ts, radianEventsBuilder.ts, payrollBuilder.ts', '6 canales IPC DIAN y 6 canales locales/OS. Parsea .p12, firma XML UBL 2.1 con XAdES-BES, empaqueta ZIP y transmite SOAP WS-Security a DIAN (vpfe / vpfe-hab) sin CORS.'],
+                ['4. Persistencia & PDF', 'neonWorkerClient.ts, supabaseClient.ts, pdfExecutiveTheme.ts + 17 archivos en src/services/pdf/', 'Escritura síncrona local + push asíncrono por lotes (150 reg) a Neon Workers (25 colecciones + sector público) o Supabase; emisión unificada de 17 formatos PDF ejecutivos.'],
+              ],
+            },
+          },
+          {
+            title: 'Control de Acceso por Roles (rbac.ts)',
+            bullets: [
+              'ADMIN: acceso total a los 31 módulos, configuración societaria, certificados DIAN, nube y auditoría.',
+              'CONTADOR: acceso a toda la operación contable, tributaria, nómina, asamblea, cierre y reportes; bloqueado únicamente en supabase, config_empresa, config_dian y auditoria.',
+              'AUXILIAR: habilitado para facturación, notas, cotizaciones, compras, RADIAN, documento soporte, terceros, inventario, kardex/activos, PUC, asientos, tesorería, conciliación y rentas municipales (pub_tributario); bloqueado en 15 módulos directivos/sensibles.',
+            ],
+          },
+          {
+            title: 'Motores Contables (doubleEntry.ts) y Ecosistema PDF',
+            bullets: [
+              '12 generadores de partida doble (totalDebito === totalCredito): FacturaVenta, NotaCredito, NotaDebito, Compra, Nomina, CierreAnual, Depreciacion, DocumentoSoporte, Tesoreria, VentaRapida, ConsolidacionPos, ReembolsoCajaMenor.',
+              'Códigos y validación DIAN: CUFE (ublBuilder), CUDE (creditNoteBuilder/debitNoteBuilder), CUDS (documentoSoporteBuilder), CUNE (payrollBuilder), SoftwareSecurityCode SHA-384, QR y Dígito de Verificación NIT.',
+              '17 generadores PDF sobre pdfExecutiveTheme.ts: Factura, Nota Crédito, Cotización, Documento Soporte, Recibo Tesorería, Planilla Caja Menor, Ingresos Rápidos, Gastos Admin, Desprendible Nómina, Certificado Retención, Balance y PyG, Libro Accionistas, Proyección Utilidades, Acta/Dossier Asamblea, Plan Inversión y Sector Público (CDP, RP, Orden de Pago).',
+            ],
+          },
+          {
+            title: 'Módulos 1-8: Ventas, Compras, RADIAN y Nómina',
+            table: {
+              headers: ['ID (TabActiva)', 'Módulo UI', 'Funcionalidad exacta y artefactos generados'],
+              rows: [
+                ['dashboard', 'Resumen Gerencial', 'KPIs de facturación, IVA, cartera, liquidez disponible, acceso directo a paquetes PDF y navegación rápida.'],
+                ['facturacion', 'Facturas Electrónicas', 'Emisión UBL 2.1 (01), CUFE, QR, firma XAdES-BES, envío SOAP DIAN, consulta/reintento TrackId, PDF y asiento venta.'],
+                ['notas_credito', 'Notas Crédito DIAN', 'Anulación o devolución con motivos 1-5, CUDE, XML 91, envío DIAN, PDF y reversión contable.'],
+                ['notas_debito', 'Notas Débito DIAN', 'Ajustes por mayor valor o mora (motivos 1-4), CUDE, XML 92, envío DIAN y asiento contable.'],
+                ['cotizaciones', 'Cotizaciones', 'Propuestas comerciales con vigencia y PDF corporativo; conversión directa a factura (convertirCotizacionAFactura).'],
+                ['compras', 'Compras y Gastos (CxP)', 'Causación de facturas de proveedor, retenciones, control de saldo CxP y registro de abonos/pagos.'],
+                ['radian', 'Eventos RADIAN', 'Envío de eventos título valor (030 Acuse, 032 Recibo bien, 033 Aceptación, 034 Reclamo) vía SendEventUpdateStatus.'],
+                ['soporte_doc', 'Documento Soporte', 'Adquisiciones a no obligados a facturar (Res. 167): CUDS, XML Documento Soporte, PDF y causación contable.'],
+                ['nomina', 'Nómina Electrónica', 'Colaboradores en Nómina Fija (parafiscales/prestaciones/horas extra) o Tarifa por Proyecto; desprendible PDF, XML CUNE y asiento.'],
+              ],
+            },
+          },
+          {
+            title: 'Módulos 9-19: Tesorería, Contabilidad, Asamblea, Planeación e Impuestos',
+            table: {
+              headers: ['ID (TabActiva)', 'Módulo UI', 'Funcionalidad exacta y artefactos generados'],
+              rows: [
+                ['tesoreria', 'Tesorería, Cajas y Bancos', 'Saldos reales desde asientos+PUC (110505, 110510, 111005); Recibos/Egresos, Ingresos Rápidos %, Gastos Admin y Caja Menor con reembolso/Doc Soporte.'],
+                ['conciliacion', 'Conciliación Bancaria', 'Registro de partidas de extracto bancario y cruce contra movimientos contables de tesorería.'],
+                ['puc', 'Plan de Cuentas (PUC)', 'Árbol jerárquico con saldos en vivo: conmuta entre PUC_COLOMBIA_BASE (privado) y CUENTAS_CGN_RES_533 (alcaldía).'],
+                ['asientos', 'Libro Diario y Asientos', 'Historial filtrable y creación manual con validación obligatoria totalDebito === totalCredito.'],
+                ['reportes', 'Estados Financieros (PyG)', 'Balance de Comprobación, Balance General, PyG, Libro/Historial de Accionistas y Proyección de Utilidades con exportación PDF.'],
+                ['asamblea', 'Junta de Socios y Auditoría', '4 sub-vistas: Indicadores, Peritaje Forense (DIAN/Interno/Sin soporte + puntaje integridad), Reparto 60/40 y Actas con Dossier PDF.'],
+                ['simulador', 'Planeación e Inversión', 'Modelado multi-período para inventario/equipos productivos, reinversión, gastos reales prorrateados, unit economics y Plan PDF.'],
+                ['cierre_fiscal', 'Cierre Contable Anual', 'Cierre de clases 4, 5, 6 y 7 hacia utilidad/pérdida del ejercicio en patrimonio.'],
+                ['impuestos_dian', 'Declaraciones (300/350/ICA)', 'Cálculo automático de borradores Formulario 300 IVA, Formulario 350 ReteFuente e ICA municipal por período.'],
+                ['exogena', 'Medios Magnéticos', 'Consolidación por NIT de formatos DIAN 1001, 1007, 1008 y 1009 con exportación CSV.'],
+                ['certificados_tributarios', 'Certificados de Retención', 'Expedición en PDF de retenciones practicadas por tercero y año gravable (Art. 381 E.T.).'],
+              ],
+            },
+          },
+          {
+            title: 'Módulos 20-31: Catálogos, Infraestructura y Sector Público (Alcaldía)',
+            table: {
+              headers: ['ID (TabActiva)', 'Módulo UI', 'Funcionalidad exacta y artefactos generados'],
+              rows: [
+                ['terceros', 'Clientes y Proveedores', 'CRUD de terceros con cálculo/validación automática de Dígito de Verificación (DV) NIT.'],
+                ['inventario', 'Productos y Servicios', 'Maestro SKU, unidades DIAN, precios, costos, IVA y mapeo de cuentas contables.'],
+                ['kardex_activos', 'Kardex y Activos Fijos', 'Valuación por Costo Promedio Ponderado y depreciación mensual automática de activos fijos.'],
+                ['auditoria', 'Auditoría y Usuarios', 'Bitácora de eventos (CREAR/EDITAR/ELIMINAR/DIAN/SISTEMA), gestión de usuarios/roles y timeout de sesión.'],
+                ['config_empresa', 'Perfil de Empresa', 'NIT, responsabilidades fiscales, domicilio, firma/logos y activación de perfil PUBLICO_ALCALDIA.'],
+                ['config_dian', 'Conexión Directa DIAN', 'Inspección .p12, SoftwareID/PIN/TestSetId, prueba TLS/WS-Security, descarga de resoluciones y sync TrackId.'],
+                ['supabase', 'Respaldo en la Nube', 'Sincronización 24/7 Neon Workers (25 colecciones + sector público) o Supabase + limpieza de datos de prueba.'],
+                ['respaldos', 'Copias de Seguridad', 'Exportación e importación total de AppState en JSON con diálogo nativo Windows o navegador.'],
+                ['pub_presupuesto', 'Presupuesto CCPET & PAC', 'Sector Público: rubros CCPET, modificaciones, cadena estricta CDP -> RP -> Obligación NICSP -> Orden de Pago, PAC y PDFs oficiales.'],
+                ['pub_tributario', 'Predial IGAC & Asobancaria', 'Sector Público: catastro IGAC, liquidación Predial/ICA/Estampillas y lectura plana Asobancaria con asiento NICSP automático.'],
+                ['pub_control', 'SECOP II, CHIP/FUT & PQRSD', 'Sector Público: contratación ligada a CDP/RP, planos CHIP, FUT, SIA, SECOP II y PILA, almacén NICSP y radicados PQRSD/TRD.'],
+              ],
+            },
+          },
+        ],
+        commands: [
+          'npx.cmd tsc --noEmit',
+          'npm run build',
+          'npm run app',
+          'npx.cmd electron-builder --win',
         ].join('\n'),
       },
       {
