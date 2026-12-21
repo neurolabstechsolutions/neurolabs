@@ -128,7 +128,7 @@ export const FiscalClosingView: React.FC = () => {
                 onClick={() => setAnioSeleccionado(ano)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                   anioSeleccionado === ano
-                    ? 'bg-slate-900 text-white shadow-xs'
+                    ? 'bg-[#0F5132] text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -143,7 +143,7 @@ export const FiscalClosingView: React.FC = () => {
             className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-sm ${
               asientoCierreExistente
                 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-not-allowed'
-                : 'bg-slate-900 hover:bg-slate-800 text-white'
+                : 'bg-[#0F5132] hover:bg-[#0B3D26] text-white'
             }`}
           >
             {asientoCierreExistente ? (

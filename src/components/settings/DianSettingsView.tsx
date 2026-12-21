@@ -670,7 +670,7 @@ export const DianSettingsView: React.FC = () => {
 
           <button
             type="submit"
-            className="px-6 py-2.5 bg-slate-900 hover:bg-black text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition"
+            className="px-6 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition"
           >
             <Save className="w-4 h-4" />
             <span>Guardar Parámetros DIAN</span>

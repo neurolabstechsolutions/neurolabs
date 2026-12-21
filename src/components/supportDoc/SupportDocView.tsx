@@ -100,7 +100,7 @@ export const SupportDocView: React.FC = () => {
 
         <button
           onClick={() => setModalAbierto(true)}
-          className="flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-lg shadow-sm transition"
+          className="flex items-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg shadow-sm transition"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Nuevo Documento Soporte</span>
@@ -318,7 +318,7 @@ export const SupportDocView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-slate-900 hover:bg-black text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
                 >
                   Generar Documento Soporte
                 </button>

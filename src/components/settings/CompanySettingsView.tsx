@@ -187,7 +187,7 @@ export const CompanySettingsView: React.FC = () => {
 
           <button
             type="submit"
-            className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition"
+            className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition"
           >
             <Save className="w-4 h-4" />
             <span>Guardar Configuración</span>
@@ -196,7 +196,7 @@ export const CompanySettingsView: React.FC = () => {
       </form>
 
       {/* Selector de Edición Normativa: Empresa Privada vs Alcaldía / Sector Público */}
-      <div className="p-5 rounded-xl bg-[#FAF9F6] border border-[#E6E3DC] shadow-sm space-y-4">
+      <div className="p-5 rounded-xl bg-slate-50/90 border border-slate-200/90 shadow-sm space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-lg bg-[#0F5132] text-white flex items-center justify-center shrink-0">

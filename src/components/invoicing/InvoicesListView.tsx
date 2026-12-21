@@ -134,7 +134,7 @@ export const InvoicesListView: React.FC<InvoicesListViewProps> = ({
           </button>
           <button
             onClick={onNuevaFactura}
-            className="px-4 py-2 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition-transform cursor-pointer"
+            className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] active:scale-[0.98] text-white rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition-transform cursor-pointer"
           >
             <PlusCircle className="w-4 h-4 text-emerald-400" />
             <span>Nueva Factura Electrónica</span>

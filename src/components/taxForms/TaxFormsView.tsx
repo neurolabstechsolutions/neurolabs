@@ -51,7 +51,7 @@ export const TaxFormsView: React.FC = () => {
             onClick={() => setFormActivo('300_IVA')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
               formActivo === '300_IVA'
-                ? 'bg-slate-900 text-white shadow-xs'
+                ? 'bg-[#0F5132] text-white shadow-xs'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -63,7 +63,7 @@ export const TaxFormsView: React.FC = () => {
             onClick={() => setFormActivo('350_RETEFUENTE')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
               formActivo === '350_RETEFUENTE'
-                ? 'bg-slate-900 text-white shadow-xs'
+                ? 'bg-[#0F5132] text-white shadow-xs'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -75,7 +75,7 @@ export const TaxFormsView: React.FC = () => {
             onClick={() => setFormActivo('ICA')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
               formActivo === 'ICA'
-                ? 'bg-slate-900 text-white shadow-xs'
+                ? 'bg-[#0F5132] text-white shadow-xs'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >

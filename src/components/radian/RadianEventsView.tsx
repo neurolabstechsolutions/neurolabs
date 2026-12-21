@@ -179,7 +179,7 @@ export const RadianEventsView: React.FC = () => {
                         <div className="flex items-center justify-center gap-1.5 font-mono text-[10px]">
                           <span className={`px-2 py-0.5 rounded font-bold border ${
                             tiene030 
-                              ? 'bg-slate-900 text-white border-slate-900' 
+                              ? 'bg-[#0F5132] text-white border-[#0F5132]' 
                               : 'bg-slate-100 text-slate-400 border-slate-200'
                           }`}>
                             030 {tiene030 && '✓'}
@@ -187,7 +187,7 @@ export const RadianEventsView: React.FC = () => {
                           <span className="text-slate-300">→</span>
                           <span className={`px-2 py-0.5 rounded font-bold border ${
                             tiene032 
-                              ? 'bg-slate-900 text-white border-slate-900' 
+                              ? 'bg-[#0F5132] text-white border-[#0F5132]' 
                               : 'bg-slate-100 text-slate-400 border-slate-200'
                           }`}>
                             032 {tiene032 && '✓'}
@@ -195,7 +195,7 @@ export const RadianEventsView: React.FC = () => {
                           <span className="text-slate-300">→</span>
                           <span className={`px-2 py-0.5 rounded font-bold border ${
                             tiene033 
-                              ? 'bg-slate-900 text-white border-slate-900' 
+                              ? 'bg-[#0F5132] text-white border-[#0F5132]' 
                               : 'bg-slate-100 text-slate-400 border-slate-200'
                           }`}>
                             033 {tiene033 && '✓'}
@@ -225,7 +225,7 @@ export const RadianEventsView: React.FC = () => {
                             else setTipoEvento('033');
                             setModalAbierto(true);
                           }}
-                          className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded text-[11px] font-bold transition shadow-xs"
+                          className="px-2.5 py-1 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded text-[11px] font-bold transition shadow-xs"
                         >
                           Transmitir Evento
                         </button>
@@ -388,7 +388,7 @@ export const RadianEventsView: React.FC = () => {
                 <button
                   type="submit"
                   disabled={cargando}
-                  className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm disabled:opacity-50"
                 >
                   {cargando ? 'Firmando y Registrando...' : 'Registrar en RADIAN DIAN'}
                 </button>

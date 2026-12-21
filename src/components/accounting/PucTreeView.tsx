@@ -50,7 +50,7 @@ export const PucTreeView: React.FC = () => {
             onClick={() => setClaseFiltro('TODAS')}
             className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
               claseFiltro === 'TODAS'
-                ? 'bg-slate-900 text-white'
+                ? 'bg-[#0F5132] text-white'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'
             }`}
           >
@@ -62,7 +62,7 @@ export const PucTreeView: React.FC = () => {
               onClick={() => setClaseFiltro(cl.codigo)}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
                 claseFiltro === cl.codigo
-                  ? 'bg-slate-900 text-white'
+                  ? 'bg-[#0F5132] text-white'
                   : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'
               }`}
             >

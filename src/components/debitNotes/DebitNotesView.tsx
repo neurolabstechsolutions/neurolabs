@@ -156,7 +156,7 @@ export const DebitNotesView: React.FC = () => {
 
         <button
           onClick={() => setModalNuevoAbierto(true)}
-          className="w-full sm:w-auto px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 shadow-sm"
+          className="w-full sm:w-auto px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 shadow-sm"
         >
           <Plus className="w-4 h-4" />
           Emitir Nota Débito Electrónica
@@ -350,7 +350,7 @@ export const DebitNotesView: React.FC = () => {
                 <button
                   type="submit"
                   disabled={cargando}
-                  className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm disabled:opacity-50"
                 >
                   {cargando ? 'Firmando y Transmitiendo...' : 'Firmar y Transmitir a la DIAN'}
                 </button>

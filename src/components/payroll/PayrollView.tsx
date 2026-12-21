@@ -214,7 +214,7 @@ export const PayrollView: React.FC = () => {
           </button>
           <button
             onClick={() => handleAbrirLiquidar()}
-            className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-lg shadow-sm transition"
+            className="flex items-center gap-2 px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg shadow-sm transition"
           >
             <Calculator className="w-4 h-4" />
             <span>Liquidar Pago o Tarifa</span>
@@ -544,7 +544,7 @@ export const PayrollView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-slate-900 hover:bg-black text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
                 >
                   {empleadoEditandoId ? 'Guardar Cambios' : 'Registrar Colaborador'}
                 </button>
@@ -579,7 +579,7 @@ export const PayrollView: React.FC = () => {
                   onClick={() => setModalidadPago('PROYECTO')}
                   className={`py-2 px-3 rounded-lg font-bold transition flex items-center justify-center gap-1.5 ${
                     modalidadPago === 'PROYECTO'
-                      ? 'bg-slate-900 text-white shadow-xs'
+                      ? 'bg-[#0F5132] text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -591,7 +591,7 @@ export const PayrollView: React.FC = () => {
                   onClick={() => setModalidadPago('NOMINA_FIJA')}
                   className={`py-2 px-3 rounded-lg font-bold transition flex items-center justify-center gap-1.5 ${
                     modalidadPago === 'NOMINA_FIJA'
-                      ? 'bg-slate-900 text-white shadow-xs'
+                      ? 'bg-[#0F5132] text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -704,7 +704,7 @@ export const PayrollView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-slate-900 hover:bg-black text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
                 >
                   Confirmar Liquidación & Transmitir CUNE
                 </button>

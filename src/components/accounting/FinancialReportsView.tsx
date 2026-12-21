@@ -60,7 +60,7 @@ export const FinancialReportsView: React.FC = () => {
             onClick={() => setTipoReporte('balance_general')}
             className={`px-3 py-2 rounded-lg font-bold transition ${
               tipoReporte === 'balance_general'
-                ? 'bg-slate-900 text-white shadow-sm'
+                ? 'bg-[#0F5132] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
@@ -70,7 +70,7 @@ export const FinancialReportsView: React.FC = () => {
             onClick={() => setTipoReporte('pyg')}
             className={`px-3 py-2 rounded-lg font-bold transition ${
               tipoReporte === 'pyg'
-                ? 'bg-slate-900 text-white shadow-sm'
+                ? 'bg-[#0F5132] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
@@ -80,7 +80,7 @@ export const FinancialReportsView: React.FC = () => {
             onClick={() => setTipoReporte('comprobacion')}
             className={`px-3 py-2 rounded-lg font-bold transition ${
               tipoReporte === 'comprobacion'
-                ? 'bg-slate-900 text-white shadow-sm'
+                ? 'bg-[#0F5132] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
@@ -90,7 +90,7 @@ export const FinancialReportsView: React.FC = () => {
             onClick={() => setTipoReporte('accionistas')}
             className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
               tipoReporte === 'accionistas'
-                ? 'bg-slate-900 text-white shadow-sm'
+                ? 'bg-[#0F5132] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
@@ -101,7 +101,7 @@ export const FinancialReportsView: React.FC = () => {
             onClick={() => setTipoReporte('proyeccion')}
             className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
               tipoReporte === 'proyeccion'
-                ? 'bg-slate-900 text-white shadow-sm'
+                ? 'bg-[#0F5132] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
@@ -114,7 +114,7 @@ export const FinancialReportsView: React.FC = () => {
           <button
             onClick={handleDescargarPdfBalanceYPyG}
             disabled={generandoPdf}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-black text-white font-bold text-[11px] transition disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold text-[11px] transition disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Balance &amp; PyG Certificado (PDF)</span>
@@ -391,7 +391,7 @@ export const FinancialReportsView: React.FC = () => {
               onClick={() => setSubTabAccionistas('libro')}
               className={`px-3 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1.5 ${
                 subTabAccionistas === 'libro'
-                  ? 'bg-slate-900 text-white shadow-xs'
+                  ? 'bg-[#0F5132] text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
@@ -402,7 +402,7 @@ export const FinancialReportsView: React.FC = () => {
               onClick={() => setSubTabAccionistas('historial')}
               className={`px-3 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1.5 ${
                 subTabAccionistas === 'historial'
-                  ? 'bg-slate-900 text-white shadow-xs'
+                  ? 'bg-[#0F5132] text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >

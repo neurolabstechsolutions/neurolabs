@@ -150,7 +150,7 @@ export const TaxCertificatesView: React.FC = () => {
             <button
               onClick={handleDescargarCertificado}
               disabled={!terceroSeleccionado || descargando}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-black text-white font-bold rounded-lg shadow-sm transition disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>{descargando ? 'Generando PDF...' : 'Descargar Certificado Oficial (PDF)'}</span>

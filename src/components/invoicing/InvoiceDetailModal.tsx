@@ -106,7 +106,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={descargarPdf}
-              className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
+              className="px-3.5 py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
             >
               <Download className="w-3.5 h-3.5" />
               <span>PDF Oficial</span>

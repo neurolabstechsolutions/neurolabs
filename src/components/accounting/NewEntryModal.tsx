@@ -302,7 +302,7 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
               disabled={!estaBalanceado}
               className={`px-5 py-2 rounded-lg font-bold shadow-sm transition ${
                 estaBalanceado
-                  ? 'bg-slate-900 hover:bg-slate-800 text-white cursor-pointer'
+                  ? 'bg-[#0F5132] hover:bg-[#0B3D26] text-white cursor-pointer'
                   : 'bg-slate-200 text-slate-400 cursor-not-allowed'
               }`}
             >

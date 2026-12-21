@@ -122,7 +122,7 @@ export const AssetsAndKardexView: React.FC = () => {
             onClick={() => setTabActiva('KARDEX')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
               tabActiva === 'KARDEX'
-                ? 'bg-slate-900 text-white shadow-xs'
+                ? 'bg-[#0F5132] text-white shadow-xs'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -134,7 +134,7 @@ export const AssetsAndKardexView: React.FC = () => {
             onClick={() => setTabActiva('ACTIVOS')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
               tabActiva === 'ACTIVOS'
-                ? 'bg-slate-900 text-white shadow-xs'
+                ? 'bg-[#0F5132] text-white shadow-xs'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -153,7 +153,7 @@ export const AssetsAndKardexView: React.FC = () => {
                 }
                 setModalKardexAbierto(true);
               }}
-              className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+              className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
             >
               <Plus className="w-4 h-4" />
               Nuevo Movimiento Kardex
@@ -173,7 +173,7 @@ export const AssetsAndKardexView: React.FC = () => {
 
               <button
                 onClick={() => setModalActivoAbierto(true)}
-                className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+                className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
               >
                 <Plus className="w-4 h-4" />
                 Registrar Activo Fijo
@@ -463,7 +463,7 @@ export const AssetsAndKardexView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition shadow-sm"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition shadow-sm"
                 >
                   Registrar en Kardex
                 </button>
@@ -573,7 +573,7 @@ export const AssetsAndKardexView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition shadow-sm"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition shadow-sm"
                 >
                   Guardar Activo
                 </button>

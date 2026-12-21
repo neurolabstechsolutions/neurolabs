@@ -111,7 +111,7 @@ export const CreditNotesView: React.FC = () => {
 
         <button
           onClick={() => setModalAbierto(true)}
-          className="flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-lg shadow-sm transition"
+          className="flex items-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg shadow-sm transition"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Emitir Nota Crédito DIAN</span>
@@ -289,7 +289,7 @@ export const CreditNotesView: React.FC = () => {
                 <button
                   type="submit"
                   disabled={cargandoEmision}
-                  className="px-5 py-2 bg-slate-900 hover:bg-black text-white font-bold rounded-lg shadow-sm transition disabled:opacity-50"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition disabled:opacity-50"
                 >
                   {cargandoEmision ? 'Emitiendo ante DIAN...' : 'Confirmar & Emitir Nota'}
                 </button>

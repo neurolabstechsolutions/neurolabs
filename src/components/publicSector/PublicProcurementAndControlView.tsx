@@ -159,7 +159,7 @@ export const PublicProcurementAndControlView: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
-      <div className="bg-[#FAF9F6] rounded-2xl p-6 border border-[#E6E3DC] shadow-sm">
+      <div className="bg-slate-50/90 rounded-2xl p-6 border border-slate-200/90 shadow-sm">
         <h2 className="text-lg font-bold text-slate-900">
           Contratación SECOP II, Entes de Control (CHIP / FUT / SIA), Almacén NICSP & Ventanilla PQRSD
         </h2>
@@ -175,7 +175,7 @@ export const PublicProcurementAndControlView: React.FC = () => {
         </div>
       )}
 
-      <div className="flex flex-wrap gap-2 border-b border-[#E6E3DC] pb-2">
+      <div className="flex flex-wrap gap-2 border-b border-slate-200/90 pb-2">
         {[
           { id: 'reportes', label: 'Entes de Control (CHIP, FUT, SIA, PILA, SECOP II)', icon: FileSpreadsheet },
           { id: 'contratacion', label: 'Contratación Pública & SECOP II', icon: Briefcase },
@@ -229,7 +229,7 @@ export const PublicProcurementAndControlView: React.FC = () => {
               accion: () => descargarTexto(`PILA_${new Date().toISOString().slice(0, 7)}.txt`, generarArchivoPlanoPILA(state)),
             },
           ].map((rep) => (
-            <div key={rep.titulo} className="bg-white rounded-2xl p-5 border border-[#E6E3DC] flex flex-col justify-between gap-4 shadow-sm">
+            <div key={rep.titulo} className="bg-white rounded-2xl p-5 border border-slate-200/90 flex flex-col justify-between gap-4 shadow-sm">
               <div>
                 <h3 className="text-sm font-bold text-slate-900">{rep.titulo}</h3>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">{rep.desc}</p>
@@ -250,18 +250,18 @@ export const PublicProcurementAndControlView: React.FC = () => {
       {/* ==================== CONTRATACIÓN SECOP II ==================== */}
       {subTab === 'contratacion' && (
         <div className="space-y-5">
-          <form onSubmit={handleGuardarContrato} className="bg-white rounded-2xl p-5 border border-[#E6E3DC] grid grid-cols-1 md:grid-cols-4 gap-3">
+          <form onSubmit={handleGuardarContrato} className="bg-white rounded-2xl p-5 border border-slate-200/90 grid grid-cols-1 md:grid-cols-4 gap-3">
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Proceso SECOP II *</label>
-              <input type="text" value={secopProc} onChange={(e) => setSecopProc(e.target.value)} placeholder="CO1.REQ.2026-01" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg font-mono" required />
+              <input type="text" value={secopProc} onChange={(e) => setSecopProc(e.target.value)} placeholder="CO1.REQ.2026-01" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">N° Contrato *</label>
-              <input type="text" value={numCto} onChange={(e) => setNumCto(e.target.value)} placeholder="CTO-PS-012-2026" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg font-mono" required />
+              <input type="text" value={numCto} onChange={(e) => setNumCto(e.target.value)} placeholder="CTO-PS-012-2026" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Modalidad</label>
-              <select value={modalidad} onChange={(e) => setModalidad(e.target.value as any)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg bg-white">
+              <select value={modalidad} onChange={(e) => setModalidad(e.target.value as any)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white">
                 <option value="MINIMA_CUANTIA">Mínima Cuantía</option>
                 <option value="CONTRATACION_DIRECTA">Contratación Directa</option>
                 <option value="SELECCION_ABREVIADA">Selección Abreviada</option>
@@ -271,7 +271,7 @@ export const PublicProcurementAndControlView: React.FC = () => {
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Etapa Contractual</label>
-              <select value={etapa} onChange={(e) => setEtapa(e.target.value as any)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg bg-white">
+              <select value={etapa} onChange={(e) => setEtapa(e.target.value as any)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white">
                 <option value="PRECONTRACTUAL">Precontractual</option>
                 <option value="CONTRACTUAL">Contractual</option>
                 <option value="EJECUCION">En Ejecución</option>
@@ -280,37 +280,37 @@ export const PublicProcurementAndControlView: React.FC = () => {
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">CDP Respaldo</label>
-              <select value={ctoCdpId} onChange={(e) => setCtoCdpId(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg bg-white">
+              <select value={ctoCdpId} onChange={(e) => setCtoCdpId(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white">
                 <option value="">-- CDP --</option>
                 {pub.cdps.map((c) => <option key={c.id} value={c.id}>{c.numero}</option>)}
               </select>
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">RP Vinculado</label>
-              <select value={ctoRpId} onChange={(e) => setCtoRpId(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg bg-white">
+              <select value={ctoRpId} onChange={(e) => setCtoRpId(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white">
                 <option value="">-- Sin RP aún --</option>
                 {pub.rps.map((r) => <option key={r.id} value={r.id}>{r.numero}</option>)}
               </select>
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">NIT/CC Contratista *</label>
-              <input type="text" value={ctoDoc} onChange={(e) => setCtoDoc(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg font-mono" required />
+              <input type="text" value={ctoDoc} onChange={(e) => setCtoDoc(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Contratista *</label>
-              <input type="text" value={ctoNombre} onChange={(e) => setCtoNombre(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg" required />
+              <input type="text" value={ctoNombre} onChange={(e) => setCtoNombre(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
             </div>
             <div className="md:col-span-2">
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Objeto Contractual *</label>
-              <input type="text" value={ctoObj} onChange={(e) => setCtoObj(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg" required />
+              <input type="text" value={ctoObj} onChange={(e) => setCtoObj(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Valor Contrato ($ COP) *</label>
-              <input type="number" min={1} value={ctoValor} onChange={(e) => setCtoValor(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg font-mono" required />
+              <input type="number" min={1} value={ctoValor} onChange={(e) => setCtoValor(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Supervisor *</label>
-              <input type="text" value={ctoSupervisor} onChange={(e) => setCtoSupervisor(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg" required />
+              <input type="text" value={ctoSupervisor} onChange={(e) => setCtoSupervisor(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
             </div>
             <div className="md:col-span-4">
               <button type="submit" className="px-5 py-2 bg-[#0F5132] text-white text-xs font-bold rounded-lg">
@@ -319,9 +319,9 @@ export const PublicProcurementAndControlView: React.FC = () => {
             </div>
           </form>
 
-          <div className="bg-white rounded-2xl border border-[#E6E3DC] overflow-x-auto">
+          <div className="bg-white rounded-2xl border border-slate-200/90 overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-[10.5px] uppercase text-slate-600">
+              <thead className="bg-slate-50/90 border-b border-slate-200/90 text-[10.5px] uppercase text-slate-600">
                 <tr>
                   <th className="p-3 text-left">Contrato / SECOP II</th>
                   <th className="p-3 text-left">Etapa</th>
@@ -361,41 +361,41 @@ export const PublicProcurementAndControlView: React.FC = () => {
               Ejecutar Depreciación Mensual PPE (NICSP)
             </button>
           </div>
-          <form onSubmit={handleGuardarBien} className="bg-white rounded-2xl p-5 border border-[#E6E3DC] grid grid-cols-1 md:grid-cols-4 gap-3">
+          <form onSubmit={handleGuardarBien} className="bg-white rounded-2xl p-5 border border-slate-200/90 grid grid-cols-1 md:grid-cols-4 gap-3">
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Código Inventario *</label>
-              <input type="text" value={bienCod} onChange={(e) => setBienCod(e.target.value)} placeholder="DEV-001" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg font-mono" required />
+              <input type="text" value={bienCod} onChange={(e) => setBienCod(e.target.value)} placeholder="DEV-001" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Descripción del Bien *</label>
-              <input type="text" value={bienNom} onChange={(e) => setBienNom(e.target.value)} placeholder="Portátil Secretaría Hacienda" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg" required />
+              <input type="text" value={bienNom} onChange={(e) => setBienNom(e.target.value)} placeholder="Portátil Secretaría Hacienda" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Clasificación</label>
-              <select value={bienTipo} onChange={(e) => setBienTipo(e.target.value as any)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg bg-white">
+              <select value={bienTipo} onChange={(e) => setBienTipo(e.target.value as any)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white">
                 <option value="DEVOLUTIVO">Devolutivo (PPE NICSP)</option>
                 <option value="CONSUMO">Bien de Consumo</option>
               </select>
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Bodega</label>
-              <input type="text" value={bodega} onChange={(e) => setBodega(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg" required />
+              <input type="text" value={bodega} onChange={(e) => setBodega(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Dependencia *</label>
-              <input type="text" value={depAsig} onChange={(e) => setDepAsig(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg" required />
+              <input type="text" value={depAsig} onChange={(e) => setDepAsig(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Funcionario Responsable *</label>
-              <input type="text" value={funcAsig} onChange={(e) => setFuncAsig(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg" required />
+              <input type="text" value={funcAsig} onChange={(e) => setFuncAsig(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Cantidad</label>
-              <input type="number" min={1} value={bienCant} onChange={(e) => setBienCant(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg font-mono" required />
+              <input type="number" min={1} value={bienCant} onChange={(e) => setBienCant(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Valor Unitario ($ COP) *</label>
-              <input type="number" min={1} value={bienValU} onChange={(e) => setBienValU(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg font-mono" required />
+              <input type="number" min={1} value={bienValU} onChange={(e) => setBienValU(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
             </div>
             <div className="md:col-span-4">
               <button type="submit" className="px-5 py-2 bg-[#0F5132] text-white text-xs font-bold rounded-lg">
@@ -404,9 +404,9 @@ export const PublicProcurementAndControlView: React.FC = () => {
             </div>
           </form>
 
-          <div className="bg-white rounded-2xl border border-[#E6E3DC] overflow-x-auto">
+          <div className="bg-white rounded-2xl border border-slate-200/90 overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-[10.5px] uppercase text-slate-600">
+              <thead className="bg-slate-50/90 border-b border-slate-200/90 text-[10.5px] uppercase text-slate-600">
                 <tr>
                   <th className="p-3 text-left">Código / Bien</th>
                   <th className="p-3 text-left">Tipo / Bodega</th>
@@ -434,14 +434,14 @@ export const PublicProcurementAndControlView: React.FC = () => {
       {/* ==================== VENTANILLA PQRSD & TRD ==================== */}
       {subTab === 'pqrsd' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <form onSubmit={handleRadicarPQRSD} className="bg-white rounded-2xl p-5 border border-[#E6E3DC] space-y-3">
+          <form onSubmit={handleRadicarPQRSD} className="bg-white rounded-2xl p-5 border border-slate-200/90 space-y-3">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F5132]">
               Radicación Ventanilla Única PQRSD (Tabla Retención TRD)
             </h3>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">Tipo Solicitud</label>
-                <select value={pqrTipo} onChange={(e) => setPqrTipo(e.target.value as any)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg bg-white">
+                <select value={pqrTipo} onChange={(e) => setPqrTipo(e.target.value as any)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white">
                   <option value="PETICION">Derecho de Petición</option>
                   <option value="QUEJA">Queja</option>
                   <option value="RECLAMO">Reclamo</option>
@@ -451,45 +451,45 @@ export const PublicProcurementAndControlView: React.FC = () => {
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">Código Serie TRD *</label>
-                <input type="text" value={pqrTrd} onChange={(e) => setPqrTrd(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg font-mono" required />
+                <input type="text" value={pqrTrd} onChange={(e) => setPqrTrd(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">Doc. Ciudadano *</label>
-                <input type="text" value={pqrDoc} onChange={(e) => setPqrDoc(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg font-mono" required />
+                <input type="text" value={pqrDoc} onChange={(e) => setPqrDoc(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">Nombre Solicitante *</label>
-                <input type="text" value={pqrNombre} onChange={(e) => setPqrNombre(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg" required />
+                <input type="text" value={pqrNombre} onChange={(e) => setPqrNombre(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
               </div>
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Dependencia Asignada *</label>
-              <input type="text" value={pqrDep} onChange={(e) => setPqrDep(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg" required />
+              <input type="text" value={pqrDep} onChange={(e) => setPqrDep(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Asunto *</label>
-              <input type="text" value={pqrAsunto} onChange={(e) => setPqrAsunto(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-lg" required />
+              <input type="text" value={pqrAsunto} onChange={(e) => setPqrAsunto(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
             </div>
             <button type="submit" className="w-full py-2 bg-[#0F5132] text-white text-xs font-bold rounded-lg">
               Radicar en Ventanilla Única
             </button>
           </form>
 
-          <div className="bg-white rounded-2xl p-5 border border-[#E6E3DC] space-y-3">
+          <div className="bg-white rounded-2xl p-5 border border-slate-200/90 space-y-3">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
               Radicados Registrados ({pub.pqrsd.length})
             </h3>
             <div className="space-y-2 max-h-96 overflow-auto">
               {pub.pqrsd.map((p) => (
-                <div key={p.id} className="p-3 rounded-xl border border-[#E6E3DC] bg-[#FAF9F6] text-xs space-y-1">
+                <div key={p.id} className="p-3 rounded-xl border border-slate-200/90 bg-slate-50/90 text-xs space-y-1">
                   <div className="flex justify-between font-bold">
                     <span className="font-mono text-[#0F5132]">{p.radicado} • {p.tipo}</span>
                     <select
                       value={p.estado}
                       onChange={(e) => cambiarEstadoPQRSD(p.id, e.target.value as any)}
-                      className="text-[11px] font-bold border border-[#E6E3DC] rounded px-2 py-0.5 bg-white"
+                      className="text-[11px] font-bold border border-slate-200/90 rounded px-2 py-0.5 bg-white"
                     >
                       <option value="RADICADO">RADICADO</option>
                       <option value="EN_TRAMITE">EN TRÁMITE</option>

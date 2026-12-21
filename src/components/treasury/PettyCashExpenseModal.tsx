@@ -310,7 +310,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-lg font-bold text-white shadow-sm transition bg-slate-900 hover:bg-slate-800"
+              className="px-5 py-2 rounded-lg font-bold text-white shadow-sm transition bg-[#0F5132] hover:bg-[#0B3D26]"
             >
               Guardar Vale de Caja Menor
             </button>

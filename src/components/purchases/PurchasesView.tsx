@@ -125,7 +125,7 @@ export const PurchasesView: React.FC = () => {
 
         <button
           onClick={() => setModalNuevaCompra(true)}
-          className="flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-lg shadow-sm transition"
+          className="flex items-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg shadow-sm transition"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Registrar Factura de Compra</span>
@@ -234,7 +234,7 @@ export const PurchasesView: React.FC = () => {
                           setModalPago(comp);
                           setValorPago(comp.saldoPendiente);
                         }}
-                        className="px-3 py-1 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-[11px] font-bold rounded-lg transition-transform shadow-2xs cursor-pointer"
+                        className="px-3 py-1 bg-[#0F5132] hover:bg-[#0B3D26] active:scale-95 text-white text-[11px] font-bold rounded-lg transition-transform shadow-2xs cursor-pointer"
                       >
                         Pagar
                       </button>
@@ -430,7 +430,7 @@ export const PurchasesView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-slate-900 hover:bg-black text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
                 >
                   Causar Factura de Compra
                 </button>
@@ -500,7 +500,7 @@ export const PurchasesView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-slate-900 hover:bg-black text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
                 >
                   Confirmar Egreso
                 </button>

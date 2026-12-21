@@ -51,7 +51,7 @@ export const ProductsListView: React.FC = () => {
 
         <button
           onClick={abrirNuevo}
-          className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition"
+          className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition"
         >
           <Plus className="w-4 h-4 text-white" />
           <span>Nuevo Producto / Servicio</span>
@@ -99,7 +99,7 @@ export const ProductsListView: React.FC = () => {
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                           p.esServicio
                             ? 'bg-slate-100 text-slate-700 border border-slate-200'
-                            : 'bg-slate-900 text-white'
+                            : 'bg-[#0F5132] text-white'
                         }`}>
                           {p.esServicio ? 'Servicio / Soft' : 'Físico'}
                         </span>

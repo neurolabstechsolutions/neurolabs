@@ -307,7 +307,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-bold shadow-sm transition"
+              className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold shadow-sm transition"
             >
               Guardar Tercero
             </button>

@@ -163,7 +163,7 @@ export const QuotesView: React.FC = () => {
 
         <button
           onClick={() => setModalAbierto(true)}
-          className="flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-lg shadow-sm transition"
+          className="flex items-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg shadow-sm transition"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Nueva Cotización Comercial</span>
@@ -252,7 +252,7 @@ export const QuotesView: React.FC = () => {
                         <button
                           onClick={() => handleConvertirFactura(cot.id)}
                           disabled={cargandoConversion}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-900 hover:bg-black text-white text-[11px] font-bold rounded shadow-sm transition disabled:opacity-50"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-[11px] font-bold rounded shadow-sm transition disabled:opacity-50"
                         >
                           <span>Facturar</span>
                           <ArrowRight className="w-3 h-3" />
@@ -353,7 +353,7 @@ export const QuotesView: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleAgregarLinea}
-                      className="w-full py-1.5 bg-slate-900 hover:bg-black text-white font-bold rounded flex items-center justify-center gap-1 transition"
+                      className="w-full py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded flex items-center justify-center gap-1 transition"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Añadir</span>
@@ -433,7 +433,7 @@ export const QuotesView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-slate-900 hover:bg-black text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
                 >
                   Guardar Cotización
                 </button>

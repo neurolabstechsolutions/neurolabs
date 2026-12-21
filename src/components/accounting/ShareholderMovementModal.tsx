@@ -401,7 +401,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
             <button
               type="submit"
               disabled={guardando}
-              className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold transition shadow-sm flex items-center gap-2 disabled:opacity-50"
+              className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-xl font-bold transition shadow-sm flex items-center gap-2 disabled:opacity-50"
             >
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>{guardando ? 'Registrando...' : 'Formalizar Aumento y Asiento'}</span>
