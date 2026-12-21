@@ -13,6 +13,7 @@ cloudflare-worker/.wrangler/
 cloudflare-worker/.dev.vars
 .env
 .env.*
+!.env.example
 
 # Certificados digitales DIAN y llaves privadas
 *.p12

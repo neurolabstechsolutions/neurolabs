@@ -1,0 +1,11 @@
+# NeuroLabs - robots.txt
+User-agent: *
+Allow: /
+
+# Bloquear rutas privadas del sistema de ventas
+Disallow: /ventas/
+Disallow: /ventas/login
+Disallow: /admin/
+
+# Sitemap
+Sitemap: https://neurolabs.com.co/sitemap.xml
