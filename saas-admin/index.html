@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>NeuroLabs — Panel de Control</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,6 +40,10 @@
 
     *, *::before, *::after { box-sizing: border-box; }
 
+    html {
+      scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -50,9 +54,15 @@
       color: var(--ink);
       font-size: 13.5px;
       line-height: 1.45;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
+
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    img, svg { max-inline-size: 100%; }
 
     [hidden] { display: none !important; }
 
@@ -754,7 +764,7 @@
     /* Systems Grid */
     .systems-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       gap: 14px;
     }
 
@@ -914,6 +924,26 @@
       --label-5: "Estado";
     }
 
+    table.reg-table {
+      --label-2: "Disponibilidad";
+      --label-3: "Registro / Renovación";
+      --label-4: "Acciones";
+    }
+
+    table.client-dom-table {
+      --label-2: "Dominio propio";
+      --label-3: "Correo y DB";
+      --label-4: "Subdominios sugeridos";
+      --label-5: "Acción";
+    }
+
+    table.costs-table {
+      --label-2: "Peticiones hoy";
+      --label-3: "Base de datos";
+      --label-4: "% Cupo Free";
+      --label-5: "Plan recomendado";
+    }
+
     thead {
       position: sticky;
       inset-block-start: 0;
@@ -1021,19 +1051,148 @@
         border-radius: var(--radius-md);
         overflow: hidden;
         background: var(--surface);
+        box-shadow: var(--shadow-xs);
       }
       tbody th {
-        position: sticky;
-        inset-block-start: 0;
-        z-index: 2;
+        position: static;
+        min-inline-size: 0;
         background: var(--surface-subtle);
         border-block-end: 1px solid var(--border);
+        padding: 10px 12px;
       }
-      td { border-block-end: 1px solid #F3F4F6; }
-      td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 500; color: var(--muted); display: block; margin-block-end: 3px; font-size: 11px; }
-      td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 500; color: var(--muted); display: block; margin-block-end: 3px; font-size: 11px; }
-      td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 500; color: var(--muted); display: block; margin-block-end: 3px; font-size: 11px; }
-      td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 500; color: var(--muted); display: block; margin-block-end: 5px; font-size: 11px; }
+      td {
+        border-block-end: 1px solid #F3F4F6;
+        padding: 9px 12px;
+        font-size: 12.5px;
+      }
+      td[colspan]::before { display: none !important; }
+      td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 3px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.02em; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 3px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.02em; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 3px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.02em; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 5px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.02em; }
+    }
+
+    /* Mobile Bottom Navigation & Touch Adaptation */
+    .mobile-bottom-nav { display: none; }
+
+    @media (max-width: 720px) {
+      .topbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .topbar-left { flex: 1 1 auto; }
+      .topbar-actions {
+        inline-size: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .service-switcher {
+        flex: 1 1 100%;
+        order: -1;
+        justify-content: space-between;
+        padding: 4px 10px;
+      }
+      .service-switcher select {
+        max-inline-size: none;
+        flex: 1;
+        text-align: right;
+      }
+      #sync-badge-wrap { display: none; }
+      .main-content {
+        padding: 12px 12px calc(76px + env(safe-area-inset-bottom, 0px));
+        gap: 14px;
+      }
+      .metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .metric-cell {
+        padding: 12px 13px;
+        gap: 4px;
+      }
+      .metric-val { font-size: 19px; }
+      .metric-label { font-size: 11px; }
+      .metric-sub { font-size: 11px; }
+      .panel-head { padding: 11px 13px; }
+      .panel-body { padding: 13px; }
+      .filter-toolbar { padding: 10px 12px; }
+      .segmented {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-inline-size: 100%;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .segmented::-webkit-scrollbar { display: none; }
+      .seg-btn { white-space: nowrap; flex: none; padding: 6px 10px; }
+      .search-wrap { max-inline-size: none; flex: 1 1 100%; }
+      .table-wrapper { max-block-size: none; }
+      .system-card { padding: 13px; }
+      .system-kv-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .system-kv-row code, .system-kv-row a { max-inline-size: 100%; white-space: normal; word-break: break-all; }
+      .auth-card { padding: 22px 18px; }
+      input[type="text"],
+      input[type="password"],
+      input[type="url"],
+      input[type="search"],
+      input[type="number"],
+      input[type="date"],
+      select {
+        font-size: 16px;
+        min-block-size: 40px;
+      }
+      dialog, dialog.dialog-wide {
+        inline-size: calc(100vw - 16px);
+        max-block-size: 92dvh;
+      }
+      .dialog-body {
+        max-block-size: 66dvh;
+        overflow-y: auto;
+        padding: 14px;
+      }
+      .dialog-head { padding: 12px 14px; }
+      .dialog-foot { padding: 10px 14px; }
+      .toast-region {
+        inset-block-end: calc(74px + env(safe-area-inset-bottom, 0px));
+        inset-inline: 12px;
+        max-inline-size: none;
+      }
+      .toast-card[popover] { inline-size: 100%; }
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: fixed;
+        inset-block-end: 0;
+        inset-inline: 0;
+        z-index: 32;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-block-start: 1px solid var(--border);
+        padding-block: 6px max(6px, env(safe-area-inset-bottom, 0px));
+        padding-inline: max(4px, env(safe-area-inset-left, 0px)) max(4px, env(safe-area-inset-right, 0px));
+        box-shadow: 0 -4px 16px rgba(9, 9, 11, 0.06);
+      }
+      .mbn-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 10.5px;
+        font-weight: 500;
+        padding: 4px 2px;
+        min-block-size: 44px;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+      .mbn-btn svg { inline-size: 18px; block-size: 18px; }
+      .mbn-btn[aria-current="page"] {
+        color: var(--brand);
+        font-weight: 700;
+      }
     }
 
     .code-panel {
@@ -1455,7 +1614,7 @@
             <span>Sistema</span>
             <select id="active-service-select"></select>
           </label>
-          <span class="status-inline mono" style="font-size:11.5px;color:var(--muted);">
+          <span id="sync-badge-wrap" class="status-inline mono" style="font-size:11.5px;color:var(--muted);">
             <span class="dot ok"></span>
             <span id="sync-badge-text">Actualizado</span>
           </span>
@@ -1560,7 +1719,7 @@
               </form>
             </div>
             <div tabindex="0" role="region" aria-labelledby="cf-results-caption" class="table-wrapper">
-              <table class="dns-table">
+              <table class="reg-table">
                 <caption id="cf-results-caption" class="sr-only">Resultados de disponibilidad y precio de dominios en Cloudflare Registrar</caption>
                 <thead>
                   <tr>
@@ -1648,7 +1807,7 @@
               </form>
             </div>
             <div tabindex="0" role="region" aria-labelledby="client-domains-caption" class="table-wrapper">
-              <table class="dns-table">
+              <table class="client-dom-table">
                 <caption id="client-domains-caption" class="sr-only">Dominios propios y correos configurados por cliente</caption>
                 <thead>
                   <tr>
@@ -1824,7 +1983,7 @@
               <h2>Consumo por servicio registrado</h2>
             </div>
             <div tabindex="0" role="region" aria-labelledby="costs-caption" class="table-wrapper">
-              <table>
+              <table class="costs-table">
                 <caption id="costs-caption" class="sr-only">Resumen de peticiones, espacio en base de datos y plan recomendado por servicio</caption>
                 <thead>
                   <tr>
@@ -2005,6 +2164,29 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         </section>
       </main>
     </div>
+
+    <nav class="mobile-bottom-nav" aria-label="Accesos rápidos móviles">
+      <button type="button" class="mbn-btn" data-view="overview" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Resumen</span>
+      </button>
+      <button type="button" class="mbn-btn" data-view="systems">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>Sistemas</span>
+      </button>
+      <button type="button" class="mbn-btn" data-view="domains">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>Dominios</span>
+      </button>
+      <button type="button" class="mbn-btn" data-view="costs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+        <span>Costos</span>
+      </button>
+      <button type="button" class="mbn-btn" data-view="tenants">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        <span>Clientes</span>
+      </button>
+    </nav>
   </div>
 
   <!-- ===================================================================
@@ -2643,7 +2825,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     function switchView(viewId) {
       state.activeView = viewId;
       for (const id of Object.keys(VIEW_TITLES)) $(`view-${id}`).hidden = id !== viewId;
-      document.querySelectorAll('.nav-item[data-view]').forEach((btn) => {
+      document.querySelectorAll('.nav-item[data-view], .mbn-btn[data-view]').forEach((btn) => {
         if (btn.dataset.view === viewId) btn.setAttribute('aria-current', 'page');
         else btn.removeAttribute('aria-current');
       });
@@ -2651,7 +2833,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       $('app-shell').classList.remove('drawer-open');
     }
 
-    document.querySelectorAll('.nav-item[data-view]').forEach((btn) => {
+    document.querySelectorAll('.nav-item[data-view], .mbn-btn[data-view]').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
 
@@ -3068,10 +3250,11 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         btnDel.className = 'btn btn-ghost btn-xs';
         btnDel.style.color = 'var(--danger)';
         btnDel.textContent = 'Quitar';
-        btnDel.addEventListener('click', () => {
+        btnDel.addEventListener('click', async () => {
           state.clientDomains = state.clientDomains.filter((x) => x.id !== cd.id);
           saveClientDomainsToStorage();
           renderDomainsView();
+          await syncCpanelStateToCloud();
           showToast('ok', `Dominio ${cd.domain} retirado.`);
         });
         tdAct.appendChild(btnDel);
@@ -3935,8 +4118,80 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       }
     }
 
+    function getPrimaryService() {
+      return state.services.find((s) => s.id === 'svc-neurolabs-erp') || state.services[0] || {
+        id: 'svc-neurolabs-erp',
+        workerUrl: DEFAULT_WORKER,
+      };
+    }
+
+    async function syncCpanelStateToCloud() {
+      const primary = getPrimaryService();
+      if (!primary || !state.masterKey) return;
+      try {
+        await apiFetchForService(primary, '/admin/cpanel-state', {
+          method: 'POST',
+          body: JSON.stringify({
+            services: state.services,
+            domainConfig: state.domainConfig,
+            clientDomains: state.clientDomains,
+            activeServiceId: state.activeServiceId,
+          }),
+        });
+      } catch (err) {
+        console.warn('No se pudo sincronizar el catálogo cPanel en Neon:', err?.message || err);
+      }
+    }
+
+    async function hydrateCpanelStateFromCloud() {
+      const primary = getPrimaryService();
+      if (!primary || !state.masterKey) return;
+      try {
+        const res = await apiFetchForService(primary, '/admin/cpanel-state', { method: 'GET' });
+        const remote = res?.state;
+        if (!remote || !Array.isArray(remote.services) || remote.services.length === 0) {
+          // Primera vez en la nube: subir el catálogo local actual (incluye sistemas ya guardados en esta PC)
+          await syncCpanelStateToCloud();
+          return;
+        }
+
+        const remoteIds = new Set(remote.services.map((s) => s.id));
+        const remoteUrls = new Set(remote.services.map((s) => String(s.workerUrl || '').trim().toLowerCase()));
+        const extrasLocales = state.services.filter(
+          (s) => !s.builtin && !remoteIds.has(s.id) && !remoteUrls.has(String(s.workerUrl || '').trim().toLowerCase())
+        );
+
+        const mergedServices = [...remote.services, ...extrasLocales];
+        const remoteCdIds = new Set((remote.clientDomains || []).map((c) => c.id));
+        const extraClientDomains = (state.clientDomains || []).filter((c) => !remoteCdIds.has(c.id));
+        const mergedClientDomains = [...(remote.clientDomains || []), ...extraClientDomains];
+
+        state.services = mergedServices;
+        if (remote.domainConfig?.rootDomain) {
+          state.domainConfig = remote.domainConfig;
+        }
+        state.clientDomains = mergedClientDomains;
+        if (!state.services.some((s) => s.id === state.activeServiceId)) {
+          state.activeServiceId = state.services[0]?.id || 'svc-neurolabs-erp';
+        }
+
+        saveCatalogToStorage();
+        saveDomainToStorage();
+        saveClientDomainsToStorage();
+
+        if (extrasLocales.length > 0 || extraClientDomains.length > 0) {
+          await syncCpanelStateToCloud();
+        }
+      } catch (err) {
+        console.warn('Catálogo cPanel en modo local:', err?.message || err);
+      }
+    }
+
     // Sync
     async function loadActiveServiceData(probeAll = false) {
+      if (probeAll) {
+        await hydrateCpanelStateFromCloud();
+      }
       const svc = getActiveService();
       if (!svc) return;
 
@@ -4215,6 +4470,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       else state.services.push(payload);
 
       saveCatalogToStorage();
+      await syncCpanelStateToCloud();
       if ($('remember-tab').checked && state.masterKey) {
         sessionStorage.setItem(SESSION_KEY_STORE, JSON.stringify({
           workerUrl: state.services[0]?.workerUrl || DEFAULT_WORKER,
@@ -4225,7 +4481,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
 
       closeDialog('modal-service');
       await selectActiveService(id);
-      showToast('ok', `Sistema "${payload.name}" guardado.`);
+      showToast('ok', `Sistema "${payload.name}" guardado y sincronizado en la nube.`);
     });
 
     $('btn-confirm-del-svc').addEventListener('click', async () => {
@@ -4234,12 +4490,13 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       delete state.serviceKeys[delId];
       if (state.activeServiceId === delId) state.activeServiceId = state.services[0]?.id || 'svc-neurolabs-erp';
       saveCatalogToStorage();
+      await syncCpanelStateToCloud();
       closeDialog('modal-confirm-delete');
       await loadActiveServiceData(false);
       showToast('ok', 'Sistema retirado.');
     });
 
-    $('domain-form').addEventListener('submit', (e) => {
+    $('domain-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const raw = $('domain-root-input').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
       if (!raw.includes('.')) {
@@ -4249,6 +4506,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       state.domainConfig = { rootDomain: raw, provider: $('domain-provider-select').value };
       saveDomainToStorage();
       renderDomainsView();
+      await syncCpanelStateToCloud();
       showToast('ok', `Mapa DNS actualizado (${raw}).`);
     });
 
@@ -4294,7 +4552,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       refreshSim();
     });
 
-    $('client-domain-form').addEventListener('submit', (e) => {
+    $('client-domain-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const company = $('cd-company').value.trim();
       const domain = $('cd-domain').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
@@ -4314,6 +4572,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       saveClientDomainsToStorage();
       $('client-domain-form').reset();
       renderDomainsView();
+      await syncCpanelStateToCloud();
       showToast('ok', `Marca "${company}" (${domain}) agregada.`);
     });
 
@@ -4543,6 +4802,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             dbMode: 'Multi-tenant Neon',
           });
           saveClientDomainsToStorage();
+          await syncCpanelStateToCloud();
         }
         closeDialog('modal-buy-domain');
         renderDomainsView();

@@ -35,6 +35,13 @@ async function ensureSchemaUpgrades(sql: NeonQueryFunction<false, false>) {
       PRIMARY KEY (fecha, categoria)
     )
   `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS cpanel_estado (
+      id TEXT PRIMARY KEY,
+      datos JSONB NOT NULL,
+      actualizado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `;
   schemaUpgraded = true;
 }
 
@@ -784,6 +791,56 @@ async function handleRoute(request: Request, env: Env, url: URL, path: string): 
           }),
         });
         return jsonResponse({ ok: true, registration: regResult, pricing: checked.pricing || null });
+      }
+
+      // 3h. Estado Persistente del cPanel SaaS en Neon PostgreSQL (Sistemas, Dominios y Marcas)
+      if (request.method === 'GET' && path === '/admin/cpanel-state') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+
+        const sql = neon(env.DATABASE_URL);
+        await ensureSchemaUpgrades(sql);
+        const rows = await sql`
+          SELECT datos, actualizado_en::TEXT AS actualizado_en
+          FROM cpanel_estado
+          WHERE id = 'global'
+          LIMIT 1
+        `;
+        return jsonResponse({
+          ok: true,
+          state: rows[0]?.datos || null,
+          updatedAt: rows[0]?.actualizado_en || null,
+        });
+      }
+
+      if (request.method === 'POST' && path === '/admin/cpanel-state') {
+        const masterErr = requireMasterKey(request, env);
+        if (masterErr) return masterErr;
+
+        const body = (await request.json()) as {
+          services?: unknown[];
+          domainConfig?: unknown;
+          clientDomains?: unknown[];
+          activeServiceId?: string;
+        };
+
+        const payload = {
+          services: Array.isArray(body.services) ? body.services : [],
+          domainConfig: body.domainConfig || { rootDomain: 'neurolabstech.org', provider: 'CLOUDFLARE' },
+          clientDomains: Array.isArray(body.clientDomains) ? body.clientDomains : [],
+          activeServiceId: typeof body.activeServiceId === 'string' ? body.activeServiceId : 'svc-neurolabs-erp',
+        };
+
+        const sql = neon(env.DATABASE_URL);
+        await ensureSchemaUpgrades(sql);
+        await sql`
+          INSERT INTO cpanel_estado (id, datos, actualizado_en)
+          VALUES ('global', ${JSON.stringify(payload)}::jsonb, NOW())
+          ON CONFLICT (id) DO UPDATE SET
+            datos = EXCLUDED.datos,
+            actualizado_en = NOW()
+        `;
+        return jsonResponse({ ok: true, state: payload });
       }
 
       // 4. Inicio de Sesión Multi-Empresa (Emite JWT firmado vinculado a empresa_id y token_version)
