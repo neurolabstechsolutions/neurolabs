@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { WebDemandTracker } from "./lib/webTelemetry";
 import Landing from "./pages/Landing";
+import SolutionsPage from "./pages/SolutionsPage";
+import AboutPage from "./pages/AboutPage";
 import Portfolio from "./pages/Portfolio";
 import ApiDocs from "./pages/ApiDocs";
 import NotFound from "./pages/NotFound";
@@ -65,6 +67,8 @@ const App = () => (
             <main className="flex-1">
               <Routes>
                 <Route path="/" element={<Landing />} />
+                <Route path="/soluciones" element={<SolutionsPage />} />
+                <Route path="/nosotros" element={<AboutPage />} />
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/docs" element={<ApiDocs />} />
                 <Route path="/dashboard/usage" element={<UsagePage />} />

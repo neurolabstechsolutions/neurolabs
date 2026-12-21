@@ -5,10 +5,9 @@ import { BRAND, getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
 
 const NAV_LINKS = [
   { href: "/", label: "Inicio", matchPath: "/" },
-  { href: "/#agentes", label: "Agentes IA" },
-  { href: "/#software", label: "ERP y Software" },
-  { href: "/#mision", label: "Nosotros" },
+  { href: "/soluciones", label: "Soluciones", matchPath: "/soluciones" },
   { href: "/portfolio", label: "Portafolio", matchPath: "/portfolio" },
+  { href: "/nosotros", label: "Nosotros", matchPath: "/nosotros" },
   { href: "/docs", label: "Documentación", matchPath: "/docs" },
 ];
 

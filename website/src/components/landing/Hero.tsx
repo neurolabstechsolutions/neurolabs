@@ -105,11 +105,11 @@ export const Hero = () => {
 
             <a
               id="hero-cta-secondary"
-              href="#soluciones"
+              href="/soluciones"
               data-track="cta:ver_agentes"
               className="inline-flex items-center justify-center px-5 py-3.5 text-sm font-semibold text-[#191816] bg-[#F2EFE8] border border-[#D8D2C6] rounded-lg hover:border-[#191816] transition-colors"
             >
-              Explorar líneas de trabajo
+              Explorar soluciones
             </a>
           </div>
 

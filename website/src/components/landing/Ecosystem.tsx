@@ -7,7 +7,7 @@ const CAPABILITIES = [
     area: "Contabilidad e impuestos",
     description:
       "Sistema contable de partida doble automática bajo PUC Colombia, emisión oficial UBL 2.1, nómina electrónica, tesorería y reportes PDF listos para junta o revisoría.",
-    href: "#software",
+    href: "/soluciones#software",
   },
   {
     number: "02",
@@ -15,7 +15,7 @@ const CAPABILITIES = [
     area: "Automatización aplicada",
     description:
       "Asistentes entrenados con la información real de tu negocio para atender WhatsApp o web, responder preguntas técnicas sobre manuales y calificar prospectos.",
-    href: "#agentes",
+    href: "/soluciones#agentes",
   },
   {
     number: "03",
@@ -23,7 +23,7 @@ const CAPABILITIES = [
     area: "Ley 594 de 2000 · AGN",
     description:
       "Radicación, series documentales TRD, custodia criptográfica SHA-256 y control de acceso por dependencia para alcaldías, secretarías y entidades.",
-    href: "#software",
+    href: "/soluciones#software",
   },
   {
     number: "04",
@@ -31,7 +31,7 @@ const CAPABILITIES = [
     area: "Comercio y nube",
     description:
       "Tiendas en línea y portales corporativos conectados a pasarelas colombianas (Wompi, PSE, PayU, Bold) con métricas de demanda en tiempo real.",
-    href: "#software",
+    href: "/soluciones#software",
   },
 ];
 
@@ -46,9 +46,16 @@ export const Ecosystem = () => {
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#191816] tracking-tight leading-[1.15] mb-4">
             Tecnología útil, sin adornos innecesarios.
           </h2>
-          <p className="text-sm sm:text-base text-[#57534B] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#57534B] leading-relaxed mb-6">
             En lugar de ofrecer herramientas genéricas, diseñamos sistemas que resuelven tareas concretas de contabilidad, archivo y atención comercial.
           </p>
+          <a
+            href="/soluciones"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#191816] hover:text-[#1F4E3D] underline underline-offset-4 decoration-[#CEC7BA] hover:decoration-[#191816]"
+          >
+            <span>Ver soluciones en detalle</span>
+            <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
+          </a>
         </div>
 
         {/* Clean Hairline Index List (zero repetitive boxes) */}

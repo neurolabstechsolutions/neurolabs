@@ -26,19 +26,19 @@ export const Footer = () => {
             <div>
               <h4 className="font-semibold text-[#191816] mb-3 text-xs">Soluciones</h4>
               <ul className="space-y-2 list-none m-0 p-0">
-                <li><a href="#software" className="text-[#57534B] hover:text-[#191816] transition-colors">ERP y Facturación DIAN</a></li>
-                <li><a href="#agentes" className="text-[#57534B] hover:text-[#191816] transition-colors">Agentes de IA</a></li>
-                <li><a href="#software" className="text-[#57534B] hover:text-[#191816] transition-colors">Gestión Documental</a></li>
-                <li><a href="#software" className="text-[#57534B] hover:text-[#191816] transition-colors">E-Commerce</a></li>
+                <li><a href="/soluciones#software" className="text-[#57534B] hover:text-[#191816] transition-colors">ERP y Facturación DIAN</a></li>
+                <li><a href="/soluciones#agentes" className="text-[#57534B] hover:text-[#191816] transition-colors">Agentes de IA</a></li>
+                <li><a href="/soluciones#software" className="text-[#57534B] hover:text-[#191816] transition-colors">Gestión Documental</a></li>
+                <li><a href="/soluciones#software" className="text-[#57534B] hover:text-[#191816] transition-colors">E-Commerce</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold text-[#191816] mb-3 text-xs">Empresa</h4>
               <ul className="space-y-2 list-none m-0 p-0">
-                <li><a href="#mision" className="text-[#57534B] hover:text-[#191816] transition-colors">Nosotros</a></li>
+                <li><a href="/nosotros" className="text-[#57534B] hover:text-[#191816] transition-colors">Nosotros y Dirección</a></li>
                 <li><a href="/portfolio" className="text-[#57534B] hover:text-[#191816] transition-colors">Portafolio</a></li>
                 <li><a href="/docs" className="text-[#57534B] hover:text-[#191816] transition-colors">Documentación</a></li>
-                <li><a href="#impacto" className="text-[#57534B] hover:text-[#191816] transition-colors">Sectores</a></li>
+                <li><a href="/#equipo" className="text-[#57534B] hover:text-[#191816] transition-colors">Equipo Directivo</a></li>
               </ul>
             </div>
             <div>
@@ -73,7 +73,7 @@ export const Footer = () => {
             © 2026 {BRAND.legalName} — {BRAND.location}.
           </p>
           <div className="flex gap-4 text-xs text-[#57534B]">
-            <a href="#mision" className="hover:text-[#191816] transition-colors">Filosofía</a>
+            <a href="/nosotros" className="hover:text-[#191816] transition-colors">Misión y Visión</a>
             <span aria-hidden="true">·</span>
             <a href="/portfolio" className="hover:text-[#191816] transition-colors">Casos reales</a>
           </div>
