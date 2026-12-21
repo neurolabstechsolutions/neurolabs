@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/landing/Navbar";
 import { MissionVision } from "@/components/landing/MissionVision";
 import { ExecutiveTeam } from "@/components/landing/ExecutiveTeam";
+import { InstitutionalAlliances } from "@/components/landing/InstitutionalAlliances";
 import { Impact } from "@/components/landing/Impact";
 import { Footer } from "@/components/landing/Footer";
 import { AgentDemoWidget } from "@/components/landing/AgentDemoWidget";
@@ -18,13 +19,14 @@ const AboutPage = () => {
               Sobre Nosotros · {BRAND.legalName}
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#191816] tracking-[-0.02em] leading-[1.08] max-w-3xl">
-              Propósito institucional, dirección ejecutiva y alcance nacional.
+              Propósito institucional, dirección ejecutiva y visión de impacto regional.
             </h1>
           </div>
         </section>
 
         <MissionVision />
         <ExecutiveTeam />
+        <InstitutionalAlliances />
         <Impact />
       </main>
 
