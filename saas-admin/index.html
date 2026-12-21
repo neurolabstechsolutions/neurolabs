@@ -263,27 +263,170 @@
     }
 
     /* =====================================================================
-       SIGN-IN GATE (Minimalist Swiss Layout)
+       SIGN-IN GATE (Executive Split Console)
     ===================================================================== */
     .auth-screen {
       min-block-size: 100dvh;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: clamp(16px, 3vw, 32px);
       background:
-        radial-gradient(600px circle at 50% 0%, rgba(15, 81, 50, 0.05), transparent 70%),
+        radial-gradient(880px 480px at 12% 0%, rgba(15, 81, 50, 0.08), transparent 65%),
+        radial-gradient(720px 420px at 92% 100%, rgba(17, 24, 39, 0.06), transparent 62%),
         var(--canvas);
     }
 
-    .auth-card {
-      inline-size: min(400px, 100%);
+    .auth-stage {
+      inline-size: min(940px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      padding: 30px 28px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      min-inline-size: 0;
+    }
+
+    .auth-showcase {
+      background:
+        radial-gradient(500px circle at 0% 0%, rgba(16, 185, 129, 0.14), transparent 62%),
+        linear-gradient(160deg, #0B1215 0%, #11191E 55%, #0F231C 100%);
+      color: #F4F5F6;
+      padding: 34px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-inline-size: 0;
+    }
+
+    .auth-showcase-top {
       display: grid;
-      gap: 22px;
+      gap: 18px;
+    }
+
+    .auth-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      inline-size: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      font-weight: 500;
+      color: #D1FAE5;
+      letter-spacing: 0.02em;
+    }
+
+    .auth-showcase h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+
+    .auth-showcase-lead {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #A1A8B0;
+    }
+
+    .auth-nodes {
+      display: grid;
+      gap: 9px;
+    }
+
+    .auth-node {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-inline-size: 0;
+    }
+
+    .auth-node-main {
+      display: grid;
+      gap: 2px;
+      min-inline-size: 0;
+    }
+
+    .auth-node-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #F9FAFB;
+      overflow-wrap: anywhere;
+    }
+
+    .auth-node-host {
+      font-size: 11px;
+      color: #9CA3AF;
+      overflow-wrap: anywhere;
+    }
+
+    .auth-node-pill {
+      flex: none;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      white-space: nowrap;
+    }
+
+    .auth-showcase-foot {
+      padding-block-start: 16px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      gap: 8px;
+    }
+
+    .auth-cap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      font-size: 11.5px;
+      color: #CBD5E1;
+    }
+
+    .auth-cap-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .auth-cap-item svg {
+      inline-size: 13px;
+      block-size: 13px;
+      color: #34D399;
+      flex: none;
+    }
+
+    .auth-card {
+      inline-size: 100%;
+      background: var(--surface);
+      padding: 34px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-inline-size: 0;
+    }
+
+    .auth-form-stack {
+      display: grid;
+      gap: 20px;
     }
 
     .auth-brand {
@@ -300,9 +443,9 @@
     }
 
     .brand-mark {
-      inline-size: 28px;
-      block-size: 28px;
-      border-radius: 6px;
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 7px;
       background: var(--primary);
       color: #FFFFFF;
       display: grid;
@@ -313,23 +456,99 @@
     .brand-mark.emerald { background: var(--brand); }
 
     .brand-name {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
       letter-spacing: -0.015em;
       color: var(--ink);
     }
 
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
     .auth-head h1 {
-      margin: 0 0 4px;
-      font-size: 18px;
+      margin: 0 0 5px;
+      font-size: 20px;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
     .auth-head p {
       margin: 0;
       font-size: 13px;
       color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .field-error-msg {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--danger);
+      margin-block-start: 2px;
+    }
+
+    :is(input:user-invalid, input.user-invalid-fallback) {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .field:has(:is(input:user-invalid, input.user-invalid-fallback)) .field-error-msg {
+      display: flex;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      inline-size: 1px !important;
+      block-size: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .btn-submit-lg {
+      inline-size: 100%;
+      padding-block: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .btn-submit-lg:hover:not(:disabled) {
+      background: #0B3E26;
+      border-color: #0B3E26;
+    }
+
+    .auth-quick-endpoints {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-block-start: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .auth-stage {
+        grid-template-columns: 1fr;
+        max-inline-size: 480px;
+      }
+      .auth-card {
+        order: -1;
+        padding: 24px 20px;
+      }
+      .auth-showcase {
+        padding: 22px 20px;
+      }
     }
 
     .inline-notice {
@@ -1205,6 +1424,8 @@
       .system-kv-row { flex-direction: column; align-items: flex-start; gap: 2px; }
       .system-kv-row code, .system-kv-row a { max-inline-size: 100%; white-space: normal; word-break: break-all; }
       .auth-card { padding: 22px 18px; }
+      .auth-showcase { padding: 18px; }
+      .auth-cap-grid { grid-template-columns: 1fr; }
       input[type="range"] { inline-size: 100%; max-inline-size: 100%; }
       input[type="text"],
       input[type="password"],
@@ -1641,87 +1862,183 @@
        1. SIGN-IN GATE
   ==================================================================== -->
   <section id="auth-screen" class="auth-screen" aria-labelledby="login-heading">
-    <div class="auth-card">
-      <div class="auth-brand">
-        <div class="brand-lockup">
-          <div class="brand-mark emerald" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
-              <path d="M12 22V12"/>
-              <path d="M21 7l-9 5-9-5"/>
-            </svg>
+    <div class="auth-stage">
+      <aside class="auth-showcase" aria-label="Resumen de infraestructura protegida">
+        <div class="auth-showcase-top">
+          <div class="auth-eyebrow">
+            <span class="dot ok" aria-hidden="true"></span>
+            <span>Cloudflare Control Plane · Privado</span>
           </div>
-          <span class="brand-name">NeuroLabs</span>
+          <div>
+            <h2>Centro de Control SaaS de NeuroLabs</h2>
+            <p class="auth-showcase-lead">
+              Consola ejecutiva para operar el ecosistema contable, sitios en Cloudflare, analítica de demanda, licencias multi-empresa y documentación oficial.
+            </p>
+          </div>
+
+          <div class="auth-nodes" aria-label="Nodos vinculados">
+            <div class="auth-node">
+              <div class="auth-node-main">
+                <span class="auth-node-name">ERP Cloud &amp; Neon PostgreSQL</span>
+                <span class="auth-node-host mono">neurolabs-erp-cloud.workers.dev</span>
+              </div>
+              <span class="auth-node-pill" id="login-node-erp-pill">Edge API</span>
+            </div>
+            <div class="auth-node">
+              <div class="auth-node-main">
+                <span class="auth-node-name">Web Corporativa &amp; Portafolio</span>
+                <span class="auth-node-host mono">neurolabs-web.workers.dev</span>
+              </div>
+              <span class="auth-node-pill">Static SPA</span>
+            </div>
+            <div class="auth-node">
+              <div class="auth-node-main">
+                <span class="auth-node-name">Sector Público · Cultura</span>
+                <span class="auth-node-host mono">cultura-inventario-web.pages.dev</span>
+              </div>
+              <span class="auth-node-pill">Next.js + Neon</span>
+            </div>
+          </div>
         </div>
-        <span class="tag mono">cPanel</span>
-      </div>
 
-      <div class="auth-head">
-        <h1 id="login-heading">Iniciar sesión</h1>
-        <p>Acceso restringido a administración de infraestructura.</p>
-      </div>
+        <div class="auth-showcase-foot">
+          <div class="auth-cap-grid">
+            <div class="auth-cap-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Licencias y respaldos JSON</span>
+            </div>
+            <div class="auth-cap-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Demanda web y CTAs</span>
+            </div>
+            <div class="auth-cap-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Cupos Workers y Neon</span>
+            </div>
+            <div class="auth-cap-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Guía oficial ERP 31 módulos</span>
+            </div>
+          </div>
+        </div>
+      </aside>
 
-      <div id="login-error" class="inline-notice error" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        <span id="login-error-text"></span>
-      </div>
+      <div class="auth-card">
+        <div class="auth-form-stack">
+          <div class="auth-brand">
+            <div class="brand-lockup">
+              <div class="brand-mark emerald" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+                  <path d="M12 22V12"/>
+                  <path d="M21 7l-9 5-9-5"/>
+                </svg>
+              </div>
+              <div>
+                <span class="brand-name">NeuroLabs Tech</span>
+                <span class="brand-sub">NEUROLABS TECH SOLUTIONS S.A.S.</span>
+              </div>
+            </div>
+            <span class="tag mono">X-Master-Key</span>
+          </div>
 
-      <form id="connect-form" style="display:grid;gap:14px;">
-        <div class="field">
-          <label for="master-key">Clave maestra</label>
-          <div class="input-with-btn">
-            <input
-              id="master-key"
-              type="password"
-              placeholder="••••••••••••••••"
-              autocomplete="current-password"
-              required
-              autofocus
-            />
-            <button
-              type="button"
-              id="btn-toggle-key"
-              class="input-eye"
-              aria-label="Mostrar u ocultar clave maestra"
-              aria-pressed="false"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <div class="auth-head">
+            <h1 id="login-heading">Acceso Administrativo</h1>
+            <p>Ingresa tu llave maestra para desbloquear el plano de control y la documentación interna.</p>
+          </div>
+
+          <div id="login-error" class="inline-notice error" role="alert" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="login-error-text"></span>
+          </div>
+
+          <form id="connect-form" style="display:grid;gap:14px;">
+            <input type="text" name="username" value="neurolabs-master-admin" autocomplete="username" class="visually-hidden" tabindex="-1" aria-hidden="true" readonly />
+
+            <div class="field">
+              <label for="master-key">Clave maestra</label>
+              <span id="master-key-hint" class="field-hint">Validada en vivo contra el secreto MASTER_ADMIN_KEY del Worker.</span>
+              <div class="input-with-btn">
+                <input
+                  id="master-key"
+                  name="master-key"
+                  type="password"
+                  placeholder="Ingresa tu clave maestra..."
+                  autocomplete="current-password"
+                  enterkeyhint="done"
+                  spellcheck="false"
+                  aria-describedby="master-key-hint"
+                  aria-invalid="false"
+                  data-error="master-key-error"
+                  required
+                  autofocus
+                />
+                <button
+                  type="button"
+                  id="btn-toggle-key"
+                  class="input-eye"
+                  aria-label="Mostrar clave maestra"
+                  aria-pressed="false"
+                >
+                  <svg id="icon-eye-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg id="icon-eye-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+              <div id="master-key-error" class="field-error-msg">
+                <span role="img" aria-label="Error">!</span> Ingresa la clave maestra para iniciar sesión.
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="remember-tab" type="checkbox" checked />
+              <span>Mantener sesión en esta pestaña</span>
+            </label>
+
+            <button type="submit" class="btn btn-submit-lg" id="btn-connect">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="btn-connect-label">Ingresar al cPanel</span>
             </button>
-          </div>
+
+            <details class="advanced-box">
+              <summary>
+                <span>Endpoint de conexión</span>
+                <span class="mono" style="font-size:11px;">Cloudflare Worker</span>
+              </summary>
+              <div class="field" style="gap:8px;">
+                <label for="worker-url">URL base del Worker</label>
+                <span id="worker-url-hint" class="field-hint">Debe iniciar con https:// y apuntar al Worker principal.</span>
+                <input
+                  id="worker-url"
+                  name="worker-url"
+                  type="url"
+                  value="https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev"
+                  aria-describedby="worker-url-hint"
+                  aria-invalid="false"
+                  data-error="worker-url-error"
+                  required
+                />
+                <div id="worker-url-error" class="field-error-msg">
+                  <span role="img" aria-label="Error">!</span> Ingresa una URL válida (https://...).
+                </div>
+                <div class="auth-quick-endpoints">
+                  <button type="button" id="btn-reset-worker-url" class="btn btn-secondary btn-xs">Usar Worker oficial</button>
+                  <button type="button" id="btn-ping-login-worker" class="btn btn-secondary btn-xs">Probar /health</button>
+                </div>
+              </div>
+            </details>
+          </form>
         </div>
 
-        <label class="checkbox-row">
-          <input id="remember-tab" type="checkbox" checked />
-          <span>Mantener sesión en esta pestaña</span>
-        </label>
-
-        <button type="submit" class="btn btn-primary" id="btn-connect" style="inline-size:100%;padding-block:9px;">
-          Continuar
-        </button>
-
-        <details class="advanced-box">
-          <summary>
-            <span>Endpoint de conexión</span>
-            <span class="mono" style="font-size:11px;">API</span>
-          </summary>
-          <div class="field">
-            <label for="worker-url">URL base del Worker</label>
-            <input
-              id="worker-url"
-              type="url"
-              value="https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev"
-              required
-            />
+        <div class="auth-footer">
+          <span class="status-inline">
+            <span id="login-server-dot" class="dot"></span>
+            <span id="login-server-label">Comprobando servicio...</span>
+          </span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="login-server-ping" class="mono">-- ms</span>
+            <button type="button" id="btn-recheck-login-health" class="btn btn-ghost btn-xs" title="Volver a comprobar enlace" aria-label="Volver a comprobar enlace">↻</button>
           </div>
-        </details>
-      </form>
-
-      <div class="auth-footer">
-        <span class="status-inline">
-          <span id="login-server-dot" class="dot"></span>
-          <span id="login-server-label">Comprobando servicio...</span>
-        </span>
-        <span id="login-server-ping" class="mono">-- ms</span>
+        </div>
       </div>
     </div>
   </section>
@@ -5742,13 +6059,118 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       const show = input.type === 'password';
       input.type = show ? 'text' : 'password';
       btn.setAttribute('aria-pressed', String(show));
+      btn.setAttribute('aria-label', show ? 'Ocultar clave maestra' : 'Mostrar clave maestra');
+      $('icon-eye-open').hidden = show;
+      $('icon-eye-closed').hidden = !show;
     });
+
+    async function refreshLoginHealth(targetUrl = $('worker-url').value) {
+      const cleanUrl = String(targetUrl || DEFAULT_WORKER).trim().replace(/\/+$/, '');
+      $('login-server-dot').className = 'dot';
+      $('login-server-label').textContent = 'Comprobando servicio...';
+      $('login-server-ping').textContent = '-- ms';
+      try {
+        const h = await pingServer(cleanUrl);
+        $('login-server-dot').className = 'dot ok';
+        $('login-server-label').textContent = 'Servicio operativo';
+        $('login-server-ping').textContent = `${h.pingMs ?? '--'} ms`;
+        if ($('login-node-erp-pill')) $('login-node-erp-pill').textContent = `${h.pingMs ?? '--'} ms · OK`;
+        return true;
+      } catch {
+        $('login-server-dot').className = 'dot bad';
+        $('login-server-label').textContent = 'Sin conexión';
+        $('login-server-ping').textContent = 'Offline';
+        if ($('login-node-erp-pill')) $('login-node-erp-pill').textContent = 'Sin enlace';
+        return false;
+      }
+    }
+
+    $('btn-reset-worker-url').addEventListener('click', async () => {
+      $('worker-url').value = DEFAULT_WORKER;
+      await refreshLoginHealth(DEFAULT_WORKER);
+    });
+
+    $('btn-ping-login-worker').addEventListener('click', () => refreshLoginHealth());
+    $('btn-recheck-login-health').addEventListener('click', () => refreshLoginHealth());
+
+    // Post-interaction ARIA & fallback validation on login form
+    (() => {
+      const form = $('connect-form');
+      if (!form) return;
+      const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+      const dirtyState = new WeakMap();
+
+      const announcer = document.createElement('div');
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.classList.add('visually-hidden');
+      document.body.append(announcer);
+      let announceTimer;
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const announceError = (el) => {
+        const errEl = document.getElementById(el.dataset.error || '');
+        if (!errEl) return;
+        clearTimeout(announceTimer);
+        announcer.textContent = '';
+        announceTimer = setTimeout(() => {
+          announcer.textContent = errEl.textContent.replace(/\s+/g, ' ').trim();
+        }, 500);
+      };
+
+      const updateFieldAria = (el, isInvalid, shouldAnnounce = false) => {
+        if (!supportsUserInvalid) {
+          el.classList.toggle('user-invalid-fallback', isInvalid);
+        }
+        el.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+        linkError(el, isInvalid);
+        if (isInvalid && shouldAnnounce) announceError(el);
+      };
+
+      const evaluateEl = (el, shouldAnnounce = false) => {
+        if (!el.matches?.('input[data-error]')) return;
+        if (supportsUserInvalid) {
+          updateFieldAria(el, el.matches(':user-invalid'), shouldAnnounce);
+          return;
+        }
+        const st = dirtyState.get(el);
+        if (!st?.hasBlurred) return;
+        updateFieldAria(el, !el.validity.valid, shouldAnnounce);
+      };
+
+      form.querySelectorAll('input[data-error]').forEach((el) => el.setAttribute('aria-invalid', 'false'));
+      form.addEventListener('blur', (e) => {
+        const st = dirtyState.get(e.target) || { hasInteracted: false, hasBlurred: false };
+        st.hasBlurred = true;
+        dirtyState.set(e.target, st);
+        if (supportsUserInvalid || st.hasInteracted) evaluateEl(e.target, true);
+      }, true);
+      form.addEventListener('input', (e) => {
+        const st = dirtyState.get(e.target) || { hasInteracted: false, hasBlurred: false };
+        st.hasInteracted = true;
+        dirtyState.set(e.target, st);
+        if (e.target.hasAttribute('aria-invalid')) evaluateEl(e.target, false);
+      });
+      form.addEventListener('invalid', (e) => {
+        dirtyState.set(e.target, { hasInteracted: true, hasBlurred: true });
+        updateFieldAria(e.target, true, false);
+      }, true);
+    })();
 
     $('connect-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       $('login-error').hidden = true;
       const btn = $('btn-connect');
+      const btnLabel = $('btn-connect-label');
       btn.disabled = true;
+      if (btnLabel) btnLabel.textContent = 'Verificando acceso...';
 
       try {
         const url = $('worker-url').value.trim().replace(/\/+$/, '');
@@ -5784,8 +6206,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         state.masterKey = '';
         $('login-error-text').textContent = err.message;
         $('login-error').hidden = false;
+        $('master-key').focus();
       } finally {
         btn.disabled = false;
+        if (btnLabel) btnLabel.textContent = 'Ingresar al cPanel';
       }
     });
 
@@ -6261,16 +6685,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       const primaryUrl = state.services[0]?.workerUrl || DEFAULT_WORKER;
       $('worker-url').value = primaryUrl;
 
-      try {
-        const h = await pingServer(primaryUrl);
-        $('login-server-dot').className = 'dot ok';
-        $('login-server-label').textContent = 'Servicio operativo';
-        $('login-server-ping').textContent = `${h.pingMs} ms`;
-      } catch {
-        $('login-server-dot').className = 'dot bad';
-        $('login-server-label').textContent = 'Sin conexión';
-        $('login-server-ping').textContent = 'Offline';
-      }
+      await refreshLoginHealth(primaryUrl);
 
       try {
         const saved = sessionStorage.getItem(SESSION_KEY_STORE);
