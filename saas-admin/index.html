@@ -1681,8 +1681,9 @@
         <!-- VISTA 2: SISTEMAS -->
         <section id="view-systems" aria-label="Sistemas" hidden>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block-end:14px;">
-            <span class="field-hint">Plataformas conectadas a tu consola central.</span>
+            <span class="field-hint">Plataformas conectadas a tu consola central (sincronizadas en Neon PostgreSQL).</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-catalog">Sincronizar nube</button>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-probe-all">Probar todos</button>
               <button type="button" class="btn btn-primary btn-sm" id="btn-add-service">Registrar sistema</button>
             </div>
@@ -4125,9 +4126,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       };
     }
 
-    async function syncCpanelStateToCloud() {
+    async function syncCpanelStateToCloud(showErrors = false) {
       const primary = getPrimaryService();
-      if (!primary || !state.masterKey) return;
+      if (!primary || !state.masterKey) return false;
       try {
         await apiFetchForService(primary, '/admin/cpanel-state', {
           method: 'POST',
@@ -4138,8 +4139,11 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             activeServiceId: state.activeServiceId,
           }),
         });
+        return true;
       } catch (err) {
         console.warn('No se pudo sincronizar el catálogo cPanel en Neon:', err?.message || err);
+        if (showErrors) showToast('error', `Error guardando en Neon: ${err?.message || err}`);
+        return false;
       }
     }
 
@@ -4433,6 +4437,13 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     $('btn-probe-all').addEventListener('click', async () => {
       await loadActiveServiceData(true);
       showToast('ok', 'Verificación completada.');
+    });
+
+    $('btn-sync-catalog').addEventListener('click', async () => {
+      await hydrateCpanelStateFromCloud();
+      const ok = await syncCpanelStateToCloud(true);
+      await loadActiveServiceData(true);
+      if (ok) showToast('ok', `Catálogo sincronizado en Neon (${state.services.length} sistemas).`);
     });
 
     $('btn-add-service').addEventListener('click', () => openServiceDialog(null));
