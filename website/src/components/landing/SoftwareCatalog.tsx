@@ -1,186 +1,180 @@
-import { ArrowRight, FolderOpen, ShoppingCart, CheckCircle2, Shield, CreditCard, Archive } from "lucide-react";
+import { Archive, ArrowRight, CheckCircle2, CreditCard, FolderOpen, Receipt, Shield, ShoppingCart } from "lucide-react";
+import { getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
 
-// ─── TypeScript Interface ───────────────────────────────────────────────────
 export interface SoftwareProduct {
   id: string;
   icon: React.ElementType;
   category: string;
   badge: string;
-  badgeColor: string;
   title: string;
   subtitle: string;
   description: string;
   features: string[];
   integrations: string[];
+  integrationLabel: string;
   targetBadge: string;
   cta: string;
   ctaEventName: string;
+  accentBar: string;
 }
 
-// ─── Data ───────────────────────────────────────────────────────────────────
 const SOFTWARE_PRODUCTS: SoftwareProduct[] = [
+  {
+    id: "erp-dian",
+    icon: Receipt,
+    category: "PYMEs & Contadores",
+    badge: "Edición v3.4",
+    title: "NeuroLabs ERP & Facturación DIAN",
+    subtitle: "Partida Doble · UBL 2.1 · Nómina · NIIF",
+    description:
+      "Sistema contable de escritorio y nube con emisión electrónica oficial DIAN, asientos automáticos PUC Colombia, tesorería, exógena y reportes ejecutivos PDF.",
+    features: [
+      "Facturación Electrónica DIAN (CUFE, QR y firma XAdES-BES)",
+      "Contabilidad por partida doble automática y Balance NIIF",
+      "Notas crédito/débito, RADIAN, Documento Soporte y Nómina",
+      "Caja menor, conciliación bancaria y simulador de inversión",
+      "Respaldo multi-empresa en la nube y app Windows instalable",
+    ],
+    integrations: ["DIAN WCF", "UBL 2.1", "Exógena", "PUC Colombia", "PDF Ejecutivo"],
+    integrationLabel: "Estándares & Normativa",
+    targetBadge: "PYMEs · Contadores Multi-Empresa · Distribuidoras",
+    cta: "Solicitar Demo ERP",
+    ctaEventName: "cta_software_erp",
+    accentBar: "bg-[#0F5132]",
+  },
   {
     id: "gestion-documental",
     icon: Archive,
     category: "Sector Público",
-    badge: "Entidades Públicas",
-    badgeColor: "bg-blue-700 text-white",
+    badge: "Ley 594 / AGN",
     title: "Sistema de Gestión Documental",
-    subtitle: "Digitalización · Trazabilidad · Cumplimiento Normativo",
+    subtitle: "Radicación · TRD · Custodia SHA-256",
     description:
-      "Plataforma institucional para la radicación, gestión y archivo digital de documentos con cumplimiento pleno de la normativa colombiana de gestión documental.",
+      "Plataforma institucional para radicación, trazabilidad y archivo digital de expedientes con cumplimiento estricto de normativa colombiana.",
     features: [
-      "Radicación y trazabilidad completa de documentos",
-      "Flujos de aprobación configurables por rol",
-      "Firmas digitales y certificación electrónica",
-      "Archivo central con metadatos y búsqueda semántica",
-      "Auditoría de accesos y cambios en tiempo real",
+      "Radicación única y series documentales TRD configurables",
+      "Flujos de aprobación y control de acceso por dependencia",
+      "Custodia criptográfica SHA-256 y bitácora inmutable",
+      "Búsqueda instantánea sobre metadatos y expedientes",
       "Cumplimiento Ley 594 de 2000 y lineamientos AGN",
     ],
-    integrations: ["SIGEP", "SECOP", "SGR", "SUIT", "Gobierno en Línea"],
-    targetBadge: "Alcaldías · Gobernaciones · Entidades Descentralizadas",
+    integrations: ["SIGEP", "SECOP", "SGR", "SUIT", "AGN"],
+    integrationLabel: "Ecosistema Público",
+    targetBadge: "Alcaldías · Secretarías · Entidades Descentralizadas",
     cta: "Solicitar Propuesta",
     ctaEventName: "cta_software_documental",
+    accentBar: "bg-[#1D4ED8]",
   },
   {
     id: "ecommerce",
     icon: ShoppingCart,
     category: "Comercio Digital",
-    badge: "Empresas & Emprendimientos",
-    badgeColor: "bg-emerald-600 text-white",
-    title: "Sistema de E-Commerce",
+    badge: "Cloudflare Edge",
+    title: "E-Commerce & Portales a Medida",
     subtitle: "Tienda Online · Pagos · Inventario · Analytics",
     description:
-      "Plataforma de comercio electrónico robusta con integraciones de pago colombianas, gestión de inventario en tiempo real y panel administrativo completo.",
+      "Comercio electrónico de alta velocidad integrado a pasarelas colombianas, control de inventario y analítica de demanda en tiempo real.",
     features: [
-      "Tienda online responsive y optimizada para SEO",
-      "Gestión de inventario y catálogo de productos",
-      "Carrito de compras y proceso de checkout optimizado",
-      "Panel administrativo con reportes de ventas",
-      "Integración con operadores logísticos nacionales",
-      "Analytics de comportamiento de compradores",
+      "Catálogo responsive optimizado para buscadores y móvil",
+      "Checkout ágil con inventario sincronizado en tiempo real",
+      "Integración con pasarelas locales y enlaces de pago",
+      "Panel administrativo de pedidos, clientes y métricas",
+      "Infraestructura Edge veloz y código 100% propietario",
     ],
-    integrations: ["PSE", "Wompi", "Mercado Pago", "PayU", "Bancolombia"],
-    targetBadge: "PYMEs · Retail · Distribuidoras · Artesanos",
-    cta: "Ver Demo en Vivo",
+    integrations: ["PSE", "Wompi", "PayU", "Bold", "Mercado Pago"],
+    integrationLabel: "Pasarelas de Pago",
+    targetBadge: "Comercios · Retail · Emprendimientos Escalables",
+    cta: "Cotizar Plataforma",
     ctaEventName: "cta_software_ecommerce",
+    accentBar: "bg-[#111827]",
   },
 ];
 
-// ─── Helper: GA4 Event Tracker ──────────────────────────────────────────────
-const trackGA4Event = (eventName: string, productId: string) => {
-  if (typeof window !== "undefined" && (window as Window & { gtag?: Function }).gtag) {
-    (window as Window & { gtag: Function }).gtag("event", eventName, {
-      event_category: "software_empresarial",
-      event_label: productId,
-      value: 1,
-    });
-  }
-};
-
-// ─── Component ──────────────────────────────────────────────────────────────
 export const SoftwareCatalog = () => {
   return (
-    <section id="software" className="py-24 bg-white px-4 sm:px-6 lg:px-8 border-t border-gray-100">
+    <section id="software" className="py-20 md:py-24 bg-[#FAF9F6] px-4 sm:px-6 lg:px-8 border-b border-[#E6E3DC]">
       <div className="max-w-7xl mx-auto">
-
         {/* Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 mb-5 px-3 py-1 rounded-full bg-gray-100 border border-gray-200">
-            <FolderOpen className="w-3.5 h-3.5 text-gray-500" strokeWidth={2} />
-            <span className="text-[10px] font-bold tracking-[0.2em] text-gray-600 uppercase">
-              Desarrollo de Software Empresarial
+        <div className="max-w-3xl mb-14">
+          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-white border border-[#D8D4CA]">
+            <FolderOpen aria-hidden="true" className="w-3.5 h-3.5 text-[#0F5132]" strokeWidth={2} />
+            <span className="text-[11px] font-mono font-bold tracking-[0.16em] text-[#111827] uppercase">
+              Software Empresarial Propietario
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-black tracking-tight leading-tight mb-4">
-            Software a medida{" "}
-            <span className="text-gray-400 font-light">
-              para instituciones y empresas.
-            </span>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#111827] tracking-tight leading-tight mb-4">
+            Plataformas listas para{" "}
+            <span className="text-[#4B5563] font-medium">facturar, controlar y escalar.</span>
           </h2>
-          <p className="text-lg text-gray-500 leading-relaxed font-light">
-            Desarrollamos plataformas robustas, escalables y adaptadas a los requerimientos normativos y operativos de cada cliente.
+          <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed">
+            Soluciones construidas sobre código propietario, sin ataduras externas y adaptadas a la operación real en Colombia.
           </p>
         </div>
 
-        {/* Product Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Product Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {SOFTWARE_PRODUCTS.map((product) => {
             const ProductIcon = product.icon;
+            const waUrl = getWhatsAppUrl(`Hola, me interesa conocer más sobre ${product.title} de NeuroLabs`);
             return (
-              <div
+              <article
                 key={product.id}
-                className="group relative flex flex-col bg-white rounded-2xl border border-gray-200 hover:border-gray-400 transition-all duration-300 hover:shadow-xl hover:shadow-black/5 overflow-hidden"
+                className="editorial-card-hover flex flex-col bg-white rounded-2xl border border-[#D8D4CA] hover:border-[#111827] shadow-xs overflow-hidden"
               >
-                {/* Color accent top bar */}
-                <div className={`h-1 w-full ${product.id === "gestion-documental" ? "bg-blue-600" : "bg-emerald-500"}`} />
+                <div className={`h-1.5 w-full ${product.accentBar}`} />
 
-                <div className="p-8 lg:p-10 flex flex-col gap-6 flex-grow">
-                  {/* Top Row */}
-                  <div className="flex items-start justify-between">
-                    <div className="w-14 h-14 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center group-hover:border-gray-200 transition-colors">
-                      <ProductIcon
-                        className={`w-7 h-7 ${product.id === "gestion-documental" ? "text-blue-600" : "text-emerald-600"}`}
-                        strokeWidth={1.5}
-                      />
+                <div className="p-7 flex flex-col gap-5 flex-grow">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="w-12 h-12 rounded-xl bg-[#FAF9F6] border border-[#E6E3DC] flex items-center justify-center">
+                      <ProductIcon aria-hidden="true" className="w-6 h-6 text-[#111827]" strokeWidth={1.75} />
                     </div>
-                    <div className="flex flex-col items-end gap-2">
-                      <span className={`text-[10px] font-bold px-3 py-1 rounded-full ${product.badgeColor}`}>
+                    <div className="flex flex-col items-end gap-1">
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-[#111827] text-white">
                         {product.badge}
                       </span>
-                      <span className="text-[9px] font-semibold text-gray-400 uppercase tracking-wider text-right">
+                      <span className="text-[10px] font-mono font-semibold text-[#4B5563] uppercase tracking-wider text-right">
                         {product.category}
                       </span>
                     </div>
                   </div>
 
-                  {/* Title */}
                   <div>
-                    <h3 className="text-2xl font-bold text-black mb-1.5 leading-tight">
+                    <h3 className="text-xl font-bold text-[#111827] mb-1 leading-tight">
                       {product.title}
                     </h3>
-                    <p className="text-xs font-semibold text-gray-400 tracking-wider uppercase mb-3">
+                    <p className="text-[11px] font-mono font-semibold text-[#0F5132] tracking-wider uppercase mb-2.5">
                       {product.subtitle}
                     </p>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <p className="text-sm text-[#4B5563] leading-relaxed">
                       {product.description}
                     </p>
                   </div>
 
-                  {/* Features */}
-                  <div className="space-y-2.5">
+                  <ul className="space-y-2 list-none m-0 p-0">
                     {product.features.map((feat, i) => (
-                      <div key={i} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className={`w-4 h-4 flex-shrink-0 mt-0.5 ${product.id === "gestion-documental" ? "text-blue-500" : "text-emerald-500"}`}
-                          strokeWidth={2}
-                        />
-                        <span className="text-sm text-gray-700">{feat}</span>
-                      </div>
+                      <li key={i} className="flex items-start gap-2.5">
+                        <CheckCircle2 aria-hidden="true" className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#0F5132]" strokeWidth={2} />
+                        <span className="text-xs sm:text-sm text-[#374151] leading-snug">{feat}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
-                  {/* Integrations */}
                   <div>
-                    <div className="flex items-center gap-2 mb-3">
-                      {product.id === "gestion-documental" ? (
-                        <Shield className="w-3.5 h-3.5 text-gray-400" strokeWidth={2} />
+                    <div className="flex items-center gap-1.5 mb-2.5">
+                      {product.id === "ecommerce" ? (
+                        <CreditCard aria-hidden="true" className="w-3.5 h-3.5 text-[#4B5563]" />
                       ) : (
-                        <CreditCard className="w-3.5 h-3.5 text-gray-400" strokeWidth={2} />
+                        <Shield aria-hidden="true" className="w-3.5 h-3.5 text-[#4B5563]" />
                       )}
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                        {product.id === "gestion-documental" ? "Integraciones Gobierno" : "Pasarelas de Pago"}
+                      <span className="text-[10px] font-mono font-bold text-[#4B5563] uppercase tracking-wider">
+                        {product.integrationLabel}
                       </span>
                     </div>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5">
                       {product.integrations.map((intg, i) => (
                         <span
                           key={i}
-                          className={`text-[10px] font-bold px-2.5 py-1 rounded-full border ${
-                            product.id === "gestion-documental"
-                              ? "bg-blue-50 text-blue-700 border-blue-100"
-                              : "bg-emerald-50 text-emerald-700 border-emerald-100"
-                          }`}
+                          className="text-[10px] font-mono font-semibold px-2.5 py-1 rounded-md bg-[#FAF9F6] text-[#111827] border border-[#D8D4CA]"
                         >
                           {intg}
                         </span>
@@ -188,59 +182,54 @@ export const SoftwareCatalog = () => {
                     </div>
                   </div>
 
-                  {/* Target */}
-                  <div className="mt-auto p-4 bg-gray-50 rounded-xl border border-gray-100">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                  <div className="mt-auto p-3.5 bg-[#F3F1EC] rounded-xl border border-[#E6E3DC]">
+                    <p className="text-[10px] font-mono font-bold text-[#4B5563] uppercase tracking-wider mb-0.5">
                       Ideal para
                     </p>
-                    <p className="text-sm font-semibold text-gray-700">{product.targetBadge}</p>
+                    <p className="text-xs font-semibold text-[#111827]">{product.targetBadge}</p>
                   </div>
                 </div>
 
-                {/* CTA */}
-                <div className="px-8 lg:px-10 pb-8 lg:pb-10">
+                <div className="px-7 pb-7">
                   <a
                     id={`cta-${product.id}`}
-                    href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20software%20de%20NeuroLabs"
+                    href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackGA4Event(product.ctaEventName, product.id)}
-                    className={`group/btn w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold transition-all duration-300 border ${
-                      product.id === "gestion-documental"
-                        ? "bg-blue-600 text-white border-blue-600 hover:bg-blue-700"
-                        : "bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700"
-                    }`}
+                    data-track="cta:solicitar_demo"
+                    onClick={() => trackLandingEvent(product.ctaEventName, "software_empresarial", product.id)}
+                    className="group/btn w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-[#111827] text-white hover:bg-[#0F5132] transition-colors"
                   >
                     {product.cta}
-                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                    <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
                   </a>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
 
         {/* Bottom Note */}
-        <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-4 px-8 py-6 rounded-2xl border border-gray-200 bg-gray-50">
+        <div className="mt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 px-6 sm:px-8 py-5 rounded-2xl border border-[#D8D4CA] bg-white">
           <div className="flex items-center gap-3">
-            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <p className="text-sm text-gray-600 font-medium">
-              Todos nuestros sistemas incluyen código fuente propietario, soporte técnico y capacitación al equipo.
+            <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#0F5132] flex-shrink-0" />
+            <p className="text-sm text-[#374151] font-medium">
+              Todos nuestros sistemas incluyen acompañamiento técnico, capacitación al equipo y propiedad tecnológica para tu empresa.
             </p>
           </div>
           <a
             id="cta-software-general"
-            href="https://wa.me/573001234567?text=Hola%2C%20quiero%20una%20propuesta%20de%20software%20personalizado"
+            href={getWhatsAppUrl("Hola, quiero una propuesta de software personalizado")}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackGA4Event("cta_software_personalizado", "footer_banner")}
-            className="group flex-shrink-0 inline-flex items-center gap-2 text-sm font-bold text-black underline underline-offset-4 hover:text-gray-600 transition-colors"
+            data-track="cta:solicitar_demo"
+            onClick={() => trackLandingEvent("cta_software_personalizado", "software_empresarial", "footer_banner")}
+            className="group flex-shrink-0 inline-flex items-center gap-2 text-sm font-bold text-[#111827] underline underline-offset-4 hover:text-[#0F5132] transition-colors"
           >
-            ¿Necesitas algo diferente?
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            Cotizar desarrollo a medida
+            <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </a>
         </div>
-
       </div>
     </section>
   );

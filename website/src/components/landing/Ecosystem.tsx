@@ -1,73 +1,88 @@
-import { Bot, FolderOpen, ShoppingCart } from "lucide-react";
+import { ArrowRight, Bot, FolderOpen, Receipt, ShoppingCart } from "lucide-react";
 
-const cards = [
+const CARDS = [
   {
     icon: Bot,
     title: "Agentes de IA Empresariales",
     description:
-      "Implementamos agentes conversacionales y de automatización que trabajan 24/7 capturando leads, resolviendo consultas y ejecutando procesos sin intervención humana.",
-    tag: "IA Generativa",
-    tagColor: "bg-black text-white",
+      "Agentes conversacionales y flujos autónomos que trabajan 24/7 calificando leads en WhatsApp, respondiendo soporte técnico con tus manuales y agendando reuniones.",
+    tag: "IA Aplicada",
+    accent: "bg-[#111827] text-white",
     href: "#agentes",
   },
   {
-    icon: FolderOpen,
-    title: "Gestión Documental para Entidades Públicas",
+    icon: Receipt,
+    title: "NeuroLabs ERP & Facturación DIAN",
     description:
-      "Software institucional para la radicación, trazabilidad y archivo digital de documentos con cumplimiento pleno de la normativa colombiana (Ley 594/2000, AGN).",
+      "Contabilidad automática por partida doble NIIF, facturación electrónica UBL 2.1, nómina electrónica, tesorería y reportes ejecutivos PDF listos para gerencia.",
+    tag: "ERP + DIAN",
+    accent: "bg-[#0F5132] text-white",
+    href: "#software",
+  },
+  {
+    icon: FolderOpen,
+    title: "Gestión Documental Sector Público",
+    description:
+      "Radicación, tablas de retención documental (TRD), custodia criptográfica SHA-256 y trazabilidad integral bajo la Ley 594 de 2000 y lineamientos AGN.",
     tag: "Sector Público",
-    tagColor: "bg-blue-600 text-white",
+    accent: "bg-[#1E3A8A] text-white",
     href: "#software",
   },
   {
     icon: ShoppingCart,
-    title: "E-Commerce & Desarrollo a Medida",
+    title: "E-Commerce & Plataformas Cloud",
     description:
-      "Plataformas de comercio electrónico con pasarelas de pago colombianas (PSE, Wompi, PayU) y desarrollo de software personalizado para cada tipo de operación.",
+      "Tiendas online y portales a medida conectados a pasarelas colombianas (Wompi, PSE, PayU, Bold) sobre arquitectura Edge rápida en Cloudflare.",
     tag: "Comercio Digital",
-    tagColor: "bg-emerald-600 text-white",
+    accent: "bg-[#374151] text-white",
     href: "#software",
   },
 ];
 
 export const Ecosystem = () => {
   return (
-    <section id="soluciones" className="py-24 bg-[#FAFAFA] border-t border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-16">
-          <h2 className="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-3">
-            Soluciones
-          </h2>
-          <h3 className="text-3xl md:text-4xl font-bold text-black tracking-tight">
-            Todo lo que NeuroLabs construye para ti.
-          </h3>
+    <section id="soluciones" className="py-20 md:py-24 bg-[#F3F1EC] border-b border-[#E6E3DC] px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="max-w-2xl">
+            <p className="text-xs font-mono font-semibold tracking-[0.2em] text-[#0F5132] uppercase mb-3">
+              Ecosistema Tecnológico
+            </p>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-[#111827] tracking-tight leading-tight">
+              Cuatro pilares diseñados para operar sin fricción.
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-[#4B5563] max-w-md leading-relaxed">
+            Combinamos investigación en inteligencia artificial con software administrativo y tributario listo para producción en Colombia.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {cards.map((card, index) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {CARDS.map((card, index) => {
             const Icon = card.icon;
             return (
               <a
                 key={index}
                 href={card.href}
-                className="group p-8 bg-white border border-gray-200 flex flex-col hover:border-black transition-colors duration-300 rounded-2xl"
+                className="group editorial-card-hover p-7 bg-white border border-[#D8D4CA] hover:border-[#111827] rounded-2xl flex flex-col shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132]"
               >
-                <div className="mb-4 flex items-start justify-between">
-                  <div className="p-2.5 bg-gray-50 border border-gray-100 rounded-xl group-hover:border-gray-200 transition-colors">
-                    <Icon className="w-6 h-6 text-black" strokeWidth={1.5} />
+                <div className="mb-5 flex items-start justify-between gap-3">
+                  <div className="p-2.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-xl">
+                    <Icon aria-hidden="true" className="w-5 h-5 text-[#111827]" strokeWidth={1.75} />
                   </div>
-                  <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${card.tagColor}`}>
+                  <span className={`text-[10px] font-mono font-bold px-2.5 py-1 rounded-full ${card.accent}`}>
                     {card.tag}
                   </span>
                 </div>
-                <h4 className="text-lg font-bold text-black mb-3 leading-snug">
+                <h3 className="text-lg font-bold text-[#111827] mb-2.5 leading-snug">
                   {card.title}
-                </h4>
-                <p className="text-gray-500 text-sm leading-relaxed flex-grow">
+                </h3>
+                <p className="text-[#4B5563] text-sm leading-relaxed flex-grow">
                   {card.description}
                 </p>
-                <div className="mt-6 text-xs font-bold text-black tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                  Ver más →
+                <div className="mt-6 pt-4 border-t border-[#F3F1EC] text-xs font-bold text-[#111827] tracking-wider uppercase flex items-center gap-1.5 group-hover:text-[#0F5132] transition-colors">
+                  <span>Ver detalle</span>
+                  <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </a>
             );

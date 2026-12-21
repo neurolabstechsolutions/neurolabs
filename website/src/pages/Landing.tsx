@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/landing/Navbar";
 import { Hero } from "@/components/landing/Hero";
-import { MissionVision } from "@/components/landing/MissionVision";
 import { Ecosystem } from "@/components/landing/Ecosystem";
+import { MissionVision } from "@/components/landing/MissionVision";
 import { AgentCatalog } from "@/components/landing/AgentCatalog";
 import { AgentMarketingBenefits } from "@/components/landing/AgentMarketingBenefits";
 import { SoftwareCatalog } from "@/components/landing/SoftwareCatalog";
@@ -11,32 +11,32 @@ import { AgentDemoWidget } from "@/components/landing/AgentDemoWidget";
 
 const Landing = () => {
   return (
-    <div className="min-h-screen bg-white selection:bg-black selection:text-white font-sans text-black">
+    <div className="min-h-screen bg-[#FAF9F6] selection:bg-[#111827] selection:text-white font-sans text-[#111827]">
       <Navbar />
-      <main>
-        {/* 1. Hero — Headline impactante con propuesta de valor principal */}
-        <Hero />
+      {/* 1. Hero — Editorial AI Studio con Showcase Interactivo */}
+      <Hero />
 
-        {/* 2. Soluciones — Vista general de las 3 líneas de negocio */}
-        <Ecosystem />
+      {/* 2. Ecosistema — 4 pilares (IA, ERP DIAN, SGD, E-Commerce) */}
+      <Ecosystem />
 
-        {/* 3. Misión & Visión — Centro de investigación en IA */}
-        <MissionVision />
+      {/* 3. Misión & Visión — Centro de Investigación en IA */}
+      <MissionVision />
 
-        {/* 4. Catálogo de Agentes de IA — 3 productos con dolor/solución/ROI */}
-        <AgentCatalog />
+      {/* 4. Catálogo de Agentes de IA — Reto, Solución y ROI */}
+      <AgentCatalog />
 
-        {/* 5. Beneficios & ROI — Métricas de impacto + proceso de 4 pasos */}
-        <AgentMarketingBenefits />
+      {/* 5. Banda Oscura Studio — Impacto Operativo y Metodología */}
+      <AgentMarketingBenefits />
 
-        {/* 6. Catálogo de Software Empresarial — Gestión documental + E-Commerce */}
-        <SoftwareCatalog />
+      {/* 6. Software Empresarial — ERP DIAN, SGD Ley 594 y E-Commerce */}
+      <SoftwareCatalog />
 
-        {/* 7. Impacto — Stats, sectores y CTA final */}
-        <Impact />
-      </main>
+      {/* 7. Alcance & CTA Final */}
+      <Impact />
+
       <Footer />
-      {/* Floating AI Chat Widget — visible en toda la landing */}
+
+      {/* Floating AI Chat Widget */}
       <AgentDemoWidget />
     </div>
   );

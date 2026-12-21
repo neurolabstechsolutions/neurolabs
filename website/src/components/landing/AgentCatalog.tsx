@@ -1,11 +1,10 @@
-import { ArrowRight, MessageSquare, BookOpen, Network, TrendingUp, Clock, Users } from "lucide-react";
+import { AlertCircle, ArrowRight, BookOpen, CheckCircle2, Clock, MessageSquare, Network, TrendingUp, Users } from "lucide-react";
+import { getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
 
-// ─── TypeScript Interface ───────────────────────────────────────────────────
 export interface AIAgentProduct {
   id: string;
   icon: React.ElementType;
   badge: string;
-  badgeColor: string;
   title: string;
   subtitle: string;
   pain: string;
@@ -18,20 +17,18 @@ export interface AIAgentProduct {
   featured?: boolean;
 }
 
-// ─── Data ───────────────────────────────────────────────────────────────────
 const AI_AGENTS: AIAgentProduct[] = [
   {
     id: "comercial",
     icon: MessageSquare,
     badge: "Más Solicitado",
-    badgeColor: "bg-black text-white",
     title: "Agente Comercial Automático",
     subtitle: "WhatsApp · Web · Instagram",
-    pain: "Tu equipo de ventas pierde leads calificados fuera del horario laboral y no puede atender todos los canales simultáneamente.",
-    solution: "Un agente de IA que captura leads, califica prospectos según tu criterio y agenda citas directamente en tu calendario, las 24 horas del día, los 7 días de la semana.",
-    roi: "Aumenta hasta un 40% la tasa de conversión de leads al eliminar tiempos de respuesta lentos.",
+    pain: "Tu equipo pierde leads fuera de horario o tarda minutos valiosos en responder consultas simultáneas.",
+    solution: "Captura leads, califica presupuesto y necesidad según tus reglas, y agenda citas o cotizaciones 24/7 sin pausas.",
+    roi: "Hasta +40% en conversión de prospectos al responder en menos de 3 segundos.",
     roiIcon: TrendingUp,
-    techBadges: ["Llama 3.3", "WhatsApp Business API", "Alta Disponibilidad", "ROI < 60 días"],
+    techBadges: ["Llama 3.3", "WhatsApp API", "Calificación CRM", "ROI < 60 días"],
     cta: "Solicitar Demo",
     ctaEventName: "cta_agent_comercial",
     featured: true,
@@ -40,14 +37,13 @@ const AI_AGENTS: AIAgentProduct[] = [
     id: "rag-soporte",
     icon: BookOpen,
     badge: "Operaciones",
-    badgeColor: "bg-blue-600 text-white",
-    title: "Agente de Soporte & Operaciones RAG",
-    subtitle: "Manuales · Inventarios · Procesos internos",
-    pain: "Tu equipo pierde horas buscando información en manuales, normativas internas o inventarios para resolver consultas técnicas que podrían responderse en segundos.",
-    solution: "Agente conectado directamente a tus documentos internos (PDFs, manuales, bases de datos) que responde preguntas técnicas con precisión institucional, sin necesidad de un humano.",
-    roi: "Reduce hasta un 70% el tiempo de atención en soporte técnico y operativo.",
+    title: "Agente de Soporte & Manuales RAG",
+    subtitle: "Manuales · Inventarios · Normativas",
+    pain: "Tu equipo gasta horas buscando datos en PDFs, reglamentos internos o catálogos extensos.",
+    solution: "Agente conectado directamente a tus documentos privados que responde con citas exactas y cero improvisación.",
+    roi: "Reduce hasta 70% el tiempo de respuesta en soporte técnico y consultas internas.",
     roiIcon: Clock,
-    techBadges: ["DeepSeek-R1", "RAG Cognitivo", "ChromaDB Vectorial", "Datos Privados"],
+    techBadges: ["RAG Cognitivo", "Búsqueda Vectorial", "Datos Privados", "Citas Verificables"],
     cta: "Ver Caso de Uso",
     ctaEventName: "cta_agent_rag",
     featured: false,
@@ -56,51 +52,34 @@ const AI_AGENTS: AIAgentProduct[] = [
     id: "multi-agente",
     icon: Network,
     badge: "Nivel Corporativo",
-    badgeColor: "bg-purple-700 text-white",
-    title: "Sistemas Multi-Agente Corporativos",
-    subtitle: "Finanzas · RRHH · Reportes · Administración",
-    pain: "Los procesos administrativos complejos consumen recursos humanos valiosos en tareas repetitivas: generación de informes, gestión de nómina, conciliaciones y aprobaciones.",
-    solution: "Red de agentes especializados que automatizan flujos de trabajo completos: un agente genera el reporte, otro lo valida, otro lo envía al jefe aprobador. Sin intervención humana.",
-    roi: "Automatiza hasta el 80% de las tareas administrativas repetitivas, liberando talento para decisiones estratégicas.",
+    title: "Sistemas Multi-Agente ERP",
+    subtitle: "Finanzas · RRHH · Reportes · Compras",
+    pain: "Los cierres, conciliaciones y reportes operativos consumen tiempo humano valioso en tareas repetitivas.",
+    solution: "Red de agentes especializados conectados a tu ERP/CRM: uno extrae datos, otro valida reglas y otro genera el informe.",
+    roi: "Automatiza hasta el 80% de flujos administrativos repetitivos con trazabilidad completa.",
     roiIcon: Users,
-    techBadges: ["Arquitectura Multi-Agente", "Integración ERP/CRM", "Llama 3.3 + DeepSeek", "Orquestación Autónoma"],
+    techBadges: ["Orquestación Multi-Agente", "Integración ERP", "Auditoría", "Alta Escala"],
     cta: "Consulta Corporativa",
     ctaEventName: "cta_agent_multiagente",
     featured: false,
   },
 ];
 
-// ─── Helper: GA4 Event Tracker ──────────────────────────────────────────────
-const trackGA4Event = (eventName: string, agentId: string) => {
-  if (typeof window !== "undefined" && (window as Window & { gtag?: Function }).gtag) {
-    (window as Window & { gtag: Function }).gtag("event", eventName, {
-      event_category: "agentes_ia",
-      event_label: agentId,
-      value: 1,
-    });
-  }
-};
-
-// ─── Component ──────────────────────────────────────────────────────────────
 export const AgentCatalog = () => {
   return (
-    <section id="agentes" className="py-24 bg-[#F8F9FA] px-4 sm:px-6 lg:px-8">
+    <section id="agentes" className="py-20 md:py-24 bg-[#FAF9F6] px-4 sm:px-6 lg:px-8 border-b border-[#E6E3DC]">
       <div className="max-w-7xl mx-auto">
-
         {/* Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 mb-5 px-3 py-1 rounded-full bg-black border border-black">
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-            <span className="text-[10px] font-bold tracking-[0.2em] text-white uppercase">
-              Agentes de IA Empresariales
-            </span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-black tracking-tight leading-tight mb-4">
+        <div className="max-w-3xl mb-14">
+          <p className="text-xs font-mono font-semibold tracking-[0.2em] text-[#0F5132] uppercase mb-3">
+            Catálogo de Agentes de IA
+          </p>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#111827] tracking-tight leading-tight mb-4">
             Automatización inteligente{" "}
-            <span className="text-gray-400 font-light">para tu operación.</span>
+            <span className="text-[#4B5563] font-medium">para cada área clave.</span>
           </h2>
-          <p className="text-lg text-gray-500 leading-relaxed font-light">
-            Implementamos agentes de IA que trabajan solos, aprenden de tu negocio y generan resultados desde el primer mes.
+          <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed">
+            Implementamos agentes entrenados con la información real de tu negocio, conectados a tus canales y medidos por resultados.
           </p>
         </div>
 
@@ -109,69 +88,102 @@ export const AgentCatalog = () => {
           {AI_AGENTS.map((agent) => {
             const AgentIcon = agent.icon;
             const RoiIcon = agent.roiIcon;
+            const dark = Boolean(agent.featured);
+            const ctaUrl = getWhatsAppUrl(`Hola, me interesa el ${agent.title} de NeuroLabs`);
+
             return (
-              <div
+              <article
                 key={agent.id}
-                className={`relative flex flex-col bg-white rounded-2xl border transition-all duration-300 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 overflow-hidden ${
-                  agent.featured
-                    ? "border-black shadow-lg shadow-black/10"
-                    : "border-gray-200"
+                className={`editorial-card-hover relative flex flex-col rounded-2xl border overflow-hidden ${
+                  dark
+                    ? "bg-[#0A0E17] text-white border-white/15 shadow-xl"
+                    : "bg-white text-[#111827] border-[#D8D4CA] shadow-xs"
                 }`}
               >
-                {/* Featured ribbon */}
-                {agent.featured && (
-                  <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-black to-transparent" />
-                )}
-
-                <div className="p-8 flex flex-col gap-6 flex-grow">
+                <div className="p-7 sm:p-8 flex flex-col gap-6 flex-grow">
                   {/* Top Row */}
-                  <div className="flex items-start justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center">
-                      <AgentIcon className="w-6 h-6 text-black" strokeWidth={1.5} />
+                  <div className="flex items-start justify-between gap-3">
+                    <div
+                      className={`w-11 h-11 rounded-xl border flex items-center justify-center ${
+                        dark ? "bg-white/10 border-white/15" : "bg-[#FAF9F6] border-[#E6E3DC]"
+                      }`}
+                    >
+                      <AgentIcon aria-hidden="true" className={`w-5 h-5 ${dark ? "text-emerald-300" : "text-[#111827]"}`} strokeWidth={1.75} />
                     </div>
-                    <span className={`text-[10px] font-bold px-3 py-1 rounded-full ${agent.badgeColor}`}>
+                    <span
+                      className={`text-[10px] font-mono font-bold px-3 py-1 rounded-full ${
+                        dark
+                          ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"
+                          : "bg-[#F3F1EC] text-[#111827] border border-[#D8D4CA]"
+                      }`}
+                    >
                       {agent.badge}
                     </span>
                   </div>
 
                   {/* Title */}
                   <div>
-                    <h3 className="text-xl font-bold text-black mb-1 leading-tight">
+                    <h3 className={`text-xl font-bold mb-1 leading-tight ${dark ? "text-white" : "text-[#111827]"}`}>
                       {agent.title}
                     </h3>
-                    <p className="text-xs font-semibold text-gray-400 tracking-wider uppercase">
+                    <p className={`text-xs font-mono tracking-wider uppercase ${dark ? "text-gray-300" : "text-[#4B5563]"}`}>
                       {agent.subtitle}
                     </p>
                   </div>
 
-                  {/* Pain → Solution */}
-                  <div className="space-y-4">
-                    <div className="bg-red-50 border border-red-100 rounded-xl p-4">
-                      <p className="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1.5">
-                        ⚠ Problema actual
+                  {/* Problem & Solution */}
+                  <div className="space-y-3">
+                    <div
+                      className={`rounded-xl p-4 border ${
+                        dark ? "bg-white/[0.04] border-white/10" : "bg-[#FAF9F6] border-[#E6E3DC]"
+                      }`}
+                    >
+                      <p className={`inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider mb-1.5 ${dark ? "text-amber-300" : "text-[#92400E]"}`}>
+                        <AlertCircle aria-hidden="true" className="w-3.5 h-3.5" />
+                        Reto operativo
                       </p>
-                      <p className="text-sm text-gray-700 leading-relaxed">{agent.pain}</p>
+                      <p className={`text-sm leading-relaxed ${dark ? "text-gray-200" : "text-[#374151]"}`}>
+                        {agent.pain}
+                      </p>
                     </div>
-                    <div className="bg-green-50 border border-green-100 rounded-xl p-4">
-                      <p className="text-[10px] font-bold text-green-600 uppercase tracking-wider mb-1.5">
-                        ✓ Solución NeuroLabs
+
+                    <div
+                      className={`rounded-xl p-4 border ${
+                        dark ? "bg-emerald-500/10 border-emerald-400/25" : "bg-[#ECFDF5] border-[#A7F3D0]"
+                      }`}
+                    >
+                      <p className={`inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider mb-1.5 ${dark ? "text-emerald-300" : "text-[#0F5132]"}`}>
+                        <CheckCircle2 aria-hidden="true" className="w-3.5 h-3.5" />
+                        Solución NeuroLabs
                       </p>
-                      <p className="text-sm text-gray-700 leading-relaxed">{agent.solution}</p>
+                      <p className={`text-sm leading-relaxed ${dark ? "text-gray-100" : "text-[#111827]"}`}>
+                        {agent.solution}
+                      </p>
                     </div>
                   </div>
 
                   {/* ROI */}
-                  <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-xl border border-gray-100">
-                    <RoiIcon className="w-4 h-4 text-black mt-0.5 flex-shrink-0" strokeWidth={2} />
-                    <p className="text-sm font-semibold text-black leading-snug">{agent.roi}</p>
+                  <div
+                    className={`flex items-start gap-3 p-3.5 rounded-xl border ${
+                      dark ? "bg-white/[0.04] border-white/10" : "bg-[#F3F1EC] border-[#E6E3DC]"
+                    }`}
+                  >
+                    <RoiIcon aria-hidden="true" className={`w-4 h-4 mt-0.5 flex-shrink-0 ${dark ? "text-emerald-300" : "text-[#0F5132]"}`} strokeWidth={2} />
+                    <p className={`text-xs sm:text-sm font-semibold leading-snug ${dark ? "text-white" : "text-[#111827]"}`}>
+                      {agent.roi}
+                    </p>
                   </div>
 
                   {/* Tech Badges */}
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {agent.techBadges.map((badge, i) => (
                       <span
                         key={i}
-                        className="text-[10px] font-bold px-2.5 py-1 bg-gray-100 text-gray-600 rounded-full border border-gray-200 tracking-wide"
+                        className={`text-[10px] font-mono font-semibold px-2.5 py-1 rounded-md border ${
+                          dark
+                            ? "bg-white/5 text-gray-200 border-white/15"
+                            : "bg-[#FAF9F6] text-[#374151] border-[#D8D4CA]"
+                        }`}
                       >
                         {badge}
                       </span>
@@ -180,47 +192,50 @@ export const AgentCatalog = () => {
                 </div>
 
                 {/* CTA */}
-                <div className="px-8 pb-8">
+                <div className="px-7 sm:px-8 pb-7 sm:pb-8">
                   <a
                     id={`cta-${agent.id}`}
-                    href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20el%20agente%20de%20IA%20de%20NeuroLabs"
+                    href={ctaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackGA4Event(agent.ctaEventName, agent.id)}
-                    className={`group w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold transition-all duration-300 ${
-                      agent.featured
-                        ? "bg-black text-white hover:bg-gray-900"
-                        : "bg-white text-black border border-gray-200 hover:border-black hover:bg-gray-50"
+                    data-track="cta:solicitar_demo"
+                    onClick={() => trackLandingEvent(agent.ctaEventName, "agentes_ia", agent.id)}
+                    className={`group w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132] ${
+                      dark
+                        ? "bg-white text-[#0A0E17] hover:bg-emerald-300"
+                        : "bg-[#111827] text-white hover:bg-[#0F5132]"
                     }`}
                   >
                     {agent.cta}
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </a>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
 
         {/* Bottom CTA Banner */}
-        <div className="mt-10 p-8 rounded-2xl bg-black flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-10 p-7 sm:p-8 rounded-2xl bg-[#111827] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-white/10">
           <div>
-            <p className="text-white font-bold text-lg mb-1">¿No sabes cuál agente necesitas?</p>
-            <p className="text-gray-400 text-sm">Agenda una consulta gratuita y nuestros expertos analizan tu caso sin compromiso.</p>
+            <p className="text-white font-bold text-lg mb-1">¿No sabes por cuál automatización empezar?</p>
+            <p className="text-gray-300 text-sm">
+              Analizamos tu flujo comercial o administrativo en 15 minutos y te proponemos la ruta más rentable.
+            </p>
           </div>
           <a
             id="cta-consulta-agentes"
-            href="https://wa.me/573001234567?text=Hola%2C%20quiero%20una%20consulta%20gratuita%20sobre%20agentes%20de%20IA"
+            href={getWhatsAppUrl("Hola, quiero una consulta gratuita sobre agentes de IA")}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackGA4Event("cta_consulta_gratuita_agentes", "banner")}
-            className="group flex-shrink-0 inline-flex items-center gap-2 px-7 py-3.5 bg-white text-black font-bold rounded-xl hover:bg-gray-100 transition-colors text-sm"
+            data-track="cta:solicitar_demo"
+            onClick={() => trackLandingEvent("cta_consulta_gratuita_agentes", "agentes_ia", "banner")}
+            className="group flex-shrink-0 inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#111827] font-bold rounded-xl hover:bg-emerald-300 transition-colors text-sm"
           >
             Consulta Gratuita
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </a>
         </div>
-
       </div>
     </section>
   );

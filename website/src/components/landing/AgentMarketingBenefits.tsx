@@ -1,42 +1,31 @@
-import { ArrowRight, Clock, TrendingUp, Zap, MessageCircle, Settings, BarChart3, CheckCircle } from "lucide-react";
+import { ArrowRight, BarChart3, CheckCircle, Clock, MessageCircle, Settings, TrendingUp, Zap } from "lucide-react";
+import { getWhatsAppUrl } from "@/lib/brand";
 
 const BENEFITS = [
   {
     icon: Clock,
     metric: "70%",
-    label: "Reducción en tiempo de atención inicial",
-    description: "Los agentes de IA resuelven consultas repetitivas antes de que lleguen a tu equipo humano.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-    border: "border-blue-100",
+    label: "Menos tiempo en atención inicial",
+    description: "Los agentes resuelven preguntas frecuentes y filtran prospectos antes de pasar a tu equipo.",
   },
   {
     icon: TrendingUp,
     metric: "< 60",
     metricSuffix: "días",
-    label: "Para recuperar tu inversión",
-    description: "Nuestros clientes ven retorno positivo en el primer o segundo mes de operación del agente.",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
-    border: "border-emerald-100",
+    label: "Retorno de inversión estimado",
+    description: "Implementación por fases pensada para generar ahorro y ventas desde las primeras semanas.",
   },
   {
     icon: Zap,
     metric: "24/7",
-    label: "Disponibilidad garantizada",
-    description: "Tus agentes trabajan de madrugada, fines de semana y festivos. Sin costos adicionales de turno.",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
-    border: "border-amber-100",
+    label: "Operación continua en la nube",
+    description: "Atención en madrugadas, fines de semana y festivos sin recargos operativos.",
   },
   {
     icon: MessageCircle,
     metric: "3x",
-    label: "Más leads atendidos simultáneamente",
-    description: "Un agente maneja miles de conversaciones paralelas con la misma calidad de respuesta.",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-    border: "border-purple-100",
+    label: "Capacidad simultánea de respuesta",
+    description: "Atiende múltiples conversaciones paralelas con tono corporativo consistente.",
   },
 ];
 
@@ -45,72 +34,73 @@ const STEPS = [
     number: "01",
     icon: BarChart3,
     title: "Diagnóstico",
-    description: "Analizamos tu operación, identificamos los cuellos de botella y definimos el agente ideal para tu caso.",
+    description: "Identificamos cuellos de botella en ventas, facturación o archivo y definimos el alcance.",
   },
   {
     number: "02",
     icon: Settings,
     title: "Configuración",
-    description: "Entrenamos el agente con tu base de conocimiento, procesos y tono de voz corporativo.",
+    description: "Conectamos reglas de negocio, documentos, catálogo de productos y tonos de respuesta.",
   },
   {
     number: "03",
     icon: Zap,
-    title: "Implementación",
-    description: "Integramos el agente a tus canales (WhatsApp, web, CRM) y realizamos pruebas de calidad.",
+    title: "Despliegue",
+    description: "Integramos en WhatsApp, Web, ERP o Cloudflare Edge con pruebas reales supervisadas.",
   },
   {
     number: "04",
     icon: CheckCircle,
-    title: "Resultados",
-    description: "Monitoreamos el rendimiento y optimizamos continuamente. Reportes mensuales de impacto.",
+    title: "Medición",
+    description: "Monitoreamos visitas, conversiones y métricas de uso para optimizar semana a semana.",
   },
 ];
 
 export const AgentMarketingBenefits = () => {
   return (
-    <section id="beneficios" className="py-24 bg-black text-white px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <section id="beneficios" className="relative py-20 md:py-24 bg-[#0A0E17] text-white px-4 sm:px-6 lg:px-8 overflow-hidden isolate">
+      <div aria-hidden="true" className="absolute inset-0 studio-aura-gradient pointer-events-none" />
 
+      <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <p className="text-xs font-bold tracking-[0.25em] uppercase text-gray-500 mb-4">
-            Resultados Reales · No Promesas
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <p className="text-xs font-mono font-semibold tracking-[0.22em] uppercase text-emerald-300 mb-4">
+            Impacto Operativo Medible
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-5">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
             Lo que cambia cuando{" "}
-            <span className="text-gray-400 font-light">la IA trabaja por ti.</span>
+            <span className="text-gray-300 font-normal">tu infraestructura trabaja sola.</span>
           </h2>
-          <p className="text-lg text-gray-400 leading-relaxed font-light">
-            Métricas observadas en implementaciones reales con empresas colombianas que adoptaron agentes de IA en su operación.
+          <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
+            Diseñado para pymes, contadores y entidades que necesitan velocidad sin perder control contable ni seguridad.
           </p>
         </div>
 
-        {/* Benefits Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-24">
+        {/* Dark Studio Benefits Grid (High Contrast) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
           {BENEFITS.map((benefit, idx) => {
             const Icon = benefit.icon;
             return (
               <div
                 key={idx}
-                className={`rounded-2xl p-6 border ${benefit.bg} ${benefit.border} flex flex-col gap-4 hover:scale-[1.02] transition-transform duration-300`}
+                className="editorial-card-hover rounded-2xl p-6 bg-[#111827]/90 border border-white/15 flex flex-col gap-4"
               >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center bg-white/80`}>
-                  <Icon className={`w-5 h-5 ${benefit.color}`} strokeWidth={2} />
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center">
+                  <Icon aria-hidden="true" className="w-5 h-5 text-emerald-300" strokeWidth={1.9} />
                 </div>
                 <div>
-                  <div className="flex items-baseline gap-1 mb-1">
-                    <span className={`text-4xl font-bold tracking-tight ${benefit.color}`}>
+                  <div className="flex items-baseline gap-1.5 mb-1.5">
+                    <span className="text-4xl font-extrabold tracking-tight text-white font-mono">
                       {benefit.metric}
                     </span>
                     {benefit.metricSuffix && (
-                      <span className={`text-lg font-semibold ${benefit.color}`}>
+                      <span className="text-base font-mono font-semibold text-emerald-300">
                         {benefit.metricSuffix}
                       </span>
                     )}
                   </div>
-                  <p className={`text-sm font-bold mb-2 text-gray-800`}>{benefit.label}</p>
-                  <p className="text-xs text-gray-600 leading-relaxed">{benefit.description}</p>
+                  <p className="text-sm font-bold mb-2 text-white">{benefit.label}</p>
+                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">{benefit.description}</p>
                 </div>
               </div>
             );
@@ -118,14 +108,14 @@ export const AgentMarketingBenefits = () => {
         </div>
 
         {/* Process Steps */}
-        <div className="border-t border-gray-800 pt-20">
-          <div className="text-center mb-14">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-gray-500 mb-3">
-              Proceso de Implementación
+        <div className="border-t border-white/15 pt-16">
+          <div className="text-center mb-12">
+            <p className="text-xs font-mono font-semibold tracking-[0.22em] uppercase text-emerald-300 mb-3">
+              Metodología de Implementación
             </p>
-            <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
-              De la consulta inicial al agente activo{" "}
-              <span className="text-gray-500">en semanas.</span>
+            <h3 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight">
+              Del diagnóstico a producción{" "}
+              <span className="text-gray-300 font-normal">en semanas, no meses.</span>
             </h3>
           </div>
 
@@ -133,49 +123,41 @@ export const AgentMarketingBenefits = () => {
             {STEPS.map((step, idx) => {
               const StepIcon = step.icon;
               return (
-                <div key={idx} className="relative">
-                  {/* Connector line */}
-                  {idx < STEPS.length - 1 && (
-                    <div className="hidden lg:block absolute top-8 left-[60%] w-[calc(100%-20px)] h-px bg-gradient-to-r from-gray-700 to-gray-800 z-0" />
-                  )}
-                  <div className="relative z-10 flex flex-col gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-gray-900 border border-gray-700 flex items-center justify-center">
-                        <StepIcon className="w-5 h-5 text-white" strokeWidth={1.5} />
-                      </div>
-                      <span className="text-xs font-mono font-bold text-gray-600">{step.number}</span>
+                <div key={idx} className="relative p-6 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+                      <StepIcon aria-hidden="true" className="w-5 h-5 text-emerald-300" strokeWidth={1.75} />
                     </div>
-                    <div>
-                      <h4 className="text-base font-bold text-white mb-2">{step.title}</h4>
-                      <p className="text-sm text-gray-500 leading-relaxed">{step.description}</p>
-                    </div>
+                    <span className="text-xs font-mono font-bold text-gray-300">{step.number}</span>
                   </div>
+                  <h4 className="text-base font-bold text-white mb-2">{step.title}</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">{step.description}</p>
                 </div>
               );
             })}
           </div>
 
           {/* CTA Final */}
-          <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               id="cta-empezar-ahora"
-              href="https://wa.me/573001234567?text=Hola%2C%20quiero%20empezar%20con%20un%20agente%20de%20IA%20para%20mi%20empresa"
+              href={getWhatsAppUrl("Hola, quiero empezar con una solución de NeuroLabs para mi empresa")}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-bold rounded-xl hover:bg-gray-100 transition-colors text-sm"
+              data-track="cta:solicitar_demo"
+              className="group inline-flex items-center gap-2 px-8 py-4 bg-white text-[#0A0E17] font-bold rounded-xl hover:bg-emerald-300 transition-colors text-sm"
             >
               Empezar Ahora
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>
             <a
-              href="#agentes"
-              className="text-sm text-gray-500 hover:text-white transition-colors font-medium underline underline-offset-4"
+              href="#software"
+              className="text-sm text-gray-200 hover:text-white transition-colors font-semibold underline underline-offset-4"
             >
-              Ver catálogo de agentes
+              Explorar ERP y software empresarial
             </a>
           </div>
         </div>
-
       </div>
     </section>
   );
