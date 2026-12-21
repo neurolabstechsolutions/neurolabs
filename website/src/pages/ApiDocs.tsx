@@ -115,59 +115,74 @@ type LangTab = "curl" | "ts" | "json";
 
 const AUTH_SNIPPETS: Record<LangTab, { label: string; code: string }> = {
   curl: {
-    label: "cURL · Autenticación multi-empresa",
-    code: `curl -X POST https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev/auth/login \\
+    label: "cURL · Solicitud autenticada",
+    code: `curl -X POST https://api.neurolabs.com.co/v1/auth/token \\
   -H "Content-Type: application/json" \\
   -d '{
-    "nit": "902100749",
-    "username": "admin",
-    "password": "tu_password"
+    "client_id": "cli_ejemplo_empresa",
+    "client_secret": "nl_sec_••••••••••••"
   }'`,
   },
   ts: {
-    label: "TypeScript · Consulta de registros sincronizados",
-    code: `const res = await fetch(
-  "https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev/sync/pull",
-  {
-    headers: {
-      Authorization: \`Bearer \${jwtToken}\`,
-    },
-  }
-);
-const { empresa, registros } = await res.json();`,
+    label: "TypeScript · Consulta de estado documental",
+    code: `const response = await fetch("https://api.neurolabs.com.co/v1/documents/status", {
+  method: "GET",
+  headers: {
+    Authorization: \`Bearer \${accessToken}\`,
+    Accept: "application/json",
+  },
+});
+
+const status = await response.json();`,
   },
   json: {
-    label: "JSON · Respuesta de sesión verificada",
+    label: "JSON · Respuesta estándar de integración",
     code: `{
   "ok": true,
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "empresa": {
-    "id": "emp-902100749",
-    "nit": "902100749",
-    "razonSocial": "NEUROLABS TECH SOLUTIONS S.A.S.",
-    "plan": "EMPRESARIAL",
-    "estado": "ACTIVO"
+  "environment": "production",
+  "document": {
+    "reference": "DOC-2026-0048",
+    "status": "VALIDATED",
+    "verified_at": "2026-12-21T15:30:00Z"
   }
 }`,
   },
 };
 
-const TELEMETRY_SNIPPET = `POST https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev/public/web-hit
-Content-Type: text/plain;charset=UTF-8
-
-{
-  "siteId": "neurolabs-web",
-  "ruta": "/portfolio",
-  "evento": "pageview",
-  "referrer": "https://google.com"
+const WEBHOOK_SNIPPET = `{
+  "event": "document.validated",
+  "timestamp": "2026-12-21T15:30:05Z",
+  "data": {
+    "reference": "DOC-2026-0048",
+    "status": "ACCEPTED"
+  }
 }`;
 
-const ENDPOINTS = [
-  { method: "GET", path: "/health", auth: "Público", desc: "Verifica disponibilidad de Cloudflare Worker y latencia hacia Neon PostgreSQL." },
-  { method: "POST", path: "/auth/login", auth: "NIT + PBKDF2", desc: "Autentica un usuario de la empresa y emite un JWT firmado con HS256 y versión de token." },
-  { method: "GET", path: "/sync/pull", auth: "Bearer JWT", desc: "Descarga el estado contable, configuración DIAN y registros de la empresa autorizada." },
-  { method: "POST", path: "/sync/push", auth: "Bearer JWT", desc: "Sincroniza facturas, asientos, tesorería y terceros en PostgreSQL JSONB." },
-  { method: "POST", path: "/public/web-hit", auth: "Público (Edge)", desc: "Registra visitas agregadas por ruta, país (request.cf) y señales CTA sin cookies." },
+const INTEGRATION_SCOPES = [
+  {
+    method: "POST",
+    path: "/v1/auth/token",
+    auth: "Credenciales de cliente",
+    desc: "Emite un token temporal de acceso para integraciones autorizadas.",
+  },
+  {
+    method: "GET",
+    path: "/v1/documents/status",
+    auth: "Bearer Token",
+    desc: "Consulta el estado de validación o trazabilidad de un documento.",
+  },
+  {
+    method: "POST",
+    path: "/v1/agents/webhook",
+    auth: "Firma HMAC",
+    desc: "Recibe eventos conversacionales o notificaciones hacia tu CRM.",
+  },
+  {
+    method: "GET",
+    path: "/v1/reports/summary",
+    auth: "Bearer Token",
+    desc: "Entrega resúmenes operativos estructurados para tableros externos.",
+  },
 ];
 
 const ApiDocs = () => {
@@ -183,13 +198,13 @@ const ApiDocs = () => {
         <section className="pt-16 pb-12 md:pt-24 md:pb-14 px-4 sm:px-6 lg:px-8 border-b border-[#E3DED4]">
           <div className="max-w-6xl mx-auto">
             <p className="text-sm font-medium text-[#1F4E3D] mb-4">
-              Documentación Técnica
+              Documentación e Integración
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#191816] tracking-[-0.02em] leading-[1.08] mb-5 max-w-3xl">
-              Arquitectura, sincronización en la nube y estándares DIAN.
+              Principios de arquitectura, integración segura y cumplimiento normativo.
             </h1>
             <p className="text-base sm:text-lg text-[#57534B] max-w-2xl leading-relaxed">
-              Guía técnica de cómo operan las plataformas de NeuroLabs sobre Cloudflare Workers, Neon PostgreSQL, escritorio Windows y normativa electrónica colombiana.
+              Guía general para equipos técnicos y auditores sobre cómo se integran nuestras soluciones empresariales con canales, ERPs y normativa colombiana.
             </p>
           </div>
         </section>
@@ -201,13 +216,13 @@ const ApiDocs = () => {
             <aside className="w-full lg:w-60 shrink-0">
               <nav aria-label="Índice de documentación" className="lg:sticky lg:top-28 flex lg:flex-col gap-1.5 overflow-x-auto pb-2 lg:pb-0">
                 <a href="#arquitectura" className="px-3.5 py-2 text-sm font-semibold text-[#191816] bg-[#F2EFE8] rounded-lg whitespace-nowrap">
-                  1. Arquitectura
+                  1. Arquitectura y Privacidad
                 </a>
                 <a href="#autenticacion" className="px-3.5 py-2 text-sm font-medium text-[#57534B] hover:text-[#191816] hover:bg-[#F2EFE8]/60 rounded-lg whitespace-nowrap transition-colors">
-                  2. Autenticación y Sync
+                  2. Autenticación API
                 </a>
-                <a href="#endpoints" className="px-3.5 py-2 text-sm font-medium text-[#57534B] hover:text-[#191816] hover:bg-[#F2EFE8]/60 rounded-lg whitespace-nowrap transition-colors">
-                  3. Endpoints Cloud
+                <a href="#integraciones" className="px-3.5 py-2 text-sm font-medium text-[#57534B] hover:text-[#191816] hover:bg-[#F2EFE8]/60 rounded-lg whitespace-nowrap transition-colors">
+                  3. Integraciones y Webhooks
                 </a>
                 <a href="#dian-agn" className="px-3.5 py-2 text-sm font-medium text-[#57534B] hover:text-[#191816] hover:bg-[#F2EFE8]/60 rounded-lg whitespace-nowrap transition-colors">
                   4. Estándares DIAN y AGN
@@ -217,50 +232,49 @@ const ApiDocs = () => {
 
             {/* Content */}
             <div className="flex-1 min-w-0 space-y-16">
-              {/* 1. Arquitectura */}
+              {/* 1. Arquitectura y Privacidad */}
               <section id="arquitectura" className="scroll-mt-28">
                 <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#191816] mb-4">
-                  1. Arquitectura en tres capas
+                  1. Diseño orientado a privacidad y continuidad
                 </h2>
                 <p className="text-sm sm:text-base text-[#4A4740] leading-relaxed mb-8 max-w-3xl">
-                  Nuestros sistemas separan la interfaz de usuario, la lógica contable/normativa y el almacenamiento aislado por empresa para funcionar tanto en red local como sincronizados 24/7 en la nube.
+                  Nuestras plataformas separan la experiencia de usuario, la lógica de negocio y el almacenamiento para proteger la confidencialidad operativa de cada organización, tanto en entornos de escritorio como en la nube.
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   <div className="p-6 rounded-xl bg-white border border-[#E3DED4]">
-                    <p className="text-xs font-medium text-[#1F4E3D] mb-2">Capa 01 · Cliente</p>
-                    <h3 className="text-base font-semibold text-[#191816] mb-2">React + Electron</h3>
+                    <p className="text-xs font-medium text-[#1F4E3D] mb-2">Principio 01 · Cifrado</p>
+                    <h3 className="text-base font-semibold text-[#191816] mb-2">Protección en tránsito y reposo</h3>
                     <p className="text-sm text-[#57534B] leading-relaxed">
-                      Interfaz web y aplicación de escritorio Windows con operación local inmediata y firma criptográfica nativa en Node.js.
+                      Toda comunicación externa viaja cifrada bajo HTTPS/TLS y las credenciales operativas se almacenan mediante algoritmos criptográficos unidireccionales.
                     </p>
                   </div>
                   <div className="p-6 rounded-xl bg-white border border-[#E3DED4]">
-                    <p className="text-xs font-medium text-[#1F4E3D] mb-2">Capa 02 · Edge API</p>
-                    <h3 className="text-base font-semibold text-[#191816] mb-2">Cloudflare Workers</h3>
+                    <p className="text-xs font-medium text-[#1F4E3D] mb-2">Principio 02 · Aislamiento</p>
+                    <h3 className="text-base font-semibold text-[#191816] mb-2">Entornos independientes</h3>
                     <p className="text-sm text-[#57534B] leading-relaxed">
-                      Rutas REST rápidas sin servidores que mantener, validación JWT y recolección ligera de visitas web.
+                      Cada cliente opera sobre espacios de datos aislados con permisos granulares por usuario, rol y dependencia administrativa.
                     </p>
                   </div>
                   <div className="p-6 rounded-xl bg-white border border-[#E3DED4]">
-                    <p className="text-xs font-medium text-[#1F4E3D] mb-2">Capa 03 · Datos</p>
-                    <h3 className="text-base font-semibold text-[#191816] mb-2">Neon PostgreSQL</h3>
+                    <p className="text-xs font-medium text-[#1F4E3D] mb-2">Principio 03 · Soberanía</p>
+                    <h3 className="text-base font-semibold text-[#191816] mb-2">Portabilidad y respaldos</h3>
                     <p className="text-sm text-[#57534B] leading-relaxed">
-                      Persistencia multi-empresa aislada por <code className="font-mono text-xs">empresa_id</code> con soporte de respaldos completos en JSON.
+                      Los registros contables y documentales pueden exportarse en formatos estándar auditables para garantizar propiedad total de tu información.
                     </p>
                   </div>
                 </div>
               </section>
 
-              {/* 2. Autenticación y ejemplos */}
+              {/* 2. Autenticación */}
               <section id="autenticacion" className="scroll-mt-28 pt-12 border-t border-[#E3DED4]">
                 <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#191816] mb-4">
-                  2. Autenticación y sincronización multi-empresa
+                  2. Autenticación para integraciones autorizadas
                 </h2>
                 <p className="text-sm sm:text-base text-[#4A4740] leading-relaxed mb-6 max-w-3xl">
-                  Cada empresa se identifica por su NIT y autentica usuarios mediante hash PBKDF2 (SHA-256 con sal única). El servidor emite un token JWT HS256 vinculado a <code className="font-mono text-xs">token_version</code>, lo que permite revocar sesiones remotamente desde el panel de control.
+                  Las organizaciones con plan corporativo reciben credenciales dedicadas para conectar sistemas externos, ERPs propios o canales de mensajería mediante tokens firmados con vigencia controlada.
                 </p>
 
-                {/* Accessible Tabs */}
                 <div className="mb-4 border-b border-[#E3DED4]">
                   <div role="tablist" aria-label="Formato de ejemplo" className="nl-tablist gap-2">
                     {(
@@ -307,16 +321,13 @@ const ApiDocs = () => {
                 ))}
               </section>
 
-              {/* 3. Endpoints */}
-              <section id="endpoints" className="scroll-mt-28 pt-12 border-t border-[#E3DED4]">
+              {/* 3. Integraciones y Webhooks */}
+              <section id="integraciones" className="scroll-mt-28 pt-12 border-t border-[#E3DED4]">
                 <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#191816] mb-4">
-                  3. Endpoints principales del Worker
+                  3. Capacidades de integración y webhooks
                 </h2>
                 <p className="text-sm sm:text-base text-[#4A4740] leading-relaxed mb-6 max-w-3xl">
-                  URL base en producción:{" "}
-                  <code className="font-mono text-xs bg-[#F2EFE8] px-2 py-1 rounded border border-[#E3DED4]">
-                    https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev
-                  </code>
+                  Los puntos de acceso específicos y las llaves de producción se entregan únicamente bajo acuerdo técnico a cada cliente autorizado. A modo de referencia, este es el contrato general de integración:
                 </p>
 
                 <div className="rounded-xl bg-white border border-[#E3DED4] overflow-x-auto mb-8">
@@ -324,13 +335,13 @@ const ApiDocs = () => {
                     <thead>
                       <tr className="bg-[#F2EFE8] border-b border-[#E3DED4] text-xs font-semibold text-[#57534B]">
                         <th className="py-3 px-4">Método</th>
-                        <th className="py-3 px-4">Ruta</th>
-                        <th className="py-3 px-4">Acceso</th>
-                        <th className="py-3 px-4">Descripción</th>
+                        <th className="py-3 px-4">Recurso</th>
+                        <th className="py-3 px-4">Seguridad</th>
+                        <th className="py-3 px-4">Propósito</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E3DED4]">
-                      {ENDPOINTS.map((ep) => (
+                      {INTEGRATION_SCOPES.map((ep) => (
                         <tr key={ep.path}>
                           <td className="py-3.5 px-4 font-mono text-xs font-semibold text-[#1F4E3D] whitespace-nowrap">
                             {ep.method}
@@ -351,41 +362,41 @@ const ApiDocs = () => {
                 </div>
 
                 <h3 className="text-base font-semibold text-[#191816] mb-3">
-                  Ejemplo de telemetría web sin cookies
+                  Formato ilustrativo de evento Webhook
                 </h3>
                 <CodeSnippet
-                  id={`${baseId}-code-telemetry`}
-                  label="HTTP · Registro ligero de demanda"
-                  code={TELEMETRY_SNIPPET}
-                  copyLabel="Copiar ejemplo de telemetría web"
+                  id={`${baseId}-code-webhook`}
+                  label="JSON · Notificación de evento"
+                  code={WEBHOOK_SNIPPET}
+                  copyLabel="Copiar ejemplo de evento webhook"
                 />
               </section>
 
               {/* 4. Estándares DIAN & AGN */}
               <section id="dian-agn" className="scroll-mt-28 pt-12 border-t border-[#E3DED4]">
                 <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#191816] mb-4">
-                  4. Cumplimiento DIAN UBL 2.1 y Gestión Documental AGN
+                  4. Estándares normativos en Colombia
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="p-6 rounded-xl bg-[#F2EFE8] border border-[#DFD9CE]">
                     <h3 className="text-base font-semibold text-[#191816] mb-2">
-                      Facturación y Nómina DIAN
+                      Facturación y Nómina DIAN (UBL 2.1)
                     </h3>
                     <ul className="space-y-2 text-sm text-[#4A4740] list-disc pl-5 m-0">
-                      <li>Generación XML UBL 2.1 (Factura, Nota Crédito/Débito, Documento Soporte y RADIAN).</li>
-                      <li>Cálculo oficial <code className="font-mono text-xs">SHA-384</code> de CUFE, CUDE, CUNE y <code className="font-mono text-xs">SoftwareSecurityCode</code>.</li>
-                      <li>Firma <code className="font-mono text-xs">XAdES-BES</code> con certificado <code className="font-mono text-xs">.p12</code> y envío SOAP WS-Security desde Electron.</li>
+                      <li>Construcción XML UBL 2.1 para Factura Electrónica, Notas Crédito/Débito, Documento Soporte y Eventos RADIAN.</li>
+                      <li>Cálculo oficial de CUFE, CUDE y CUNE conforme al anexo técnico vigente.</li>
+                      <li>Firma digital con certificado autorizado y representación gráfica con código QR verificable.</li>
                     </ul>
                   </div>
 
                   <div className="p-6 rounded-xl bg-[#F2EFE8] border border-[#DFD9CE]">
                     <h3 className="text-base font-semibold text-[#191816] mb-2">
-                      Custodia Documental (Ley 594 / 2000)
+                      Gestión Documental (Ley 594 / AGN)
                     </h3>
                     <ul className="space-y-2 text-sm text-[#4A4740] list-disc pl-5 m-0">
-                      <li>Estructura jerárquica de series y subseries acorde a Tablas de Retención Documental (TRD).</li>
-                      <li>Huella criptográfica <code className="font-mono text-xs">SHA-256</code> por cada documento radicado.</li>
-                      <li>Bitácora de auditoría por usuario, rol y dependencia institucional.</li>
+                      <li>Organización por series y subseries acorde a Tablas de Retención Documental (TRD).</li>
+                      <li>Verificación de integridad mediante huella criptográfica por documento radicado.</li>
+                      <li>Trazabilidad completa de accesos, aprobaciones y descargas por rol institucional.</li>
                     </ul>
                   </div>
                 </div>
@@ -393,20 +404,20 @@ const ApiDocs = () => {
                 <div className="mt-8 p-6 rounded-xl bg-white border border-[#E3DED4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <p className="text-sm font-semibold text-[#191816]">
-                      ¿Necesitas integrar el ERP, los agentes o el módulo documental con tus sistemas?
+                      ¿Requieres acceso técnico o ficha de seguridad para tu equipo?
                     </p>
                     <p className="text-xs sm:text-sm text-[#57534B] mt-1">
-                      Nuestro equipo revisa tu arquitectura y te acompaña en el despliegue.
+                      Compartimos la guía de integración completa directamente con los responsables autorizados de tu proyecto.
                     </p>
                   </div>
                   <a
-                    href={getWhatsAppUrl("Hola NeuroLabs, tengo una consulta técnica sobre integración")}
+                    href={getWhatsAppUrl("Hola NeuroLabs, solicitamos información técnica para integración")}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-track="cta:whatsapp"
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#191816] text-[#FAF8F4] text-sm font-semibold hover:bg-[#32302C] transition-colors whitespace-nowrap"
                   >
-                    <span>Hablar con ingeniería</span>
+                    <span>Solicitar acceso técnico</span>
                     <ArrowRight aria-hidden="true" className="w-4 h-4" />
                   </a>
                 </div>
