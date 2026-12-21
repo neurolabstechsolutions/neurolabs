@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { BRAND, getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
 
 const NAV_LINKS = [
-  { href: "/", label: "Inicio", isCurrent: true },
-  { href: "#agentes", label: "Agentes IA" },
-  { href: "#software", label: "ERP y Software" },
-  { href: "#mision", label: "Nosotros" },
-  { href: "/portfolio", label: "Portafolio" },
-  { href: "/docs", label: "Documentación" },
+  { href: "/", label: "Inicio", matchPath: "/" },
+  { href: "/#agentes", label: "Agentes IA" },
+  { href: "/#software", label: "ERP y Software" },
+  { href: "/#mision", label: "Nosotros" },
+  { href: "/portfolio", label: "Portafolio", matchPath: "/portfolio" },
+  { href: "/docs", label: "Documentación", matchPath: "/docs" },
 ];
 
 export const Navbar = () => {
+  const { pathname } = useLocation();
   const drawerRef = useRef<HTMLDialogElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -62,21 +64,24 @@ export const Navbar = () => {
 
           <nav aria-label="Navegación principal" className="flex items-center gap-2 sm:gap-4">
             <ul className="hidden lg:flex items-center gap-1 list-none m-0 p-0">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    aria-current={link.isCurrent ? "page" : undefined}
-                    className={`px-3 py-1.5 rounded-lg text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#191816] ${
-                      link.isCurrent
-                        ? "text-[#191816] font-semibold underline underline-offset-8 decoration-[#191816]"
-                        : "text-[#57534B] hover:text-[#191816] font-medium"
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const isCurrent = Boolean(link.matchPath && pathname === link.matchPath);
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      aria-current={isCurrent ? "page" : undefined}
+                      className={`px-3 py-1.5 rounded-lg text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#191816] ${
+                        isCurrent
+                          ? "text-[#191816] font-semibold underline underline-offset-8 decoration-[#191816]"
+                          : "text-[#57534B] hover:text-[#191816] font-medium"
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
 
             <a
@@ -139,23 +144,26 @@ export const Navbar = () => {
 
           <nav aria-label="Enlaces móviles" className="p-4">
             <ul className="space-y-1 list-none m-0 p-0">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    aria-current={link.isCurrent ? "page" : undefined}
-                    onClick={closeDrawer}
-                    className={`flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                      link.isCurrent
-                        ? "bg-[#191816] text-[#FAF8F4] font-semibold"
-                        : "text-[#191816] hover:bg-[#F2EFE8]"
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                    <ArrowRight aria-hidden="true" className="w-4 h-4 opacity-70" />
-                  </a>
-                </li>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const isCurrent = Boolean(link.matchPath && pathname === link.matchPath);
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      aria-current={isCurrent ? "page" : undefined}
+                      onClick={closeDrawer}
+                      className={`flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                        isCurrent
+                          ? "bg-[#191816] text-[#FAF8F4] font-semibold"
+                          : "text-[#191816] hover:bg-[#F2EFE8]"
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <ArrowRight aria-hidden="true" className="w-4 h-4 opacity-70" />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 

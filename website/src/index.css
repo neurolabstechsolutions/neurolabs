@@ -141,3 +141,44 @@
     outline-offset: 2px;
   }
 }
+
+/* Accessible Tabs & Copy Button (Editorial Studio) */
+.nl-tablist {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+}
+.nl-tablist::-webkit-scrollbar {
+  display: none;
+}
+.nl-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+}
+.nl-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid #D97757;
+}
+
+.nl-copy-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.nl-copy-btn {
+  min-inline-size: 32px;
+  min-block-size: 32px;
+}
+.nl-copy-tip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.nl-copy-btn[data-copied] + .nl-copy-tip,
+.nl-copy-btn[data-failed] + .nl-copy-tip {
+  opacity: 1;
+}
