@@ -48,6 +48,8 @@
       margin: 0;
       padding: 0;
       min-block-size: 100dvh;
+      max-inline-size: 100%;
+      overflow-x: clip;
       font-family: var(--font-sans);
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       background: var(--canvas);
@@ -406,6 +408,7 @@
     ===================================================================== */
     .app-shell {
       min-block-size: 100dvh;
+      max-inline-size: 100%;
       display: grid;
       grid-template-columns: 236px minmax(0, 1fr);
     }
@@ -511,6 +514,7 @@
 
     .workspace {
       min-inline-size: 0;
+      max-inline-size: 100%;
       display: flex;
       flex-direction: column;
     }
@@ -588,9 +592,15 @@
       padding: 22px 24px;
       max-inline-size: 1320px;
       inline-size: 100%;
+      min-inline-size: 0;
       margin-inline: auto;
       display: grid;
       gap: 18px;
+    }
+
+    .main-content > section {
+      min-inline-size: 0;
+      max-inline-size: 100%;
     }
 
     .sidebar-backdrop { display: none; }
@@ -645,6 +655,7 @@
       padding: 16px 18px;
       display: grid;
       gap: 6px;
+      min-inline-size: 0;
     }
 
     .metric-label {
@@ -668,11 +679,12 @@
 
     .split-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 16px;
+      min-inline-size: 0;
     }
 
-    @media (max-width: 920px) { .split-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 920px) { .split-2 { grid-template-columns: minmax(0, 1fr); } }
 
     .panel {
       background: var(--surface);
@@ -680,6 +692,7 @@
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-xs);
       min-inline-size: 0;
+      max-inline-size: 100%;
     }
 
     .panel-head {
@@ -690,6 +703,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+      min-inline-size: 0;
     }
 
     .panel-head h2 {
@@ -697,12 +711,14 @@
       font-size: 13.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
+      min-inline-size: 0;
     }
 
-    .panel-body { padding: 16px; }
+    .panel-body { padding: 16px; min-inline-size: 0; }
 
     .list-rows {
       display: grid;
+      min-inline-size: 0;
     }
 
     .list-row {
@@ -712,11 +728,12 @@
       gap: 12px;
       padding: 11px 16px;
       border-block-end: 1px solid var(--border);
+      min-inline-size: 0;
     }
 
     .list-row:last-child { border-block-end: none; }
 
-    .list-row-main { min-inline-size: 0; }
+    .list-row-main { min-inline-size: 0; flex: 1 1 auto; }
     .list-row-main strong {
       display: block;
       font-size: 13px;
@@ -730,6 +747,9 @@
       display: block;
       font-size: 12px;
       color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .plan-grid {
@@ -741,13 +761,21 @@
     @media (max-width: 880px) { .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 520px) { .plan-grid { grid-template-columns: 1fr; } }
 
-    .plan-stat { display: grid; gap: 6px; }
+    .plan-stat { display: grid; gap: 6px; min-inline-size: 0; }
     .plan-stat-top {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
       font-size: 12.5px;
+      min-inline-size: 0;
+    }
+    .plan-stat-top span:first-child {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+    .plan-stat-top span:last-child {
+      flex: none;
     }
     .plan-bar {
       block-size: 4px;
@@ -766,6 +794,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       gap: 14px;
+      min-inline-size: 0;
     }
 
     .system-card {
@@ -777,6 +806,7 @@
       display: grid;
       gap: 14px;
       align-content: space-between;
+      min-inline-size: 0;
     }
 
     .system-card.is-active {
@@ -930,6 +960,11 @@
       --label-4: "Acciones";
     }
 
+    table.demand-table {
+      --label-2: "Página";
+      --label-3: "Cantidad";
+    }
+
     table.client-dom-table {
       --label-2: "Dominio propio";
       --label-3: "Correo y DB";
@@ -981,14 +1016,16 @@
     tbody tr:last-child th,
     tbody tr:last-child td { border-block-end: none; }
 
-    .company-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .company-name { font-size: 13px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
     .company-meta {
       margin-block-start: 2px;
       font-size: 11.5px;
       color: var(--muted);
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
+      overflow-wrap: anywhere;
     }
 
     .seat-bar {
@@ -1059,17 +1096,40 @@
         background: var(--surface-subtle);
         border-block-end: 1px solid var(--border);
         padding: 10px 12px;
+        overflow-wrap: anywhere;
       }
       td {
         border-block-end: 1px solid #F3F4F6;
         padding: 9px 12px;
         font-size: 12.5px;
+        overflow-wrap: anywhere;
       }
       td[colspan]::before { display: none !important; }
       td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 3px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.02em; }
       td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 3px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.02em; }
       td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 3px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.02em; }
       td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; color: var(--muted); display: block; margin-block-end: 5px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.02em; }
+    }
+
+    .web-demand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-block-end: 14px;
+    }
+    .web-demand-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .web-demand-controls select {
+      inline-size: auto;
+      min-inline-size: 140px;
+      font-size: 12.5px;
+      padding: 6px 10px;
     }
 
     /* Mobile Bottom Navigation & Touch Adaptation */
@@ -1085,22 +1145,36 @@
         inline-size: 100%;
         justify-content: space-between;
         gap: 6px;
+        min-inline-size: 0;
       }
       .service-switcher {
         flex: 1 1 100%;
         order: -1;
         justify-content: space-between;
         padding: 4px 10px;
+        min-inline-size: 0;
       }
       .service-switcher select {
         max-inline-size: none;
         flex: 1;
+        min-inline-size: 0;
         text-align: right;
       }
       #sync-badge-wrap { display: none; }
       .main-content {
         padding: 12px 12px calc(76px + env(safe-area-inset-bottom, 0px));
         gap: 14px;
+      }
+      .web-demand-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        inline-size: 100%;
+        gap: 8px;
+      }
+      .web-demand-controls select,
+      .web-demand-controls .btn {
+        inline-size: 100%;
+        min-inline-size: 0;
       }
       .metric-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1109,11 +1183,12 @@
         padding: 12px 13px;
         gap: 4px;
       }
-      .metric-val { font-size: 19px; }
+      .metric-val { font-size: 18px; overflow-wrap: anywhere; }
       .metric-label { font-size: 11px; }
-      .metric-sub { font-size: 11px; }
+      .metric-sub { font-size: 11px; overflow-wrap: anywhere; }
       .panel-head { padding: 11px 13px; }
       .panel-body { padding: 13px; }
+      .list-row { padding: 10px 13px; }
       .filter-toolbar { padding: 10px 12px; }
       .segmented {
         flex-wrap: nowrap;
@@ -1125,11 +1200,12 @@
       .segmented::-webkit-scrollbar { display: none; }
       .seg-btn { white-space: nowrap; flex: none; padding: 6px 10px; }
       .search-wrap { max-inline-size: none; flex: 1 1 100%; }
-      .table-wrapper { max-block-size: none; }
+      .table-wrapper { max-block-size: none; scrollbar-gutter: auto; }
       .system-card { padding: 13px; }
       .system-kv-row { flex-direction: column; align-items: flex-start; gap: 2px; }
       .system-kv-row code, .system-kv-row a { max-inline-size: 100%; white-space: normal; word-break: break-all; }
       .auth-card { padding: 22px 18px; }
+      input[type="range"] { inline-size: 100%; max-inline-size: 100%; }
       input[type="text"],
       input[type="password"],
       input[type="url"],
@@ -1181,12 +1257,20 @@
         background: transparent;
         color: var(--muted);
         font-family: inherit;
-        font-size: 10.5px;
+        font-size: 10px;
         font-weight: 500;
         padding: 4px 2px;
         min-block-size: 44px;
+        min-inline-size: 0;
+        overflow: hidden;
         cursor: pointer;
         border-radius: 6px;
+      }
+      .mbn-btn span {
+        max-inline-size: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       .mbn-btn svg { inline-size: 18px; block-size: 18px; }
       .mbn-btn[aria-current="page"] {
@@ -1791,7 +1875,7 @@
               <h2>Dominios independientes de clientes (Marca propia)</h2>
             </div>
             <div class="panel-body" style="border-block-end:1px solid var(--border);">
-              <form id="client-domain-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+              <form id="client-domain-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end;">
                 <div class="field">
                   <label for="cd-company">Empresa cliente *</label>
                   <input id="cd-company" type="text" placeholder="Comercializadora Caribe" required />
@@ -1903,7 +1987,7 @@
               <span id="sim-summary-tag" class="tag mono">10 clientes</span>
             </div>
             <div class="panel-body" style="display:grid;gap:16px;">
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;align-items:end;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px;align-items:end;">
                 <div class="field">
                   <label for="sim-domain-mode">Dominio / Marca</label>
                   <select id="sim-domain-mode">
@@ -2172,11 +2256,11 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         </section>
         <!-- VISTA 7: DEMANDA WEB -->
         <section id="view-web_demand" aria-label="Demanda y visitas del sitio web" hidden>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block-end:14px;">
+          <div class="web-demand-bar">
             <span class="field-hint">Tráfico real, páginas más consultadas y señales de interés comercial de la página de la empresa.</span>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <select id="web-demand-site" aria-label="Sitio web" style="font-size:12.5px;padding:6px 10px;"></select>
-              <select id="web-demand-days" aria-label="Período" style="font-size:12.5px;padding:6px 10px;">
+            <div class="web-demand-controls">
+              <select id="web-demand-site" aria-label="Sitio web"></select>
+              <select id="web-demand-days" aria-label="Período">
                 <option value="7">Últimos 7 días</option>
                 <option value="30" selected>Últimos 30 días</option>
                 <option value="90">Últimos 90 días</option>
@@ -2243,7 +2327,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                 <span class="mono" style="font-size:12px;color:var(--muted);">Clics comerciales</span>
               </div>
               <div tabindex="0" role="region" aria-label="Señales de demanda comercial" class="table-wrapper">
-                <table class="reg-table">
+                <table class="reg-table demand-table">
                   <thead>
                     <tr>
                       <th>Acción / Interés</th>
