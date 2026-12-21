@@ -32,7 +32,7 @@ const FEATURED_CASES = [
     label: "Sistema Insignia · Contabilidad y DIAN",
     title: "NeuroLabs ERP Contable v3.4",
     summary:
-      "Plataforma de escritorio Windows (Electron) y sincronización multi-empresa en Cloudflare + PostgreSQL para emitir facturación electrónica UBL 2.1, nómina, documento soporte, tesorería y estados financieros NIIF bajo PUC Colombia.",
+      "Plataforma de escritorio Windows y sincronización multi-empresa en la nube para emitir facturación electrónica UBL 2.1, nómina, documento soporte, tesorería y estados financieros NIIF bajo PUC Colombia.",
     highlights: [
       "Firma digital XAdES-BES y envío directo WCF a la DIAN",
       "Partida doble automática en ventas, compras, caja menor y nómina",
@@ -93,9 +93,9 @@ const PROJECTS: ProjectEntry[] = [
     title: "Consola Multi-Empresa y Analítica SaaS",
     clientScope: "Contadores y administración central",
     description:
-      "Panel central en Cloudflare Pages para gestionar licencias, cupos de usuarios, respaldos JSON, vencimientos y telemetría de demanda web en tiempo real.",
+      "Panel central web para gestionar licencias, cupos de usuarios, respaldos y analítica de demanda en tiempo real.",
     outcome: "Operación multi-cliente centralizada desde navegador o móvil",
-    stack: ["Cloudflare Workers", "Neon PostgreSQL", "Pages"],
+    stack: ["API Cloud", "PostgreSQL", "Panel Web"],
   },
   {
     id: "auditoria-publica",
