@@ -1,162 +1,109 @@
-import { ArrowRight, BarChart3, CheckCircle, Clock, MessageCircle, Settings, TrendingUp, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/brand";
 
-const BENEFITS = [
+const METRICS = [
   {
-    icon: Clock,
-    metric: "70%",
+    value: "70%",
     label: "Menos tiempo en atención inicial",
-    description: "Los agentes resuelven preguntas frecuentes y filtran prospectos antes de pasar a tu equipo.",
+    note: "Consultas frecuentes filtradas antes de pasar al equipo humano.",
   },
   {
-    icon: TrendingUp,
-    metric: "< 60",
-    metricSuffix: "días",
-    label: "Retorno de inversión estimado",
-    description: "Implementación por fases pensada para generar ahorro y ventas desde las primeras semanas.",
+    value: "< 60 d",
+    label: "Retorno estimado",
+    note: "Implementación gradual orientada a recuperar inversión rápido.",
   },
   {
-    icon: Zap,
-    metric: "24/7",
-    label: "Operación continua en la nube",
-    description: "Atención en madrugadas, fines de semana y festivos sin recargos operativos.",
+    value: "24/7",
+    label: "Operación continua",
+    note: "Disponibilidad constante en horarios nocturnos y fines de semana.",
   },
   {
-    icon: MessageCircle,
-    metric: "3x",
-    label: "Capacidad simultánea de respuesta",
-    description: "Atiende múltiples conversaciones paralelas con tono corporativo consistente.",
+    value: "100%",
+    label: "Código propio",
+    note: "Sin depender de licencias cerradas ni plataformas intermediarias.",
   },
 ];
 
 const STEPS = [
   {
     number: "01",
-    icon: BarChart3,
     title: "Diagnóstico",
-    description: "Identificamos cuellos de botella en ventas, facturación o archivo y definimos el alcance.",
+    description: "Escuchamos tu flujo actual de ventas, facturación o archivo y definimos qué vale la pena automatizar.",
   },
   {
     number: "02",
-    icon: Settings,
     title: "Configuración",
-    description: "Conectamos reglas de negocio, documentos, catálogo de productos y tonos de respuesta.",
+    description: "Adaptamos el sistema o entrenamos el agente con tus documentos, tarifas y reglas reales.",
   },
   {
     number: "03",
-    icon: Zap,
     title: "Despliegue",
-    description: "Integramos en WhatsApp, Web, ERP o Cloudflare Edge con pruebas reales supervisadas.",
+    description: "Publicamos en tu infraestructura o Cloudflare Edge con pruebas supervisadas junto a tu equipo.",
   },
   {
     number: "04",
-    icon: CheckCircle,
     title: "Medición",
-    description: "Monitoreamos visitas, conversiones y métricas de uso para optimizar semana a semana.",
+    description: "Revisamos visitas, demanda y rendimiento real para afinar cada detalle con el tiempo.",
   },
 ];
 
 export const AgentMarketingBenefits = () => {
   return (
-    <section id="beneficios" className="relative py-20 md:py-24 bg-[#0A0E17] text-white px-4 sm:px-6 lg:px-8 overflow-hidden isolate">
-      <div aria-hidden="true" className="absolute inset-0 studio-aura-gradient pointer-events-none" />
-
-      <div className="relative z-10 max-w-7xl mx-auto">
+    <section id="beneficios" className="py-20 md:py-24 bg-[#191816] text-[#FAF8F4] px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="text-xs font-mono font-semibold tracking-[0.22em] uppercase text-emerald-300 mb-4">
-            Impacto Operativo Medible
+        <div className="max-w-2xl mb-16">
+          <p className="text-sm font-medium text-[#E09278] mb-3">
+            Cómo trabajamos
           </p>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
-            Lo que cambia cuando{" "}
-            <span className="text-gray-300 font-normal">tu infraestructura trabaja sola.</span>
+          <h2 className="font-serif text-3xl sm:text-5xl font-medium text-[#FAF8F4] tracking-tight leading-[1.1]">
+            Resultados claros, sin exageraciones técnicas.
           </h2>
-          <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-            Diseñado para pymes, contadores y entidades que necesitan velocidad sin perder control contable ni seguridad.
+        </div>
+
+        {/* Hairline Typographic Metrics (NO cards) */}
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-white/15 divide-y sm:divide-y-0 sm:divide-x divide-white/15 mb-20">
+          {METRICS.map((item, idx) => (
+            <div key={idx} className="py-8 sm:px-6 first:sm:pl-0 last:sm:pr-0">
+              <dd className="font-serif text-4xl sm:text-5xl font-normal text-[#FAF8F4] tracking-tight mb-3">
+                {item.value}
+              </dd>
+              <dt className="text-sm font-semibold text-[#FAF8F4] mb-1.5">
+                {item.label}
+              </dt>
+              <p className="text-xs sm:text-sm text-[#A8A298] leading-relaxed">
+                {item.note}
+              </p>
+            </div>
+          ))}
+        </dl>
+
+        {/* Horizontal Editorial Steps */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-14">
+          {STEPS.map((step) => (
+            <div key={step.number} className="space-y-2.5">
+              <span className="text-xs font-medium text-[#D97757]">{step.number}</span>
+              <h3 className="text-base font-semibold text-[#FAF8F4]">{step.title}</h3>
+              <p className="text-sm text-[#B8B2A6] leading-relaxed">{step.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="pt-8 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-sm text-[#CFCAC0]">
+            ¿Quieres ver cómo aplicaría esto en tu empresa?
           </p>
-        </div>
-
-        {/* Dark Studio Benefits Grid (High Contrast) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
-          {BENEFITS.map((benefit, idx) => {
-            const Icon = benefit.icon;
-            return (
-              <div
-                key={idx}
-                className="editorial-card-hover rounded-2xl p-6 bg-[#111827]/90 border border-white/15 flex flex-col gap-4"
-              >
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center">
-                  <Icon aria-hidden="true" className="w-5 h-5 text-emerald-300" strokeWidth={1.9} />
-                </div>
-                <div>
-                  <div className="flex items-baseline gap-1.5 mb-1.5">
-                    <span className="text-4xl font-extrabold tracking-tight text-white font-mono">
-                      {benefit.metric}
-                    </span>
-                    {benefit.metricSuffix && (
-                      <span className="text-base font-mono font-semibold text-emerald-300">
-                        {benefit.metricSuffix}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-sm font-bold mb-2 text-white">{benefit.label}</p>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">{benefit.description}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Process Steps */}
-        <div className="border-t border-white/15 pt-16">
-          <div className="text-center mb-12">
-            <p className="text-xs font-mono font-semibold tracking-[0.22em] uppercase text-emerald-300 mb-3">
-              Metodología de Implementación
-            </p>
-            <h3 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight">
-              Del diagnóstico a producción{" "}
-              <span className="text-gray-300 font-normal">en semanas, no meses.</span>
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {STEPS.map((step, idx) => {
-              const StepIcon = step.icon;
-              return (
-                <div key={idx} className="relative p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
-                      <StepIcon aria-hidden="true" className="w-5 h-5 text-emerald-300" strokeWidth={1.75} />
-                    </div>
-                    <span className="text-xs font-mono font-bold text-gray-300">{step.number}</span>
-                  </div>
-                  <h4 className="text-base font-bold text-white mb-2">{step.title}</h4>
-                  <p className="text-sm text-gray-300 leading-relaxed">{step.description}</p>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* CTA Final */}
-          <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              id="cta-empezar-ahora"
-              href={getWhatsAppUrl("Hola, quiero empezar con una solución de NeuroLabs para mi empresa")}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="cta:solicitar_demo"
-              className="group inline-flex items-center gap-2 px-8 py-4 bg-white text-[#0A0E17] font-bold rounded-xl hover:bg-emerald-300 transition-colors text-sm"
-            >
-              Empezar Ahora
-              <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </a>
-            <a
-              href="#software"
-              className="text-sm text-gray-200 hover:text-white transition-colors font-semibold underline underline-offset-4"
-            >
-              Explorar ERP y software empresarial
-            </a>
-          </div>
+          <a
+            id="cta-empezar-ahora"
+            href={getWhatsAppUrl("Hola, quiero revisar un proyecto con NeuroLabs")}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="cta:solicitar_demo"
+            className="group inline-flex items-center gap-2 px-6 py-3 bg-[#FAF8F4] text-[#191816] font-semibold rounded-lg hover:bg-[#E6E1D6] transition-colors text-sm self-start sm:self-auto"
+          >
+            <span>Agendar revisión inicial</span>
+            <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          </a>
         </div>
       </div>
     </section>

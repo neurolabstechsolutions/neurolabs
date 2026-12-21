@@ -1,22 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
   --in-oklab: ;
-  --editorial-canvas: #FAF9F6;
+  --editorial-canvas: #FAF8F4;
   --editorial-surface: #FFFFFF;
-  --editorial-subtle: #F3F1EC;
-  --editorial-border: #E6E3DC;
-  --editorial-ink: #111827;
-  --editorial-muted: #4B5563;
-  --studio-dark: #0A0E17;
-  --studio-panel: #111827;
-  --studio-border: rgba(255, 255, 255, 0.12);
-  --brand-forest: #0F5132;
-  --brand-emerald: #10B981;
+  --editorial-stone: #F2EFE8;
+  --editorial-border: #E3DED4;
+  --editorial-border-strong: #CEC7BA;
+  --editorial-ink: #191816;
+  --editorial-muted: #57534B;
+  --editorial-charcoal: #191816;
+  --editorial-charcoal-soft: #23211E;
+  --editorial-accent: #1F4E3D;
+  --editorial-clay: #C25E3E;
 }
 
 @supports (background: linear-gradient(in oklab, white, black)) {
@@ -45,106 +43,48 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p, blockquote, li {
+    text-wrap: pretty;
+  }
+
   :root {
-    --background: 40 33% 98%;
-    --foreground: 220 39% 11%;
+    --background: 40 38% 97%;
+    --foreground: 36 8% 9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 39% 11%;
+    --card-foreground: 36 8% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 39% 11%;
+    --popover-foreground: 36 8% 9%;
 
-    --primary: 220 39% 11%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 36 8% 9%;
+    --primary-foreground: 40 38% 97%;
 
-    --secondary: 40 20% 94%;
-    --secondary-foreground: 220 39% 11%;
+    --secondary: 38 24% 93%;
+    --secondary-foreground: 36 8% 9%;
 
-    --muted: 40 20% 94%;
-    --muted-foreground: 220 9% 35%;
+    --muted: 38 24% 93%;
+    --muted-foreground: 38 7% 32%;
 
-    --accent: 40 20% 94%;
-    --accent-foreground: 220 39% 11%;
+    --accent: 38 24% 93%;
+    --accent-foreground: 36 8% 9%;
 
-    --destructive: 0 84% 55%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 40 16% 88%;
-    --input: 40 16% 88%;
-    --ring: 220 39% 11%;
+    --border: 38 21% 86%;
+    --input: 38 21% 86%;
+    --ring: 36 8% 9%;
 
     --radius: 0.5rem;
   }
 
-  .dark {
-    --background: 222 40% 7%;
-    --foreground: 0 0% 98%;
-
-    --card: 220 39% 11%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 220 39% 11%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 220 39% 11%;
-
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 70%;
-
-    --accent: 217 33% 17%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 212 27% 84%;
-  }
-
   * {
     @apply border-border;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading;
-  }
-}
-
-/* =====================================================================
-   EDITORIAL AI STUDIO PATTERNS & MOTION (Reduced-Motion Safe)
-===================================================================== */
-.editorial-dot-grid {
-  --dot-size: 1px;
-  --dot-gap: 28px;
-  background-image: radial-gradient(circle, rgba(17, 24, 39, 0.14) var(--dot-size), transparent calc(var(--dot-size) + 0.5px));
-  background-size: var(--dot-gap) var(--dot-gap);
-}
-
-.studio-aura-gradient {
-  background: radial-gradient(
-    75% 65% at 70% 15% var(--in-oklab),
-    rgba(16, 185, 129, 0.18),
-    rgba(37, 99, 235, 0.08) 50%,
-    transparent 100%
-  );
-}
-
-.editorial-card-hover {
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .editorial-card-hover {
-    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-  }
-  .editorial-card-hover:hover {
-    transform: translateY(-2px);
   }
 }
 
@@ -163,20 +103,20 @@
 }
 
 .nl-drawer::backdrop {
-  background: rgba(10, 14, 23, 0.55);
-  backdrop-filter: blur(4px);
+  background: rgba(25, 24, 22, 0.45);
+  backdrop-filter: blur(3px);
 }
 
 .nl-drawer-sheet {
-  inline-size: min(22rem, 86dvw);
+  inline-size: min(21rem, 86dvw);
   block-size: 100svh;
-  background: #FAF9F6;
-  color: #111827;
-  border-inline-end: 1px solid #E6E3DC;
+  background: #FAF8F4;
+  color: #191816;
+  border-inline-end: 1px solid #E3DED4;
   display: grid;
   grid-template-rows: auto 1fr auto;
   overflow-y: auto;
-  box-shadow: 0 24px 48px rgba(9, 9, 11, 0.24);
+  box-shadow: 0 24px 48px rgba(25, 24, 22, 0.18);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -186,7 +126,7 @@
   @keyframes nl-drawer-in {
     from {
       opacity: 0;
-      transform: translateX(-16px);
+      transform: translateX(-14px);
     }
     to {
       opacity: 1;
@@ -199,12 +139,5 @@
   [aria-current="page"] {
     outline: 2px solid Highlight;
     outline-offset: 2px;
-  }
-}
-
-@layer utilities {
-  .text-gradient-corporate {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg var(--in-oklab), #111827, #0F5132);
   }
 }
