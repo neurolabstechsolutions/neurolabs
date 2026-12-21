@@ -1,0 +1,9 @@
+{
+  "$schema": "../cloudflare-worker/node_modules/wrangler/config-schema.json",
+  "name": "neurolabs-web",
+  "compatibility_date": "2025-02-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
