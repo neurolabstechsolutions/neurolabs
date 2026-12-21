@@ -1488,6 +1488,142 @@
     .toast-card.error { border-inline-start: 3px solid var(--danger); }
     .toast-msg { font-size: 12.5px; font-weight: 500; line-height: 1.4; }
 
+    /* Cloudflare Internal Docs View */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      min-inline-size: 0;
+    }
+
+    .docs-nav {
+      display: grid;
+      gap: 6px;
+      min-inline-size: 0;
+    }
+
+    .docs-nav-btn {
+      inline-size: 100%;
+      text-align: start;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      gap: 3px;
+      min-inline-size: 0;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .docs-nav-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .docs-nav-btn[aria-current="true"] {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .docs-nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-inline-size: 0;
+    }
+
+    .docs-nav-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .docs-nav-sub {
+      font-size: 11px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .docs-article {
+      display: grid;
+      gap: 16px;
+      min-inline-size: 0;
+    }
+
+    .docs-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      min-inline-size: 0;
+    }
+
+    .docs-kv-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      padding: 10px 12px;
+      display: grid;
+      gap: 4px;
+      min-inline-size: 0;
+    }
+
+    .docs-kv-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .docs-kv-val {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .docs-list {
+      margin: 0;
+      padding-inline-start: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .docs-list li {
+      overflow-wrap: anywhere;
+    }
+
+    .docs-section-title {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .docs-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .docs-layout {
+        grid-template-columns: 1fr;
+      }
+      .docs-nav {
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -1647,6 +1783,13 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
                   <span>Costos y cupos</span>
                 </span>
+              </button>
+              <button type="button" class="nav-item" data-view="docs">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                  <span>Documentación</span>
+                </span>
+                <span id="nav-docs-count" class="nav-count mono">5</span>
               </button>
             </div>
           </div>
@@ -2358,6 +2501,29 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             </div>
           </div>
         </section>
+
+        <!-- ===== CLOUDFLARE DOCS (PRIVATE SAAS) ===== -->
+        <section id="view-docs" aria-label="Documentación técnica de proyectos Cloudflare" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Documentación Real — Ecosistema Cloudflare NeuroLabs</h2>
+                <p>Inventario técnico privado por proyecto (sin omitir rutas, tablas, módulos ni limitaciones observadas). Cuenta <span class="mono">293804fd29a27ee7eb8a8afa5a716493</span>.</p>
+              </div>
+              <div class="docs-actions">
+                <select id="docs-project-select" class="select" aria-label="Seleccionar proyecto documentado" style="min-inline-size:210px;"></select>
+                <button type="button" id="btn-copy-doc-md" class="btn btn-secondary btn-sm">Copiar Markdown</button>
+                <button type="button" id="btn-download-doc-md" class="btn btn-secondary btn-sm">Descargar .md</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="docs-layout">
+                <aside class="docs-nav" id="docs-nav-list" aria-label="Proyectos desplegados en Cloudflare"></aside>
+                <div class="docs-article" id="docs-detail-container"></div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -2751,6 +2917,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       web_demand: 'Demanda Web',
       domains: 'Dominios',
       costs: 'Costos y cupos',
+      docs: 'Documentación',
       tenants: 'Clientes',
       support: 'Usuarios',
       infra: 'Estado API',
@@ -2773,6 +2940,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       webAnalyticsByService: {},
       selectedWebServiceId: 'svc-neurolabs-web',
       webDemandDays: 30,
+      selectedDocProjectId: 'global',
       domainConfig: { rootDomain: 'neurolabstech.org', provider: 'CLOUDFLARE' },
       clientDomains: [],
       registrarConfigured: false,
@@ -3096,6 +3264,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       });
       $('topbar-title').textContent = VIEW_TITLES[viewId];
       $('app-shell').classList.remove('drawer-open');
+      if (viewId === 'docs') renderDocsView();
     }
 
     document.querySelectorAll('.nav-item[data-view], .mbn-btn[data-view]').forEach((btn) => {
@@ -3963,6 +4132,546 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     }
 
     // =========================================================================
+    // Documentación Interna de Proyectos Cloudflare
+    // =========================================================================
+    const CLOUDFLARE_PROJECT_DOCS = [
+      {
+        id: 'global',
+        filename: 'README.md',
+        title: 'Resumen del Ecosistema Cloudflare',
+        shortType: 'Cuenta & Mapa',
+        url: 'https://dash.cloudflare.com/293804fd29a27ee7eb8a8afa5a716493',
+        repoPath: 'docs/cloudflare/README.md',
+        summary: 'Inventario consolidado de los 5 proyectos activos en Cloudflare (3 Workers y 2 Pages) más la zona DNS solutionsneurolabs.com para NEUROLABS TECH SOLUTIONS S.A.S.',
+        meta: [
+          { label: 'Cuenta Cloudflare', value: "Neurolabstechsolutions@gmail.com's Account" },
+          { label: 'Account ID', value: '293804fd29a27ee7eb8a8afa5a716493', mono: true },
+          { label: 'Subdominio Workers', value: 'neurolabs-tech-solutions.workers.dev', mono: true },
+          { label: 'Repo GitHub principal', value: 'neurolabstechsolutions/neurolabs (main)', mono: true },
+          { label: 'Zona DNS', value: 'solutionsneurolabs.com (ID 8040459634f1abebfcc74e6ce2ccda68 · initializing · 0 registros)', mono: true },
+          { label: 'Nameservers DNS', value: 'kelly.ns.cloudflare.com · lochlan.ns.cloudflare.com', mono: true },
+        ],
+        sections: [
+          {
+            title: 'Proyectos desplegados en Cloudflare (5)',
+            table: {
+              headers: ['Proyecto', 'Tipo', 'URL Productiva', 'Origen / Estado'],
+              rows: [
+                ['neurolabs-erp-cloud', 'Cloudflare Worker', 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev', 'cloudflare-worker/ · En línea (bd1c4979-6706-424c-96e0-588db00dddf3)'],
+                ['neurolabs-web', 'Worker Static Assets', 'https://neurolabs-web.neurolabs-tech-solutions.workers.dev', 'website/ · En línea (2a2438c1-fa41-40a3-8d36-e9bbb2be6622)'],
+                ['neurolabs-saas-admin', 'Cloudflare Pages', 'https://neurolabs-saas-admin.pages.dev', 'saas-admin/ · En línea (Git Provider Yes, rama main)'],
+                ['cultura-inventario-api', 'Cloudflare Worker', 'https://cultura-inventario-api.neurolabs-tech-solutions.workers.dev', 'Repo externo Cultura · /health UP (neon-postgresql)'],
+                ['cultura-inventario-web', 'Cloudflare Pages', 'https://cultura-inventario-web.pages.dev', 'Repo externo Cultura · Git Provider Yes (Next.js App Router)'],
+              ],
+            },
+          },
+          {
+            title: 'Relación con ERP Desktop Electron (v3.4.1)',
+            bullets: [
+              'El ERP de escritorio Windows (src/) sincroniza contra neurolabs-erp-cloud mediante src/services/cloud/neonWorkerClient.ts (DEFAULT_NEON_WORKER_URL).',
+              'Expone 31 módulos en TabActiva (src/components/layout/Sidebar.tsx): 28 de sector privado/contable y 3 de PUBLICO_ALCALDIA (pub_presupuesto, pub_tributario, pub_control).',
+              'Sincroniza 25 COLLECTION_KEYS más PUBLIC_SECTOR_ARRAY_KEYS en lotes de 150 registros vía POST /sync/push.',
+              'La firma electrónica DIAN y comunicación SOAP directa (vpfe.dian.gov.co) se ejecutan localmente en Node.js (electron/dianClient.js), no desde el Worker.',
+            ],
+          },
+          {
+            title: 'Alcance de privacidad y evidencia',
+            bullets: [
+              'La ruta pública /docs del sitio web permanece generalizada por privacidad; este módulo del cPanel contiene el mapa técnico completo detrás de X-Master-Key.',
+              'Los dos proyectos de Cultura pertenecen a un workspace externo (C:\\Users\\jafet\\Pictures\\Cultura): su ficha documenta únicamente lo verificado en Cloudflare, /health, HTML en vivo y la plantilla del cPanel.',
+            ],
+          },
+        ],
+        commands: [
+          '# Worker Backend ERP',
+          '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd deploy --config cloudflare-worker/wrangler.toml',
+          '',
+          '# Sitio Web Corporativo (SPA)',
+          'npm --prefix website run build',
+          '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd deploy --config website/wrangler.jsonc',
+          '',
+          '# cPanel SaaS Admin (Pages)',
+          '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd pages deploy saas-admin --project-name=neurolabs-saas-admin --branch=main --commit-dirty=true',
+        ].join('\n'),
+      },
+      {
+        id: 'neurolabs-erp-cloud',
+        filename: '01-neurolabs-erp-cloud.md',
+        title: '01. neurolabs-erp-cloud',
+        shortType: 'Worker API Edge',
+        serviceMatch: { id: 'svc-neurolabs-erp', host: 'neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev' },
+        url: 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev',
+        repoPath: 'cloudflare-worker/src/index.ts · schema_neon.sql · wrangler.toml',
+        summary: 'Núcleo API serverless multi-tenant en TypeScript sobre Cloudflare Workers + Neon PostgreSQL. Gestiona autenticación, sincronización ERP por lotes, telemetría de API, demanda web, estado del cPanel y registro de dominios.',
+        meta: [
+          { label: 'Tipo Cloudflare', value: 'Cloudflare Worker (TypeScript)' },
+          { label: 'Deployment ID', value: 'bd1c4979-6706-424c-96e0-588db00dddf3', mono: true },
+          { label: 'Runtime / Flags', value: 'compatibility_date = 2025-02-01 · nodejs_compat', mono: true },
+          { label: 'Dependencias clave', value: '@neondatabase/serverless ^0.10.4 · wrangler ^3.109.0', mono: true },
+          { label: 'Seguridad Auth', value: 'PBKDF2-SHA256 (100000 iter) · JWT HS256 (7 días) + token_version' },
+          { label: 'Secretos Env', value: 'DATABASE_URL, AUTH_SECRET, MASTER_ADMIN_KEY, CLOUDFLARE_ACCOUNT_ID?, CLOUDFLARE_API_TOKEN?', mono: true },
+        ],
+        sections: [
+          {
+            title: 'Tablas y vistas en Neon PostgreSQL',
+            table: {
+              headers: ['Objeto SQL', 'Origen', 'Función real'],
+              rows: [
+                ['empresas', 'schema_neon.sql + upgrades', 'Catálogo de tenants, plan, licencia, vencimiento y avisos.'],
+                ['empresa_usuarios', 'schema_neon.sql', 'Usuarios por tenant con hash PBKDF2, rol, estado activo y token_version.'],
+                ['empresa_configs', 'schema_neon.sql', 'Configuración JSON por empresa sincronizada desde el ERP.'],
+                ['empresa_registros', 'schema_neon.sql', 'Registros por colección/ID (índice idx_empresa_registros_lookup, lotes de 150 vía UNNEST).'],
+                ['v_facturas / v_asientos_contables / v_movimientos_tesoreria', 'schema_neon.sql', 'Vistas SQL sobre registros sincronizados.'],
+                ['api_metricas_diarias', 'ensureSchemaUpgrades()', 'Conteo diario por categoría (classifyPath + recordRequestMetric en ctx.waitUntil).'],
+                ['cpanel_estado', 'ensureSchemaUpgrades()', 'Estado compartido multi-sistema de neurolabs-saas-admin.'],
+                ['web_metricas_diarias / web_referrers_diarios', 'ensureSchemaUpgrades()', 'Vistas web, eventos CTA, rutas, países y fuentes de referencia.'],
+              ],
+            },
+          },
+          {
+            title: 'Inventario completo de 24 rutas HTTP',
+            table: {
+              headers: ['Auth', 'Ruta', 'Función real'],
+              rows: [
+                ['Pública', 'GET /health', 'Estado del Worker y latencia contra Neon PostgreSQL.'],
+                ['Pública', 'POST /public/web-hit', 'Recibe beacons pageview y cta:* desde sitios web registrados.'],
+                ['JWT Bearer', 'POST /auth/login', 'Autentica usuario PBKDF2 y emite JWT HS256 (7 días).'],
+                ['JWT Bearer', 'GET /auth/session', 'Valida JWT, token_version, usuario activo y vigencia de licencia.'],
+                ['JWT Bearer', 'GET /sync/pull', 'Descarga configuración y colecciones ERP de la empresa autenticada.'],
+                ['JWT Bearer', 'POST /sync/push', 'Upsert de configuración y lotes de 150 registros vía UNNEST.'],
+                ['JWT Bearer', 'DELETE /sync/record', 'Elimina un registro puntual del tenant autenticado.'],
+                ['JWT Bearer', 'POST /sync/clear-transactional', 'Limpia datos transaccionales aislados al tenant autenticado.'],
+                ['X-Master-Key', 'POST /auth/bootstrap-tenant', 'Crea nueva empresa tenant y usuario administrador inicial.'],
+                ['X-Master-Key', 'GET /admin/tenants', 'Lista empresas, estado de licencia, plan y conteos.'],
+                ['X-Master-Key', 'POST /admin/tenants/status', 'Actualiza estado de licencia, vencimiento, plan o aviso.'],
+                ['X-Master-Key', 'POST /admin/tenants/reset-password', 'Restablece contraseña de usuario en un tenant.'],
+                ['X-Master-Key', 'GET /admin/tenants/users', 'Lista usuarios de un tenant específico.'],
+                ['X-Master-Key', 'POST /admin/tenants/users', 'Crea usuario adicional con rol dentro de un tenant.'],
+                ['X-Master-Key', 'POST /admin/tenants/users/toggle', 'Activa/desactiva usuario y revoca sesiones (token_version).'],
+                ['X-Master-Key', 'GET /admin/tenants/backup', 'Exporta respaldo JSON completo de un tenant.'],
+                ['X-Master-Key', 'GET /admin/telemetry', 'Requests diarios (api_metricas_diarias) y tamaño en Neon.'],
+                ['X-Master-Key', 'GET /admin/web-analytics', 'Métricas web (7/30/90d): páginas, países, referrers y CTAs.'],
+                ['X-Master-Key', 'GET /admin/domains/status', 'Verifica si CLOUDFLARE_ACCOUNT_ID y API_TOKEN están configurados.'],
+                ['X-Master-Key', 'GET /admin/domains/search', 'Búsqueda de dominios vía Cloudflare Registrar.'],
+                ['X-Master-Key', 'POST /admin/domains/check', 'Comprueba disponibilidad de dominio en Cloudflare Registrar.'],
+                ['X-Master-Key', 'POST /admin/domains/register', 'Solicita registro de dominio en Cloudflare Registrar.'],
+                ['X-Master-Key', 'GET /admin/cpanel-state', 'Lee catálogo de sistemas y configuración de dominios del cPanel.'],
+                ['X-Master-Key', 'POST /admin/cpanel-state', 'Guarda catálogo multi-sistema del cPanel en Neon.'],
+              ],
+            },
+          },
+        ],
+        commands: '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd deploy --config cloudflare-worker/wrangler.toml',
+      },
+      {
+        id: 'neurolabs-web',
+        filename: '02-neurolabs-web.md',
+        title: '02. neurolabs-web',
+        shortType: 'Worker Static Assets',
+        serviceMatch: { id: 'svc-neurolabs-web', host: 'neurolabs-web.neurolabs-tech-solutions.workers.dev' },
+        url: 'https://neurolabs-web.neurolabs-tech-solutions.workers.dev',
+        repoPath: 'website/src/App.tsx · wrangler.jsonc · src/lib/webTelemetry.ts · src/lib/brand.ts',
+        summary: 'Sitio web corporativo SPA (React + Vite + React Router v6) servido desde assets estáticos en Cloudflare Workers con telemetría comercial integrada hacia neurolabs-erp-cloud.',
+        meta: [
+          { label: 'Tipo Cloudflare', value: 'Worker Static Assets (SPA)' },
+          { label: 'Deployment ID', value: '2a2438c1-fa41-40a3-8d36-e9bbb2be6622', mono: true },
+          { label: 'wrangler.jsonc', value: 'assets.directory = ./dist · single-page-application', mono: true },
+          { label: 'Telemetría web', value: 'WebDemandTracker -> POST /public/web-hit (sendBeacon / keepalive)' },
+        ],
+        sections: [
+          {
+            title: 'Rutas corporativas principales (Diseño Editorial)',
+            table: {
+              headers: ['Ruta', 'Propósito verificado'],
+              rows: [
+                ['/', 'Presentación ejecutiva de NEUROLABS TECH SOLUTIONS S.A.S., propuesta de valor y acceso directo a soluciones.'],
+                ['/soluciones', 'Oferta comercial de ERP contable/DIAN, plataformas sector público y automatización.'],
+                ['/nosotros', 'Equipo directivo, visión empresarial, innovación y respaldo institucional.'],
+                ['/portfolio', 'Portafolio real de sistemas construidos y casos desplegados.'],
+                ['/docs', 'Documentación pública de alto nivel (oculta detalles privados e internos por seguridad).'],
+              ],
+            },
+          },
+          {
+            title: 'Rutas adicionales presentes en website/src/App.tsx',
+            bullets: [
+              'Dashboards y automatización: /dashboard/usage, /dashboard/billing, /dashboard/automations, /automations, /dashboard/analytics, /analytics.',
+              'Marketplace y Core AI: /marketplace, /marketplace/:domain, /admin/core-ai.',
+              'Proveedores: /proveedores/registro, /:domain/proveedores/registro, /marketplace/proveedores/registro.',
+              'Módulo web de ventas (/ventas/*): /ventas/login, /ventas, /ventas/nueva, /ventas/gastos, /ventas/pendientes, /ventas/historial, /ventas/business.',
+              'Módulo web contable (/contabilidad/*): /contabilidad/login, índice /contabilidad, reportes, patrimonio, cuentas, asientos, activos, facturacion, conciliacion, cxp, caja-menor, impuestos, certificados, nomina, terceros, exogena, tesoreria, recibos, egresos, asientos-niif, periodos, centros-costos, documentos, gestion-documental; más /gestion-documental y /documentos.',
+            ],
+          },
+          {
+            title: 'Eventos CTA rastreados y pendientes reales',
+            bullets: [
+              'Señales enviadas por WebDemandTracker: pageview, cta:whatsapp, cta:solicitar_demo, cta:ver_agentes, cta:portafolio, cta:chat_ia, cta:contacto_directo (omite localhost/127.0.0.1).',
+              'Pendiente 1 — website/api/chat.ts: handler serverless estilo Vercel (VITE_GROQ_API_KEY / GEMINI_API_KEYS) no activo en despliegue estático puro ./dist sin backend adicional.',
+              'Pendiente 2 — website/src/lib/brand.ts: conserva el número placeholder whatsappNumber: "573001234567".',
+              'Pendiente 3 — Dominio propio: solutionsneurolabs.com sigue en initializing en Cloudflare DNS.',
+            ],
+          },
+        ],
+        commands: [
+          'npm --prefix website run build',
+          '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd deploy --config website/wrangler.jsonc',
+        ].join('\n'),
+      },
+      {
+        id: 'neurolabs-saas-admin',
+        filename: '03-neurolabs-saas-admin.md',
+        title: '03. neurolabs-saas-admin',
+        shortType: 'Cloudflare Pages',
+        serviceMatch: { selfPages: true },
+        url: 'https://neurolabs-saas-admin.pages.dev',
+        repoPath: 'saas-admin/index.html',
+        summary: 'Consola operativa privada (cPanel SaaS) en Vanilla HTML/CSS/JS de archivo único. Centraliza el catálogo multi-sistema, demanda web, dominios, costos, tenants, usuarios y documentación Cloudflare tras X-Master-Key.',
+        meta: [
+          { label: 'Tipo Cloudflare', value: 'Cloudflare Pages (Git Provider: Yes)' },
+          { label: 'Rama de producción', value: 'main', mono: true },
+          { label: 'Implementación', value: 'Archivo único autónomo: saas-admin/index.html', mono: true },
+          { label: 'Autenticación', value: 'X-Master-Key validada contra Worker principal (/admin/tenants)' },
+        ],
+        sections: [
+          {
+            title: 'Todas las vistas operativas reales (9 vistas)',
+            table: {
+              headers: ['Vista (data-view)', 'Sección UI', 'Funciones exactas'],
+              rows: [
+                ['overview', 'Resumen', 'KPIs de sistemas en línea, clientes activos, ediciones, alertas, registros y enlaces rápidos.'],
+                ['systems', 'Sistemas', 'Directorio multi-sistema, alta/edición, Plantilla SICP Cultura y sincronización con cpanel_estado en Neon.'],
+                ['web_demand', 'Demanda Web', 'Métricas 7/30/90d vía GET /admin/web-analytics, gráfica SVG 14d, top páginas, países, referrers y CTAs.'],
+                ['domains', 'Dominios', 'Cloudflare Registrar (/admin/domains/*), planificador DNS raíz y marcas personalizadas por cliente.'],
+                ['costs', 'Costos y cupos', 'Consumo Neon (MB), cuota diaria Workers (100k/día), gráfica SVG 14d y simulador comercial USD/COP.'],
+                ['docs', 'Documentación', 'Fichas reales de los 5 proyectos Cloudflare con estado en vivo, copia Markdown y descarga .md.'],
+                ['tenants', 'Clientes', 'Alta de empresas, estado/vencimiento de licencia, avisos, revocación y backup JSON completo.'],
+                ['support', 'Usuarios', 'Gestión de usuarios por tenant, activación/desactivación y reseteo de contraseñas.'],
+                ['infra', 'Estado API', 'Verificación de /health por servicio y contrato de endpoints del Worker.'],
+              ],
+            },
+          },
+          {
+            title: 'Decisiones de seguridad aplicadas',
+            bullets: [
+              'No se publican archivos .md sueltos dentro de saas-admin/ para impedir lectura directa sin autenticación en *.pages.dev.',
+              'La documentación técnica interna vive en el repositorio (docs/cloudflare/) y dentro de #app-shell protegido por X-Master-Key.',
+            ],
+          },
+        ],
+        commands: '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd pages deploy saas-admin --project-name=neurolabs-saas-admin --branch=main --commit-dirty=true',
+      },
+      {
+        id: 'cultura-inventario-api',
+        filename: '04-cultura-inventario-api.md',
+        title: '04. cultura-inventario-api',
+        shortType: 'Worker API (Cultura)',
+        serviceMatch: { host: 'cultura-inventario-api.neurolabs-tech-solutions.workers.dev' },
+        url: 'https://cultura-inventario-api.neurolabs-tech-solutions.workers.dev',
+        repoPath: 'Externo (C:\\Users\\jafet\\Pictures\\Cultura)',
+        summary: 'API Worker en Cloudflare para la plataforma de control patrimonial e inventario de Secretaría de Cultura. Respaldada por Neon PostgreSQL y conectada al frontend cultura-inventario-web.',
+        meta: [
+          { label: 'Tipo Cloudflare', value: 'Cloudflare Worker (API Backend)' },
+          { label: 'Categoría cPanel', value: 'Sector Público (Preset SICP Cultura)' },
+          { label: 'Base de datos verificada', value: 'neon-postgresql (vía GET /health)', mono: true },
+          { label: 'Subdominio sugerido', value: 'cultura-api', mono: true },
+        ],
+        sections: [
+          {
+            title: 'Evidencia directa observada en producción',
+            bullets: [
+              'GET /health respondió HTTP 200 con {"ok":true,"status":"UP","service":"cultura-inventario-api","database":"neon-postgresql","pingMs":1170}.',
+              'Está preconfigurada en el botón "Plantilla SICP Cultura" (#btn-preset-cultura) de saas-admin/index.html.',
+              'A diferencia de neurolabs-erp-cloud, no implementa /admin/tenants ni /admin/telemetry; el cPanel lo monitorea vía /health salvo que se agreguen esas rutas en el repo de Cultura.',
+              'Por residir fuera de SoftawareContable, esta ficha no inventa rutas ni tablas internas no inspeccionadas.',
+            ],
+          },
+        ],
+        commands: '# Se despliega desde su repositorio externo (C:\\Users\\jafet\\Pictures\\Cultura)',
+      },
+      {
+        id: 'cultura-inventario-web',
+        filename: '05-cultura-inventario-web.md',
+        title: '05. cultura-inventario-web',
+        shortType: 'Pages Next.js (Cultura)',
+        serviceMatch: { host: 'cultura-inventario-web.pages.dev' },
+        url: 'https://cultura-inventario-web.pages.dev',
+        repoPath: 'Externo (C:\\Users\\jafet\\Pictures\\Cultura)',
+        summary: 'Aplicación web institucional en Cloudflare Pages (Next.js App Router) para la gestión, custodia y trazabilidad de bienes públicos y patrimonio cultural, conectada a cultura-inventario-api.',
+        meta: [
+          { label: 'Tipo Cloudflare', value: 'Cloudflare Pages (Git Provider: Yes)' },
+          { label: 'Stack observado en vivo', value: 'Next.js App Router' },
+          { label: 'Título HTML en vivo', value: 'Control Patrimonial e Inventario | Secretaría de Cultura' },
+          { label: 'Subdominio sugerido', value: 'cultura', mono: true },
+        ],
+        sections: [
+          {
+            title: 'Evidencia verificada en producción y relación cPanel',
+            bullets: [
+              'Meta description en vivo: "Plataforma institucional de gestión, custodia y trazabilidad de bienes públicos y patrimonio cultural."',
+              'Es la interfaz cliente asociada al Worker cultura-inventario-api dentro de la plantilla Sector Público (SICP Cultura) en saas-admin.',
+              'Al vivir su código fuente fuera de este workspace, no se inventan rutas privadas de Next.js no leídas directamente.',
+            ],
+          },
+        ],
+        commands: '# Despliegue automático vía Git Provider en Cloudflare Pages (repo Cultura)',
+      },
+    ];
+
+    function resolveDocLiveState(doc) {
+      if (doc.id === 'global') {
+        const total = state.services.length || 0;
+        const online = state.services.filter((s) => state.serviceStatus[s.id]?.online).length;
+        return { dot: online > 0 ? 'ok' : '', text: total ? `${online}/${total} sistemas en línea` : 'Sin sondeo' };
+      }
+      if (doc.serviceMatch?.selfPages) {
+        return { dot: 'ok', text: state.connected ? 'En línea (sesión activa)' : 'En línea' };
+      }
+      const match = state.services.find((s) => {
+        if (doc.serviceMatch?.id && s.id === doc.serviceMatch.id) return true;
+        const wUrl = String(s.workerUrl || '').toLowerCase();
+        const fUrl = String(s.webUrl || '').toLowerCase();
+        return doc.serviceMatch?.host && (wUrl.includes(doc.serviceMatch.host) || fUrl.includes(doc.serviceMatch.host));
+      });
+      if (!match) {
+        return { dot: 'info', text: 'No agregado en Sistemas (agregable desde Sistemas)' };
+      }
+      const st = state.serviceStatus[match.id];
+      if (!st) return { dot: '', text: 'Pendiente de sondeo' };
+      if (st.online) return { dot: 'ok', text: `En línea (${st.pingMs ?? '--'} ms)` };
+      return { dot: 'bad', text: st.error || 'Sin enlace' };
+    }
+
+    function buildDocMarkdown(doc) {
+      const lines = [
+        `# ${doc.title}`,
+        '',
+        `> ${doc.summary}`,
+        '',
+        `- **URL / Endpoint:** ${doc.url}`,
+        `- **Código / Archivo:** ${doc.repoPath}`,
+        '',
+      ];
+      if (Array.isArray(doc.meta) && doc.meta.length > 0) {
+        lines.push('## Metadatos Verificados', '', '| Campo | Valor |', '| :--- | :--- |');
+        for (const m of doc.meta) lines.push(`| ${m.label} | ${m.value} |`);
+        lines.push('');
+      }
+      for (const sec of doc.sections || []) {
+        lines.push(`## ${sec.title}`, '');
+        if (sec.table) {
+          lines.push(`| ${sec.table.headers.join(' | ')} |`);
+          lines.push(`| ${sec.table.headers.map(() => ':---').join(' | ')} |`);
+          for (const row of sec.table.rows) lines.push(`| ${row.join(' | ')} |`);
+          lines.push('');
+        }
+        if (Array.isArray(sec.bullets)) {
+          for (const b of sec.bullets) lines.push(`- ${b}`);
+          lines.push('');
+        }
+      }
+      if (doc.commands) {
+        lines.push('## Comandos de Despliegue', '', '```powershell', doc.commands, '```', '');
+      }
+      return lines.join('\n');
+    }
+
+    function renderDocsView() {
+      const navEl = $('docs-nav-list');
+      const detailEl = $('docs-detail-container');
+      const selEl = $('docs-project-select');
+      if (!navEl || !detailEl || !selEl) return;
+
+      if (!CLOUDFLARE_PROJECT_DOCS.some((d) => d.id === state.selectedDocProjectId)) {
+        state.selectedDocProjectId = 'global';
+      }
+
+      selEl.textContent = '';
+      navEl.textContent = '';
+
+      for (const doc of CLOUDFLARE_PROJECT_DOCS) {
+        const opt = document.createElement('option');
+        opt.value = doc.id;
+        opt.textContent = doc.title;
+        selEl.appendChild(opt);
+
+        const live = resolveDocLiveState(doc);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'docs-nav-btn';
+        btn.setAttribute('aria-current', doc.id === state.selectedDocProjectId ? 'true' : 'false');
+        btn.addEventListener('click', () => {
+          state.selectedDocProjectId = doc.id;
+          renderDocsView();
+        });
+
+        const top = document.createElement('div');
+        top.className = 'docs-nav-top';
+        const title = document.createElement('span');
+        title.className = 'docs-nav-title';
+        title.textContent = doc.title;
+        const dot = document.createElement('span');
+        dot.className = `dot ${live.dot}`.trim();
+        dot.title = live.text;
+        top.append(title, dot);
+
+        const sub = document.createElement('span');
+        sub.className = 'docs-nav-sub mono';
+        sub.textContent = `${doc.shortType} · ${doc.filename}`;
+
+        btn.append(top, sub);
+        navEl.appendChild(btn);
+      }
+
+      selEl.value = state.selectedDocProjectId;
+
+      const activeDoc = CLOUDFLARE_PROJECT_DOCS.find((d) => d.id === state.selectedDocProjectId) || CLOUDFLARE_PROJECT_DOCS[0];
+      const liveState = resolveDocLiveState(activeDoc);
+
+      detailEl.textContent = '';
+
+      // Header summary card
+      const headBox = document.createElement('div');
+      headBox.className = 'panel';
+      const headBody = document.createElement('div');
+      headBody.className = 'panel-body';
+      headBody.style.display = 'grid';
+      headBody.style.gap = '12px';
+
+      const titleRow = document.createElement('div');
+      titleRow.style.display = 'flex';
+      titleRow.style.alignItems = 'center';
+      titleRow.style.justifyContent = 'space-between';
+      titleRow.style.gap = '10px';
+      titleRow.style.flexWrap = 'wrap';
+
+      const h3 = document.createElement('h3');
+      h3.style.margin = '0';
+      h3.style.fontSize = '15px';
+      h3.textContent = activeDoc.title;
+
+      const statusPill = document.createElement('span');
+      statusPill.className = 'tag';
+      const stInline = document.createElement('span');
+      stInline.className = 'status-inline';
+      const stDot = document.createElement('span');
+      stDot.className = `dot ${liveState.dot}`.trim();
+      const stTxt = document.createElement('span');
+      stTxt.textContent = liveState.text;
+      stInline.append(stDot, stTxt);
+      statusPill.appendChild(stInline);
+      titleRow.append(h3, statusPill);
+
+      const summaryP = document.createElement('p');
+      summaryP.style.margin = '0';
+      summaryP.style.fontSize = '13px';
+      summaryP.style.lineHeight = '1.55';
+      summaryP.style.color = 'var(--ink-secondary)';
+      summaryP.textContent = activeDoc.summary;
+
+      const kvGrid = document.createElement('div');
+      kvGrid.className = 'docs-kv-grid';
+
+      const fixedItems = [
+        { label: 'URL / Endpoint', value: activeDoc.url, mono: true },
+        { label: 'Fuente en Repo', value: activeDoc.repoPath, mono: true },
+        ...(activeDoc.meta || []),
+      ];
+      for (const item of fixedItems) {
+        const kv = document.createElement('div');
+        kv.className = 'docs-kv-item';
+        const lbl = document.createElement('span');
+        lbl.className = 'docs-kv-label';
+        lbl.textContent = item.label;
+        const val = document.createElement('span');
+        val.className = item.mono ? 'docs-kv-val mono' : 'docs-kv-val';
+        val.textContent = item.value;
+        kv.append(lbl, val);
+        kvGrid.appendChild(kv);
+      }
+
+      headBody.append(titleRow, summaryP, kvGrid);
+      headBox.appendChild(headBody);
+      detailEl.appendChild(headBox);
+
+      // Detail sections
+      for (const sec of activeDoc.sections || []) {
+        const secPanel = document.createElement('div');
+        secPanel.className = 'panel';
+        const secHead = document.createElement('div');
+        secHead.className = 'panel-head';
+        const secH2 = document.createElement('h2');
+        secH2.textContent = sec.title;
+        secHead.appendChild(secH2);
+        secPanel.appendChild(secHead);
+
+        const secBody = document.createElement('div');
+        secBody.className = 'panel-body';
+
+        if (sec.table) {
+          const wrap = document.createElement('div');
+          wrap.className = 'table-wrap';
+          const tbl = document.createElement('table');
+          const thead = document.createElement('thead');
+          const hr = document.createElement('tr');
+          for (const h of sec.table.headers) {
+            const th = document.createElement('th');
+            th.textContent = h;
+            hr.appendChild(th);
+          }
+          thead.appendChild(hr);
+          const tbody = document.createElement('tbody');
+          for (const r of sec.table.rows) {
+            const tr = document.createElement('tr');
+            r.forEach((cell, idx) => {
+              const td = document.createElement(idx === 0 ? 'th' : 'td');
+              if (idx === 0 || String(cell).startsWith('GET ') || String(cell).startsWith('POST ') || String(cell).startsWith('DELETE ') || String(cell).startsWith('http')) {
+                td.className = 'mono';
+              }
+              td.textContent = cell;
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          }
+          tbl.append(thead, tbody);
+          wrap.appendChild(tbl);
+          secBody.appendChild(wrap);
+        }
+
+        if (Array.isArray(sec.bullets) && sec.bullets.length > 0) {
+          const ul = document.createElement('ul');
+          ul.className = 'docs-list';
+          for (const b of sec.bullets) {
+            const li = document.createElement('li');
+            li.textContent = b;
+            ul.appendChild(li);
+          }
+          secBody.appendChild(ul);
+        }
+
+        secPanel.appendChild(secBody);
+        detailEl.appendChild(secPanel);
+      }
+
+      if (activeDoc.commands) {
+        const cmdPanel = document.createElement('div');
+        cmdPanel.className = 'panel';
+        const cmdHead = document.createElement('div');
+        cmdHead.className = 'panel-head';
+        const cmdH2 = document.createElement('h2');
+        cmdH2.textContent = 'Comandos de despliegue y verificación';
+        cmdHead.appendChild(cmdH2);
+        const cmdBody = document.createElement('div');
+        cmdBody.className = 'panel-body';
+        const pre = document.createElement('div');
+        pre.className = 'code-panel';
+        pre.textContent = activeDoc.commands;
+        cmdBody.appendChild(pre);
+        cmdPanel.append(cmdHead, cmdBody);
+        detailEl.appendChild(cmdPanel);
+      }
+    }
+
+    // =========================================================================
     // Costos, Capacidad y Gráficas SVG
     // =========================================================================
     function formatBytes(bytes) {
@@ -4776,6 +5485,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       renderTenantsTable();
       renderSupportSelector();
       renderInfraView();
+      renderDocsView();
     }
 
     async function selectActiveService(serviceId, targetView = null) {
@@ -5404,6 +6114,35 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       } finally {
         btn.disabled = false;
       }
+    });
+
+    $('docs-project-select').addEventListener('change', (e) => {
+      state.selectedDocProjectId = e.target.value;
+      renderDocsView();
+    });
+
+    $('btn-copy-doc-md').addEventListener('click', async () => {
+      const doc = CLOUDFLARE_PROJECT_DOCS.find((d) => d.id === state.selectedDocProjectId) || CLOUDFLARE_PROJECT_DOCS[0];
+      try {
+        await navigator.clipboard.writeText(buildDocMarkdown(doc));
+        showToast('ok', `Markdown de ${doc.title} copiado.`);
+      } catch {
+        showToast('error', 'No se pudo copiar al portapapeles.');
+      }
+    });
+
+    $('btn-download-doc-md').addEventListener('click', () => {
+      const doc = CLOUDFLARE_PROJECT_DOCS.find((d) => d.id === state.selectedDocProjectId) || CLOUDFLARE_PROJECT_DOCS[0];
+      const blob = new Blob([buildDocMarkdown(doc)], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = doc.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('ok', `Archivo ${doc.filename} descargado.`);
     });
 
     // Boot
