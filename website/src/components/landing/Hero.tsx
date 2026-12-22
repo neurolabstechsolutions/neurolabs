@@ -79,7 +79,7 @@ export const Hero = () => {
           </p>
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium text-[#191816] tracking-[-0.02em] leading-[1.08] mb-6">
-            Software contable e inteligencia artificial hechos con criterio humano.
+            Software e inteligencia artificial hechos con criterio humano.
           </h1>
 
           <p className="text-base sm:text-lg text-[#57534B] leading-relaxed mb-9 max-w-xl">
