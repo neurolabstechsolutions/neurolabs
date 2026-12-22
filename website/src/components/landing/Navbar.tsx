@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { href: "/soluciones", label: "Soluciones", matchPath: "/soluciones" },
   { href: "/portfolio", label: "Portafolio", matchPath: "/portfolio" },
   { href: "/nosotros", label: "Nosotros", matchPath: "/nosotros" },
+  { href: "/talento-magdalena", label: "Talento Magdalena", matchPath: "/talento-magdalena" },
   { href: "/docs", label: "Documentación", matchPath: "/docs" },
 ];
 

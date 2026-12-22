@@ -36,6 +36,7 @@ export const Footer = () => {
               <h4 className="font-semibold text-[#191816] mb-3 text-xs">Empresa</h4>
               <ul className="space-y-2 list-none m-0 p-0">
                 <li><a href="/nosotros" className="text-[#57534B] hover:text-[#191816] transition-colors">Nosotros y Visión</a></li>
+                <li><a href="/talento-magdalena" className="text-[#57534B] hover:text-[#191816] transition-colors">Talento Magdalena (SENA / MinTIC)</a></li>
                 <li><a href="/#alianzas" className="text-[#57534B] hover:text-[#191816] transition-colors">Inversión y Alianzas</a></li>
                 <li><a href="/portfolio" className="text-[#57534B] hover:text-[#191816] transition-colors">Portafolio</a></li>
                 <li><a href="/docs" className="text-[#57534B] hover:text-[#191816] transition-colors">Documentación</a></li>

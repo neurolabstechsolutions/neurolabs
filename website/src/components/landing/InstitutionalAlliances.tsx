@@ -89,8 +89,8 @@ export const InstitutionalAlliances = () => {
         </div>
 
         {/* Calm Ecosystem Alignment Strip */}
-        <div className="rounded-2xl bg-[#FAF8F4] border border-[#E3DED4] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
+        <div className="rounded-2xl bg-[#FAF8F4] border border-[#E3DED4] p-6 sm:p-8 flex flex-col gap-6">
+          <div className="space-y-3 max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#57534B]">
               Ecosistemas con los que buscamos articular pilotos y convocatorias
             </p>
@@ -106,7 +106,14 @@ export const InstitutionalAlliances = () => {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+            <a
+              href="/talento-magdalena"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#1F4E3D] text-[#FAF8F4] text-sm font-semibold hover:bg-[#16382B] transition-colors whitespace-nowrap"
+            >
+              <span>Ruta SENA / MinTIC</span>
+              <ArrowRight aria-hidden="true" className="w-4 h-4" />
+            </a>
             <a
               href={`mailto:${BRAND.email}?subject=${mailSubject}&body=${mailBody}`}
               onClick={() => trackLandingEvent("cta_dossier_inversion", "alianzas", "pitch_deck")}

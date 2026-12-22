@@ -9,6 +9,7 @@ import SolutionsPage from "./pages/SolutionsPage";
 import AboutPage from "./pages/AboutPage";
 import Portfolio from "./pages/Portfolio";
 import ApiDocs from "./pages/ApiDocs";
+import MagdalenaTalentPage from "./pages/MagdalenaTalentPage";
 import NotFound from "./pages/NotFound";
 import PersonalAgent from "./pages/admin/PersonalAgent";
 import UsagePage from "./app/dashboard/usage/page";
@@ -70,6 +71,8 @@ const App = () => (
                 <Route path="/soluciones" element={<SolutionsPage />} />
                 <Route path="/nosotros" element={<AboutPage />} />
                 <Route path="/portfolio" element={<Portfolio />} />
+                <Route path="/talento-magdalena" element={<MagdalenaTalentPage />} />
+                <Route path="/alianzas" element={<MagdalenaTalentPage />} />
                 <Route path="/docs" element={<ApiDocs />} />
                 <Route path="/dashboard/usage" element={<UsagePage />} />
                 <Route path="/dashboard/billing" element={<BillingPage />} />
