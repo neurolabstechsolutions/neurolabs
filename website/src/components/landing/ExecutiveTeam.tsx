@@ -4,6 +4,7 @@ export interface ExecutiveMember {
   role: string;
   bio: string;
   image: string;
+  objectPosition: string;
 }
 
 const EXECUTIVES: ExecutiveMember[] = [
@@ -13,6 +14,7 @@ const EXECUTIVES: ExecutiveMember[] = [
     role: "Representante Legal · CEO y CTO",
     bio: "Lidera la visión estratégica de la empresa y el desarrollo tecnológico de sus soluciones.",
     image: "/team/jesus-cantillo.jpg",
+    objectPosition: "50% 20%",
   },
   {
     id: "richard-acosta",
@@ -20,6 +22,7 @@ const EXECUTIVES: ExecutiveMember[] = [
     role: "Director Comercial · Head of Sales",
     bio: "Lidera la estrategia comercial, las alianzas y la relación con los clientes.",
     image: "/team/richard-acosta.jpg",
+    objectPosition: "50% 18%",
   },
   {
     id: "jafet-navarro",
@@ -27,6 +30,7 @@ const EXECUTIVES: ExecutiveMember[] = [
     role: "Director de Marketing · CMO",
     bio: "Lidera la marca, la comunicación y el marketing digital de NeuroLabs.",
     image: "/team/jafet-navarro.jpg",
+    objectPosition: "50% 15%",
   },
 ];
 
@@ -34,10 +38,10 @@ export const ExecutiveTeam = () => {
   return (
     <section
       id="equipo"
-      className="py-20 md:py-24 bg-[#FAF8F4] border-b border-[#E3DED4] px-4 sm:px-6 lg:px-8"
+      className="py-16 md:py-24 bg-[#FAF8F4] border-b border-[#E3DED4] px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
           <div className="lg:col-span-7">
             <p className="text-sm font-medium text-[#1F4E3D] mb-3">
               Dirección Ejecutiva
@@ -53,19 +57,26 @@ export const ExecutiveTeam = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
           {EXECUTIVES.map((person) => (
-            <article key={person.id} className="group flex flex-col">
-              <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#F2EFE8] border border-[#E3DED4] mb-5">
+            <article
+              key={person.id}
+              className="flex flex-col items-start pt-7 border-t border-[#DCD6CA]"
+            >
+              <div className="w-24 h-24 sm:w-28 sm:h-28 aspect-square rounded-full overflow-hidden bg-[#EFECE4] border border-[#D4CEC1] shadow-xs mb-5 shrink-0">
                 <img
                   src={person.image}
                   alt={`${person.name} — ${person.role}`}
+                  width={112}
+                  height={112}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top scale-[1.03]"
+                  decoding="async"
+                  style={{ objectPosition: person.objectPosition }}
+                  className="w-full h-full object-cover"
                 />
               </div>
 
-              <h3 className="text-lg font-semibold text-[#191816] leading-snug">
+              <h3 className="text-base sm:text-lg font-semibold text-[#191816] leading-snug">
                 {person.name}
               </h3>
               <p className="text-xs sm:text-sm font-medium text-[#1F4E3D] mt-1 mb-2.5">
