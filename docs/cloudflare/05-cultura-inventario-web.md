@@ -24,7 +24,7 @@ Al inspeccionar el HTML vivo servido en `https://cultura-inventario-web.pages.de
 ## 2. Relación con el Ecosistema NeuroLabs
 
 1. **Par frontend de `cultura-inventario-api`:** consume el Worker `https://cultura-inventario-api.neurolabs-tech-solutions.workers.dev` respaldado en Neon PostgreSQL.
-2. **Registrado en `neurolabs-saas-admin`:** mediante el preset `SICP Secretaría de Cultura` (`#btn-preset-cultura`), lo que permite monitorear su referencia web, subdominio planeado (`cultura.solutionsneurolabs.com`) y estado del backend asociado desde el cPanel central.
+2. **Registrado en `neurolabs-saas-admin`:** mediante el preset `SICP Secretaría de Cultura` (`#btn-preset-cultura`), enlazado en Pages con `cultura.neurolabsolutions.org` (pendiente de registro CNAME en Cloudflare DNS hacia `cultura-inventario-web.pages.dev`).
 3. **Separación de productos:** mientras `neurolabs-web` presenta el portafolio corporativo de NeuroLabs y el ERP contable/DIAN, `cultura-inventario-web` es una entrega vertical independiente para control patrimonial y bienes culturales del sector público.
 
 ---

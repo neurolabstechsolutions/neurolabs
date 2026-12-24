@@ -3,6 +3,10 @@ main = "src/index.ts"
 compatibility_date = "2025-02-01"
 compatibility_flags = ["nodejs_compat"]
 
+routes = [
+  { pattern = "api.neurolabsolutions.org", custom_domain = true }
+]
+
 # Variables secretas (configurar con `npx wrangler secret put ...`, NUNCA poner claves aquí):
 # npx wrangler secret put DATABASE_URL
 # npx wrangler secret put AUTH_SECRET

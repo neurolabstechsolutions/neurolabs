@@ -64,4 +64,4 @@ Implementada en `website/src/lib/webTelemetry.ts`:
 
 1. **Asistente `/api/chat` (`website/api/chat.ts`):** este archivo es un handler estilo Vercel serverless que depende de variables (`VITE_GROQ_API_KEY` / `GEMINI_API_KEYS`). Al desplegar `neurolabs-web` como **Worker Static Assets puro** (`./dist`), `/api/chat` **no** se ejecuta en Cloudflare salvo que se configure un endpoint backend compatible o se monte como Worker dinámico.
 2. **Número de WhatsApp en `website/src/lib/brand.ts`:** contiene aún el valor placeholder `whatsappNumber: "573001234567"`, pendiente de reemplazo por la línea comercial definitiva de la empresa.
-3. **Dominio personalizado:** actualmente responde en `neurolabs-web.neurolabs-tech-solutions.workers.dev`; la zona DNS `solutionsneurolabs.com` en Cloudflare sigue en estado `initializing` con 0 registros.
+3. **Dominio personalizado:** `neurolabsolutions.org` y `www.neurolabsolutions.org` ya están enlazados como Worker Custom Domains en Cloudflare (adicionalmente conserva `neurolabs-web.neurolabs-tech-solutions.workers.dev`).

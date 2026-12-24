@@ -2236,7 +2236,7 @@
               <form id="domain-form" style="display:flex;align-items:end;gap:10px;flex-wrap:wrap;">
                 <div class="field" style="flex:1 1 220px;max-inline-size:320px;">
                   <label for="domain-root-input">Dominio raíz</label>
-                  <input id="domain-root-input" type="text" placeholder="neurolabstech.org" required />
+                  <input id="domain-root-input" type="text" placeholder="neurolabsolutions.org" required />
                 </div>
                 <div class="field" style="flex:0 1 220px;">
                   <label for="domain-provider-select">Registrador</label>
@@ -3200,7 +3200,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       selectedWebServiceId: 'svc-neurolabs-web',
       webDemandDays: 30,
       selectedDocProjectId: 'global',
-      domainConfig: { rootDomain: 'neurolabstech.org', provider: 'CLOUDFLARE' },
+      domainConfig: { rootDomain: 'neurolabsolutions.org', provider: 'CLOUDFLARE' },
       clientDomains: [],
       registrarConfigured: false,
       registrarResults: [],
@@ -3707,7 +3707,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     function renderSystemsView() {
       const grid = $('systems-grid');
       grid.textContent = '';
-      const rootDom = state.domainConfig.rootDomain || 'neurolabstech.org';
+      const rootDom = state.domainConfig.rootDomain || 'neurolabsolutions.org';
 
       for (const svc of state.services) {
         const st = state.serviceStatus[svc.id] || {};
@@ -3853,7 +3853,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     }
 
     function renderDomainsView() {
-      const root = (state.domainConfig.rootDomain || 'neurolabstech.org').trim().toLowerCase();
+      const root = (state.domainConfig.rootDomain || 'neurolabsolutions.org').trim().toLowerCase();
       const provider = state.domainConfig.provider || 'CLOUDFLARE';
       $('domain-root-input').value = root;
       $('domain-provider-select').value = provider;
@@ -3863,7 +3863,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         : `Apunta los Nameservers en GoDaddy hacia Cloudflare DNS para gestionar los subdominios gratis.`;
 
       const rows = [
-        { full: `${root}`, sub: '@ / www', target: 'Pages (Sitio principal)', role: 'Web comercial', ready: false },
+        { full: `${root}`, sub: '@ / www', target: 'neurolabs-web (Worker Custom Domain)', role: 'Web comercial', ready: true },
         { full: `admin.${root}`, sub: 'admin', target: 'neurolabs-saas-admin.pages.dev', role: 'Panel cPanel', ready: true },
       ];
 
@@ -4401,13 +4401,13 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         shortType: 'Cuenta & Mapa',
         url: 'https://dash.cloudflare.com/293804fd29a27ee7eb8a8afa5a716493',
         repoPath: 'docs/cloudflare/README.md',
-        summary: 'Inventario consolidado de los 5 proyectos activos en Cloudflare (3 Workers y 2 Pages) más la zona DNS solutionsneurolabs.com para NEUROLABS TECH SOLUTIONS S.A.S.',
+        summary: 'Inventario consolidado de los 5 proyectos activos en Cloudflare (3 Workers y 2 Pages) bajo el dominio principal neurolabsolutions.org para NEUROLABS TECH SOLUTIONS S.A.S.',
         meta: [
           { label: 'Cuenta Cloudflare', value: "Neurolabstechsolutions@gmail.com's Account" },
           { label: 'Account ID', value: '293804fd29a27ee7eb8a8afa5a716493', mono: true },
+          { label: 'Dominio Principal', value: 'neurolabsolutions.org (Zone ID 0874463b4805d9f65edf1919b8f8c3a1 · active)', mono: true },
           { label: 'Subdominio Workers', value: 'neurolabs-tech-solutions.workers.dev', mono: true },
           { label: 'Repo GitHub principal', value: 'neurolabstechsolutions/neurolabs (main)', mono: true },
-          { label: 'Zona DNS', value: 'solutionsneurolabs.com (ID 8040459634f1abebfcc74e6ce2ccda68 · initializing · 0 registros)', mono: true },
           { label: 'Nameservers DNS', value: 'kelly.ns.cloudflare.com · lochlan.ns.cloudflare.com', mono: true },
         ],
         sections: [
@@ -4677,7 +4677,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
               'Señales enviadas por WebDemandTracker: pageview, cta:whatsapp, cta:solicitar_demo, cta:ver_agentes, cta:portafolio, cta:chat_ia, cta:contacto_directo (omite localhost/127.0.0.1).',
               'Pendiente 1 — website/api/chat.ts: handler serverless estilo Vercel (VITE_GROQ_API_KEY / GEMINI_API_KEYS) no activo en despliegue estático puro ./dist sin backend adicional.',
               'Pendiente 2 — website/src/lib/brand.ts: conserva el número placeholder whatsappNumber: "573001234567".',
-              'Pendiente 3 — Dominio propio: solutionsneurolabs.com sigue en initializing en Cloudflare DNS.',
+              'Pendiente 3 — Dominio propio: neurolabsolutions.org y www.neurolabsolutions.org ya enlazados como Worker Custom Domains en Cloudflare (en propagación inicial DNS).',
             ],
           },
         ],

@@ -11,9 +11,10 @@
 | :--- | :--- |
 | **Cuenta Cloudflare** | `Neurolabstechsolutions@gmail.com's Account` |
 | **Account ID** | `293804fd29a27ee7eb8a8afa5a716493` |
+| **Dominio Principal (Registrar + DNS)** | `neurolabsolutions.org` (Zone ID `0874463b4805d9f65edf1919b8f8c3a1`, estado `active`) |
 | **Subdominio Workers** | `neurolabs-tech-solutions.workers.dev` |
 | **Repositorio GitHub principal** | `https://github.com/neurolabstechsolutions/neurolabs.git` (rama `main`) |
-| **Zona DNS configurada** | `solutionsneurolabs.com` (Zone ID `8040459634f1abebfcc74e6ce2ccda68`, estado `initializing`, 0 registros DNS activos) |
+| **Zona DNS secundaria previa** | `solutionsneurolabs.com` (Zone ID `8040459634f1abebfcc74e6ce2ccda68`, estado `initializing`) |
 | **Nameservers asignados** | `kelly.ns.cloudflare.com`, `lochlan.ns.cloudflare.com` |
 
 ---

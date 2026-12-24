@@ -371,6 +371,7 @@ async function handleRoute(request: Request, env: Env, url: URL, path: string): 
         const refHost = new URL(body.referrer).hostname.toLowerCase().replace(/^www\./, '');
         if (
           refHost &&
+          !refHost.includes('neurolabsolutions.org') &&
           !refHost.includes('neurolabs-web.neurolabs-tech-solutions.workers.dev') &&
           !refHost.includes('neurolabs.com.co') &&
           !refHost.includes('solutionsneurolabs.com') &&
@@ -1033,7 +1034,7 @@ async function handleRoute(request: Request, env: Env, url: URL, path: string): 
 
         const payload = {
           services: Array.isArray(body.services) ? body.services : [],
-          domainConfig: body.domainConfig || { rootDomain: 'neurolabstech.org', provider: 'CLOUDFLARE' },
+          domainConfig: body.domainConfig || { rootDomain: 'neurolabsolutions.org', provider: 'CLOUDFLARE' },
           clientDomains: Array.isArray(body.clientDomains) ? body.clientDomains : [],
           activeServiceId: typeof body.activeServiceId === 'string' ? body.activeServiceId : 'svc-neurolabs-erp',
         };
