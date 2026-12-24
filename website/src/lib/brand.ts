@@ -7,7 +7,7 @@ export const BRAND = {
   legalName: "NeuroLabs Tech Solutions S.A.S.",
   tagline: "Solutions SAS",
   location: "Sitionuevo, Magdalena · Colombia",
-  email: "contacto@neurolabs.com.co",
+  email: "contacto@neurolabsolutions.org",
   whatsappNumber: "573001234567",
 } as const;
 
