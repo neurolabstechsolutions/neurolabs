@@ -6,7 +6,19 @@
   html, body {
     min-block-size: 100dvh;
     overflow-x: clip;
+    line-height: 1.5;
+    text-align: start;
+    overflow-wrap: break-word;
   }
+}
+
+.pp-heading-balance {
+  text-wrap: balance;
+}
+
+.pp-prose-pretty {
+  text-wrap: pretty;
+  max-inline-size: 60ch;
 }
 
 /* Responsive stacked tables & sticky headers */

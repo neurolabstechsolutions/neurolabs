@@ -520,7 +520,7 @@ export function App() {
                   </button>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-                  {SUBJECTS.map((subj) => (
+                  {SUBJECTS.filter((s) => s.id !== 'general').map((subj) => (
                     <button
                       key={subj.id}
                       type="button"
@@ -530,13 +530,13 @@ export function App() {
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span
                           className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-                          style={{ backgroundColor: `${subj.color}18`, color: subj.color }}
+                          style={{ backgroundColor: subj.softBg, color: subj.accent }}
                         >
-                          Peso ×{subj.weight}
+                          Peso ×{subj.icfesWeight}
                         </span>
                       </div>
-                      <p className="font-bold text-sm text-slate-900">{subj.name}</p>
-                      <p className="text-xs text-slate-500 mt-1 line-clamp-2">{subj.description}</p>
+                      <p className="font-bold text-sm text-slate-900">{subj.label}</p>
+                      <p className="text-xs text-slate-500 mt-1">5 dominios · Guías y simulacros</p>
                     </button>
                   ))}
                 </div>

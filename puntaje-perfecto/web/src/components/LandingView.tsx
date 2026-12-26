@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowRight, BookOpen, CheckCircle2, Eye, EyeOff, Lock, PlayCircle, ShieldCheck, Users } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { api, setStoredToken } from '../lib/api';
-import { SUBJECTS } from '../lib/subjects';
 import { User } from '../types';
 
 export interface PublicSummary {
@@ -19,6 +18,44 @@ interface LandingViewProps {
   onAuthenticated: (user: User) => void;
 }
 
+const AREA_DETAILS = [
+  {
+    id: 'matematicas',
+    name: 'Matemáticas',
+    weight: 'Peso ×3',
+    accent: '#1D4ED8',
+    focus: 'Interpretación de gráficas, álgebra, geometría métrica y probabilidad aplicada.',
+  },
+  {
+    id: 'lectura',
+    name: 'Lectura Crítica',
+    weight: 'Peso ×3',
+    accent: '#6D28D9',
+    focus: 'Comprensión literal e inferencial de textos continuos y discontinuos, y postura argumentativa.',
+  },
+  {
+    id: 'ciencias',
+    name: 'Ciencias Naturales',
+    weight: 'Peso ×3',
+    accent: '#047857',
+    focus: 'Biología, química, física y análisis de situaciones científicas en contexto.',
+  },
+  {
+    id: 'sociales',
+    name: 'Sociales y Ciudadanas',
+    weight: 'Peso ×3',
+    accent: '#B45309',
+    focus: 'Constitución Política, pensamiento social, historia contemporánea y multiperspectivismo.',
+  },
+  {
+    id: 'ingles',
+    name: 'Inglés',
+    weight: 'Peso ×1',
+    accent: '#BE185D',
+    focus: 'Vocabulario funcional, lectura de avisos, gramática en contexto e interpretación textual.',
+  },
+];
+
 export const LandingView: React.FC<LandingViewProps> = ({ summary, onAuthenticated }) => {
   const needsBootstrap = summary !== null && !summary.hasAdmin;
 
@@ -26,7 +63,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ summary, onAuthenticat
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
 
-  // One-time Director setup fields when 0 admins exist
+  // Configuración única inicial para Dirección cuando no hay administradores registrados
   const [dirNombre, setDirNombre] = useState('');
   const [dirTelefono, setDirTelefono] = useState('');
 
@@ -75,114 +112,121 @@ export const LandingView: React.FC<LandingViewProps> = ({ summary, onAuthenticat
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[#F8FAFC] text-slate-900">
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+    <div className="min-h-[100dvh] flex flex-col bg-[#F7F6F2] text-[#1C1B18]">
+      <header className="bg-white border-b border-[#E5E2DA]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+          <a href="#inicio" className="flex items-center gap-3 min-w-0">
             <img
               src="/img/logo-puntaje.jpg"
-              alt="Logo Puntaje Perfecto"
-              className="w-9 h-9 rounded-lg object-cover border border-slate-200 shrink-0"
+              alt="Puntaje Perfecto"
+              width={40}
+              height={40}
+              className="w-10 h-10 rounded-lg object-cover border border-[#E5E2DA] shrink-0"
             />
             <div className="min-w-0">
-              <div className="font-bold text-slate-900 text-base leading-none truncate">Puntaje Perfecto</div>
-              <div className="text-[11px] text-slate-500 mt-1 truncate">Preparación ICFES Saber 11°</div>
+              <div className="font-serif font-semibold text-[#1C1B18] text-lg leading-tight truncate">
+                Puntaje Perfecto
+              </div>
+              <div className="text-xs text-[#57534E] truncate">
+                Preparación ICFES Saber 11°
+              </div>
             </div>
-          </div>
+          </a>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-            <a href="#areas" className="hover:text-slate-900 transition">Áreas ICFES</a>
-            <a href="#plataforma" className="hover:text-slate-900 transition">Cómo funciona</a>
-            <a
-              href="https://neurolabsolutions.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs px-3 py-1.5 rounded-md border border-slate-200 hover:border-slate-400 text-slate-700 transition"
-            >
-              Tecnología NeuroLabs
+          <nav className="flex items-center gap-6 text-sm font-medium text-[#44403C]" aria-label="Navegación principal">
+            <a href="#areas" className="hover:text-[#0E3A66] transition-colors">
+              Áreas de estudio
+            </a>
+            <a href="#metodologia" className="hover:text-[#0E3A66] transition-colors">
+              Metodología
             </a>
           </nav>
         </div>
       </header>
 
-      <main className="flex-1">
+      <main id="inicio" className="flex-1">
         {summary?.activeLiveClass && (
-          <div className="bg-red-50 border-b border-red-200 px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-red-800">
-            Clase en vivo activa ahora: <strong>{summary.activeLiveClass.titulo}</strong> ({summary.activeLiveClass.materia}) — Inicia sesión para entrar.
+          <div className="bg-[#FFF8E6] border-b border-[#EED9A5] px-4 py-2.5 text-center text-sm text-[#6B4B00]">
+            En este momento hay una clase en vivo de <strong>{summary.activeLiveClass.materia}</strong> ({summary.activeLiveClass.titulo}). Inicia sesión para ingresar a la transmisión.
           </div>
         )}
 
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-blue-800">
-              <span>Nueva temporada de inscripciones</span>
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="space-y-3">
+              <p className="text-sm font-semibold text-[#0E3A66]">
+                Aula virtual · Temporada Saber 11°
+              </p>
+              <h1
+                className="font-serif font-semibold text-[#141413] tracking-[-0.015em] leading-[1.16] pp-heading-balance"
+                style={{ fontSize: 'clamp(1.85rem, 1.35rem + 2vw, 2.75rem)' }}
+              >
+                Preparación seria y acompañada para presentar el examen ICFES.
+              </h1>
+              <p className="text-base sm:text-[1.0625rem] text-[#44403C] pp-prose-pretty">
+                {summary?.acercaDe ||
+                  'Estudia las cinco pruebas del Examen de Estado con guías organizadas por tema, videoclases semanales, simulacros cronometrados y retroalimentación directa de tus tutores.'}
+              </p>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950 leading-[1.08]">
-              Tu ruta estructurada hacia un <span className="text-[#1D4ED8]">Puntaje Perfecto</span> en el ICFES.
-            </h1>
-
-            <p className="text-base text-slate-600 leading-relaxed max-w-xl">
-              {summary?.acercaDe ||
-                'Simulacros ponderados por área, banco de guías y predicciones oficiales, videoteca organizada por semanas y acompañamiento directo de tutores.'}
-            </p>
-
-            <div className="grid grid-cols-3 gap-3 pt-2 max-w-lg">
-              <div className="bg-white border border-slate-200 rounded-xl p-3.5">
-                <div className="text-xl sm:text-2xl font-extrabold font-mono text-slate-900">
-                  {summary ? summary.totalEstudiantes : '--'}
+            <figure className="bg-white border border-[#E5E2DA] rounded-xl overflow-hidden">
+              <div className="grid grid-cols-1 sm:grid-cols-12">
+                <div className="sm:col-span-5 bg-[#EFECE5]">
+                  <img
+                    src="/img/estudiante-hero.png"
+                    alt="Estudiante en sesión de estudio para el examen Saber 11°"
+                    className="w-full h-56 sm:h-full object-cover object-top"
+                  />
                 </div>
-                <div className="text-[11px] font-medium text-slate-500 mt-0.5">Estudiantes activos</div>
-              </div>
-              <div className="bg-white border border-slate-200 rounded-xl p-3.5">
-                <div className="text-xl sm:text-2xl font-extrabold font-mono text-slate-900">
-                  {summary ? summary.totalQuizzes : '--'}
-                </div>
-                <div className="text-[11px] font-medium text-slate-500 mt-0.5">Simulacros</div>
-              </div>
-              <div className="bg-white border border-slate-200 rounded-xl p-3.5">
-                <div className="text-xl sm:text-2xl font-extrabold font-mono text-slate-900">
-                  {summary ? summary.totalRecursos : '--'}
-                </div>
-                <div className="text-[11px] font-medium text-slate-500 mt-0.5">Guías disponibles</div>
-              </div>
-            </div>
+                <figcaption className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                  <div className="space-y-2">
+                    <h2 className="font-serif font-semibold text-base text-[#1C1B18]">
+                      Todo el ciclo académico en un mismo lugar
+                    </h2>
+                    <p className="text-sm text-[#57534E] leading-relaxed">
+                      Cada estudiante matriculado accede a su material semanal, presenta evaluaciones con puntaje ponderado y resuelve inquietudes directamente en clase o por el buzón académico.
+                    </p>
+                  </div>
 
-            <div className="hidden sm:flex items-center gap-4 pt-2">
-              <img
-                src="/img/estudiante-hero.png"
-                alt="Estudiante Puntaje Perfecto"
-                width={96}
-                height={96}
-                className="w-20 h-20 rounded-xl object-cover border border-slate-200 bg-white shrink-0"
-              />
-              <div className="text-xs text-slate-600 space-y-1">
-                <div className="font-semibold text-slate-900">Acceso unificado por roles</div>
-                <p>Estudiantes, tutores y dirección académica ingresan desde este mismo portal con trazabilidad individual.</p>
+                  <div className="pt-3 border-t border-[#ECE9E2] text-sm text-[#44403C] flex flex-wrap gap-x-5 gap-y-1.5">
+                    {summary && summary.totalEstudiantes > 0 ? (
+                      <span>
+                        <strong className="font-semibold text-[#1C1B18]">{summary.totalEstudiantes}</strong>{' '}
+                        {summary.totalEstudiantes === 1 ? 'estudiante matriculado' : 'estudiantes matriculados'}
+                      </span>
+                    ) : (
+                      <span>Inscripciones abiertas</span>
+                    )}
+                    <span>
+                      <strong className="font-semibold text-[#1C1B18]">{summary ? summary.totalRecursos : 8}</strong> guías de estudio
+                    </span>
+                    {summary && summary.totalQuizzes > 0 && (
+                      <span>
+                        <strong className="font-semibold text-[#1C1B18]">{summary.totalQuizzes}</strong>{' '}
+                        {summary.totalQuizzes === 1 ? 'simulacro activo' : 'simulacros activos'}
+                      </span>
+                    )}
+                  </div>
+                </figcaption>
               </div>
-            </div>
+            </figure>
           </div>
 
-          <div className="lg:col-span-6 lg:pl-6">
-            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8 max-w-md mx-auto">
-              <div className="flex items-center justify-between gap-3 mb-5">
-                <div>
-                  <h2 className="text-xl font-bold text-slate-900">
-                    {needsBootstrap ? 'Configuración Inicial de Dirección' : 'Ingresar a la Plataforma'}
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-1">
-                    {needsBootstrap
-                      ? 'Crea la cuenta principal del Director para abrir la temporada e inscribir estudiantes.'
-                      : 'Ingresa con el correo y contraseña asignados por la academia.'}
-                  </p>
-                </div>
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1D4ED8] flex items-center justify-center shrink-0">
-                  {needsBootstrap ? <ShieldCheck className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
-                </div>
+          <div className="lg:col-span-5">
+            <div className="bg-white border border-[#DEDAD0] rounded-xl p-6 sm:p-7 shadow-[0_1px_3px_rgba(28,27,24,0.04)]">
+              <div className="mb-5 pb-4 border-b border-[#EFECE5]">
+                <h2 className="font-serif font-semibold text-xl text-[#141413]">
+                  {needsBootstrap ? 'Configuración inicial de Dirección' : 'Ingreso al aula virtual'}
+                </h2>
+                <p className="text-sm text-[#57534E] mt-1">
+                  {needsBootstrap
+                    ? 'Registra la cuenta principal de Dirección para habilitar matrículas y tutores de esta temporada.'
+                    : 'Usa el correo y la contraseña asignados por la academia.'}
+                </p>
               </div>
 
               {error && (
-                <div role="alert" className="mb-4 px-3.5 py-2.5 rounded-lg bg-red-50 border border-red-200 text-xs font-medium text-red-700">
+                <div role="alert" className="mb-4 px-3.5 py-2.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-sm text-[#991B1B]">
                   {error}
                 </div>
               )}
@@ -190,68 +234,82 @@ export const LandingView: React.FC<LandingViewProps> = ({ summary, onAuthenticat
               {needsBootstrap ? (
                 <form onSubmit={handleBootstrapDirector} className="space-y-4">
                   <div>
-                    <label htmlFor="dir-name" className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label htmlFor="dir-name" className="block text-sm font-medium text-[#292524] mb-1">
                       Nombre completo del Director
                     </label>
                     <input
                       id="dir-name"
+                      name="name"
                       type="text"
                       required
+                      autoComplete="name"
+                      enterKeyHint="next"
                       value={dirNombre}
                       onChange={(e) => setDirNombre(e.target.value)}
-                      placeholder="Ej: Richard Acosta Almarales"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-100 outline-none"
+                      placeholder="Nombre y apellidos"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6D3CB] bg-white text-[0.9375rem] text-[#1C1B18] focus:border-[#0E3A66] focus:outline-none focus:ring-2 focus:ring-[#0E3A66]/15"
                     />
                   </div>
+
                   <div>
-                    <label htmlFor="dir-email" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Correo electrónico de acceso
+                    <label htmlFor="dir-email" className="block text-sm font-medium text-[#292524] mb-1">
+                      Correo electrónico
                     </label>
                     <input
                       id="dir-email"
+                      name="email"
                       type="email"
                       required
                       autoComplete="username"
+                      spellCheck={false}
+                      enterKeyHint="next"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="director@puntajeperfecto.org"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-100 outline-none"
+                      placeholder="direccion@colegio.edu.co"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6D3CB] bg-white text-[0.9375rem] text-[#1C1B18] focus:border-[#0E3A66] focus:outline-none focus:ring-2 focus:ring-[#0E3A66]/15"
                     />
                   </div>
+
                   <div>
-                    <label htmlFor="dir-tel" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Teléfono / WhatsApp (opcional)
+                    <label htmlFor="dir-tel" className="block text-sm font-medium text-[#292524] mb-1">
+                      Teléfono o WhatsApp (opcional)
                     </label>
                     <input
                       id="dir-tel"
+                      name="tel"
                       type="tel"
+                      autoComplete="tel"
+                      enterKeyHint="next"
                       value={dirTelefono}
                       onChange={(e) => setDirTelefono(e.target.value)}
                       placeholder="300 000 0000"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-100 outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6D3CB] bg-white text-[0.9375rem] text-[#1C1B18] focus:border-[#0E3A66] focus:outline-none focus:ring-2 focus:ring-[#0E3A66]/15"
                     />
                   </div>
+
                   <div>
-                    <label htmlFor="dir-pass" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Contraseña inicial (mín. 6 caracteres)
+                    <label htmlFor="dir-pass" className="block text-sm font-medium text-[#292524] mb-1">
+                      Contraseña inicial
                     </label>
                     <div className="relative">
                       <input
                         id="dir-pass"
+                        name="new-password"
                         type={showPass ? 'text' : 'password'}
                         required
                         minLength={6}
                         autoComplete="new-password"
+                        enterKeyHint="done"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Define una clave segura"
-                        className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-slate-300 text-sm focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-100 outline-none"
+                        placeholder="Mínimo 6 caracteres"
+                        className="w-full px-3.5 py-2.5 pr-11 rounded-lg border border-[#D6D3CB] bg-white text-[0.9375rem] text-[#1C1B18] focus:border-[#0E3A66] focus:outline-none focus:ring-2 focus:ring-[#0E3A66]/15"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPass((v) => !v)}
                         aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[#57534E] hover:text-[#1C1B18]"
                       >
                         {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -261,50 +319,54 @@ export const LandingView: React.FC<LandingViewProps> = ({ summary, onAuthenticat
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 transition"
+                    className="w-full min-h-[2.75rem] py-2.5 px-4 rounded-lg bg-[#0E3A66] hover:bg-[#0A2C4E] disabled:opacity-60 text-white text-[0.9375rem] font-semibold transition-colors"
                   >
-                    <span>{loading ? 'Activando Dirección...' : 'Crear cuenta de Director e iniciar'}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    {loading ? 'Guardando cuenta…' : 'Crear cuenta de Dirección'}
                   </button>
                 </form>
               ) : (
                 <form onSubmit={handleLogin} className="space-y-4">
                   <div>
-                    <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label htmlFor="login-email" className="block text-sm font-medium text-[#292524] mb-1">
                       Correo electrónico
                     </label>
                     <input
                       id="login-email"
+                      name="email"
                       type="email"
                       required
                       autoComplete="username"
                       spellCheck={false}
+                      enterKeyHint="next"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="correo@ejemplo.com"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-100 outline-none"
+                      placeholder="nombre@correo.com"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6D3CB] bg-white text-[0.9375rem] text-[#1C1B18] focus:border-[#0E3A66] focus:outline-none focus:ring-2 focus:ring-[#0E3A66]/15"
                     />
                   </div>
+
                   <div>
-                    <label htmlFor="login-pass" className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label htmlFor="login-pass" className="block text-sm font-medium text-[#292524] mb-1">
                       Contraseña
                     </label>
                     <div className="relative">
                       <input
                         id="login-pass"
+                        name="password"
                         type={showPass ? 'text' : 'password'}
                         required
                         autoComplete="current-password"
+                        enterKeyHint="done"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Tu contraseña"
-                        className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-slate-300 text-sm focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-100 outline-none"
+                        placeholder="Ingresa tu clave"
+                        className="w-full px-3.5 py-2.5 pr-11 rounded-lg border border-[#D6D3CB] bg-white text-[0.9375rem] text-[#1C1B18] focus:border-[#0E3A66] focus:outline-none focus:ring-2 focus:ring-[#0E3A66]/15"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPass((v) => !v)}
                         aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[#57534E] hover:text-[#1C1B18]"
                       >
                         {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -314,77 +376,86 @@ export const LandingView: React.FC<LandingViewProps> = ({ summary, onAuthenticat
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 transition"
+                    className="w-full min-h-[2.75rem] py-2.5 px-4 rounded-lg bg-[#0E3A66] hover:bg-[#0A2C4E] disabled:opacity-60 text-white text-[0.9375rem] font-semibold transition-colors"
                   >
-                    <span>{loading ? 'Validando credenciales...' : 'Ingresar a Puntaje Perfecto'}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    {loading ? 'Ingresando…' : 'Ingresar al aula'}
                   </button>
+
+                  <p className="text-xs text-[#57534E] pt-1">
+                    Si olvidaste tu contraseña o acabas de inscribirte, solicítala con tu director o tutor de grupo.
+                  </p>
                 </form>
               )}
             </div>
           </div>
         </section>
 
-        <section id="areas" className="bg-white border-y border-slate-200 py-14 px-4 sm:px-6">
+        <section id="areas" className="bg-white border-y border-[#E5E2DA] py-12 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
-            <div className="max-w-2xl mb-8">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] mb-2">Estructura Saber 11°</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-                5 áreas evaluadas con 25 dominios temáticos
+            <div className="max-w-2xl mb-8 space-y-2">
+              <h2 className="font-serif font-semibold text-2xl text-[#141413] pp-heading-balance">
+                Las cinco pruebas del examen Saber 11°
               </h2>
+              <p className="text-sm sm:text-base text-[#57534E] pp-prose-pretty">
+                Cada área está dividida en cinco dominios temáticos para avanzar paso a paso con guías descargables y evaluaciones reales.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {SUBJECTS.filter((s) => s.id !== 'general').map((subj) => (
-                <div key={subj.id} className="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
-                  <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 border border-[#E5E2DA] rounded-xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#E5E2DA] bg-[#FAF9F6]">
+              {AREA_DETAILS.map((area) => (
+                <div key={area.id} className="p-5 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
                     <span
-                      className="inline-block w-2.5 h-2.5 rounded-full"
-                      style={{ backgroundColor: subj.accent }}
+                      className="inline-block w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: area.accent }}
                     />
-                    <span className="text-[11px] font-mono font-semibold text-slate-500">
-                      Peso ICFES ×{subj.icfesWeight}
-                    </span>
+                    <span className="text-xs font-medium text-[#57534E]">{area.weight}</span>
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm">{subj.label}</h3>
-                  <p className="text-xs text-slate-500 mt-1">5 dominios · Guías y simulacros</p>
+                  <h3 className="font-semibold text-base text-[#1C1B18]">{area.name}</h3>
+                  <p className="text-sm text-[#57534E] leading-relaxed">{area.focus}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="plataforma" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2">
-            <CheckCircle2 className="w-5 h-5 text-[#1D4ED8]" />
-            <h3 className="font-bold text-sm text-slate-900">Simulacros Ponderados</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Evaluación cronometrada con tope de intentos, puntaje sobre 100, equivalente ICFES por materia y revisión de respuestas fallidas.
-            </p>
-          </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2">
-            <PlayCircle className="w-5 h-5 text-[#1D4ED8]" />
-            <h3 className="font-bold text-sm text-slate-900">Videoteca y Clases en Vivo</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Clases grabadas organizadas por semana con seguimiento de avance, más sesiones en vivo con chat en tiempo real y reacciones.
-            </p>
-          </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2">
-            <div className="flex items-center gap-2 text-[#1D4ED8]">
-              <BookOpen className="w-5 h-5" />
-              <Users className="w-4 h-4" />
+        <section id="metodologia" className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="pt-4 border-t border-[#D6D3CB] space-y-1.5">
+              <div className="text-xs font-semibold text-[#0E3A66]">01 · Material por semanas</div>
+              <h3 className="font-serif font-semibold text-lg text-[#1C1B18]">Guías y videoclases ordenadas</h3>
+              <p className="text-sm text-[#57534E] leading-relaxed">
+                Cada tema reúne lecturas base, ejercicios tipo ICFES y explicaciones grabadas para repasar al ritmo del grupo.
+              </p>
             </div>
-            <h3 className="font-bold text-sm text-slate-900">Matrícula por Temporada</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Control de acceso activo/inactivo por estudiante, buzón directo con tutores, Salón de la Fama y reportes imprimibles.
-            </p>
+
+            <div className="pt-4 border-t border-[#D6D3CB] space-y-1.5">
+              <div className="text-xs font-semibold text-[#0E3A66]">02 · Evaluación real</div>
+              <h3 className="font-serif font-semibold text-lg text-[#1C1B18]">Simulacros con revisión de fallos</h3>
+              <p className="text-sm text-[#57534E] leading-relaxed">
+                Pruebas cronometradas con ponderación oficial del examen, límite de intentos y detalle exacto de las preguntas por reforzar.
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-[#D6D3CB] space-y-1.5">
+              <div className="text-xs font-semibold text-[#0E3A66]">03 · Acompañamiento</div>
+              <h3 className="font-serif font-semibold text-lg text-[#1C1B18]">Clases en vivo y buzón directo</h3>
+              <p className="text-sm text-[#57534E] leading-relaxed">
+                Sesiones sincrónicas con participación en chat, seguimiento de asistencia y atención personalizada con los tutores.
+              </p>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500">
-        Puntaje Perfecto · Plataforma ejecutada sobre infraestructura cloud de{' '}
-        <a href="https://neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-slate-800 font-semibold hover:underline">
+      <footer className="bg-white border-t border-[#E5E2DA] py-5 px-4 text-center text-xs sm:text-sm text-[#57534E]">
+        Puntaje Perfecto · Plataforma educativa operada sobre infraestructura de{' '}
+        <a
+          href="https://neurolabsolutions.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#1C1B18] font-medium hover:underline"
+        >
           NeuroLabs Tech Solutions S.A.S.
         </a>
       </footer>
