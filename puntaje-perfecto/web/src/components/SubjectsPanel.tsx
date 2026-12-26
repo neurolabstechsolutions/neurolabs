@@ -16,36 +16,12 @@ import {
 import { api, fileToDataUrl } from '../lib/api';
 import { SUBJECTS, getSubjectMeta } from '../lib/subjects';
 import { DomainItem, ResourceItem, User } from '../types';
+import { ProtectedDocumentViewer } from './ProtectedDocumentViewer';
 
 interface SubjectsPanelProps {
   currentUser: User;
   students?: User[];
   onToast: (msg: string, type?: 'ok' | 'err') => void;
-}
-
-function resolveProtectedEmbedUrl(rawUrl: string): { kind: 'pdf' | 'image' | 'iframe' | 'external_office'; src: string } {
-  const lower = rawUrl.toLowerCase();
-  if (lower.startsWith('data:image/') || /\.(png|jpe?g|gif|webp)(\?|$)/.test(lower)) {
-    return { kind: 'image', src: rawUrl };
-  }
-  if (lower.startsWith('data:application/pdf') || /\.pdf(\?|$)/.test(lower)) {
-    const clean = rawUrl.includes('#') ? rawUrl : `${rawUrl}#toolbar=0&navpanes=0&scrollbar=1`;
-    return { kind: 'pdf', src: clean };
-  }
-  if (/\.docx?(\?|$)/.test(lower)) {
-    const abs = rawUrl.startsWith('http') ? rawUrl : `${window.location.origin}${rawUrl}`;
-    return {
-      kind: 'external_office',
-      src: `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(abs)}`,
-    };
-  }
-  if (lower.includes('drive.google.com/file/d/')) {
-    const m = rawUrl.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
-    if (m?.[1]) {
-      return { kind: 'iframe', src: `https://drive.google.com/file/d/${m[1]}/preview` };
-    }
-  }
-  return { kind: 'iframe', src: rawUrl };
 }
 
 export const SubjectsPanel: React.FC<SubjectsPanelProps> = ({ currentUser, students = [], onToast }) => {
@@ -233,15 +209,21 @@ export const SubjectsPanel: React.FC<SubjectsPanelProps> = ({ currentUser, stude
 
   const openProtectedViewer = (r: ResourceItem) => {
     setPreviewResource(r);
-    previewDialogRef.current?.showModal();
   };
+
+  useEffect(() => {
+    const dialog = previewDialogRef.current;
+    if (!dialog) return;
+    if (previewResource && !dialog.open) {
+      dialog.showModal();
+    } else if (!previewResource && dialog.open) {
+      dialog.close();
+    }
+  }, [previewResource]);
 
   const closeProtectedViewer = () => {
-    previewDialogRef.current?.close();
     setPreviewResource(null);
   };
-
-  const viewerSpec = previewResource ? resolveProtectedEmbedUrl(previewResource.url_recurso) : null;
 
   return (
     <div className="space-y-5 max-w-6xl">
@@ -665,9 +647,13 @@ export const SubjectsPanel: React.FC<SubjectsPanelProps> = ({ currentUser, stude
         className="pp-modal"
         style={{ maxInlineSize: 'min(64rem, calc(100dvw - 1.5rem))' }}
         aria-labelledby="viewer-title"
+        {...({ closedby: 'any' } as React.DialogHTMLAttributes<HTMLDialogElement>)}
         onClose={() => setPreviewResource(null)}
+        onClick={(e) => {
+          if (e.target === previewDialogRef.current) closeProtectedViewer();
+        }}
       >
-        {previewResource && viewerSpec && (
+        {previewResource && (
           <div
             className="bg-white border border-[#CFE0F5] rounded-2xl shadow-2xl flex flex-col max-h-[92dvh] overflow-hidden select-none"
             onContextMenu={(e) => {
@@ -701,7 +687,7 @@ export const SubjectsPanel: React.FC<SubjectsPanelProps> = ({ currentUser, stude
               {!previewResource.descargable && (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center opacity-[0.07] rotate-[-18deg] text-center p-6"
+                  className="pointer-events-none fixed inset-0 z-10 flex items-center justify-center opacity-[0.06] rotate-[-18deg] text-center p-6"
                 >
                   <div className="font-bold text-xl sm:text-3xl text-[#0F3D7A]">
                     Puntaje Perfecto · {currentUser.nombre_completo}
@@ -709,22 +695,10 @@ export const SubjectsPanel: React.FC<SubjectsPanelProps> = ({ currentUser, stude
                 </div>
               )}
 
-              {viewerSpec.kind === 'image' ? (
-                <div className="p-4 flex items-center justify-center">
-                  <img
-                    src={viewerSpec.src}
-                    alt={previewResource.titulo}
-                    draggable={false}
-                    className="max-w-full max-h-[75dvh] object-contain rounded-lg shadow"
-                  />
-                </div>
-              ) : (
-                <iframe
-                  title={previewResource.titulo}
-                  src={viewerSpec.src}
-                  className="w-full h-[72dvh] border-0"
-                />
-              )}
+              <ProtectedDocumentViewer
+                resource={previewResource}
+                allowExternalFallback={Boolean(previewResource.descargable) || canEdit}
+              />
             </div>
           </div>
         )}
