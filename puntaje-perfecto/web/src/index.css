@@ -228,6 +228,57 @@ dialog.pp-modal {
   max-block-size: calc(100dvh - 2rem);
 }
 
+/* Carrusel dinámico horizontal de áreas ICFES */
+.pp-carousel-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  padding-block: 0.5rem;
+  padding-inline: 0.25rem;
+}
+
+.pp-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pp-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.pp-carousel-slide {
+  flex: 0 0 85%;
+  scroll-snap-align: center;
+}
+
+@media (min-width: 640px) {
+  .pp-carousel-slide {
+    flex: 0 0 56%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pp-carousel-slide {
+    flex: 0 0 38%;
+  }
+}
+
+.pp-carousel-dot {
+  position: relative;
+  min-block-size: 24px;
+  min-inline-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+}
+
 @media print {
   .no-print {
     display: none !important;

@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, CheckCircle2, Eye, EyeOff, LogIn, Menu, ShieldCheck, X } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Eye, EyeOff, LogIn, Menu, ShieldCheck, X } from 'lucide-react';
 import { api, setStoredToken } from '../lib/api';
 import { User } from '../types';
 
@@ -98,11 +98,100 @@ export const LandingView: React.FC<LandingViewProps> = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // Carrusel de 5 áreas ICFES
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const pendingSlideRef = useRef<number | null>(null);
+  const lastSettledRef = useRef<number>(0);
+  const [activeSlide, setActiveSlide] = useState<number>(0);
+  const [statusMessage, setStatusMessage] = useState<string>('');
+
   const mobileMenuRef = useRef<HTMLDialogElement | null>(null);
   const loginDialogRef = useRef<HTMLDialogElement | null>(null);
 
   useLightDismissFallback(mobileMenuRef);
   useLightDismissFallback(loginDialogRef);
+
+  const findNearestSlide = useCallback((track: HTMLDivElement): number => {
+    const slides = Array.from(track.children) as HTMLElement[];
+    if (!slides.length) return 0;
+    const trackCenter = track.scrollLeft + track.clientWidth / 2;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    slides.forEach((el, idx) => {
+      const center = el.offsetLeft + el.offsetWidth / 2;
+      const dist = Math.abs(center - trackCenter);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+    return bestIdx;
+  }, []);
+
+  const scrollToSlide = useCallback((targetIdx: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const clamped = ((targetIdx % slides.length) + slides.length) % slides.length;
+    const slide = slides[clamped];
+    if (!slide) return;
+    pendingSlideRef.current = clamped;
+    setActiveSlide(clamped);
+    const targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+    track.scrollTo({ left: Math.max(0, targetLeft) });
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || isDirectorSetupRoute) return;
+
+    let rafId = 0;
+    let debounceTimer = 0;
+    const supportsScrollEnd = 'onscrollend' in window;
+
+    const handleSettle = () => {
+      const idx = pendingSlideRef.current !== null ? pendingSlideRef.current : findNearestSlide(track);
+      pendingSlideRef.current = null;
+      setActiveSlide((prev) => (prev === idx ? prev : idx));
+      if (idx !== lastSettledRef.current) {
+        lastSettledRef.current = idx;
+        setStatusMessage(`Área ${idx + 1} de ${AREA_DETAILS.length}: ${AREA_DETAILS[idx]?.name || ''}`);
+      }
+    };
+
+    const onScroll = () => {
+      if (pendingSlideRef.current === null) {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(() => {
+            rafId = 0;
+            const nearest = findNearestSlide(track);
+            setActiveSlide((prev) => (prev === nearest ? prev : nearest));
+          });
+        }
+      }
+      if (!supportsScrollEnd) {
+        window.clearTimeout(debounceTimer);
+        debounceTimer = window.setTimeout(handleSettle, 140);
+      }
+    };
+
+    track.addEventListener('scroll', onScroll, { passive: true });
+    if (supportsScrollEnd) {
+      track.addEventListener('scrollend', handleSettle);
+    }
+
+    return () => {
+      track.removeEventListener('scroll', onScroll);
+      if (supportsScrollEnd) track.removeEventListener('scrollend', handleSettle);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (debounceTimer) window.clearTimeout(debounceTimer);
+    };
+  }, [findNearestSlide, isDirectorSetupRoute]);
+
+  const handleStepSlide = (delta: number) => {
+    const base = pendingSlideRef.current !== null ? pendingSlideRef.current : activeSlide;
+    scrollToSlide(base + delta);
+  };
 
   const openLoginModal = () => {
     setError('');
@@ -660,34 +749,118 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </div>
         </section>
 
-        <section id="areas" className="bg-white border-y border-[#DCE7F5] py-12 px-4 sm:px-6">
+        <section
+          id="areas"
+          className="bg-white border-y border-[#DCE7F5] py-12 px-4 sm:px-6"
+          aria-roledescription="carousel"
+          aria-label="Las cinco pruebas del examen Saber 11°"
+        >
           <div className="max-w-6xl mx-auto">
-            <div className="max-w-2xl mb-8 space-y-2 pp-reveal">
-              <h2 className="font-bold text-2xl text-[#0A2540] pp-heading-balance">
-                Las cinco pruebas del examen Saber 11°
-              </h2>
-              <p className="text-sm sm:text-base text-[#475569] pp-prose-pretty">
-                Cada área está dividida en cinco dominios temáticos para avanzar paso a paso con guías descargables y evaluaciones reales.
-              </p>
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-6 pp-reveal">
+              <div className="max-w-2xl space-y-2">
+                <h2 className="font-bold text-2xl text-[#0A2540] pp-heading-balance">
+                  Las cinco pruebas del examen Saber 11°
+                </h2>
+                <p className="text-sm sm:text-base text-[#475569] pp-prose-pretty">
+                  Desliza o navega por cada área para conocer sus dominios temáticos, guías descargables y simulacros ponderados.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleStepSlide(-1)}
+                  aria-label="Área anterior"
+                  className="p-2.5 rounded-full border border-[#CFE0F5] bg-white text-[#0F3D7A] hover:bg-[#EAF2FC] hover:border-[#0F3D7A] focus-visible:outline-2 focus-visible:outline-[#0F3D7A] transition-colors touch-manipulation"
+                >
+                  <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStepSlide(1)}
+                  aria-label="Siguiente área"
+                  className="p-2.5 rounded-full border border-[#CFE0F5] bg-white text-[#0F3D7A] hover:bg-[#EAF2FC] hover:border-[#0F3D7A] focus-visible:outline-2 focus-visible:outline-[#0F3D7A] transition-colors touch-manipulation"
+                >
+                  <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px border border-[#DCE7F5] rounded-xl overflow-hidden bg-[#DCE7F5] pp-stagger-grid">
-              {AREA_DETAILS.map((area, idx) => (
-                <div
-                  key={area.id}
-                  className={`p-5 space-y-2 pp-interactive-card bg-[#F8FBFF] hover:bg-white ${
-                    idx === AREA_DETAILS.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-block w-2 h-2 rounded-full bg-[#1558B0] shrink-0" />
-                    <span className="text-xs font-semibold text-[#1558B0]">{area.weight}</span>
-                  </div>
-                  <h3 className="font-bold text-base text-[#0F172A]">{area.name}</h3>
-                  <p className="text-sm text-[#475569] leading-relaxed">{area.focus}</p>
-                </div>
-              ))}
+            <div
+              ref={trackRef}
+              tabIndex={0}
+              role="group"
+              aria-label="Diapositivas de áreas ICFES"
+              className="pp-carousel-track focus-visible:outline-2 focus-visible:outline-[#0F3D7A] rounded-xl"
+            >
+              {AREA_DETAILS.map((area, idx) => {
+                const isActive = activeSlide === idx;
+                return (
+                  <article
+                    key={area.id}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`${idx + 1} de ${AREA_DETAILS.length}`}
+                    className={`pp-carousel-slide rounded-2xl p-6 border transition-all duration-300 flex flex-col justify-between gap-4 ${
+                      isActive
+                        ? 'bg-white border-[#0F3D7A] shadow-[0_8px_24px_rgba(15,61,122,0.10)]'
+                        : 'bg-[#F8FBFF] border-[#DCE7F5] hover:bg-white hover:border-[#9CC0EE]'
+                    }`}
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-2 text-xs font-bold text-[#1558B0]">
+                          <span className="inline-block w-2 h-2 rounded-full bg-[#1558B0]" />
+                          Área 0{idx + 1}
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#EAF2FC] text-xs font-semibold text-[#0F3D7A]">
+                          {area.weight}
+                        </span>
+                      </div>
+                      <h3 className="font-bold text-lg text-[#0A2540]">{area.name}</h3>
+                      <p className="text-sm text-[#475569] leading-relaxed">{area.focus}</p>
+                    </div>
+
+                    <div className="pt-3 border-t border-[#E6EEF9] flex items-center justify-between text-xs text-[#475569]">
+                      <span>5 dominios temáticos</span>
+                      <button
+                        type="button"
+                        onClick={openLoginModal}
+                        className="font-semibold text-[#0F3D7A] hover:underline"
+                      >
+                        Entrar al área →
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
+
+            <p className="sr-only" role="status" aria-live="polite">
+              {statusMessage}
+            </p>
+
+            <nav className="flex items-center justify-center gap-2 mt-5" aria-label="Elegir área">
+              {AREA_DETAILS.map((area, idx) => {
+                const current = activeSlide === idx;
+                return (
+                  <button
+                    key={area.id}
+                    type="button"
+                    onClick={() => scrollToSlide(idx)}
+                    aria-label={`Ir a ${area.name}`}
+                    aria-current={current ? 'true' : undefined}
+                    className="pp-carousel-dot focus-visible:outline-2 focus-visible:outline-[#0F3D7A] rounded-full"
+                  >
+                    <span
+                      className={`block h-2.5 rounded-full transition-all duration-300 ${
+                        current ? 'w-7 bg-[#0F3D7A]' : 'w-2.5 bg-[#CBD5E1] hover:bg-[#94A3B8]'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </nav>
           </div>
         </section>
 
