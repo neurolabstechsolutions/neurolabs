@@ -652,7 +652,10 @@ export default {
       if (request.method === 'GET' && path === '/resources') {
         const modulo = url.searchParams.get('modulo');
         const dom = Number(url.searchParams.get('dominio') || 0);
-        let sql = `SELECT r.*, u.nombre_completo AS autor_nombre FROM recursos r LEFT JOIN users u ON r.subido_por = u.id WHERE 1=1`;
+        let sql = `SELECT r.*, u.nombre_completo AS autor_nombre,
+                   (SELECT COUNT(*) FROM recursos_ocultos ro WHERE ro.recurso_id = r.id AND ro.estudiante_id = 0) AS oculto_todos,
+                   (SELECT COUNT(*) FROM recursos_ocultos ro WHERE ro.recurso_id = r.id AND ro.estudiante_id > 0) AS ocultos_count
+                   FROM recursos r LEFT JOIN users u ON r.subido_por = u.id WHERE 1=1`;
         const binds: unknown[] = [];
         if (modulo) {
           sql += ' AND r.modulo_id = ?';
@@ -663,7 +666,7 @@ export default {
           binds.push(dom);
         }
         if (user.rol === 'estudiante') {
-          sql += ' AND r.id NOT IN (SELECT recurso_id FROM recursos_ocultos WHERE estudiante_id = ?)';
+          sql += ' AND r.id NOT IN (SELECT recurso_id FROM recursos_ocultos WHERE estudiante_id IN (?, 0))';
           binds.push(user.id);
         }
         sql += ' ORDER BY r.id DESC';
@@ -682,6 +685,8 @@ export default {
           dominio_num?: number;
           unidad?: string;
           descargable?: boolean;
+          oculto_todos?: boolean;
+          estudiantes_ocultos?: number[];
         }>(request);
 
         const titulo = String(body.titulo || '').trim();
@@ -704,19 +709,87 @@ export default {
             user.id
           )
           .run();
-        return json({ ok: true, id: Number(ins.meta.last_row_id) }, 201);
+        const newId = Number(ins.meta.last_row_id);
+        if (body.oculto_todos) {
+          await env.DB.prepare('INSERT OR IGNORE INTO recursos_ocultos (recurso_id, estudiante_id) VALUES (?, 0)').bind(newId).run();
+        } else if (Array.isArray(body.estudiantes_ocultos) && body.estudiantes_ocultos.length > 0) {
+          const stmts = body.estudiantes_ocultos
+            .map((sid) => Number(sid))
+            .filter((sid) => sid > 0)
+            .map((sid) => env.DB.prepare('INSERT OR IGNORE INTO recursos_ocultos (recurso_id, estudiante_id) VALUES (?, ?)').bind(newId, sid));
+          if (stmts.length > 0) await env.DB.batch(stmts);
+        }
+        return json({ ok: true, id: newId }, 201);
       }
 
-      const resDelMatch = path.match(/^\/resources\/(\d+)$/);
-      if (request.method === 'DELETE' && resDelMatch) {
+      const resActionMatch = path.match(/^\/resources\/(\d+)(?:\/(visibility))?$/);
+      if (resActionMatch) {
         const roleErr = requireRole(user, ['admin', 'tutor']);
         if (roleErr) return roleErr;
-        const rid = Number(resDelMatch[1]);
-        await env.DB.batch([
-          env.DB.prepare('DELETE FROM recursos_ocultos WHERE recurso_id = ?').bind(rid),
-          env.DB.prepare('DELETE FROM recursos WHERE id = ?').bind(rid),
-        ]);
-        return json({ ok: true });
+        const rid = Number(resActionMatch[1]);
+        const sub = resActionMatch[2];
+
+        if (!sub && request.method === 'PUT') {
+          const existing = await env.DB.prepare('SELECT * FROM recursos WHERE id = ?').bind(rid).first<Record<string, unknown>>();
+          if (!existing) return errJson('Material no encontrado.', 404);
+          const body = await parseBody<{
+            titulo?: string;
+            unidad?: string;
+            descargable?: boolean;
+            modulo_id?: string;
+            dominio_num?: number;
+          }>(request);
+          await env.DB.prepare(
+            `UPDATE recursos SET titulo=?, unidad=?, descargable=?, modulo_id=?, dominio_num=? WHERE id=?`
+          )
+            .bind(
+              String(body.titulo ?? existing.titulo).trim(),
+              String(body.unidad ?? existing.unidad).trim(),
+              body.descargable === undefined ? Number(existing.descargable) : body.descargable ? 1 : 0,
+              body.modulo_id ? sanitizeModule(body.modulo_id) : String(existing.modulo_id),
+              body.dominio_num !== undefined ? Math.max(0, Math.min(5, Number(body.dominio_num))) : Number(existing.dominio_num || 0),
+              rid
+            )
+            .run();
+          return json({ ok: true });
+        }
+
+        if (sub === 'visibility' && request.method === 'GET') {
+          const rows = await env.DB.prepare('SELECT estudiante_id FROM recursos_ocultos WHERE recurso_id = ?').bind(rid).all();
+          const ids = (rows.results as Array<{ estudiante_id: number }>).map((x) => Number(x.estudiante_id));
+          return json({
+            ok: true,
+            oculto_todos: ids.includes(0),
+            estudiantes_ocultos: ids.filter((id) => id > 0),
+          });
+        }
+
+        if (sub === 'visibility' && request.method === 'PUT') {
+          const body = await parseBody<{ oculto_todos?: boolean; estudiantes_ocultos?: number[] }>(request);
+          const stmts: D1PreparedStatement[] = [
+            env.DB.prepare('DELETE FROM recursos_ocultos WHERE recurso_id = ?').bind(rid),
+          ];
+          if (body.oculto_todos) {
+            stmts.push(env.DB.prepare('INSERT OR IGNORE INTO recursos_ocultos (recurso_id, estudiante_id) VALUES (?, 0)').bind(rid));
+          } else if (Array.isArray(body.estudiantes_ocultos)) {
+            for (const rawId of body.estudiantes_ocultos) {
+              const sid = Number(rawId);
+              if (sid > 0) {
+                stmts.push(env.DB.prepare('INSERT OR IGNORE INTO recursos_ocultos (recurso_id, estudiante_id) VALUES (?, ?)').bind(rid, sid));
+              }
+            }
+          }
+          await env.DB.batch(stmts);
+          return json({ ok: true });
+        }
+
+        if (!sub && request.method === 'DELETE') {
+          await env.DB.batch([
+            env.DB.prepare('DELETE FROM recursos_ocultos WHERE recurso_id = ?').bind(rid),
+            env.DB.prepare('DELETE FROM recursos WHERE id = ?').bind(rid),
+          ]);
+          return json({ ok: true });
+        }
       }
 
       // 9. Videos & Watch Tracking

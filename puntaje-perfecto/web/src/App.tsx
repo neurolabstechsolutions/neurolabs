@@ -684,7 +684,9 @@ export function App() {
             </div>
           )}
 
-          {activeTab === 'areas' && <SubjectsPanel currentUser={currentUser} onToast={showToast} />}
+          {activeTab === 'areas' && (
+            <SubjectsPanel currentUser={currentUser} students={studentsOnly} onToast={showToast} />
+          )}
 
           {activeTab === 'simulacros' && <QuizzesPanel currentUser={currentUser} onToast={showToast} />}
 

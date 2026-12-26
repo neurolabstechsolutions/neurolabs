@@ -33,6 +33,8 @@ export interface ResourceItem {
   dominio_num: number;
   unidad: string;
   descargable: number;
+  oculto_todos?: number;
+  ocultos_count?: number;
   autor_nombre?: string;
   fecha_subida: string;
 }
