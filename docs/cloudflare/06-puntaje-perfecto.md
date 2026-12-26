@@ -18,7 +18,8 @@ Plataforma educativa **Puntaje Perfecto** para preparación **ICFES Saber 11°**
 
 - `puntaje-perfecto/worker/`
   - `wrangler.toml`: Configuración del Worker, dominio personalizado `puntajeperfecto-api.neurolabsolutions.org` y binding D1 `DB`.
-  - `schema.sql`: Esquema de 18 tablas en SQLite/D1 (`usuarios`, `dominios`, `recursos`, `videos`, `video_progreso`, `quizzes`, `quiz_preguntas`, `quiz_intentos`, `quiz_respuestas_error`, `clases_envivo`, `clase_chat`, `clase_reacciones`, `clase_asistencia`, `buzon_mensajes`, `buzon_respuestas`, `sistema_config`, `telemetria_tiempo`) + siembra inicial de los 25 dominios ICFES (5 por materia).
+  - `schema.sql`: Esquema de 18 tablas en SQLite/D1 + siembra inicial de los 25 dominios ICFES (5 por materia).
+  - `schema_neon.sql`: Equivalente oficial en PostgreSQL (Neon) con las 18 tablas, índices, 25 dominios y materiales iniciales listo para crear proyecto en Neon.
   - `seed_materials.sql`: Siembra de 8 guías ICFES 2026-A en `recursos` y el video de inducción en `videos`.
   - `src/index.ts`: API REST completa con autenticación JWT HMAC-SHA256 (`AUTH_SECRET`), hashing de contraseñas PBKDF2-SHA256 con salt, control de roles (`admin`, `tutor`, `estudiante`), bootstrap único de Dirección (`POST /auth/bootstrap-director`) cuando no existe ningún administrador activo, gestión de estudiantes/tutores, simulacros con calificación ponderada ICFES, videoteca, clases en vivo, buzón y analíticas.
 - `puntaje-perfecto/web/`
@@ -30,7 +31,7 @@ Plataforma educativa **Puntaje Perfecto** para preparación **ICFES Saber 11°**
 
 ## 3. Reglas Operativas y Nueva Temporada
 
-1. **Inicio limpio para nueva temporada:** La base D1 inicia sin estudiantes ni administradores heredados. Al abrir `https://puntajeperfecto.neurolabsolutions.org` por primera vez (`hasAdmin: false`), se muestra el formulario único **Configuración Inicial de Dirección** para crear la cuenta del Director con su propia contraseña.
+1. **Inicio limpio para nueva temporada:** La portada principal (`https://puntajeperfecto.neurolabsolutions.org/`) siempre muestra la presentación de Puntaje Perfecto y el login normal de estudiantes, tutores y dirección. La activación única de la cuenta inicial de Dirección vive aparte en `https://puntajeperfecto.neurolabsolutions.org/activar-direccion`.
 2. **Almacenamiento de materiales:** Como Cloudflare R2 aún no está activado en la cuenta, los archivos propios de la temporada se sirven desde Static Assets (`/materiales/...`) y los enlaces externos (Google Drive, YouTube, Vimeo, Meet, Zoom) se registran sin límite de peso desde la plataforma.
 3. **Respaldo de secretos:** `AUTH_SECRET` está guardado cifrado como secret en el Worker (`wrangler secret put AUTH_SECRET`) y nunca se almacena en el repositorio Git.
 

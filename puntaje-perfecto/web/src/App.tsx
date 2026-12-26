@@ -52,6 +52,9 @@ const ROLE_LABELS: Record<User['rol'], string> = {
 };
 
 export function App() {
+  const [routePath, setRoutePath] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
   const [summary, setSummary] = useState<PublicSummary | null>(null);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [acercaDe, setAcercaDe] = useState('');
@@ -75,6 +78,20 @@ export function App() {
   const [savingAbout, setSavingAbout] = useState(false);
 
   const drawerRef = useRef<HTMLDialogElement | null>(null);
+
+  const navigateTo = useCallback((path: string) => {
+    const target = path.startsWith('/') ? path : `/${path}`;
+    if (typeof window !== 'undefined' && window.location.pathname !== target) {
+      window.history.pushState(null, '', target);
+    }
+    setRoutePath(target);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setRoutePath(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const showToast = useCallback((msg: string, type: 'ok' | 'err' = 'ok') => {
     setToast({ msg, type });
@@ -158,6 +175,9 @@ export function App() {
   const handleAuthenticated = async (user: User) => {
     setCurrentUser(user);
     setActiveTab('inicio');
+    if (routePath === '/activar-direccion') {
+      navigateTo('/');
+    }
     await Promise.all([loadSummary(), loadUsers(user.rol)]);
     showToast(`Bienvenido, ${user.nombre_completo.split(' ')[0]}`);
   };
@@ -280,7 +300,14 @@ export function App() {
   }
 
   if (!currentUser) {
-    return <LandingView summary={summary} onAuthenticated={handleAuthenticated} />;
+    return (
+      <LandingView
+        summary={summary}
+        isDirectorSetupRoute={routePath === '/activar-direccion'}
+        onNavigate={navigateTo}
+        onAuthenticated={handleAuthenticated}
+      />
+    );
   }
 
   const activeNav = visibleNav.find((n) => n.id === activeTab) || visibleNav[0];
