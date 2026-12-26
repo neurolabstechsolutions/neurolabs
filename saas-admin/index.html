@@ -2048,7 +2048,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                   <span>Documentación</span>
                 </span>
-                <span id="nav-docs-count" class="nav-count mono">6</span>
+                <span id="nav-docs-count" class="nav-count mono">7</span>
               </button>
             </div>
           </div>
@@ -3166,6 +3166,17 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         webUrl: 'https://neurolabs-web.neurolabs-tech-solutions.workers.dev',
         subApi: 'web-analytics',
         subWeb: 'www',
+        builtin: true,
+      },
+      {
+        id: 'svc-puntaje-perfecto',
+        name: 'Puntaje Perfecto ICFES',
+        category: 'Educación & LMS SaaS',
+        serviceType: 'SAAS',
+        workerUrl: 'https://puntajeperfecto-api.neurolabsolutions.org',
+        webUrl: 'https://puntajeperfecto.neurolabsolutions.org',
+        subApi: 'puntajeperfecto-api',
+        subWeb: 'puntajeperfecto',
         builtin: true,
       },
     ];
@@ -4420,8 +4431,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                 ['neurolabs-erp-cloud', 'Cloudflare Worker', 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev', 'cloudflare-worker/ · En línea (bd1c4979-6706-424c-96e0-588db00dddf3)'],
                 ['neurolabs-web', 'Worker Static Assets', 'https://neurolabs-web.neurolabs-tech-solutions.workers.dev', 'website/ · En línea (2a2438c1-fa41-40a3-8d36-e9bbb2be6622)'],
                 ['neurolabs-saas-admin', 'Cloudflare Pages', 'https://neurolabs-saas-admin.pages.dev', 'saas-admin/ · En línea (Git Provider Yes, rama main)'],
-                ['cultura-inventario-api', 'Cloudflare Worker', 'https://cultura-inventario-api.neurolabs-tech-solutions.workers.dev', 'Repo externo Cultura · /health UP (neon-postgresql)'],
-                ['cultura-inventario-web', 'Cloudflare Pages', 'https://cultura-inventario-web.pages.dev', 'Repo externo Cultura · Git Provider Yes (Next.js App Router)'],
+                ['cultura-inventario-api', 'Cloudflare Worker', 'https://cultura-api.neurolabsolutions.org', 'Repo externo Cultura · /health UP (neon-postgresql)'],
+                ['cultura-inventario-web', 'Cloudflare Pages', 'https://cultura.neurolabsolutions.org', 'Repo externo Cultura · Git Provider Yes (Next.js App Router)'],
+                ['puntajeperfecto-api', 'Cloudflare Worker + D1', 'https://puntajeperfecto-api.neurolabsolutions.org', 'puntaje-perfecto/worker · D1 puntajeperfecto-db (ENAM)'],
+                ['puntajeperfecto-web', 'Worker Static Assets', 'https://puntajeperfecto.neurolabsolutions.org', 'puntaje-perfecto/web · React + Tailwind SPA'],
               ],
             },
           },
@@ -4783,6 +4796,37 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           },
         ],
         commands: '# Despliegue automático vía Git Provider en Cloudflare Pages (repo Cultura)',
+      },
+      {
+        id: 'puntaje-perfecto',
+        filename: '06-puntaje-perfecto.md',
+        title: '06. Puntaje Perfecto (API + Web)',
+        shortType: 'Worker D1 + SPA (ICFES)',
+        serviceMatch: { id: 'svc-puntaje-perfecto', host: 'puntajeperfecto-api.neurolabsolutions.org' },
+        url: 'https://puntajeperfecto.neurolabsolutions.org',
+        repoPath: 'puntaje-perfecto/ (worker/ + web/)',
+        summary: 'Plataforma LMS para preparación ICFES Saber 11° (Puntaje Perfecto), migrada desde PHP/MySQL a Cloudflare Worker + D1 (SQLite) y React + Vite + TailwindCSS bajo dominio neurolabsolutions.org.',
+        meta: [
+          { label: 'Frontend SPA', value: 'https://puntajeperfecto.neurolabsolutions.org', mono: true },
+          { label: 'API Worker', value: 'https://puntajeperfecto-api.neurolabsolutions.org', mono: true },
+          { label: 'Base de datos D1', value: 'puntajeperfecto-db (5876fe17-e6a1-4647-a420-1c0ddfecf2be)', mono: true },
+          { label: 'Auth / Seguridad', value: 'JWT HMAC-SHA256 + PBKDF2-SHA256 + bootstrap único Dirección' },
+        ],
+        sections: [
+          {
+            title: 'Módulos migrados y base D1',
+            bullets: [
+              'Esquema D1 con 18 tablas (usuarios, dominios, recursos, videos, video_progreso, quizzes, quiz_preguntas, quiz_intentos, quiz_respuestas_error, clases_envivo, clase_chat, clase_reacciones, clase_asistencia, buzon_mensajes, buzon_respuestas, sistema_config, telemetria_tiempo) y 25 dominios ICFES sembrados.',
+              '8 guías académicas 2026-A y video de inducción servidos en puntajeperfecto.neurolabsolutions.org/materiales/.',
+              'Flujo limpio de nueva temporada: al haber 0 admins, la pantalla inicial habilita Configuración Inicial de Dirección para matricular estudiantes y tutores.',
+            ],
+          },
+        ],
+        commands: [
+          '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd deploy --config puntaje-perfecto/worker/wrangler.toml',
+          'npm --prefix puntaje-perfecto/web run build',
+          '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd deploy --config puntaje-perfecto/web/wrangler.jsonc',
+        ],
       },
     ];
 

@@ -1,0 +1,15 @@
+name = "puntajeperfecto-api"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+
+routes = [
+  { pattern = "puntajeperfecto-api.neurolabsolutions.org", custom_domain = true }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "puntajeperfecto-db"
+database_id = "5876fe17-e6a1-4647-a420-1c0ddfecf2be"
+
+# Secrets (configurar con wrangler secret put):
+# AUTH_SECRET

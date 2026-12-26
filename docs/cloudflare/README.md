@@ -24,11 +24,12 @@
 | # | Proyecto / Sistema | Tipo | URL Pública / Runtime | Repositorio / Código Fuente | Estado Verificado | Documento |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **00** | `NeuroLabs ERP Contable (v3.4.1)` | Software Contable Desktop (Electron + React + DIAN) | App Windows (`dist/` + `electron/main.js`) conectada a `neurolabs-erp-cloud` | `src/`, `electron/`, `package.json` (este repo) | En producción (`31` módulos privados + sector público) | [00-neurolabs-erp-desktop.md](./00-neurolabs-erp-desktop.md) |
-| **01** | `neurolabs-erp-cloud` | Cloudflare Worker (API Edge) | `https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev` | `cloudflare-worker/` (este repo) | En línea (`bd1c4979-6706-424c-96e0-588db00dddf3`) | [01-neurolabs-erp-cloud.md](./01-neurolabs-erp-cloud.md) |
-| **02** | `neurolabs-web` | Cloudflare Worker Static Assets (SPA) | `https://neurolabs-web.neurolabs-tech-solutions.workers.dev` | `website/` (este repo) | En línea (`2a2438c1-fa41-40a3-8d36-e9bbb2be6622`) | [02-neurolabs-web.md](./02-neurolabs-web.md) |
-| **03** | `neurolabs-saas-admin` | Cloudflare Pages (cPanel) | `https://neurolabs-saas-admin.pages.dev` | `saas-admin/` (este repo) | En línea (Git Provider `Yes`, rama `main`) | [03-neurolabs-saas-admin.md](./03-neurolabs-saas-admin.md) |
-| **04** | `cultura-inventario-api` | Cloudflare Worker (API Edge) | `https://cultura-inventario-api.neurolabs-tech-solutions.workers.dev` | Externo (`C:\Users\jafet\Pictures\Cultura`) | En línea (`UP` en `/health`, DB `neon-postgresql`) | [04-cultura-inventario-api.md](./04-cultura-inventario-api.md) |
-| **05** | `cultura-inventario-web` | Cloudflare Pages (Next.js) | `https://cultura-inventario-web.pages.dev` | Externo (`C:\Users\jafet\Pictures\Cultura`) | En línea (Git Provider `Yes`, Next.js App Router) | [05-cultura-inventario-web.md](./05-cultura-inventario-web.md) |
+| **01** | `neurolabs-erp-cloud` | Cloudflare Worker (API Edge) | `https://api.neurolabsolutions.org` | `cloudflare-worker/` (este repo) | En línea (`bd1c4979-6706-424c-96e0-588db00dddf3`) | [01-neurolabs-erp-cloud.md](./01-neurolabs-erp-cloud.md) |
+| **02** | `neurolabs-web` | Cloudflare Worker Static Assets (SPA) | `https://neurolabsolutions.org` | `website/` (este repo) | En línea (`2a2438c1-fa41-40a3-8d36-e9bbb2be6622`) | [02-neurolabs-web.md](./02-neurolabs-web.md) |
+| **03** | `neurolabs-saas-admin` | Cloudflare Pages (cPanel) | `https://admin.neurolabsolutions.org` | `saas-admin/` (este repo) | En línea (Git Provider `Yes`, rama `main`) | [03-neurolabs-saas-admin.md](./03-neurolabs-saas-admin.md) |
+| **04** | `cultura-inventario-api` | Cloudflare Worker (API Edge) | `https://cultura-api.neurolabsolutions.org` | Externo (`C:\Users\jafet\Pictures\Cultura`) | En línea (`UP` en `/health`, DB `neon-postgresql`) | [04-cultura-inventario-api.md](./04-cultura-inventario-api.md) |
+| **05** | `cultura-inventario-web` | Cloudflare Pages (Next.js) | `https://cultura.neurolabsolutions.org` | Externo (`C:\Users\jafet\Pictures\Cultura`) | En línea (Git Provider `Yes`, Next.js App Router) | [05-cultura-inventario-web.md](./05-cultura-inventario-web.md) |
+| **06** | `puntajeperfecto-api` + `puntajeperfecto-web` | Cloudflare Worker + D1 + Assets SPA | `https://puntajeperfecto.neurolabsolutions.org` / `https://puntajeperfecto-api.neurolabsolutions.org` | `puntaje-perfecto/` (este repo) | En línea (`puntajeperfecto-db` D1 ENAM) | [06-puntaje-perfecto.md](./06-puntaje-perfecto.md) |
 
 ---
 
@@ -72,6 +73,12 @@ El ERP principal (`src/`) se ejecuta en escritorio Windows (Electron + React + V
 - **cPanel `neurolabs-saas-admin`:**
   ```powershell
   .\cloudflare-worker\node_modules\.bin\wrangler.cmd pages deploy saas-admin --project-name=neurolabs-saas-admin --branch=main --commit-dirty=true
+  ```
+- **Puntaje Perfecto (`puntajeperfecto-api` + `puntajeperfecto-web`):**
+  ```powershell
+  .\cloudflare-worker\node_modules\.bin\wrangler.cmd deploy --config puntaje-perfecto/worker/wrangler.toml
+  npm --prefix puntaje-perfecto/web run build
+  .\cloudflare-worker\node_modules\.bin\wrangler.cmd deploy --config puntaje-perfecto/web/wrangler.jsonc
   ```
 
 ---

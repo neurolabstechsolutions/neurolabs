@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    min-block-size: 100dvh;
+    overflow-x: clip;
+  }
+}
+
+/* Responsive stacked tables & sticky headers */
+.pp-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.pp-table-wrap table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.pp-table-wrap thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@container (width < 600px) {
+  .pp-table-stack table,
+  .pp-table-stack thead,
+  .pp-table-stack tbody,
+  .pp-table-stack tr,
+  .pp-table-stack th,
+  .pp-table-stack td {
+    display: block;
+  }
+  .pp-table-stack thead {
+    display: none;
+  }
+  .pp-table-stack tbody tr {
+    margin-block-end: 0.85rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    background: #FFFFFF;
+  }
+  .pp-table-stack tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #64748B;
+  }
+}
+
+/* Mobile drawer dialog */
+dialog.pp-drawer {
+  inset: 0;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+dialog.pp-drawer::backdrop {
+  background: rgba(15, 23, 42, 0.48);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
