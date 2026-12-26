@@ -114,6 +114,7 @@ export function App() {
         hasAdmin: data.hasAdmin,
         activeLiveClass: data.activeLiveClass,
         acercaDe: data.acercaDe,
+        tutors: data.tutors || [],
       });
       if (data.acercaDe) setAcercaDe(data.acercaDe);
     } catch {
@@ -545,23 +546,54 @@ export function App() {
               </div>
 
               {/* Resumen numérico compacto ajustado a su contenido (no tarjetas gigantes) */}
-              <div className="bg-white/95 border border-[#CFE0F5] rounded-xl inline-flex flex-wrap divide-y sm:divide-y-0 sm:divide-x divide-[#E6EEF9] max-w-full shadow-[0_8px_20px_-14px_rgba(15,61,122,0.22)]">
-                <div className="px-5 py-3 flex items-baseline gap-2.5">
-                  <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalEstudiantes ?? 0}</span>
-                  <span className="text-xs font-medium text-[#475569]">Estudiantes</span>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="bg-white/95 border border-[#CFE0F5] rounded-xl inline-flex flex-wrap divide-y sm:divide-y-0 sm:divide-x divide-[#E6EEF9] max-w-full shadow-[0_8px_20px_-14px_rgba(15,61,122,0.22)]">
+                  <div className="px-5 py-3 flex items-baseline gap-2.5">
+                    <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalEstudiantes ?? 0}</span>
+                    <span className="text-xs font-medium text-[#475569]">Estudiantes</span>
+                  </div>
+                  <div className="px-5 py-3 flex items-baseline gap-2.5">
+                    <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalTutores ?? 0}</span>
+                    <span className="text-xs font-medium text-[#475569]">Tutores</span>
+                  </div>
+                  <div className="px-5 py-3 flex items-baseline gap-2.5">
+                    <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalQuizzes ?? 0}</span>
+                    <span className="text-xs font-medium text-[#475569]">Simulacros</span>
+                  </div>
+                  <div className="px-5 py-3 flex items-baseline gap-2.5">
+                    <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalRecursos ?? 0}</span>
+                    <span className="text-xs font-medium text-[#475569]">Guías</span>
+                  </div>
                 </div>
-                <div className="px-5 py-3 flex items-baseline gap-2.5">
-                  <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalTutores ?? 0}</span>
-                  <span className="text-xs font-medium text-[#475569]">Tutores</span>
-                </div>
-                <div className="px-5 py-3 flex items-baseline gap-2.5">
-                  <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalQuizzes ?? 0}</span>
-                  <span className="text-xs font-medium text-[#475569]">Simulacros</span>
-                </div>
-                <div className="px-5 py-3 flex items-baseline gap-2.5">
-                  <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalRecursos ?? 0}</span>
-                  <span className="text-xs font-medium text-[#475569]">Guías</span>
-                </div>
+
+                {summary?.tutors && summary.tutors.length > 0 && (
+                  <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1 sm:pb-0">
+                    <span className="text-xs font-semibold text-[#1558B0] shrink-0">Docentes:</span>
+                    {summary.tutors.map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setActiveTab('buzon')}
+                        className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/95 border border-[#CFE0F5] hover:border-[#0F3D7A] text-xs font-semibold text-[#0F3D7A] shrink-0 transition"
+                        title={`Consultar a ${t.nombre_completo}`}
+                      >
+                        {t.foto_url ? (
+                          <img src={t.foto_url} alt="" className="w-6 h-6 rounded-full object-cover" />
+                        ) : (
+                          <span className="w-6 h-6 rounded-full bg-[#0F3D7A] text-white text-[10px] flex items-center justify-center">
+                            {t.nombre_completo
+                              .split(' ')
+                              .filter(Boolean)
+                              .slice(0, 2)
+                              .map((w) => w[0]?.toUpperCase() || '')
+                              .join('')}
+                          </span>
+                        )}
+                        <span>{t.nombre_completo.split(' ').slice(0, 2).join(' ')}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Dos columnas limpias con sombreado inferior suave */}

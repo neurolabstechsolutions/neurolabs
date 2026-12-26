@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Download, Edit2, Plus, Search, ShieldAlert, Trash2, UserCheck, UserX } from 'lucide-react';
-import { api } from '../lib/api';
+import { api, fileToDataUrl } from '../lib/api';
 import { Role, User } from '../types';
 
 interface UsersPanelProps {
@@ -24,6 +24,7 @@ export const UsersPanel: React.FC<UsersPanelProps> = ({ currentUser, users, onRe
   const [colegio, setColegio] = useState('');
   const [grado, setGrado] = useState('11°');
   const [especialidad, setEspecialidad] = useState('Matemáticas');
+  const [fotoUrl, setFotoUrl] = useState('');
   const [password, setPassword] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -63,6 +64,7 @@ export const UsersPanel: React.FC<UsersPanelProps> = ({ currentUser, users, onRe
           colegio,
           grado,
           especialidad: targetRol === 'tutor' ? especialidad : '',
+          foto_url: targetRol === 'tutor' ? fotoUrl : '',
           password,
           rol: targetRol,
         }),
@@ -72,6 +74,7 @@ export const UsersPanel: React.FC<UsersPanelProps> = ({ currentUser, users, onRe
       setEmail('');
       setTelefono('');
       setColegio('');
+      setFotoUrl('');
       setPassword('');
       setShowCreate(false);
       await onRefresh();
@@ -314,6 +317,28 @@ export const UsersPanel: React.FC<UsersPanelProps> = ({ currentUser, users, onRe
               onChange={(e) => setPassword(e.target.value)}
               className="px-3 py-2 rounded-lg border border-slate-300 text-xs"
             />
+            {roleTab === 'tutor' && (
+              <div className="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center gap-3 pt-1">
+                <label className="text-xs font-medium text-slate-600">Foto del docente (opcional, ≤ 200 KB):</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="w-full sm:w-auto max-w-full text-xs"
+                  onChange={async (e) => {
+                    const f = e.target.files?.[0];
+                    if (!f) return;
+                    if (f.size > 210000) {
+                      onToast('Usa una foto menor a 200 KB.', 'err');
+                      return;
+                    }
+                    setFotoUrl(await fileToDataUrl(f));
+                  }}
+                />
+                {fotoUrl && (
+                  <img src={fotoUrl} alt="Vista previa" className="w-8 h-8 rounded-full object-cover border border-slate-200" />
+                )}
+              </div>
+            )}
           </div>
           <div className="flex justify-end gap-2">
             <button
@@ -516,6 +541,29 @@ export const UsersPanel: React.FC<UsersPanelProps> = ({ currentUser, users, onRe
                 placeholder="Nueva contraseña (opcional)"
                 className="px-3 py-2 rounded-lg border border-slate-300 text-xs"
               />
+              {editing.rol === 'tutor' && (
+                <div className="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
+                  <label className="text-xs font-medium text-slate-600">Foto docente (≤ 200 KB):</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="w-full sm:w-auto max-w-full text-xs"
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      if (f.size > 210000) {
+                        onToast('Usa una foto menor a 200 KB.', 'err');
+                        return;
+                      }
+                      const url = await fileToDataUrl(f);
+                      setEditing({ ...editing, foto_url: url });
+                    }}
+                  />
+                  {editing.foto_url && (
+                    <img src={editing.foto_url} alt="" className="w-8 h-8 rounded-full object-cover border border-slate-200" />
+                  )}
+                </div>
+              )}
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setEditing(null)} className="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold">

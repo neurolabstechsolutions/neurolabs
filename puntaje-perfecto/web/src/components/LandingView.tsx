@@ -1,7 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Eye, EyeOff, LogIn, Menu, ShieldCheck, X } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Eye, EyeOff, GraduationCap, LogIn, Menu, ShieldCheck, X } from 'lucide-react';
 import { api, setStoredToken } from '../lib/api';
 import { User } from '../types';
+
+export interface PublicTutor {
+  id: number;
+  nombre_completo: string;
+  especialidad: string;
+  foto_url: string;
+}
 
 export interface PublicSummary {
   totalEstudiantes: number;
@@ -11,6 +18,7 @@ export interface PublicSummary {
   hasAdmin: boolean;
   activeLiveClass: { id: number; titulo: string; materia: string; tipo_stream: string } | null;
   acercaDe: string;
+  tutors?: PublicTutor[];
 }
 
 interface LandingViewProps {
@@ -97,6 +105,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // Vitrina interactiva superior de docentes
+  const [selectedTutorId, setSelectedTutorId] = useState<number | string | null>(null);
 
   // Carrusel de 5 áreas ICFES
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -672,7 +683,145 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </div>
         )}
 
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+        {/* Barra superior interactiva: Conoce a tus Docentes */}
+        <section aria-label="Equipo docente" className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pp-reveal">
+          <div className="bg-white/85 backdrop-blur-md border border-[#CFE0F5] rounded-2xl px-4 py-3 shadow-[0_10px_28px_-16px_rgba(15,61,122,0.20)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#EAF2FC] text-[#0F3D7A] flex items-center justify-center shrink-0">
+                  <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <div className="text-xs font-bold text-[#0F3D7A] leading-tight">Conoce a tus docentes</div>
+                  <div className="text-[11px] text-[#475569]">
+                    {summary?.tutors && summary.tutors.length > 0
+                      ? `${summary.tutors.length} ${summary.tutors.length === 1 ? 'tutor activo' : 'tutores activos'} · Toca para conocer su área`
+                      : 'Tutores especializados en las 5 pruebas Saber 11°'}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+                {summary?.tutors && summary.tutors.length > 0
+                  ? summary.tutors.map((t) => {
+                      const active = selectedTutorId === t.id;
+                      const initials = t.nombre_completo
+                        .split(' ')
+                        .filter(Boolean)
+                        .slice(0, 2)
+                        .map((w) => w[0]?.toUpperCase() || '')
+                        .join('');
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setSelectedTutorId((prev) => (prev === t.id ? null : t.id))}
+                          aria-expanded={active}
+                          className={`inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border text-left transition shrink-0 ${
+                            active
+                              ? 'bg-[#0F3D7A] border-[#0F3D7A] text-white shadow-sm'
+                              : 'bg-[#F8FBFF] border-[#DCE7F5] text-[#0F172A] hover:border-[#0F3D7A]/40 hover:bg-white'
+                          }`}
+                        >
+                          {t.foto_url ? (
+                            <img
+                              src={t.foto_url}
+                              alt={t.nombre_completo}
+                              className="w-7 h-7 rounded-full object-cover ring-1 ring-white/40 shrink-0"
+                            />
+                          ) : (
+                            <span
+                              className={`w-7 h-7 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${
+                                active ? 'bg-white text-[#0F3D7A]' : 'bg-[#0F3D7A] text-white'
+                              }`}
+                            >
+                              {initials || 'PP'}
+                            </span>
+                          )}
+                          <span className="text-xs font-semibold whitespace-nowrap">
+                            {t.nombre_completo.split(' ').slice(0, 2).join(' ')}
+                          </span>
+                          {t.especialidad && (
+                            <span className={`text-[11px] whitespace-nowrap ${active ? 'text-sky-200' : 'text-[#475569]'}`}>
+                              · {t.especialidad}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })
+                  : AREA_DETAILS.map((area) => {
+                      const active = selectedTutorId === area.id;
+                      return (
+                        <button
+                          key={area.id}
+                          type="button"
+                          onClick={() => setSelectedTutorId((prev) => (prev === area.id ? null : area.id))}
+                          aria-expanded={active}
+                          className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold transition shrink-0 ${
+                            active
+                              ? 'bg-[#0F3D7A] border-[#0F3D7A] text-white shadow-sm'
+                              : 'bg-[#F8FBFF] border-[#DCE7F5] text-[#0F3D7A] hover:border-[#0F3D7A]/40 hover:bg-white'
+                          }`}
+                        >
+                          <span className={`w-2 h-2 rounded-full ${active ? 'bg-sky-300' : 'bg-[#1558B0]'}`} />
+                          {area.name}
+                        </button>
+                      );
+                    })}
+              </div>
+            </div>
+
+            {/* Spotlight desplegable elegante del docente seleccionado */}
+            {selectedTutorId !== null && (() => {
+              const tutor = summary?.tutors?.find((x) => x.id === selectedTutorId);
+              const areaFallback = AREA_DETAILS.find((a) => a.id === selectedTutorId);
+              if (!tutor && !areaFallback) return null;
+              return (
+                <div className="mt-3 pt-3 border-t border-[#E6EEF9] flex flex-col sm:flex-row sm:items-center justify-between gap-3 pp-reveal">
+                  <div className="flex items-center gap-3 min-w-0">
+                    {tutor?.foto_url ? (
+                      <img
+                        src={tutor.foto_url}
+                        alt={tutor.nombre_completo}
+                        className="w-11 h-11 rounded-full object-cover border border-[#CFE0F5] shrink-0"
+                      />
+                    ) : (
+                      <div className="w-11 h-11 rounded-full bg-[#EAF2FC] text-[#0F3D7A] font-bold text-sm flex items-center justify-center shrink-0">
+                        {tutor
+                          ? tutor.nombre_completo
+                              .split(' ')
+                              .filter(Boolean)
+                              .slice(0, 2)
+                              .map((w) => w[0]?.toUpperCase() || '')
+                              .join('')
+                          : areaFallback?.name.slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <div className="font-bold text-sm text-[#0A2540]">
+                        {tutor ? tutor.nombre_completo : `Tutoría de ${areaFallback?.name}`}
+                      </div>
+                      <p className="text-xs text-[#475569]">
+                        {tutor
+                          ? `Docente titular de ${tutor.especialidad || 'Preparación ICFES Saber 11°'} · Clases en vivo, guías y seguimiento en buzón.`
+                          : areaFallback?.focus}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={openLoginModal}
+                    className="px-4 py-1.5 rounded-lg bg-[#0F3D7A] hover:bg-[#0B2E5E] text-white text-xs font-semibold shrink-0 self-start sm:self-auto transition"
+                  >
+                    Ingresar a sus clases →
+                  </button>
+                </div>
+              );
+            })()}
+          </div>
+        </section>
+
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-12 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5 pp-reveal min-w-0">
             <p className="text-sm font-semibold text-[#1558B0]">
               Aula virtual · Temporada Saber 11°

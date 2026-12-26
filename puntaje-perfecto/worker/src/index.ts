@@ -234,9 +234,9 @@ export default {
         });
       }
 
-      // 2. Public summary (landing stats + first-time setup check)
+      // 2. Public summary (landing stats + first-time setup check + active tutors showcase)
       if (request.method === 'GET' && path === '/public/summary') {
-        const [est, tut, qz, rec, adm, live, cfg] = await Promise.all([
+        const [est, tut, qz, rec, adm, live, cfg, tutorsRes] = await Promise.all([
           env.DB.prepare("SELECT COUNT(*) AS c FROM users WHERE rol = 'estudiante' AND estado = 'activo'").first<{ c: number }>(),
           env.DB.prepare("SELECT COUNT(*) AS c FROM users WHERE rol = 'tutor' AND estado = 'activo'").first<{ c: number }>(),
           env.DB.prepare('SELECT COUNT(*) AS c FROM quizzes WHERE activo = 1').first<{ c: number }>(),
@@ -244,6 +244,9 @@ export default {
           env.DB.prepare("SELECT COUNT(*) AS c FROM users WHERE rol = 'admin'").first<{ c: number }>(),
           env.DB.prepare("SELECT id, titulo, materia, tipo_stream FROM clases_vivo WHERE estado = 'activo' ORDER BY id DESC LIMIT 1").first(),
           env.DB.prepare("SELECT valor FROM app_config WHERE clave = 'acerca_de'").first<{ valor: string }>(),
+          env.DB.prepare(
+            "SELECT id, nombre_completo, especialidad, foto_url FROM users WHERE rol = 'tutor' AND estado = 'activo' ORDER BY especialidad ASC, nombre_completo ASC LIMIT 16"
+          ).all(),
         ]);
         return json({
           ok: true,
@@ -254,6 +257,7 @@ export default {
           hasAdmin: Number(adm?.c || 0) > 0,
           activeLiveClass: live || null,
           acercaDe: cfg?.valor || '',
+          tutors: tutorsRes.results || [],
         });
       }
 
@@ -452,6 +456,7 @@ export default {
           colegio?: string;
           grado?: string;
           especialidad?: string;
+          foto_url?: string;
           password?: string;
           rol?: Role;
         }>(request);
@@ -475,8 +480,8 @@ export default {
 
         const hash = await hashPassword(password);
         const ins = await env.DB.prepare(
-          `INSERT INTO users (nombre_completo, documento, email, telefono, colegio, grado, especialidad, password_hash, rol, estado)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'activo')`
+          `INSERT INTO users (nombre_completo, documento, email, telefono, colegio, grado, especialidad, foto_url, password_hash, rol, estado)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'activo')`
         )
           .bind(
             nombre,
@@ -486,13 +491,14 @@ export default {
             String(body.colegio || '').trim(),
             String(body.grado || '11°').trim(),
             String(body.especialidad || '').trim(),
+            String(body.foto_url || '').trim(),
             hash,
             rol
           )
           .run();
 
         const created = await env.DB.prepare(
-          'SELECT id, nombre_completo, documento, email, telefono, colegio, grado, especialidad, rol, estado, fecha_registro FROM users WHERE id = ?'
+          'SELECT id, nombre_completo, documento, email, telefono, colegio, grado, especialidad, foto_url, rol, estado, fecha_registro FROM users WHERE id = ?'
         )
           .bind(Number(ins.meta.last_row_id))
           .first();
@@ -535,6 +541,7 @@ export default {
             colegio?: string;
             grado?: string;
             especialidad?: string;
+            foto_url?: string;
             rol?: Role;
             estado?: 'activo' | 'inactivo';
             nueva_password?: string;
@@ -552,7 +559,7 @@ export default {
             if (body.nueva_password.trim().length < 6) return errJson('La nueva contraseña debe tener al menos 6 caracteres.');
             const hash = await hashPassword(body.nueva_password.trim());
             await env.DB.prepare(
-              `UPDATE users SET nombre_completo=?, documento=?, email=?, telefono=?, colegio=?, grado=?, especialidad=?, rol=?, estado=?, password_hash=?, token_version=? WHERE id=?`
+              `UPDATE users SET nombre_completo=?, documento=?, email=?, telefono=?, colegio=?, grado=?, especialidad=?, foto_url=?, rol=?, estado=?, password_hash=?, token_version=? WHERE id=?`
             )
               .bind(
                 String(body.nombre_completo ?? existing.nombre_completo).trim(),
@@ -562,6 +569,7 @@ export default {
                 String(body.colegio ?? existing.colegio).trim(),
                 String(body.grado ?? existing.grado).trim(),
                 String(body.especialidad ?? existing.especialidad).trim(),
+                String(body.foto_url ?? existing.foto_url ?? '').trim(),
                 nextRol,
                 nextEstado,
                 hash,
@@ -571,7 +579,7 @@ export default {
               .run();
           } else {
             await env.DB.prepare(
-              `UPDATE users SET nombre_completo=?, documento=?, email=?, telefono=?, colegio=?, grado=?, especialidad=?, rol=?, estado=?, token_version=? WHERE id=?`
+              `UPDATE users SET nombre_completo=?, documento=?, email=?, telefono=?, colegio=?, grado=?, especialidad=?, foto_url=?, rol=?, estado=?, token_version=? WHERE id=?`
             )
               .bind(
                 String(body.nombre_completo ?? existing.nombre_completo).trim(),
@@ -581,6 +589,7 @@ export default {
                 String(body.colegio ?? existing.colegio).trim(),
                 String(body.grado ?? existing.grado).trim(),
                 String(body.especialidad ?? existing.especialidad).trim(),
+                String(body.foto_url ?? existing.foto_url ?? '').trim(),
                 nextRol,
                 nextEstado,
                 bumpTv,
