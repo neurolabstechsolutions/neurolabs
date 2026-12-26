@@ -194,7 +194,18 @@
   }
 }
 
-/* Mobile drawer dialog */
+/* Mobile drawer & modal dialogs */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(2px);
+}
+
 dialog.pp-drawer {
   inset: 0;
   inline-size: auto;
@@ -206,8 +217,15 @@ dialog.pp-drawer {
   border: 0;
   background: transparent;
 }
-dialog.pp-drawer::backdrop {
-  background: rgba(15, 23, 42, 0.48);
+
+dialog.pp-modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-inline-size: min(28rem, calc(100dvw - 2rem));
+  inline-size: 100%;
+  max-block-size: calc(100dvh - 2rem);
 }
 
 @media print {

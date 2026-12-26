@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowLeft, CheckCircle2, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, CheckCircle2, Eye, EyeOff, LogIn, Menu, ShieldCheck, X } from 'lucide-react';
 import { api, setStoredToken } from '../lib/api';
 import { User } from '../types';
 
@@ -53,6 +53,34 @@ const AREA_DETAILS = [
   },
 ];
 
+function useLightDismissFallback(ref: React.RefObject<HTMLDialogElement | null>) {
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+
+    let pressedOutside = false;
+    const onDown = (e: PointerEvent) => {
+      pressedOutside = isOutside(e);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (pressedOutside && isOutside(e)) dialog.close();
+      pressedOutside = false;
+    };
+
+    dialog.addEventListener('pointerdown', onDown);
+    dialog.addEventListener('pointerup', onUp);
+    return () => {
+      dialog.removeEventListener('pointerdown', onDown);
+      dialog.removeEventListener('pointerup', onUp);
+    };
+  }, [ref]);
+}
+
 export const LandingView: React.FC<LandingViewProps> = ({
   summary,
   isDirectorSetupRoute,
@@ -70,6 +98,30 @@ export const LandingView: React.FC<LandingViewProps> = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  const mobileMenuRef = useRef<HTMLDialogElement | null>(null);
+  const loginDialogRef = useRef<HTMLDialogElement | null>(null);
+
+  useLightDismissFallback(mobileMenuRef);
+  useLightDismissFallback(loginDialogRef);
+
+  const openLoginModal = () => {
+    setError('');
+    mobileMenuRef.current?.close();
+    loginDialogRef.current?.showModal();
+  };
+
+  const closeLoginModal = () => {
+    loginDialogRef.current?.close();
+  };
+
+  const openMobileMenu = () => {
+    mobileMenuRef.current?.showModal();
+  };
+
+  const closeMobileMenu = () => {
+    mobileMenuRef.current?.close();
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -80,6 +132,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         body: JSON.stringify({ email, password }),
       });
       setStoredToken(res.token);
+      loginDialogRef.current?.close();
       onAuthenticated(res.user);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo iniciar sesión.');
@@ -110,6 +163,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
       setLoading(false);
     }
   };
+
+  const closedByProps = { closedby: 'any' } as React.DialogHTMLAttributes<HTMLDialogElement>;
 
   // ---------------- Ruta aparte: /activar-direccion ----------------
   if (isDirectorSetupRoute) {
@@ -289,11 +344,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
     );
   }
 
-  // ---------------- Home (/) : Presentación + Login Estudiantes / Tutores / Dirección ----------------
+  // ---------------- Home (/) : Presentación despejada + Menú hamburguesa + Modal de acceso ----------------
   return (
     <div className="min-h-[100dvh] flex flex-col bg-white text-[#0F172A]">
-      <header className="bg-white border-b border-[#DCE7F5] border-t-4 border-t-[#0F3D7A]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <header
+        className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#DCE7F5] border-t-4 border-t-[#0F3D7A]"
+        style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <a href="#inicio" className="flex items-center gap-3 min-w-0">
             <img
               src="/img/logo-puntaje.jpg"
@@ -312,163 +370,293 @@ export const LandingView: React.FC<LandingViewProps> = ({
             </div>
           </a>
 
-          <nav className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold text-[#334155]" aria-label="Navegación principal">
+          {/* Navegación Desktop */}
+          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-[#334155]" aria-label="Navegación principal">
             <a href="#areas" className="py-1.5 hover:text-[#0F3D7A] transition-colors">
               Áreas de estudio
             </a>
             <a href="#metodologia" className="py-1.5 hover:text-[#0F3D7A] transition-colors">
               Metodología
             </a>
+            <button
+              type="button"
+              onClick={openLoginModal}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0F3D7A] hover:bg-[#0B2E5E] text-white text-sm font-semibold transition-all duration-200 hover:shadow-[0_4px_12px_rgba(15,61,122,0.22)]"
+            >
+              <LogIn className="w-4 h-4" aria-hidden="true" />
+              Ingresar al aula
+            </button>
           </nav>
+
+          {/* Botón Hamburguesa Móvil */}
+          <button
+            type="button"
+            onClick={openMobileMenu}
+            aria-label="Abrir menú de navegación"
+            className="md:hidden p-2.5 rounded-lg border border-[#DCE7F5] text-[#0F3D7A] hover:bg-[#F4F8FD] shrink-0"
+          >
+            <Menu className="w-6 h-6" aria-hidden="true" />
+          </button>
         </div>
       </header>
+
+      {/* Menú Hamburguesa Móvil (<dialog> modal nativo) */}
+      <dialog
+        ref={mobileMenuRef}
+        className="pp-drawer"
+        aria-labelledby="mobile-menu-title"
+        {...closedByProps}
+        onClick={(e) => {
+          if (e.target === mobileMenuRef.current) closeMobileMenu();
+        }}
+      >
+        <div className="w-72 max-w-[85dvw] h-full bg-white border-r border-[#DCE7F5] shadow-2xl flex flex-col justify-between p-5">
+          <div className="space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E6EEF9]">
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="/img/logo-puntaje.jpg"
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="w-9 h-9 object-contain bg-white"
+                />
+                <span id="mobile-menu-title" className="font-bold text-[#0F3D7A] text-base">
+                  Puntaje Perfecto
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={closeMobileMenu}
+                aria-label="Cerrar menú"
+                className="p-2 rounded-lg text-[#475569] hover:bg-[#F4F8FD] hover:text-[#0F3D7A]"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav className="flex flex-col gap-1.5 text-base font-semibold text-[#1E293B]" aria-label="Menú móvil">
+              <a
+                href="#inicio"
+                onClick={closeMobileMenu}
+                className="px-3.5 py-3 rounded-lg hover:bg-[#F4F8FD] hover:text-[#0F3D7A] transition-colors"
+              >
+                Inicio
+              </a>
+              <a
+                href="#areas"
+                onClick={closeMobileMenu}
+                className="px-3.5 py-3 rounded-lg hover:bg-[#F4F8FD] hover:text-[#0F3D7A] transition-colors"
+              >
+                Áreas de estudio
+              </a>
+              <a
+                href="#metodologia"
+                onClick={closeMobileMenu}
+                className="px-3.5 py-3 rounded-lg hover:bg-[#F4F8FD] hover:text-[#0F3D7A] transition-colors"
+              >
+                Metodología
+              </a>
+            </nav>
+          </div>
+
+          <div className="pt-4 border-t border-[#E6EEF9] space-y-3">
+            <button
+              type="button"
+              onClick={openLoginModal}
+              className="w-full min-h-[2.75rem] py-3 px-4 rounded-lg bg-[#0F3D7A] hover:bg-[#0B2E5E] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <LogIn className="w-4 h-4" aria-hidden="true" />
+              Ingresar al aula
+            </button>
+            <p className="text-xs text-[#64748B] text-center">
+              Acceso para estudiantes, tutores y dirección
+            </p>
+          </div>
+        </div>
+      </dialog>
+
+      {/* Modal de Ingreso al Aula (<dialog> nativo para no tapar el contenido) */}
+      <dialog
+        ref={loginDialogRef}
+        className="pp-modal"
+        aria-labelledby="login-modal-title"
+        {...closedByProps}
+      >
+        <div className="bg-white border border-[#CFE0F5] rounded-2xl p-5 sm:p-7 shadow-2xl overflow-y-auto max-h-[calc(100dvh-2rem)]">
+          <div className="flex items-start justify-between gap-3 mb-5 pb-4 border-b border-[#E6EEF9]">
+            <div>
+              <h1 id="login-modal-title" className="font-bold text-xl text-[#0F3D7A]">
+                Ingreso al aula virtual
+              </h1>
+              <p className="text-sm text-[#475569] mt-1">
+                Acceso para estudiantes, tutores y dirección con el correo asignado.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={closeLoginModal}
+              aria-label="Cerrar ventana de ingreso"
+              className="p-2 rounded-lg text-[#475569] hover:bg-[#F4F8FD] hover:text-[#0F3D7A] shrink-0"
+            >
+              <X className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          {error && (
+            <div role="alert" className="mb-4 px-3.5 py-2.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-sm text-[#991B1B]">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label htmlFor="login-email" className="block text-sm font-semibold text-[#1E293B] mb-1">
+                Correo electrónico
+              </label>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                required
+                autoFocus
+                autoComplete="username"
+                spellCheck={false}
+                enterKeyHint="next"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="estudiante@correo.com"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5E1] bg-white text-[0.9375rem] text-[#0F172A] transition-colors focus:border-[#0F3D7A] focus:outline-none focus:ring-2 focus:ring-[#0F3D7A]/15"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="login-pass" className="block text-sm font-semibold text-[#1E293B] mb-1">
+                Contraseña
+              </label>
+              <div className="relative">
+                <input
+                  id="login-pass"
+                  name="password"
+                  type={showPass ? 'text' : 'password'}
+                  required
+                  autoComplete="current-password"
+                  enterKeyHint="done"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Ingresa tu clave"
+                  className="w-full px-3.5 py-2.5 pr-11 rounded-lg border border-[#CBD5E1] bg-white text-[0.9375rem] text-[#0F172A] transition-colors focus:border-[#0F3D7A] focus:outline-none focus:ring-2 focus:ring-[#0F3D7A]/15"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass((v) => !v)}
+                  aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[#475569] hover:text-[#0F3D7A] transition-colors"
+                >
+                  {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full min-h-[2.75rem] py-2.5 px-4 rounded-lg bg-[#0F3D7A] hover:bg-[#0B2E5E] disabled:opacity-60 text-white text-[0.9375rem] font-semibold transition-all duration-200 hover:shadow-[0_4px_12px_rgba(15,61,122,0.22)] active:translate-y-px"
+            >
+              {loading ? 'Ingresando…' : 'Ingresar al aula'}
+            </button>
+
+            <p className="text-xs text-[#475569] pt-1">
+              Si acabas de inscribirte o olvidaste tu clave, solicítala con tu tutor o dirección académica.
+            </p>
+          </form>
+        </div>
+      </dialog>
 
       <main id="inicio" className="flex-1 bg-[#F4F8FD]">
         {summary?.activeLiveClass && (
           <div className="bg-[#0F3D7A] px-4 py-2.5 text-center text-sm text-white pp-reveal">
-            Clase en vivo activa ahora: <strong>{summary.activeLiveClass.materia}</strong> — {summary.activeLiveClass.titulo}. Inicia sesión para entrar.
+            Clase en vivo activa ahora: <strong>{summary.activeLiveClass.materia}</strong> — {summary.activeLiveClass.titulo}.{' '}
+            <button type="button" onClick={openLoginModal} className="underline font-semibold ml-1">
+              Ingresar ahora
+            </button>
           </div>
         )}
 
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-12 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
-            <div className="space-y-2.5 sm:space-y-3 pp-reveal">
-              <p className="text-sm font-semibold text-[#1558B0]">
-                Aula virtual · Temporada Saber 11°
-              </p>
-              <h1
-                className="font-bold text-[#0A2540] tracking-[-0.015em] leading-[1.15] pp-heading-balance"
-                style={{ fontSize: 'clamp(1.65rem, 1.25rem + 2vw, 2.75rem)' }}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-5 pp-reveal min-w-0">
+            <p className="text-sm font-semibold text-[#1558B0]">
+              Aula virtual · Temporada Saber 11°
+            </p>
+            <h1
+              className="font-bold text-[#0A2540] tracking-[-0.015em] leading-[1.15] pp-heading-balance"
+              style={{ fontSize: 'clamp(1.75rem, 1.3rem + 2vw, 2.85rem)' }}
+            >
+              Preparación seria y acompañada para presentar el examen ICFES.
+            </h1>
+            <p className="text-base sm:text-[1.0625rem] text-[#334155] pp-prose-pretty">
+              {summary?.acercaDe ||
+                'Estudia las cinco pruebas del Examen de Estado con guías organizadas por tema, videoclases semanales, simulacros cronometrados y retroalimentación directa de tus tutores.'}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={openLoginModal}
+                className="w-full sm:w-auto min-h-[2.75rem] px-6 py-3 rounded-lg bg-[#0F3D7A] hover:bg-[#0B2E5E] text-white text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 transition-all duration-200 hover:shadow-[0_6px_16px_rgba(15,61,122,0.24)] active:translate-y-px"
               >
-                Preparación seria y acompañada para presentar el examen ICFES.
-              </h1>
-              <p className="text-base sm:text-[1.0625rem] text-[#334155] pp-prose-pretty">
-                {summary?.acercaDe ||
-                  'Estudia las cinco pruebas del Examen de Estado con guías organizadas por tema, videoclases semanales, simulacros cronometrados y retroalimentación directa de tus tutores.'}
-              </p>
+                <LogIn className="w-4 h-4" aria-hidden="true" />
+                Ingresar al aula
+              </button>
+              <a
+                href="#areas"
+                className="w-full sm:w-auto min-h-[2.75rem] px-5 py-3 rounded-lg bg-white border border-[#CFE0F5] hover:border-[#0F3D7A] text-[#0F3D7A] text-sm sm:text-base font-semibold inline-flex items-center justify-center transition-colors"
+              >
+                Ver áreas de estudio
+              </a>
             </div>
 
-            <figure className="bg-white border border-[#DCE7F5] rounded-xl overflow-hidden shadow-[0_2px_10px_rgba(15,61,122,0.04)] pp-reveal-delay-1 pp-hero-figure pp-interactive-card hover:border-[#9CC0EE] hover:shadow-[0_10px_28px_rgba(15,61,122,0.08)]">
-              <div className="grid grid-cols-1 sm:grid-cols-12 items-center">
-                <div className="sm:col-span-5 bg-white p-3 flex items-center justify-center overflow-hidden">
-                  <img
-                    src="/img/estudiante-hero.png"
-                    alt="Estudiante Puntaje Perfecto preparando su examen ICFES Saber 11°"
-                    width={460}
-                    height={460}
-                    className="w-full max-h-48 sm:max-h-64 object-contain"
-                  />
-                </div>
-                <figcaption className="sm:col-span-7 p-4 sm:p-6 border-t sm:border-t-0 sm:border-l border-[#E6EEF9] flex flex-col justify-between gap-3 sm:gap-4 min-w-0">
-                  <div className="space-y-2">
-                    <h2 className="font-bold text-base text-[#0F3D7A] pp-heading-balance">
-                      Todo el ciclo académico en un mismo lugar
-                    </h2>
-                    <p className="text-sm text-[#475569] leading-relaxed">
-                      Cada estudiante matriculado accede a su material semanal, presenta evaluaciones con puntaje ponderado y resuelve inquietudes directamente en clase o por el buzón académico.
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-[#E6EEF9] text-sm text-[#334155] flex flex-wrap gap-x-5 gap-y-1.5">
-                    {summary && summary.totalEstudiantes > 0 ? (
-                      <span>
-                        <strong className="font-bold text-[#0F3D7A]">{summary.totalEstudiantes}</strong>{' '}
-                        {summary.totalEstudiantes === 1 ? 'estudiante matriculado' : 'estudiantes matriculados'}
-                      </span>
-                    ) : (
-                      <span className="font-semibold text-[#0F3D7A]">Inscripciones abiertas</span>
-                    )}
-                    <span>
-                      <strong className="font-bold text-[#0F3D7A]">{summary ? summary.totalRecursos : 8}</strong> guías de estudio
-                    </span>
-                    {summary && summary.totalQuizzes > 0 && (
-                      <span>
-                        <strong className="font-bold text-[#0F3D7A]">{summary.totalQuizzes}</strong>{' '}
-                        {summary.totalQuizzes === 1 ? 'simulacro activo' : 'simulacros activos'}
-                      </span>
-                    )}
-                  </div>
-                </figcaption>
-              </div>
-            </figure>
+            <div className="pt-2 text-sm text-[#334155] flex flex-wrap gap-x-5 gap-y-1.5">
+              {summary && summary.totalEstudiantes > 0 ? (
+                <span>
+                  <strong className="font-bold text-[#0F3D7A]">{summary.totalEstudiantes}</strong>{' '}
+                  {summary.totalEstudiantes === 1 ? 'estudiante matriculado' : 'estudiantes matriculados'}
+                </span>
+              ) : (
+                <span className="font-semibold text-[#0F3D7A]">Inscripciones abiertas</span>
+              )}
+              <span>
+                <strong className="font-bold text-[#0F3D7A]">{summary ? summary.totalRecursos : 8}</strong> guías de estudio
+              </span>
+              {summary && summary.totalQuizzes > 0 && (
+                <span>
+                  <strong className="font-bold text-[#0F3D7A]">{summary.totalQuizzes}</strong>{' '}
+                  {summary.totalQuizzes === 1 ? 'simulacro activo' : 'simulacros activos'}
+                </span>
+              )}
+            </div>
           </div>
 
-          <div className="lg:col-span-5 pp-reveal-delay-2 min-w-0">
-            <div className="bg-white border border-[#CFE0F5] rounded-xl p-5 sm:p-7 shadow-[0_4px_18px_rgba(15,61,122,0.06)]">
-              <div className="mb-5 pb-4 border-b border-[#E6EEF9]">
-                <h2 className="font-bold text-xl text-[#0F3D7A]">Ingreso al aula virtual</h2>
-                <p className="text-sm text-[#475569] mt-1">
-                  Acceso para estudiantes, tutores y dirección con el correo y la contraseña asignados.
-                </p>
+          <div className="lg:col-span-6 pp-reveal-delay-1 min-w-0">
+            <figure className="bg-white border border-[#DCE7F5] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(15,61,122,0.06)] pp-hero-figure pp-interactive-card hover:border-[#9CC0EE] hover:shadow-[0_12px_30px_rgba(15,61,122,0.09)]">
+              <div className="bg-white p-4 sm:p-6 flex items-center justify-center overflow-hidden border-b border-[#E6EEF9]">
+                <img
+                  src="/img/estudiante-hero.png"
+                  alt="Estudiante Puntaje Perfecto preparando su examen ICFES Saber 11°"
+                  width={460}
+                  height={460}
+                  className="w-full max-h-56 sm:max-h-72 object-contain"
+                />
               </div>
-
-              {error && (
-                <div role="alert" className="mb-4 px-3.5 py-2.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-sm text-[#991B1B]">
-                  {error}
-                </div>
-              )}
-
-              <form onSubmit={handleLogin} className="space-y-4">
-                <div>
-                  <label htmlFor="login-email" className="block text-sm font-semibold text-[#1E293B] mb-1">
-                    Correo electrónico
-                  </label>
-                  <input
-                    id="login-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="username"
-                    spellCheck={false}
-                    enterKeyHint="next"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="estudiante@correo.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5E1] bg-white text-[0.9375rem] text-[#0F172A] transition-colors focus:border-[#0F3D7A] focus:outline-none focus:ring-2 focus:ring-[#0F3D7A]/15"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="login-pass" className="block text-sm font-semibold text-[#1E293B] mb-1">
-                    Contraseña
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="login-pass"
-                      name="password"
-                      type={showPass ? 'text' : 'password'}
-                      required
-                      autoComplete="current-password"
-                      enterKeyHint="done"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Ingresa tu clave"
-                      className="w-full px-3.5 py-2.5 pr-11 rounded-lg border border-[#CBD5E1] bg-white text-[0.9375rem] text-[#0F172A] transition-colors focus:border-[#0F3D7A] focus:outline-none focus:ring-2 focus:ring-[#0F3D7A]/15"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPass((v) => !v)}
-                      aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[#475569] hover:text-[#0F3D7A] transition-colors"
-                    >
-                      {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full min-h-[2.75rem] py-2.5 px-4 rounded-lg bg-[#0F3D7A] hover:bg-[#0B2E5E] disabled:opacity-60 text-white text-[0.9375rem] font-semibold transition-all duration-200 hover:shadow-[0_4px_12px_rgba(15,61,122,0.22)] active:translate-y-px"
-                >
-                  {loading ? 'Ingresando…' : 'Ingresar al aula'}
-                </button>
-
-                <p className="text-xs text-[#475569] pt-1">
-                  Si acabas de inscribirte o olvidaste tu clave, solicítala con tu tutor o dirección académica.
+              <figcaption className="p-5 sm:p-6 space-y-2 bg-white">
+                <h2 className="font-bold text-base sm:text-lg text-[#0F3D7A] pp-heading-balance">
+                  Todo el ciclo académico en un mismo lugar
+                </h2>
+                <p className="text-sm text-[#475569] leading-relaxed">
+                  Cada estudiante matriculado accede a su material semanal, presenta evaluaciones con puntaje ponderado y resuelve inquietudes directamente en clase o por el buzón académico.
                 </p>
-              </form>
-            </div>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
