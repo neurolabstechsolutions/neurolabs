@@ -294,45 +294,46 @@ export const VideosPanel: React.FC<VideosPanelProps> = ({ currentUser, students,
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="max-w-5xl bg-white border border-[#DCE7F5] rounded-xl divide-y divide-[#E6EEF9] overflow-hidden">
+        {filtered.length === 0 && (
+          <div className="p-6 text-center text-xs text-[#475569]">No hay videoclases publicadas en esta área todavía.</div>
+        )}
         {filtered.map((v) => {
           const meta = getSubjectMeta(v.modulo);
           return (
-            <article key={v.id} className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-4">
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
+            <article key={v.id} className="px-4 sm:px-5 py-3.5 hover:bg-[#F8FBFF] transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
                     className="px-2 py-0.5 rounded text-[11px] font-semibold"
                     style={{ backgroundColor: meta.softBg, color: meta.accent }}
                   >
                     {meta.label}
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono">{v.semana}</span>
-                </div>
-                <h3 className="font-bold text-sm text-slate-900">{v.titulo}</h3>
-                <div className="flex flex-wrap items-center gap-2 mt-2 text-[11px] text-slate-500">
-                  {v.duracion_estimada > 0 && <span>{v.duracion_estimada} min</span>}
+                  <span className="text-[11px] text-[#64748B]">{v.semana}</span>
+                  {v.duracion_estimada > 0 && <span className="text-[11px] text-[#64748B]">· {v.duracion_estimada} min</span>}
                   {v.acceso === 'restringido' && (
-                    <span className="inline-flex items-center gap-1 text-amber-700 font-medium">
-                      <Lock className="w-3 h-3" /> Acceso selectivo
+                    <span className="inline-flex items-center gap-1 text-[11px] text-amber-700 font-medium">
+                      <Lock className="w-3 h-3" /> Selectivo
                     </span>
                   )}
                   {v.completado ? (
-                    <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-semibold">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Completado
                     </span>
                   ) : null}
                 </div>
+                <h3 className="font-semibold text-sm text-[#0F172A] break-words">{v.titulo}</h3>
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => {
                     setSelectedVideo(v);
                     if (canEdit) openTracking(v);
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-blue-800 inline-flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0F3D7A] text-white text-xs font-semibold hover:bg-[#0B2E5E] inline-flex items-center gap-1.5"
                 >
                   <Play className="w-3.5 h-3.5" /> Reproducir
                 </button>
@@ -344,7 +345,7 @@ export const VideosPanel: React.FC<VideosPanelProps> = ({ currentUser, students,
                         setSelectedVideo(v);
                         openTracking(v);
                       }}
-                      className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
+                      className="p-1.5 rounded-lg border border-[#DCE7F5] text-[#475569] hover:bg-[#EAF2FC]"
                       title="Ver seguimiento"
                     >
                       <Eye className="w-3.5 h-3.5" />

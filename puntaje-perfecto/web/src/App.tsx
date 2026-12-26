@@ -313,13 +313,13 @@ export function App() {
   const activeNav = visibleNav.find((n) => n.id === activeTab) || visibleNav[0];
 
   const SidebarContent = (
-    <div className="flex flex-col h-full bg-[#0B2239] text-slate-100">
-      <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between gap-3">
+    <div className="flex flex-col h-full bg-[#0F3D7A] text-slate-100">
+      <div className="px-5 py-4 border-b border-white/15 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <img
             src="/img/logo-puntaje.jpg"
             alt="Puntaje Perfecto"
-            className="w-10 h-10 rounded-xl object-cover ring-1 ring-white/20 shrink-0"
+            className="w-10 h-10 rounded-lg object-contain bg-white p-0.5 shrink-0"
           />
           <div className="min-w-0">
             <p className="font-bold text-sm text-white truncate">Puntaje Perfecto</p>
@@ -329,7 +329,7 @@ export function App() {
         <button
           type="button"
           onClick={closeDrawer}
-          className="md:hidden p-1.5 rounded-lg text-slate-300 hover:bg-white/10"
+          className="md:hidden p-1.5 rounded-lg text-slate-200 hover:bg-white/10"
           aria-label="Cerrar menú"
         >
           <X className="w-5 h-5" />
@@ -346,8 +346,8 @@ export function App() {
               onClick={() => selectTab(item.id)}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
                 active
-                  ? 'bg-[#004481] text-white shadow-sm ring-1 ring-sky-400/30'
-                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                  ? 'bg-white text-[#0F3D7A] shadow-sm font-semibold'
+                  : 'text-sky-100 hover:bg-white/10 hover:text-white'
               }`}
             >
               {item.icon}
@@ -391,7 +391,7 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] text-slate-900 flex">
+    <div className="min-h-screen bg-[#F4F8FD] text-[#0F172A] flex">
       {/* Desktop persistent sidebar */}
       <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 z-30 no-print">
         {SidebarContent}
@@ -412,23 +412,23 @@ export function App() {
       {/* Main content area */}
       <div className="flex-1 md:pl-64 flex flex-col min-w-0">
         <header
-          className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 no-print"
+          className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-[#DCE7F5] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 no-print"
           style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' }}
         >
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <button
               type="button"
               onClick={openDrawer}
-              className="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 shrink-0"
+              className="md:hidden p-2 rounded-xl border border-[#DCE7F5] text-[#0F3D7A] hover:bg-[#F4F8FD] shrink-0"
               aria-label="Abrir menú"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-bold text-slate-900 pp-heading-balance">
+              <h1 className="text-base sm:text-lg font-bold text-[#0F3D7A] pp-heading-balance">
                 {activeNav?.label || 'Panel Principal'}
               </h1>
-              <p className="text-xs text-slate-500 hidden sm:block">
+              <p className="text-xs text-[#475569] hidden sm:block">
                 Puntaje Perfecto · {ROLE_LABELS[currentUser.rol]}
               </p>
             </div>
@@ -448,128 +448,197 @@ export function App() {
             <button
               type="button"
               onClick={openProfile}
-              className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="px-3 py-1.5 rounded-lg border border-[#DCE7F5] bg-white text-xs font-semibold text-[#0F3D7A] hover:bg-[#F4F8FD]"
             >
               Mi Perfil
             </button>
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6 min-w-0">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6 min-w-0">
           {activeTab === 'inicio' && (
-            <div className="space-y-6">
-              <div className="bg-gradient-to-br from-[#004481] to-[#0B2239] text-white rounded-3xl p-6 sm:p-8 shadow-sm">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                  <div className="space-y-2 max-w-2xl">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-sky-100">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      Nueva Temporada ICFES Saber 11°
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                      Hola, {currentUser.nombre_completo.split(' ')[0]}
-                    </h2>
-                    <p className="text-sm sm:text-base text-sky-100/90 leading-relaxed">
-                      {acercaDe ||
-                        'Plataforma integral de preparación ICFES Saber 11° con simulacros cronometrados, guías por dominio, clases en vivo y seguimiento académico.'}
-                    </p>
+            <div className="space-y-6 max-w-5xl">
+              {/* Cabecera limpia de bienvenida sin bloque gigante */}
+              <div className="pb-5 border-b border-[#DCE7F5] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div className="space-y-1.5 max-w-2xl">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1558B0]">
+                    <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                    {ROLE_LABELS[currentUser.rol]} · Temporada Saber 11°
                   </div>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[#0A2540]">
+                    Hola, {currentUser.nombre_completo.split(' ')[0]}
+                  </h2>
+                  <p className="text-sm text-[#475569] leading-relaxed pp-prose-pretty">
+                    {acercaDe ||
+                      'Programa de preparación ICFES Saber 11° con simulacros cronometrados, guías por dominio, clases en vivo y seguimiento académico.'}
+                  </p>
+                </div>
 
-                  <div className="flex flex-wrap gap-3 shrink-0">
-                    {currentUser.rol === 'admin' && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => setActiveTab('estudiantes')}
-                          className="px-4 py-2.5 rounded-xl bg-white text-[#004481] text-sm font-bold hover:bg-sky-50 transition"
-                        >
-                          Matricular Estudiantes
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAboutDraft(acercaDe);
-                            setAboutModalOpen(true);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 text-white text-sm font-semibold hover:bg-white/20 transition"
-                        >
-                          <Edit3 className="w-4 h-4" /> Editar mensaje
-                        </button>
-                      </>
-                    )}
-                    {currentUser.rol !== 'admin' && (
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  {currentUser.rol === 'admin' && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('estudiantes')}
+                        className="px-4 py-2 rounded-lg bg-[#0F3D7A] text-white text-sm font-semibold hover:bg-[#0B2E5E] transition"
+                      >
+                        Matricular estudiante
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAboutDraft(acercaDe);
+                          setAboutModalOpen(true);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#CFE0F5] bg-white text-[#0F3D7A] text-sm font-semibold hover:bg-[#EAF2FC] transition"
+                      >
+                        <Edit3 className="w-4 h-4" /> Editar mensaje
+                      </button>
+                    </>
+                  )}
+                  {currentUser.rol === 'tutor' && (
+                    <>
                       <button
                         type="button"
                         onClick={() => setActiveTab('simulacros')}
-                        className="px-5 py-2.5 rounded-xl bg-white text-[#004481] text-sm font-bold hover:bg-sky-50 transition"
+                        className="px-4 py-2 rounded-lg bg-[#0F3D7A] text-white text-sm font-semibold hover:bg-[#0B2E5E] transition"
                       >
-                        Ir a Simulacros
+                        Gestionar simulacros
                       </button>
-                    )}
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('vivo')}
+                        className="px-3.5 py-2 rounded-lg border border-[#CFE0F5] bg-white text-[#0F3D7A] text-sm font-semibold hover:bg-[#EAF2FC] transition"
+                      >
+                        Clase en vivo
+                      </button>
+                    </>
+                  )}
+                  {currentUser.rol === 'estudiante' && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('simulacros')}
+                        className="px-4 py-2 rounded-lg bg-[#0F3D7A] text-white text-sm font-semibold hover:bg-[#0B2E5E] transition"
+                      >
+                        Presentar simulacro
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('videoteca')}
+                        className="px-3.5 py-2 rounded-lg border border-[#CFE0F5] bg-white text-[#0F3D7A] text-sm font-semibold hover:bg-[#EAF2FC] transition"
+                      >
+                        Ver videoteca
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Resumen numérico compacto ajustado a su contenido (no tarjetas gigantes) */}
+              <div className="bg-white border border-[#DCE7F5] rounded-xl inline-flex flex-wrap divide-y sm:divide-y-0 sm:divide-x divide-[#E6EEF9] max-w-full">
+                <div className="px-5 py-3 flex items-baseline gap-2.5">
+                  <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalEstudiantes ?? 0}</span>
+                  <span className="text-xs font-medium text-[#475569]">Estudiantes</span>
+                </div>
+                <div className="px-5 py-3 flex items-baseline gap-2.5">
+                  <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalTutores ?? 0}</span>
+                  <span className="text-xs font-medium text-[#475569]">Tutores</span>
+                </div>
+                <div className="px-5 py-3 flex items-baseline gap-2.5">
+                  <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalQuizzes ?? 0}</span>
+                  <span className="text-xs font-medium text-[#475569]">Simulacros</span>
+                </div>
+                <div className="px-5 py-3 flex items-baseline gap-2.5">
+                  <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalRecursos ?? 0}</span>
+                  <span className="text-xs font-medium text-[#475569]">Guías</span>
+                </div>
+              </div>
+
+              {/* Dos columnas limpias con divisores sutiles (sin tarjetas genéricas cuadradas) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <section className="lg:col-span-6 bg-white border border-[#DCE7F5] rounded-xl overflow-hidden">
+                  <div className="px-5 py-3.5 border-b border-[#E6EEF9] flex items-center justify-between">
+                    <h3 className="text-sm font-bold text-[#0A2540]">
+                      {currentUser.rol === 'admin'
+                        ? 'Gestión de Dirección'
+                        : currentUser.rol === 'tutor'
+                          ? 'Herramientas Docentes'
+                          : 'Tu ruta de estudio'}
+                    </h3>
                   </div>
-                </div>
-              </div>
+                  <div className="divide-y divide-[#E6EEF9]">
+                    {(currentUser.rol === 'admin'
+                      ? [
+                          { tab: 'estudiantes' as TabKey, title: 'Matrícula de estudiantes y tutores', desc: 'Registrar ingresos, activar o suspender cuentas y exportar listado.' },
+                          { tab: 'areas' as TabKey, title: 'Materiales y dominios ICFES', desc: 'Organizar guías PDF, enlaces y temarios por materia.' },
+                          { tab: 'simulacros' as TabKey, title: 'Banco de simulacros', desc: 'Configurar pruebas cronometradas y consultar puntajes.' },
+                          { tab: 'analiticas' as TabKey, title: 'Analíticas e informe imprimible', desc: 'Consolidado académico y tiempos de estudio activo.' },
+                        ]
+                      : currentUser.rol === 'tutor'
+                        ? [
+                            { tab: 'areas' as TabKey, title: 'Publicar guías por área', desc: 'Cargar talleres y predicciones en los 25 dominios.' },
+                            { tab: 'videoteca' as TabKey, title: 'Videoteca por semanas', desc: 'Subir clases grabadas y revisar visualizaciones.' },
+                            { tab: 'vivo' as TabKey, title: 'Transmitir clase en vivo', desc: 'Abrir sala con chat en tiempo real y asistencia.' },
+                            { tab: 'buzon' as TabKey, title: 'Responder dudas en buzón', desc: 'Atender preguntas directas de los estudiantes.' },
+                          ]
+                        : [
+                            { tab: 'areas' as TabKey, title: 'Guías y materiales por área', desc: 'Descargar cartillas y talleres organizados por tema.' },
+                            { tab: 'simulacros' as TabKey, title: 'Simulacros Saber 11°', desc: 'Presentar pruebas ponderadas y revisar fallos.' },
+                            { tab: 'videoteca' as TabKey, title: 'Clases grabadas por semana', desc: 'Repasar explicaciones a tu propio ritmo.' },
+                            { tab: 'notas' as TabKey, title: 'Mis calificaciones y evolución', desc: 'Consultar historial de intentos y puntaje ICFES.' },
+                          ]
+                    ).map((item) => (
+                      <button
+                        key={item.tab}
+                        type="button"
+                        onClick={() => setActiveTab(item.tab)}
+                        className="w-full text-left px-5 py-3.5 hover:bg-[#F4F8FD] transition flex items-center justify-between gap-4"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-sm font-semibold text-[#0F3D7A]">{item.title}</div>
+                          <div className="text-xs text-[#475569] mt-0.5">{item.desc}</div>
+                        </div>
+                        <span className="text-xs font-semibold text-[#1558B0] shrink-0">Abrir →</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
 
-              {/* KPI overview */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                  <p className="text-xs font-semibold text-slate-500 uppercase">Estudiantes Activos</p>
-                  <p className="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">
-                    {summary?.totalEstudiantes ?? 0}
-                  </p>
-                </div>
-                <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                  <p className="text-xs font-semibold text-slate-500 uppercase">Tutores</p>
-                  <p className="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">
-                    {summary?.totalTutores ?? 0}
-                  </p>
-                </div>
-                <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                  <p className="text-xs font-semibold text-slate-500 uppercase">Simulacros</p>
-                  <p className="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">
-                    {summary?.totalQuizzes ?? 0}
-                  </p>
-                </div>
-                <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                  <p className="text-xs font-semibold text-slate-500 uppercase">Guías y Recursos</p>
-                  <p className="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">
-                    {summary?.totalRecursos ?? 0}
-                  </p>
-                </div>
-              </div>
-
-              {/* Quick 5 ICFES Subjects */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-slate-900">Áreas Evaluadas ICFES Saber 11°</h3>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('areas')}
-                    className="text-xs font-bold text-[#004481] hover:underline"
-                  >
-                    Explorar materiales →
-                  </button>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-                  {SUBJECTS.filter((s) => s.id !== 'general').map((subj) => (
+                <section className="lg:col-span-6 bg-white border border-[#DCE7F5] rounded-xl overflow-hidden">
+                  <div className="px-5 py-3.5 border-b border-[#E6EEF9] flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-bold text-[#0A2540]">Áreas Evaluadas ICFES Saber 11°</h3>
                     <button
-                      key={subj.id}
                       type="button"
                       onClick={() => setActiveTab('areas')}
-                      className="text-left bg-white rounded-2xl border border-slate-200 p-4 hover:border-[#004481]/40 hover:shadow-sm transition"
+                      className="text-xs font-semibold text-[#1558B0] hover:underline"
                     >
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span
-                          className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-                          style={{ backgroundColor: subj.softBg, color: subj.accent }}
-                        >
-                          Peso ×{subj.icfesWeight}
-                        </span>
-                      </div>
-                      <p className="font-bold text-sm text-slate-900">{subj.label}</p>
-                      <p className="text-xs text-slate-500 mt-1">5 dominios · Guías y simulacros</p>
+                      Ver materiales →
                     </button>
-                  ))}
-                </div>
+                  </div>
+                  <div className="divide-y divide-[#E6EEF9]">
+                    {SUBJECTS.filter((s) => s.id !== 'general').map((subj) => (
+                      <button
+                        key={subj.id}
+                        type="button"
+                        onClick={() => setActiveTab('areas')}
+                        className="w-full text-left px-5 py-3 hover:bg-[#F4F8FD] transition flex items-center justify-between gap-3"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                            style={{ backgroundColor: subj.accent }}
+                          />
+                          <div className="min-w-0">
+                            <span className="text-sm font-semibold text-[#0F172A]">{subj.label}</span>
+                            <span className="text-xs text-[#64748B] ml-2">5 dominios</span>
+                          </div>
+                        </div>
+                        <span className="text-xs font-semibold text-[#0F3D7A] shrink-0">Peso ×{subj.icfesWeight}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
               </div>
             </div>
           )}

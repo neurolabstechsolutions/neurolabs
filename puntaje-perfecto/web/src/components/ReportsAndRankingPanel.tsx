@@ -39,25 +39,23 @@ export const ReportsAndRankingPanel: React.FC<ReportsAndRankingPanelProps> = ({ 
   if (tab === 'ranking') {
     const top3 = ranking.slice(0, 3);
     return (
-      <div className="space-y-5">
-        <div className="bg-slate-900 text-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="space-y-5 max-w-5xl">
+        <div className="pb-4 border-b border-[#DCE7F5] flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-semibold text-amber-300 uppercase tracking-wider">Salón de la Fama</div>
-            <h2 className="text-2xl font-extrabold mt-1">Mejores Promedios de la Temporada</h2>
+            <div className="text-xs font-semibold text-[#1558B0]">Salón de la Fama</div>
+            <h2 className="text-xl font-bold text-[#0A2540] mt-0.5">Mejores Promedios de la Temporada</h2>
           </div>
-          <Trophy className="w-10 h-10 text-amber-400" />
+          <Trophy className="w-6 h-6 text-[#0F3D7A]" aria-hidden="true" />
         </div>
 
         {top3.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="bg-white border border-[#DCE7F5] rounded-xl inline-flex flex-wrap divide-y sm:divide-y-0 sm:divide-x divide-[#E6EEF9] max-w-full">
             {top3.map((r, i) => (
-              <div key={r.id} className="bg-white border border-slate-200 rounded-xl p-5 text-center">
-                <div className="text-xs font-bold uppercase text-amber-600">Puesto #{i + 1}</div>
-                <div className="font-bold text-base text-slate-900 mt-1">{r.nombre_completo}</div>
-                <div className="text-xs text-slate-500">{r.colegio || 'Puntaje Perfecto'}</div>
-                <div className="text-3xl font-extrabold font-mono text-[#1D4ED8] mt-3">{r.promedio}/100</div>
-                <div className="text-[11px] text-slate-500 mt-1">
-                  {r.simulacros_completados} simulacros · {r.icfes_acumulado} pts ICFES
+              <div key={r.id} className="px-5 py-3.5 space-y-0.5 min-w-0">
+                <div className="text-[11px] font-bold text-[#1558B0]">Puesto #{i + 1}</div>
+                <div className="font-bold text-sm text-[#0A2540]">{r.nombre_completo}</div>
+                <div className="text-xs text-[#475569]">
+                  <strong className="text-[#0F3D7A] tabular-nums">{r.promedio}/100</strong> · {r.icfes_acumulado} pts ICFES
                 </div>
               </div>
             ))}
@@ -169,16 +167,16 @@ export const ReportsAndRankingPanel: React.FC<ReportsAndRankingPanelProps> = ({ 
 
   // Analíticas & Reporte Consolidado (Admin / Tutor)
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-4 no-print">
+    <div className="space-y-5 max-w-5xl">
+      <div className="pb-4 border-b border-[#DCE7F5] flex flex-wrap items-center justify-between gap-3 no-print">
         <div className="flex items-center gap-2">
-          <BarChart3 className="w-4 h-4 text-[#1D4ED8]" />
-          <h2 className="font-bold text-sm text-slate-900">Analíticas Académicas e Informe Imprimible</h2>
+          <BarChart3 className="w-4 h-4 text-[#0F3D7A]" />
+          <h2 className="font-bold text-base text-[#0A2540]">Analíticas Académicas e Informe Imprimible</h2>
         </div>
         <button
           type="button"
           onClick={() => window.print()}
-          className="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+          className="px-3.5 py-1.5 rounded-lg bg-[#0F3D7A] hover:bg-[#0B2E5E] text-white text-xs font-semibold inline-flex items-center gap-1.5"
         >
           <Printer className="w-3.5 h-3.5" /> Imprimir reporte PDF
         </button>
@@ -186,26 +184,26 @@ export const ReportsAndRankingPanel: React.FC<ReportsAndRankingPanelProps> = ({ 
 
       {analytics && (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            <div className="bg-white border border-slate-200 rounded-xl p-4">
-              <div className="text-[11px] text-slate-500">Estudiantes activos</div>
-              <div className="text-2xl font-extrabold font-mono text-slate-900 mt-1">{analytics.summary.estudiantes_activos}</div>
+          <div className="bg-white border border-[#DCE7F5] rounded-xl inline-flex flex-wrap divide-y sm:divide-y-0 sm:divide-x divide-[#E6EEF9] max-w-full">
+            <div className="px-5 py-3">
+              <div className="text-[11px] text-[#475569]">Estudiantes activos</div>
+              <div className="text-xl font-bold text-[#0F3D7A] tabular-nums">{analytics.summary.estudiantes_activos}</div>
             </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-4">
-              <div className="text-[11px] text-slate-500">Total matriculados</div>
-              <div className="text-2xl font-extrabold font-mono text-slate-900 mt-1">{analytics.summary.estudiantes_totales}</div>
+            <div className="px-5 py-3">
+              <div className="text-[11px] text-[#475569]">Total matriculados</div>
+              <div className="text-xl font-bold text-[#0F3D7A] tabular-nums">{analytics.summary.estudiantes_totales}</div>
             </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-4">
-              <div className="text-[11px] text-slate-500">Tutores</div>
-              <div className="text-2xl font-extrabold font-mono text-slate-900 mt-1">{analytics.summary.tutores_totales}</div>
+            <div className="px-5 py-3">
+              <div className="text-[11px] text-[#475569]">Tutores</div>
+              <div className="text-xl font-bold text-[#0F3D7A] tabular-nums">{analytics.summary.tutores_totales}</div>
             </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-4">
-              <div className="text-[11px] text-slate-500">Intentos realizados</div>
-              <div className="text-2xl font-extrabold font-mono text-slate-900 mt-1">{analytics.summary.intentos_totales}</div>
+            <div className="px-5 py-3">
+              <div className="text-[11px] text-[#475569]">Intentos realizados</div>
+              <div className="text-xl font-bold text-[#0F3D7A] tabular-nums">{analytics.summary.intentos_totales}</div>
             </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-4">
-              <div className="text-[11px] text-slate-500">Promedio global</div>
-              <div className="text-2xl font-extrabold font-mono text-[#1D4ED8] mt-1">{analytics.summary.promedio_global}/100</div>
+            <div className="px-5 py-3">
+              <div className="text-[11px] text-[#475569]">Promedio global</div>
+              <div className="text-xl font-bold text-[#1558B0] tabular-nums">{analytics.summary.promedio_global}/100</div>
             </div>
           </div>
 
