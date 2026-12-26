@@ -270,7 +270,7 @@ export const QuizzesPanel: React.FC<QuizzesPanelProps> = ({ currentUser, onToast
               <input
                 type="file"
                 accept="image/*"
-                className="text-xs"
+                className="w-full max-w-full min-w-0 text-xs"
                 onChange={async (e) => {
                   const f = e.target.files?.[0];
                   if (!f) return;
@@ -312,7 +312,7 @@ export const QuizzesPanel: React.FC<QuizzesPanelProps> = ({ currentUser, onToast
               })}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-slate-700">Respuesta correcta:</span>
               {(['A', 'B', 'C', 'D'] as const).map((letter) => (
                 <button
@@ -433,7 +433,7 @@ export const QuizzesPanel: React.FC<QuizzesPanelProps> = ({ currentUser, onToast
               <span className="text-xl text-slate-400">/100</span>
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-100 text-xs">
             <div className="p-3 rounded-xl bg-blue-50">
               <div className="text-slate-500">Equivalente ICFES</div>
               <div className="text-lg font-extrabold font-mono text-[#1D4ED8]">{lastResult.puntaje_icfes}</div>
@@ -478,7 +478,7 @@ export const QuizzesPanel: React.FC<QuizzesPanelProps> = ({ currentUser, onToast
   if (mode === 'admin_results' && activeQuiz) {
     return (
       <div className="space-y-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-bold text-sm text-slate-900">Resultados — {activeQuiz.titulo}</h2>
             <p className="text-xs text-slate-500">{quizResults.length} intentos registrados</p>

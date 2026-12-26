@@ -3,12 +3,58 @@
 @tailwind utilities;
 
 @layer base {
-  html, body {
+  :root {
+    --pp-target-size: 24px;
+  }
+
+  @media (pointer: coarse) {
+    :root {
+      --pp-target-size: 44px;
+    }
+  }
+
+  html {
     min-block-size: 100dvh;
-    overflow-x: clip;
+    scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body {
+    min-block-size: 100dvh;
     line-height: 1.5;
     text-align: start;
     overflow-wrap: break-word;
+  }
+
+  img,
+  video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  :where(
+      button,
+      select,
+      textarea,
+      input:not([type='checkbox'], [type='radio']),
+      [role='button'],
+      nav a,
+      label:has(input[type='checkbox'], input[type='radio'])
+    ) {
+    min-block-size: var(--pp-target-size);
+  }
+
+  :where([role='button'], nav a, label:has(input[type='checkbox'], input[type='radio'])) {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  :where(nav, nav ul) {
+    flex-wrap: wrap;
   }
 }
 
@@ -95,7 +141,7 @@
 
 /* Responsive stacked tables & sticky headers */
 .pp-table-wrap {
-  overflow: auto;
+  overflow-x: auto;
   max-inline-size: 100%;
   container-type: inline-size;
 }
@@ -120,6 +166,9 @@
   .pp-table-stack th,
   .pp-table-stack td {
     display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
   .pp-table-stack thead {
     display: none;
@@ -130,6 +179,13 @@
     border-radius: 0.75rem;
     padding: 0.75rem;
     background: #FFFFFF;
+  }
+  .pp-table-stack tbody th,
+  .pp-table-stack tbody td {
+    padding-inline: 0.25rem !important;
+    padding-block: 0.35rem !important;
+    text-align: start !important;
+    white-space: normal !important;
   }
   .pp-table-stack tbody td[data-label]::before {
     content: attr(data-label) ": ";

@@ -112,9 +112,14 @@ export const ReportsAndRankingPanel: React.FC<ReportsAndRankingPanelProps> = ({ 
           {myResults.length === 0 ? (
             <p className="text-xs text-slate-500">Aún no has presentado simulacros.</p>
           ) : (
-            <div className="flex items-end gap-2 h-40 pt-4 border-b border-slate-200">
+            <div
+              className="flex items-end gap-2 h-40 pt-4 pb-2 border-b border-slate-200 overflow-x-auto"
+              tabIndex={0}
+              role="region"
+              aria-label="Gráfico de evolución de puntajes"
+            >
               {myResults.map((r) => (
-                <div key={r.id} className="flex-1 flex flex-col items-center gap-1 min-w-[32px]">
+                <div key={r.id} className="flex-1 flex flex-col items-center gap-1 min-w-[44px] shrink-0">
                   <span className="text-[10px] font-mono font-bold text-[#1D4ED8]">{Math.round(r.puntaje)}</span>
                   <div
                     className="w-full max-w-[36px] rounded-t-md bg-[#1D4ED8]"
@@ -211,12 +216,12 @@ export const ReportsAndRankingPanel: React.FC<ReportsAndRankingPanelProps> = ({ 
               </h3>
               <div className="space-y-2">
                 {analytics.timeLeaderboard.map((t) => (
-                  <div key={t.id} className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-slate-50">
-                    <div>
+                  <div key={t.id} className="flex items-center justify-between gap-2 text-xs p-2.5 rounded-lg bg-slate-50">
+                    <div className="min-w-0">
                       <strong>{t.nombre_completo}</strong>
                       <span className="text-slate-500 ml-1">· {t.colegio || 'Sin colegio'}</span>
                     </div>
-                    <span className="font-mono font-semibold text-slate-800">{Math.round(t.total_segundos / 60)} min</span>
+                    <span className="font-mono font-semibold text-slate-800 shrink-0">{Math.round(t.total_segundos / 60)} min</span>
                   </div>
                 ))}
               </div>

@@ -202,15 +202,15 @@ export const UsersPanel: React.FC<UsersPanelProps> = ({ currentUser, users, onRe
           {!isAdmin && <span className="text-sm font-bold text-slate-800">Estudiantes matriculados ({visibleUsers.length})</span>}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative flex-1 sm:flex-initial min-w-0">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar nombre, documento, colegio..."
-              className="pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 text-xs w-60"
+              className="pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 text-xs w-full sm:w-60"
             />
           </div>
           <button
@@ -225,7 +225,7 @@ export const UsersPanel: React.FC<UsersPanelProps> = ({ currentUser, users, onRe
             <button
               type="button"
               onClick={() => setShowCreate((v) => !v)}
-              className="px-3.5 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-blue-800 inline-flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-lg bg-[#0F3D7A] text-white text-xs font-semibold hover:bg-[#0B2E5E] inline-flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" />
               {roleTab === 'estudiante' ? 'Matricular estudiante' : roleTab === 'tutor' ? 'Registrar tutor' : 'Agregar directivo'}
@@ -430,16 +430,16 @@ export const UsersPanel: React.FC<UsersPanelProps> = ({ currentUser, users, onRe
             </button>
           </div>
           {showReset && (
-            <form onSubmit={handleResetSeason} className="mt-3 pt-3 border-t border-amber-200 flex flex-wrap items-center gap-2">
+            <form onSubmit={handleResetSeason} className="mt-3 pt-3 border-t border-amber-200 flex flex-col sm:flex-row sm:items-center gap-2">
               <input
                 type="text"
                 required
                 value={resetText}
                 onChange={(e) => setResetText(e.target.value)}
                 placeholder="Escribe ELIMINAR TODOS para confirmar"
-                className="px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs w-64"
+                className="px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs w-full sm:w-64"
               />
-              <button type="submit" className="px-3.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700">
+              <button type="submit" className="px-3.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700 shrink-0">
                 Confirmar limpieza
               </button>
             </form>
@@ -449,7 +449,7 @@ export const UsersPanel: React.FC<UsersPanelProps> = ({ currentUser, users, onRe
 
       {editing && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <form onSubmit={handleSaveEdit} className="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg p-6 space-y-4">
+          <form onSubmit={handleSaveEdit} className="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-base text-slate-900">Editar usuario</h3>
               <button type="button" onClick={() => setEditing(null)} className="text-xs text-slate-500">

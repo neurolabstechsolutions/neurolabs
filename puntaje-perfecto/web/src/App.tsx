@@ -411,18 +411,21 @@ export function App() {
 
       {/* Main content area */}
       <div className="flex-1 md:pl-64 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 no-print">
-          <div className="flex items-center gap-3 min-w-0">
+        <header
+          className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 no-print"
+          style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' }}
+        >
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <button
               type="button"
               onClick={openDrawer}
-              className="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100"
+              className="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 shrink-0"
               aria-label="Abrir menú"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-bold text-slate-900 truncate">
+              <h1 className="text-base sm:text-lg font-bold text-slate-900 pp-heading-balance">
                 {activeNav?.label || 'Panel Principal'}
               </h1>
               <p className="text-xs text-slate-500 hidden sm:block">
@@ -431,12 +434,12 @@ export function App() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {summary?.activeLiveClass && (
               <button
                 type="button"
                 onClick={() => setActiveTab('vivo')}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold hover:bg-rose-100"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold hover:bg-rose-100"
               >
                 <span className="w-2 h-2 rounded-full bg-rose-600 animate-ping" />
                 <span className="hidden sm:inline">Clase en vivo:</span> {summary.activeLiveClass.materia}
@@ -452,7 +455,7 @@ export function App() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6 min-w-0">
           {activeTab === 'inicio' && (
             <div className="space-y-6">
               <div className="bg-gradient-to-br from-[#004481] to-[#0B2239] text-white rounded-3xl p-6 sm:p-8 shadow-sm">
@@ -615,7 +618,7 @@ export function App() {
       {/* Profile Modal */}
       {profileOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900">Mi Perfil</h3>
               <button
@@ -714,7 +717,7 @@ export function App() {
       {/* Admin About Banner Modal */}
       {aboutModalOpen && currentUser.rol === 'admin' && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900">Mensaje Institucional de Bienvenida</h3>
               <button
@@ -758,8 +761,11 @@ export function App() {
       {toast && (
         <div
           role="status"
-          className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-lg text-sm font-semibold text-white no-print ${
-            toast.type === 'err' ? 'bg-rose-600' : 'bg-[#0F5132]'
+          style={{
+            bottom: 'max(1rem, env(safe-area-inset-bottom, 0px))',
+          }}
+          className={`fixed left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-50 px-4 py-3 rounded-2xl shadow-lg text-sm font-semibold text-white no-print ${
+            toast.type === 'err' ? 'bg-rose-600' : 'bg-[#0F3D7A]'
           }`}
         >
           {toast.msg}

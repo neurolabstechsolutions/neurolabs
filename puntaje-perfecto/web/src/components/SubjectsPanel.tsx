@@ -298,7 +298,7 @@ export const SubjectsPanel: React.FC<SubjectsPanelProps> = ({ currentUser, onToa
                       className="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white"
                     />
                   ) : (
-                    <input type="file" onChange={handleFileSelect} className="text-xs" accept=".pdf,image/*" />
+                    <input type="file" onChange={handleFileSelect} className="w-full max-w-full min-w-0 text-xs" accept=".pdf,image/*" />
                   )}
                 </div>
                 <div className="flex justify-end gap-2">
@@ -327,26 +327,26 @@ export const SubjectsPanel: React.FC<SubjectsPanelProps> = ({ currentUser, onToa
                 {domResources.map((r) => (
                   <div
                     key={r.id}
-                    className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-lg border border-slate-200 hover:border-slate-300"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-lg border border-slate-200 hover:border-slate-300"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
                       <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
                         <FileText className="w-4 h-4" />
                       </div>
-                      <div className="min-w-0">
-                        <div className="font-semibold text-xs sm:text-sm text-slate-900 truncate">{r.titulo}</div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-semibold text-xs sm:text-sm text-slate-900 break-words">{r.titulo}</div>
                         <div className="text-[11px] text-slate-500">
                           {r.unidad} · {r.tipo === 'enlace' ? 'Enlace' : 'Documento descargable'}
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 shrink-0">
                       <a
                         href={r.url_recurso}
                         target="_blank"
                         rel="noopener noreferrer"
                         download={r.descargable ? true : undefined}
-                        className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 inline-flex items-center gap-1"
+                        className="flex-1 sm:flex-initial justify-center px-3 py-1.5 rounded-lg bg-[#0F3D7A] text-white text-xs font-semibold hover:bg-[#0B2E5E] inline-flex items-center gap-1"
                       >
                         <span>Abrir / Descargar</span>
                         <ExternalLink className="w-3 h-3" />

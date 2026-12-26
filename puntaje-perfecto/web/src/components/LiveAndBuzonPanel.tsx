@@ -233,18 +233,18 @@ export const LiveAndBuzonPanel: React.FC<LiveAndBuzonPanelProps> = ({ mode, curr
                   </div>
                 ) : (
                   canBroadcast && (
-                    <div className="flex gap-2 pt-1">
+                    <div className="flex flex-col sm:flex-row gap-2 pt-1">
                       <input
                         type="text"
                         value={replyText[m.id] || ''}
                         onChange={(e) => setReplyText((prev) => ({ ...prev, [m.id]: e.target.value }))}
                         placeholder="Escribir respuesta al estudiante..."
-                        className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs"
+                        className="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-slate-300 text-xs"
                       />
                       <button
                         type="button"
                         onClick={() => replyBuzon(m.id)}
-                        className="px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-xs font-semibold"
+                        className="px-3 py-1.5 rounded-lg bg-[#0F3D7A] text-white text-xs font-semibold shrink-0"
                       >
                         Responder
                       </button>
@@ -380,12 +380,12 @@ export const LiveAndBuzonPanel: React.FC<LiveAndBuzonPanelProps> = ({ mode, curr
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 flex flex-col h-[460px]">
+          <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 flex flex-col h-[360px] sm:h-[460px] min-w-0">
             <h4 className="font-bold text-xs uppercase text-slate-500 pb-2 border-b border-slate-100">Chat de la clase</h4>
             <div className="flex-1 overflow-y-auto space-y-2 py-3">
               {messages.length === 0 && <p className="text-xs text-slate-400">Sin mensajes aún.</p>}
               {messages.map((msg) => (
-                <div key={msg.id} className="text-xs p-2 rounded-lg bg-slate-50">
+                <div key={msg.id} className="text-xs p-2 rounded-lg bg-slate-50 break-words">
                   <div className="font-semibold text-slate-900">
                     {msg.nombre_usuario}{' '}
                     <span className="text-[10px] font-normal text-slate-500">({msg.rol_usuario})</span>
@@ -400,9 +400,9 @@ export const LiveAndBuzonPanel: React.FC<LiveAndBuzonPanelProps> = ({ mode, curr
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder="Escribe en el chat..."
-                className="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs"
+                className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 text-xs"
               />
-              <button type="submit" className="p-2 rounded-lg bg-[#1D4ED8] text-white" aria-label="Enviar">
+              <button type="submit" className="p-2 rounded-lg bg-[#0F3D7A] text-white shrink-0" aria-label="Enviar">
                 <Send className="w-4 h-4" />
               </button>
             </form>

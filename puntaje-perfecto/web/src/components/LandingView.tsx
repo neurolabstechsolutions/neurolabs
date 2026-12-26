@@ -293,30 +293,30 @@ export const LandingView: React.FC<LandingViewProps> = ({
   return (
     <div className="min-h-[100dvh] flex flex-col bg-white text-[#0F172A]">
       <header className="bg-white border-b border-[#DCE7F5] border-t-4 border-t-[#0F3D7A]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <a href="#inicio" className="flex items-center gap-3 min-w-0">
             <img
               src="/img/logo-puntaje.jpg"
               alt="Puntaje Perfecto"
               width={44}
               height={44}
-              className="w-11 h-11 object-contain bg-white shrink-0"
+              className="w-10 h-10 sm:w-11 sm:h-11 object-contain bg-white shrink-0"
             />
             <div className="min-w-0">
-              <div className="font-bold text-[#0F3D7A] text-lg leading-tight truncate">
+              <div className="font-bold text-[#0F3D7A] text-base sm:text-lg leading-tight">
                 Puntaje Perfecto
               </div>
-              <div className="text-xs text-[#475569] truncate">
+              <div className="text-xs text-[#475569]">
                 Preparación ICFES Saber 11°
               </div>
             </div>
           </a>
 
-          <nav className="flex items-center gap-6 text-sm font-semibold text-[#334155]" aria-label="Navegación principal">
-            <a href="#areas" className="hover:text-[#0F3D7A] transition-colors">
+          <nav className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold text-[#334155]" aria-label="Navegación principal">
+            <a href="#areas" className="py-1.5 hover:text-[#0F3D7A] transition-colors">
               Áreas de estudio
             </a>
-            <a href="#metodologia" className="hover:text-[#0F3D7A] transition-colors">
+            <a href="#metodologia" className="py-1.5 hover:text-[#0F3D7A] transition-colors">
               Metodología
             </a>
           </nav>
@@ -330,15 +330,15 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </div>
         )}
 
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-3 pp-reveal">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-12 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
+            <div className="space-y-2.5 sm:space-y-3 pp-reveal">
               <p className="text-sm font-semibold text-[#1558B0]">
                 Aula virtual · Temporada Saber 11°
               </p>
               <h1
                 className="font-bold text-[#0A2540] tracking-[-0.015em] leading-[1.15] pp-heading-balance"
-                style={{ fontSize: 'clamp(1.85rem, 1.35rem + 2vw, 2.75rem)' }}
+                style={{ fontSize: 'clamp(1.65rem, 1.25rem + 2vw, 2.75rem)' }}
               >
                 Preparación seria y acompañada para presentar el examen ICFES.
               </h1>
@@ -354,12 +354,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   <img
                     src="/img/estudiante-hero.png"
                     alt="Estudiante Puntaje Perfecto preparando su examen ICFES Saber 11°"
-                    className="w-full max-h-64 object-contain"
+                    width={460}
+                    height={460}
+                    className="w-full max-h-48 sm:max-h-64 object-contain"
                   />
                 </div>
-                <figcaption className="sm:col-span-7 p-5 sm:p-6 border-t sm:border-t-0 sm:border-l border-[#E6EEF9] flex flex-col justify-between gap-4">
+                <figcaption className="sm:col-span-7 p-4 sm:p-6 border-t sm:border-t-0 sm:border-l border-[#E6EEF9] flex flex-col justify-between gap-3 sm:gap-4 min-w-0">
                   <div className="space-y-2">
-                    <h2 className="font-bold text-base text-[#0F3D7A]">
+                    <h2 className="font-bold text-base text-[#0F3D7A] pp-heading-balance">
                       Todo el ciclo académico en un mismo lugar
                     </h2>
                     <p className="text-sm text-[#475569] leading-relaxed">
@@ -391,8 +393,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
             </figure>
           </div>
 
-          <div className="lg:col-span-5 pp-reveal-delay-2">
-            <div className="bg-white border border-[#CFE0F5] rounded-xl p-6 sm:p-7 shadow-[0_4px_18px_rgba(15,61,122,0.06)]">
+          <div className="lg:col-span-5 pp-reveal-delay-2 min-w-0">
+            <div className="bg-white border border-[#CFE0F5] rounded-xl p-5 sm:p-7 shadow-[0_4px_18px_rgba(15,61,122,0.06)]">
               <div className="mb-5 pb-4 border-b border-[#E6EEF9]">
                 <h2 className="font-bold text-xl text-[#0F3D7A]">Ingreso al aula virtual</h2>
                 <p className="text-sm text-[#475569] mt-1">
@@ -481,11 +483,13 @@ export const LandingView: React.FC<LandingViewProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 border border-[#DCE7F5] rounded-xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#DCE7F5] bg-[#F8FBFF] pp-stagger-grid">
-              {AREA_DETAILS.map((area) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px border border-[#DCE7F5] rounded-xl overflow-hidden bg-[#DCE7F5] pp-stagger-grid">
+              {AREA_DETAILS.map((area, idx) => (
                 <div
                   key={area.id}
-                  className="p-5 space-y-2 pp-interactive-card hover:bg-white"
+                  className={`p-5 space-y-2 pp-interactive-card bg-[#F8FBFF] hover:bg-white ${
+                    idx === AREA_DETAILS.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-block w-2 h-2 rounded-full bg-[#1558B0] shrink-0" />
