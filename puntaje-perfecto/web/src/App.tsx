@@ -410,9 +410,9 @@ export function App() {
       </dialog>
 
       {/* Main content area */}
-      <div className="flex-1 md:pl-64 flex flex-col min-w-0">
+      <div className="flex-1 md:pl-64 flex flex-col min-w-0 bg-gradient-to-b from-[#F4F8FD] via-[#EEF5FD] to-[#DCE8FA]">
         <header
-          className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-[#DCE7F5] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 no-print"
+          className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-[#DCE7F5] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 no-print shadow-[0_4px_16px_-12px_rgba(15,61,122,0.18)]"
           style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' }}
         >
           <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -458,17 +458,26 @@ export function App() {
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6 min-w-0">
           {activeTab === 'inicio' && (
             <div className="space-y-6 max-w-5xl">
-              {/* Cabecera limpia de bienvenida sin bloque gigante */}
-              <div className="pb-5 border-b border-[#DCE7F5] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              {/* Cabecera abierta sin forma de tarjeta cerrada, con paleta azul cielo y profundidad */}
+              <div
+                className="relative pl-4 sm:pl-6 py-4 sm:py-5 border-l-4 border-[#1558B0] flex flex-col lg:flex-row lg:items-end justify-between gap-4 shadow-[0_14px_30px_-18px_rgba(15,61,122,0.28)]"
+                style={{
+                  background:
+                    'linear-gradient(110deg, rgba(224,238,255,0.92) 0%, rgba(242,247,254,0.88) 55%, rgba(255,255,255,0.75) 100%)',
+                }}
+              >
                 <div className="space-y-1.5 max-w-2xl">
                   <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1558B0]">
                     <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                     {ROLE_LABELS[currentUser.rol]} · Temporada Saber 11°
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-[#0A2540]">
-                    Hola, {currentUser.nombre_completo.split(' ')[0]}
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[#0B2E5E] tracking-tight">
+                    Hola,{' '}
+                    <span className="text-[#1558B0]">
+                      {currentUser.nombre_completo.split(' ')[0]}
+                    </span>
                   </h2>
-                  <p className="text-sm text-[#475569] leading-relaxed pp-prose-pretty">
+                  <p className="text-sm text-[#334155] leading-relaxed pp-prose-pretty">
                     {acercaDe ||
                       'Programa de preparación ICFES Saber 11° con simulacros cronometrados, guías por dominio, clases en vivo y seguimiento académico.'}
                   </p>
@@ -480,7 +489,7 @@ export function App() {
                       <button
                         type="button"
                         onClick={() => setActiveTab('estudiantes')}
-                        className="px-4 py-2 rounded-lg bg-[#0F3D7A] text-white text-sm font-semibold hover:bg-[#0B2E5E] transition"
+                        className="px-4 py-2 rounded-lg bg-[#0F3D7A] text-white text-sm font-semibold hover:bg-[#0B2E5E] shadow-[0_4px_12px_rgba(15,61,122,0.22)] transition"
                       >
                         Matricular estudiante
                       </button>
@@ -490,7 +499,7 @@ export function App() {
                           setAboutDraft(acercaDe);
                           setAboutModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#CFE0F5] bg-white text-[#0F3D7A] text-sm font-semibold hover:bg-[#EAF2FC] transition"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#BDD4F2] bg-white/90 text-[#0F3D7A] text-sm font-semibold hover:bg-white transition"
                       >
                         <Edit3 className="w-4 h-4" /> Editar mensaje
                       </button>
@@ -501,14 +510,14 @@ export function App() {
                       <button
                         type="button"
                         onClick={() => setActiveTab('simulacros')}
-                        className="px-4 py-2 rounded-lg bg-[#0F3D7A] text-white text-sm font-semibold hover:bg-[#0B2E5E] transition"
+                        className="px-4 py-2 rounded-lg bg-[#0F3D7A] text-white text-sm font-semibold hover:bg-[#0B2E5E] shadow-[0_4px_12px_rgba(15,61,122,0.22)] transition"
                       >
                         Gestionar simulacros
                       </button>
                       <button
                         type="button"
                         onClick={() => setActiveTab('vivo')}
-                        className="px-3.5 py-2 rounded-lg border border-[#CFE0F5] bg-white text-[#0F3D7A] text-sm font-semibold hover:bg-[#EAF2FC] transition"
+                        className="px-3.5 py-2 rounded-lg border border-[#BDD4F2] bg-white/90 text-[#0F3D7A] text-sm font-semibold hover:bg-white transition"
                       >
                         Clase en vivo
                       </button>
@@ -519,14 +528,14 @@ export function App() {
                       <button
                         type="button"
                         onClick={() => setActiveTab('simulacros')}
-                        className="px-4 py-2 rounded-lg bg-[#0F3D7A] text-white text-sm font-semibold hover:bg-[#0B2E5E] transition"
+                        className="px-4 py-2 rounded-lg bg-[#0F3D7A] text-white text-sm font-semibold hover:bg-[#0B2E5E] shadow-[0_4px_12px_rgba(15,61,122,0.22)] transition"
                       >
                         Presentar simulacro
                       </button>
                       <button
                         type="button"
                         onClick={() => setActiveTab('videoteca')}
-                        className="px-3.5 py-2 rounded-lg border border-[#CFE0F5] bg-white text-[#0F3D7A] text-sm font-semibold hover:bg-[#EAF2FC] transition"
+                        className="px-3.5 py-2 rounded-lg border border-[#BDD4F2] bg-white/90 text-[#0F3D7A] text-sm font-semibold hover:bg-white transition"
                       >
                         Ver videoteca
                       </button>
@@ -536,7 +545,7 @@ export function App() {
               </div>
 
               {/* Resumen numérico compacto ajustado a su contenido (no tarjetas gigantes) */}
-              <div className="bg-white border border-[#DCE7F5] rounded-xl inline-flex flex-wrap divide-y sm:divide-y-0 sm:divide-x divide-[#E6EEF9] max-w-full">
+              <div className="bg-white/95 border border-[#CFE0F5] rounded-xl inline-flex flex-wrap divide-y sm:divide-y-0 sm:divide-x divide-[#E6EEF9] max-w-full shadow-[0_8px_20px_-14px_rgba(15,61,122,0.22)]">
                 <div className="px-5 py-3 flex items-baseline gap-2.5">
                   <span className="text-xl font-bold text-[#0F3D7A] tabular-nums">{summary?.totalEstudiantes ?? 0}</span>
                   <span className="text-xs font-medium text-[#475569]">Estudiantes</span>
@@ -555,9 +564,9 @@ export function App() {
                 </div>
               </div>
 
-              {/* Dos columnas limpias con divisores sutiles (sin tarjetas genéricas cuadradas) */}
+              {/* Dos columnas limpias con sombreado inferior suave */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <section className="lg:col-span-6 bg-white border border-[#DCE7F5] rounded-xl overflow-hidden">
+                <section className="lg:col-span-6 bg-white/95 border border-[#CFE0F5] rounded-xl overflow-hidden shadow-[0_12px_26px_-16px_rgba(15,61,122,0.22)]">
                   <div className="px-5 py-3.5 border-b border-[#E6EEF9] flex items-center justify-between">
                     <h3 className="text-sm font-bold text-[#0A2540]">
                       {currentUser.rol === 'admin'
@@ -605,7 +614,7 @@ export function App() {
                   </div>
                 </section>
 
-                <section className="lg:col-span-6 bg-white border border-[#DCE7F5] rounded-xl overflow-hidden">
+                <section className="lg:col-span-6 bg-white/95 border border-[#CFE0F5] rounded-xl overflow-hidden shadow-[0_12px_26px_-16px_rgba(15,61,122,0.22)]">
                   <div className="px-5 py-3.5 border-b border-[#E6EEF9] flex items-center justify-between gap-2">
                     <h3 className="text-sm font-bold text-[#0A2540]">Áreas Evaluadas ICFES Saber 11°</h3>
                     <button

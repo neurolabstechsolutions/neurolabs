@@ -662,7 +662,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </div>
       </dialog>
 
-      <main id="inicio" className="flex-1 bg-[#F4F8FD]">
+      <main id="inicio" className="flex-1 bg-gradient-to-b from-[#EAF2FD] via-[#F4F8FD] to-[#E6F0FC]">
         {summary?.activeLiveClass && (
           <div className="bg-[#0F3D7A] px-4 py-2.5 text-center text-sm text-white pp-reveal">
             Clase en vivo activa ahora: <strong>{summary.activeLiveClass.materia}</strong> — {summary.activeLiveClass.titulo}.{' '}
@@ -751,7 +751,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
         <section
           id="areas"
-          className="bg-white border-y border-[#DCE7F5] py-12 px-4 sm:px-6"
+          className="bg-gradient-to-b from-white via-[#F9FCFF] to-[#F1F6FD] border-y border-[#DCE7F5] py-12 px-4 sm:px-6 shadow-[0_14px_30px_-18px_rgba(15,61,122,0.16)]"
           aria-roledescription="carousel"
           aria-label="Las cinco pruebas del examen Saber 11°"
         >
@@ -864,9 +864,12 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </div>
         </section>
 
-        <section id="metodologia" className="bg-white py-12 px-4 sm:px-6">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pp-stagger-grid">
-            <div className="pt-4 border-t-2 border-[#0F3D7A] space-y-1.5 pp-interactive-card">
+        <section
+          id="metodologia"
+          className="bg-gradient-to-b from-[#EFF5FD] via-[#E3EEFA] to-[#D1E3F8] py-12 sm:py-14 px-4 sm:px-6 shadow-[inset_0_-18px_36px_-22px_rgba(15,61,122,0.22)]"
+        >
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 pp-stagger-grid">
+            <div className="p-5 sm:p-6 bg-white/85 backdrop-blur-sm rounded-xl border border-[#CFE0F5] border-t-4 border-t-[#0F3D7A] space-y-1.5 pp-interactive-card shadow-[0_10px_24px_-14px_rgba(15,61,122,0.18)]">
               <div className="text-xs font-bold text-[#1558B0]">01 · Material por semanas</div>
               <h3 className="font-bold text-lg text-[#0F172A]">Guías y videoclases ordenadas</h3>
               <p className="text-sm text-[#475569] leading-relaxed">
@@ -874,7 +877,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               </p>
             </div>
 
-            <div className="pt-4 border-t-2 border-[#0F3D7A] space-y-1.5 pp-interactive-card">
+            <div className="p-5 sm:p-6 bg-white/85 backdrop-blur-sm rounded-xl border border-[#CFE0F5] border-t-4 border-t-[#0F3D7A] space-y-1.5 pp-interactive-card shadow-[0_10px_24px_-14px_rgba(15,61,122,0.18)]">
               <div className="text-xs font-bold text-[#1558B0]">02 · Evaluación real</div>
               <h3 className="font-bold text-lg text-[#0F172A]">Simulacros con revisión de fallos</h3>
               <p className="text-sm text-[#475569] leading-relaxed">
@@ -882,7 +885,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               </p>
             </div>
 
-            <div className="pt-4 border-t-2 border-[#0F3D7A] space-y-1.5 pp-interactive-card">
+            <div className="p-5 sm:p-6 bg-white/85 backdrop-blur-sm rounded-xl border border-[#CFE0F5] border-t-4 border-t-[#0F3D7A] space-y-1.5 pp-interactive-card shadow-[0_10px_24px_-14px_rgba(15,61,122,0.18)]">
               <div className="text-xs font-bold text-[#1558B0]">03 · Acompañamiento</div>
               <h3 className="font-bold text-lg text-[#0F172A]">Clases en vivo y buzón directo</h3>
               <p className="text-sm text-[#475569] leading-relaxed">
@@ -893,7 +896,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </section>
       </main>
 
-      <footer className="bg-[#0F3D7A] py-5 px-4 text-center text-xs sm:text-sm text-white/90">
+      <footer className="bg-[#0F3D7A] py-5 px-4 text-center text-xs sm:text-sm text-white/90 shadow-[0_-10px_28px_-12px_rgba(15,61,122,0.3)]">
         Puntaje Perfecto · Plataforma educativa operada sobre infraestructura de{' '}
         <a
           href="https://neurolabsolutions.org"

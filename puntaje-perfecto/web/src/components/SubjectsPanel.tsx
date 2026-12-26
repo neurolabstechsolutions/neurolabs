@@ -170,7 +170,7 @@ export const SubjectsPanel: React.FC<SubjectsPanelProps> = ({ currentUser, onToa
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono font-semibold" style={{ color: meta.accent }}>
+                  <span className="text-[11px] font-semibold" style={{ color: meta.accent }}>
                     Dominio 0{num}
                   </span>
                   <span className="text-[11px] text-slate-400">

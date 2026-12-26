@@ -351,7 +351,7 @@ export const UsersPanel: React.FC<UsersPanelProps> = ({ currentUser, users, onRe
                 <tr key={u.id} className="hover:bg-slate-50/70">
                   <th className="py-3 px-4 font-semibold text-slate-900">{u.nombre_completo}</th>
                   <td data-label="Contacto" className="py-3 px-4">
-                    <div className="font-mono text-slate-700">{u.email}</div>
+                    <div className="text-slate-700 font-medium">{u.email}</div>
                     <div className="text-[11px] text-slate-500">
                       {u.documento ? `Doc: ${u.documento}` : 'Sin doc'} {u.telefono ? `· ${u.telefono}` : ''}
                     </div>
