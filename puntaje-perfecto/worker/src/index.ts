@@ -836,6 +836,52 @@ export default {
         const videoId = Number(vidActionMatch[1]);
         const sub = vidActionMatch[2];
 
+        if (!sub && request.method === 'PUT') {
+          const roleErr = requireRole(user, ['admin', 'tutor']);
+          if (roleErr) return roleErr;
+          const existing = await env.DB.prepare('SELECT * FROM videos WHERE id = ?').bind(videoId).first<Record<string, unknown>>();
+          if (!existing) return errJson('Videoclase no encontrada.', 404);
+          const body = await parseBody<{
+            titulo?: string;
+            modulo?: string;
+            semana?: string;
+            tipo_video?: 'youtube' | 'vimeo' | 'directo';
+            url_archivo?: string;
+            estado?: 'activo' | 'inactivo';
+            orden?: number;
+            duracion_estimada?: number;
+            acceso?: 'todos' | 'restringido';
+            estudiantes_permitidos?: number[];
+          }>(request);
+
+          const nextEstado = body.estado === 'inactivo' ? 'inactivo' : body.estado === 'activo' ? 'activo' : String(existing.estado || 'activo');
+          const nextAcceso = body.acceso === 'restringido' ? 'restringido' : body.acceso === 'todos' ? 'todos' : String(existing.acceso || 'todos');
+          const nextAllowed = Array.isArray(body.estudiantes_permitidos)
+            ? JSON.stringify(body.estudiantes_permitidos)
+            : String(existing.estudiantes_permitidos_json || '[]');
+
+          await env.DB.prepare(
+            `UPDATE videos SET titulo=?, modulo=?, semana=?, tipo_video=?, url_archivo=?, estado=?, orden=?, duracion_estimada=?, acceso=?, estudiantes_permitidos_json=? WHERE id=?`
+          )
+            .bind(
+              String(body.titulo ?? existing.titulo).trim(),
+              body.modulo ? sanitizeModule(body.modulo) : String(existing.modulo),
+              String(body.semana ?? existing.semana).trim(),
+              body.tipo_video === 'vimeo' || body.tipo_video === 'directo' || body.tipo_video === 'youtube'
+                ? body.tipo_video
+                : String(existing.tipo_video),
+              String(body.url_archivo ?? existing.url_archivo).trim(),
+              nextEstado,
+              body.orden !== undefined ? Math.max(0, Number(body.orden)) : Number(existing.orden || 0),
+              body.duracion_estimada !== undefined ? Math.max(0, Number(body.duracion_estimada)) : Number(existing.duracion_estimada || 0),
+              nextAcceso,
+              nextAllowed,
+              videoId
+            )
+            .run();
+          return json({ ok: true });
+        }
+
         if (!sub && request.method === 'DELETE') {
           const roleErr = requireRole(user, ['admin', 'tutor']);
           if (roleErr) return roleErr;

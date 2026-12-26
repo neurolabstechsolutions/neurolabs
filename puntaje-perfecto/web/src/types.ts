@@ -45,6 +45,7 @@ export interface VideoItem {
   tipo_video: 'youtube' | 'vimeo' | 'directo';
   url_archivo: string;
   estado: 'activo' | 'inactivo';
+  orden?: number;
   duracion_estimada: number;
   acceso: 'todos' | 'restringido';
   estudiantes_permitidos_json?: string;
