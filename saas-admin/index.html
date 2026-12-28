@@ -3189,6 +3189,15 @@
 
         <!-- VISTA 5: USUARIOS Y SOPORTE -->
         <section id="view-support" aria-label="Usuarios y soporte" hidden>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block-end:16px;">
+            <div class="segmented" role="group" aria-label="Sistema para gestión de usuarios y roles">
+              <button type="button" class="seg-btn sup-mode-btn" data-sup-mode="erp" aria-pressed="true">ERP Clientes (Multi-Tenant)</button>
+              <button type="button" class="seg-btn sup-mode-btn" data-sup-mode="ibl" aria-pressed="false">IBL Connect · Personal y Roles</button>
+            </div>
+            <span class="field-hint">Asigna y gestiona roles del personal administrativo y académico sin salir del cPanel.</span>
+          </div>
+
+          <div id="sup-erp-container">
           <div class="panel" style="margin-block-end:16px;">
             <div class="panel-body" style="display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;">
               <div class="field" style="flex:1 1 280px;max-inline-size:440px;">
@@ -3253,6 +3262,99 @@
                     <button type="submit" class="btn btn-primary btn-sm">Guardar usuario</button>
                   </div>
                 </form>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div id="sup-ibl-container" hidden>
+            <div class="panel" style="margin-block-end:16px;">
+              <div class="panel-body" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <div class="segmented" role="group" aria-label="Filtrar usuarios de IBL Connect">
+                    <button type="button" class="seg-btn ibl-role-filter" data-ibl-filter="STAFF" aria-pressed="true">Personal Admin</button>
+                    <button type="button" class="seg-btn ibl-role-filter" data-ibl-filter="TUTOR" aria-pressed="false">Tutores</button>
+                    <button type="button" class="seg-btn ibl-role-filter" data-ibl-filter="STUDENT" aria-pressed="false">Estudiantes</button>
+                    <button type="button" class="seg-btn ibl-role-filter" data-ibl-filter="ALL" aria-pressed="false">Todos</button>
+                  </div>
+                  <input id="ibl-usr-search" type="search" placeholder="Buscar por nombre o correo..." style="min-inline-size:210px;" />
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <a href="https://ibl.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Abrir IBL Connect ↗</a>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-ibl-refresh-users">Actualizar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="split-2">
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Cuentas y Roles — IBL Connect</h2>
+                    <span class="field-hint">Base de datos Neon (ibl.neurolabsolutions.org)</span>
+                  </div>
+                  <span id="ibl-users-count-badge" class="tag mono">0 usuarios</span>
+                </div>
+                <div class="panel-body">
+                  <div id="ibl-users-list" style="display:grid;gap:10px;max-block-size:480px;overflow-y:auto;"></div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Crear personal / asignar cuenta IBL</h2>
+                    <span class="field-hint">Crea el acceso aprobado directo en Neon con su rol</span>
+                  </div>
+                </div>
+                <div class="panel-body">
+                  <form id="ibl-add-user-form" style="display:grid;gap:12px;">
+                    <div class="form-grid-2">
+                      <div class="field">
+                        <label for="ibl-usr-email">Correo electrónico *</label>
+                        <input id="ibl-usr-email" type="email" placeholder="directora@ibl.edu.co" required />
+                      </div>
+                      <div class="field">
+                        <label for="ibl-usr-role">Rol / Cargo *</label>
+                        <select id="ibl-usr-role">
+                          <option value="director">Director General (director)</option>
+                          <option value="admin">Admin General (admin)</option>
+                          <option value="academic">Director Académico (academic)</option>
+                          <option value="finance">Director de Finanzas (finance)</option>
+                          <option value="secretary" selected>Secretaría / Control Escolar (secretary)</option>
+                          <option value="tutor">Tutor / Docente (tutor)</option>
+                          <option value="student">Estudiante (student)</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="ibl-usr-name">Nombre completo *</label>
+                      <input id="ibl-usr-name" type="text" placeholder="Nombre del directivo o funcionario" required />
+                    </div>
+                    <div class="form-grid-2">
+                      <div class="field">
+                        <label for="ibl-usr-campus">Sede</label>
+                        <select id="ibl-usr-campus">
+                          <option value="">Sin sede asignada</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="ibl-usr-phone">Teléfono</label>
+                        <input id="ibl-usr-phone" type="text" placeholder="300 000 0000" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="ibl-usr-pass">Contraseña inicial *</label>
+                      <div class="input-group">
+                        <input id="ibl-usr-pass" type="text" minlength="6" placeholder="Mínimo 6 caracteres" required />
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-gen-ibl-pass">Generar</button>
+                      </div>
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;">
+                      <button type="submit" class="btn btn-primary btn-sm">Crear cuenta y asignar rol</button>
+                    </div>
+                  </form>
+                </div>
               </div>
             </div>
           </div>
@@ -4910,6 +5012,13 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       if (viewId === 'commercial') {
         loadCommercialAdminOverview(state.commercial.loaded);
       }
+      if (viewId === 'support') {
+        if (state.activeServiceId === 'svc-ibl-connect') {
+          switchSupportMode('ibl');
+        } else if (state.iblUsers?.mode === 'ibl' && !state.iblUsers?.loaded) {
+          loadIblUsers();
+        }
+      }
     }
 
     document.querySelectorAll('.nav-item[data-view], .mbn-btn[data-view]').forEach((btn) => {
@@ -5765,6 +5874,248 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         });
 
         row.append(main, btn);
+        container.appendChild(row);
+      }
+    }
+
+    const IBL_ROLES_META = [
+      { value: 'director', label: 'Director General' },
+      { value: 'admin', label: 'Admin General' },
+      { value: 'academic', label: 'Director Académico' },
+      { value: 'finance', label: 'Director Finanzas' },
+      { value: 'secretary', label: 'Secretaría' },
+      { value: 'tutor', label: 'Tutor / Docente' },
+      { value: 'student', label: 'Estudiante' },
+    ];
+    const IBL_ROLE_MAP = Object.fromEntries(IBL_ROLES_META.map((r) => [r.value, r.label]));
+    const IBL_STAFF_ROLE_SET = new Set(['director', 'admin', 'academic', 'finance', 'secretary']);
+
+    state.iblUsers = {
+      mode: 'erp',
+      filter: 'STAFF',
+      search: '',
+      loaded: false,
+      users: [],
+      campuses: [],
+    };
+
+    function getIblServiceBaseUrl() {
+      const svc = state.services.find((s) => s.id === 'svc-ibl-connect');
+      return String(svc?.webUrl || svc?.workerUrl || 'https://ibl.neurolabsolutions.org').trim().replace(/\/+$/, '');
+    }
+
+    async function iblApiFetch(path, options = {}) {
+      const base = getIblServiceBaseUrl();
+      const res = await fetch(`${base}${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Master-Key': state.masterKey,
+          ...(options.headers || {}),
+        },
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.ok === false) {
+        throw new Error(json.error || `IBL HTTP ${res.status}`);
+      }
+      return json;
+    }
+
+    function switchSupportMode(mode) {
+      state.iblUsers.mode = mode === 'ibl' ? 'ibl' : 'erp';
+      document.querySelectorAll('.sup-mode-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.supMode === state.iblUsers.mode));
+      });
+      $('sup-erp-container').hidden = state.iblUsers.mode !== 'erp';
+      $('sup-ibl-container').hidden = state.iblUsers.mode !== 'ibl';
+      if (state.iblUsers.mode === 'ibl') {
+        loadIblUsers();
+      }
+    }
+
+    async function loadIblUsers() {
+      if (!state.masterKey) return;
+      const listEl = $('ibl-users-list');
+      if (listEl && !state.iblUsers.loaded) {
+        listEl.textContent = 'Cargando usuarios de IBL Connect...';
+      }
+      try {
+        const data = await iblApiFetch('/api/cpanel/users', { method: 'GET' });
+        state.iblUsers.users = Array.isArray(data.users) ? data.users : [];
+        state.iblUsers.campuses = Array.isArray(data.campuses) ? data.campuses : [];
+        state.iblUsers.loaded = true;
+
+        const campusSel = $('ibl-usr-campus');
+        if (campusSel) {
+          const prev = campusSel.value;
+          campusSel.textContent = '';
+          const optNone = document.createElement('option');
+          optNone.value = '';
+          optNone.textContent = 'Sin sede asignada';
+          campusSel.appendChild(optNone);
+          for (const c of state.iblUsers.campuses) {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = c.city ? `${c.name} (${c.city})` : c.name;
+            campusSel.appendChild(opt);
+          }
+          if (prev) campusSel.value = prev;
+        }
+        renderIblUsers();
+      } catch (err) {
+        if (listEl) listEl.textContent = '';
+        showToast('error', `IBL Connect: ${err.message}`);
+      }
+    }
+
+    function renderIblUsers() {
+      const container = $('ibl-users-list');
+      const badge = $('ibl-users-count-badge');
+      if (!container || !badge) return;
+
+      const filter = state.iblUsers.filter || 'STAFF';
+      const q = (state.iblUsers.search || '').trim().toLowerCase();
+
+      const filtered = (state.iblUsers.users || []).filter((u) => {
+        const roles = Array.isArray(u.roles) ? u.roles : [];
+        if (filter === 'STAFF' && !roles.some((r) => IBL_STAFF_ROLE_SET.has(r))) return false;
+        if (filter === 'TUTOR' && !roles.includes('tutor')) return false;
+        if (filter === 'STUDENT' && !roles.includes('student')) return false;
+        if (q) {
+          const hay = `${u.full_name || ''} ${u.email || ''} ${u.campus_name || ''} ${roles.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      badge.textContent = `${filtered.length} usuario${filtered.length === 1 ? '' : 's'}`;
+      container.textContent = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'field-hint';
+        empty.style.margin = '0';
+        empty.textContent = 'No hay usuarios en este filtro.';
+        container.appendChild(empty);
+        return;
+      }
+
+      for (const u of filtered) {
+        const roles = Array.isArray(u.roles) && u.roles.length > 0 ? u.roles : ['student'];
+        const primaryRole = roles[0];
+
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        row.style.padding = '10px 6px';
+        row.style.flexDirection = 'column';
+        row.style.alignItems = 'stretch';
+        row.style.gap = '8px';
+
+        const top = document.createElement('div');
+        top.style.display = 'flex';
+        top.style.alignItems = 'flex-start';
+        top.style.justifyContent = 'space-between';
+        top.style.gap = '8px';
+        top.style.flexWrap = 'wrap';
+
+        const info = document.createElement('div');
+        info.className = 'list-row-main';
+        const title = document.createElement('strong');
+        title.textContent = u.full_name || u.email;
+        const meta = document.createElement('span');
+        meta.className = 'mono';
+        meta.style.fontSize = '11.5px';
+        meta.textContent = `${u.email}${u.campus_name ? ` · ${u.campus_name}` : ''} · ${u.is_active === false ? 'Inactivo' : 'Activo'}`;
+        info.append(title, meta);
+
+        const roleTags = document.createElement('div');
+        roleTags.style.display = 'flex';
+        roleTags.style.gap = '4px';
+        roleTags.style.flexWrap = 'wrap';
+        for (const r of roles) {
+          const tag = document.createElement('span');
+          tag.className = 'tag mono';
+          tag.textContent = IBL_ROLE_MAP[r] || r;
+          roleTags.appendChild(tag);
+        }
+        top.append(info, roleTags);
+
+        const actions = document.createElement('div');
+        actions.style.display = 'flex';
+        actions.style.alignItems = 'center';
+        actions.style.gap = '6px';
+        actions.style.flexWrap = 'wrap';
+
+        const roleSel = document.createElement('select');
+        roleSel.className = 'select';
+        roleSel.style.minInlineSize = '175px';
+        roleSel.style.padding = '4px 8px';
+        roleSel.style.fontSize = '12px';
+        for (const optDef of IBL_ROLES_META) {
+          const opt = document.createElement('option');
+          opt.value = optDef.value;
+          opt.textContent = optDef.label;
+          if (optDef.value === primaryRole) opt.selected = true;
+          roleSel.appendChild(opt);
+        }
+
+        const btnAssign = document.createElement('button');
+        btnAssign.type = 'button';
+        btnAssign.className = 'btn btn-primary btn-xs';
+        btnAssign.textContent = 'Asignar rol';
+        btnAssign.addEventListener('click', async () => {
+          btnAssign.disabled = true;
+          try {
+            await iblApiFetch('/api/cpanel/users/role', {
+              method: 'POST',
+              body: JSON.stringify({ userId: u.id, role: roleSel.value }),
+            });
+            showToast('ok', `Rol de ${u.full_name || u.email} actualizado a ${IBL_ROLE_MAP[roleSel.value] || roleSel.value}.`);
+            await loadIblUsers();
+          } catch (err) {
+            showToast('error', err.message);
+          } finally {
+            btnAssign.disabled = false;
+          }
+        });
+
+        const btnPwd = document.createElement('button');
+        btnPwd.type = 'button';
+        btnPwd.className = 'btn btn-secondary btn-xs';
+        btnPwd.textContent = 'Clave';
+        btnPwd.addEventListener('click', async () => {
+          const nextPwd = window.prompt(`Nueva contraseña para ${u.email} (mínimo 6 caracteres):`);
+          if (!nextPwd) return;
+          try {
+            await iblApiFetch('/api/cpanel/users/password', {
+              method: 'POST',
+              body: JSON.stringify({ userId: u.id, newPassword: nextPwd }),
+            });
+            showToast('ok', `Contraseña actualizada para ${u.email}.`);
+          } catch (err) {
+            showToast('error', err.message);
+          }
+        });
+
+        const btnToggle = document.createElement('button');
+        btnToggle.type = 'button';
+        btnToggle.className = `btn btn-xs ${u.is_active === false ? 'btn-secondary' : 'btn-danger-ghost'}`;
+        btnToggle.textContent = u.is_active === false ? 'Activar' : 'Desactivar';
+        btnToggle.addEventListener('click', async () => {
+          try {
+            await iblApiFetch('/api/cpanel/users/toggle', {
+              method: 'POST',
+              body: JSON.stringify({ userId: u.id, isActive: u.is_active === false }),
+            });
+            showToast('ok', `Cuenta ${u.email} actualizada.`);
+            await loadIblUsers();
+          } catch (err) {
+            showToast('error', err.message);
+          }
+        });
+
+        actions.append(roleSel, btnAssign, btnPwd, btnToggle);
+        row.append(top, actions);
         container.appendChild(row);
       }
     }
@@ -7951,6 +8302,56 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         await loadActiveServiceData(false);
         await loadSupportTenant(nit);
         showToast('ok', 'Usuario guardado.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    document.querySelectorAll('.sup-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchSupportMode(btn.dataset.supMode));
+    });
+
+    document.querySelectorAll('.ibl-role-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.iblUsers.filter = btn.dataset.iblFilter || 'STAFF';
+        document.querySelectorAll('.ibl-role-filter').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        renderIblUsers();
+      });
+    });
+
+    $('ibl-usr-search').addEventListener('input', (e) => {
+      state.iblUsers.search = e.target.value;
+      renderIblUsers();
+    });
+
+    $('btn-ibl-refresh-users').addEventListener('click', () => loadIblUsers());
+
+    $('btn-gen-ibl-pass').addEventListener('click', () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@#';
+      let out = '';
+      for (let i = 0; i < 12; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      $('ibl-usr-pass').value = out;
+    });
+
+    $('ibl-add-user-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await iblApiFetch('/api/cpanel/users', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: $('ibl-usr-email').value.trim(),
+            role: $('ibl-usr-role').value,
+            fullName: $('ibl-usr-name').value.trim(),
+            campusId: $('ibl-usr-campus').value || null,
+            phone: $('ibl-usr-phone').value.trim() || null,
+            password: $('ibl-usr-pass').value,
+          }),
+        });
+        $('ibl-add-user-form').reset();
+        await loadIblUsers();
+        showToast('ok', `Cuenta IBL creada (${res.email}) con rol ${IBL_ROLE_MAP[res.roles?.[0]] || res.roles?.[0]}.`);
       } catch (err) {
         showToast('error', err.message);
       }

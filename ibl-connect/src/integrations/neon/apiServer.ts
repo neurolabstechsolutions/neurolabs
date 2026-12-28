@@ -4,6 +4,7 @@ export interface NeonWorkerEnv {
   DATABASE_URL?: string;
   AUTH_SECRET?: string;
   STAFF_ACCESS_CODE?: string;
+  MASTER_ADMIN_KEY?: string;
 }
 
 type AppRole = "admin" | "tutor" | "student" | "director" | "secretary" | "finance" | "academic";
@@ -242,7 +243,7 @@ async function ensureSchemaUpgrades(sql: NeonQueryFunction<false, false>) {
   schemaUpgraded = true;
 }
 
-function getEnvSecret(env: NeonWorkerEnv, key: "DATABASE_URL" | "AUTH_SECRET" | "STAFF_ACCESS_CODE"): string {
+function getEnvSecret(env: NeonWorkerEnv, key: "DATABASE_URL" | "AUTH_SECRET" | "STAFF_ACCESS_CODE" | "MASTER_ADMIN_KEY"): string {
   const fromEnv = env?.[key];
   if (typeof fromEnv === "string" && fromEnv.trim()) return fromEnv.trim();
   const fromProc = typeof process !== "undefined" ? process.env?.[key] : undefined;
@@ -1240,6 +1241,245 @@ async function handleStorageRequest(
   return errRes("Ruta de storage no encontrada.", 404);
 }
 
+// ---------- NeuroLabs cPanel Admin API (X-Master-Key) ----------
+const CPANEL_ALLOWED_ROLES: AppRole[] = [
+  "director",
+  "admin",
+  "academic",
+  "finance",
+  "secretary",
+  "tutor",
+  "student",
+];
+
+function getCpanelCorsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get("origin") || "";
+  const allowed =
+    /^https:\/\/([a-z0-9-]+\.)?neurolabsolutions\.org$/i.test(origin) ||
+    /^https:\/\/([a-z0-9-]+\.)?neurolabs-saas-admin\.pages\.dev$/i.test(origin) ||
+    /^http:\/\/localhost(:\d+)?$/i.test(origin);
+  return {
+    "access-control-allow-origin": allowed ? origin : "https://admin.neurolabsolutions.org",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "Content-Type, X-Master-Key",
+    "access-control-max-age": "86400",
+    vary: "Origin",
+  };
+}
+
+function cpanelJson(request: Request, payload: unknown, status = 200): Response {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      ...getCpanelCorsHeaders(request),
+    },
+  });
+}
+
+function constantTimeEqual(a: string, b: string): boolean {
+  if (!a || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function verifyMasterAdminKey(request: Request, env: NeonWorkerEnv): Promise<boolean> {
+  const provided = (request.headers.get("x-master-key") || "").trim();
+  if (!provided) return false;
+  const localMaster = getEnvSecret(env, "MASTER_ADMIN_KEY");
+  if (localMaster) {
+    return constantTimeEqual(provided, localMaster);
+  }
+  // Fallback seguro: validar X-Master-Key contra el gateway maestro de NeuroLabs
+  try {
+    const check = await fetch("https://api.neurolabsolutions.org/admin/tenants", {
+      method: "GET",
+      headers: { "x-master-key": provided },
+    });
+    return check.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function handleCpanelRequest(
+  request: Request,
+  pathname: string,
+  sql: NeonQueryFunction<false, false>,
+  env: NeonWorkerEnv,
+): Promise<Response> {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: getCpanelCorsHeaders(request) });
+  }
+
+  const authorized = await verifyMasterAdminKey(request, env);
+  if (!authorized) {
+    return cpanelJson(request, { ok: false, error: "X-Master-Key inválida o requerida." }, 401);
+  }
+
+  if (request.method === "GET" && pathname === "/api/cpanel/users") {
+    const [userRows, campusRows, programRows] = await Promise.all([
+      sql.query(
+        `SELECT
+           u.id,
+           u.email,
+           u.is_active,
+           u.created_at,
+           p.full_name,
+           p.phone,
+           p.campus_id,
+           p.program_id,
+           p.verification_status,
+           c.name AS campus_name,
+           pr.name AS program_name,
+           COALESCE(
+             ARRAY_AGG(ur.role::text ORDER BY ur.created_at) FILTER (WHERE ur.role IS NOT NULL),
+             ARRAY[]::text[]
+           ) AS roles
+         FROM public.users u
+         LEFT JOIN public.profiles p ON p.user_id = u.id
+         LEFT JOIN public.campuses c ON c.id = p.campus_id
+         LEFT JOIN public.programs pr ON pr.id = p.program_id
+         LEFT JOIN public.user_roles ur ON ur.user_id = u.id
+         GROUP BY u.id, u.email, u.is_active, u.created_at, p.full_name, p.phone, p.campus_id, p.program_id, p.verification_status, c.name, pr.name
+         ORDER BY u.created_at DESC`,
+      ),
+      sql.query("SELECT id, name, city FROM public.campuses ORDER BY name"),
+      sql.query("SELECT id, name, slug FROM public.programs ORDER BY name"),
+    ]);
+
+    return cpanelJson(request, {
+      ok: true,
+      users: userRows,
+      campuses: campusRows,
+      programs: programRows,
+    });
+  }
+
+  if (request.method === "POST" && pathname === "/api/cpanel/users") {
+    const body = (await request.json().catch(() => ({}))) as {
+      email?: string;
+      password?: string;
+      fullName?: string;
+      role?: AppRole;
+      roles?: AppRole[];
+      campusId?: string | null;
+      programId?: string | null;
+      phone?: string | null;
+    };
+
+    const email = String(body.email || "").trim().toLowerCase();
+    const password = String(body.password || "");
+    const fullName = String(body.fullName || "").trim();
+    const requestedRoles = Array.isArray(body.roles) && body.roles.length > 0
+      ? body.roles
+      : [body.role || "secretary"];
+    const validRoles = Array.from(new Set(requestedRoles.filter((r) => CPANEL_ALLOWED_ROLES.includes(r))));
+
+    if (!email || !email.includes("@")) {
+      return cpanelJson(request, { ok: false, error: "Correo electrónico inválido." }, 400);
+    }
+    if (!fullName) {
+      return cpanelJson(request, { ok: false, error: "Nombre completo requerido." }, 400);
+    }
+    if (password.length < 6) {
+      return cpanelJson(request, { ok: false, error: "La contraseña debe tener al menos 6 caracteres." }, 400);
+    }
+    if (validRoles.length === 0) {
+      return cpanelJson(request, { ok: false, error: "Rol inválido." }, 400);
+    }
+
+    const existing = (await sql.query("SELECT id FROM public.users WHERE lower(email) = $1 LIMIT 1", [email])) as Array<{ id: string }>;
+    if (existing.length > 0) {
+      return cpanelJson(request, { ok: false, error: "Ya existe un usuario registrado con ese correo." }, 409);
+    }
+
+    const passwordHash = await hashPassword(password);
+    const created = (await sql.query(
+      "INSERT INTO public.users (email, password_hash) VALUES ($1, $2) RETURNING id, email",
+      [email, passwordHash],
+    )) as Array<{ id: string; email: string }>;
+
+    const userId = created[0].id;
+    const campusId = body.campusId && String(body.campusId).trim() ? String(body.campusId).trim() : null;
+    const programId = body.programId && String(body.programId).trim() ? String(body.programId).trim() : null;
+    const phone = body.phone && String(body.phone).trim() ? String(body.phone).trim() : null;
+
+    await sql.query(
+      `INSERT INTO public.profiles (user_id, full_name, campus_id, program_id, phone, verification_status)
+       VALUES ($1, $2, $3, $4, $5, 'aprobado'::public.verification_status)`,
+      [userId, fullName, campusId, programId, phone],
+    );
+
+    for (const r of validRoles) {
+      await sql.query(
+        "INSERT INTO public.user_roles (user_id, role) VALUES ($1, $2::public.app_role) ON CONFLICT (user_id, role) DO NOTHING",
+        [userId, r],
+      );
+    }
+
+    return cpanelJson(request, { ok: true, id: userId, email, roles: validRoles });
+  }
+
+  if (request.method === "POST" && pathname === "/api/cpanel/users/role") {
+    const body = (await request.json().catch(() => ({}))) as {
+      userId?: string;
+      role?: AppRole;
+      roles?: AppRole[];
+    };
+    const userId = String(body.userId || "").trim();
+    const list = Array.isArray(body.roles) && body.roles.length > 0
+      ? body.roles
+      : (body.role ? [body.role] : []);
+    const validRoles = Array.from(new Set(list.filter((r) => CPANEL_ALLOWED_ROLES.includes(r))));
+    if (!userId || validRoles.length === 0) {
+      return cpanelJson(request, { ok: false, error: "Se requiere userId y al menos un rol válido." }, 400);
+    }
+
+    await sql.query("DELETE FROM public.user_roles WHERE user_id = $1", [userId]);
+    for (const r of validRoles) {
+      await sql.query(
+        "INSERT INTO public.user_roles (user_id, role) VALUES ($1, $2::public.app_role) ON CONFLICT (user_id, role) DO NOTHING",
+        [userId, r],
+      );
+    }
+    await sql.query("UPDATE public.users SET token_version = token_version + 1 WHERE id = $1", [userId]);
+    return cpanelJson(request, { ok: true, userId, roles: validRoles });
+  }
+
+  if (request.method === "POST" && pathname === "/api/cpanel/users/toggle") {
+    const body = (await request.json().catch(() => ({}))) as { userId?: string; isActive?: boolean };
+    const userId = String(body.userId || "").trim();
+    if (!userId || typeof body.isActive !== "boolean") {
+      return cpanelJson(request, { ok: false, error: "Se requiere userId e isActive." }, 400);
+    }
+    await sql.query(
+      "UPDATE public.users SET is_active = $2, token_version = token_version + 1 WHERE id = $1",
+      [userId, body.isActive],
+    );
+    return cpanelJson(request, { ok: true, userId, isActive: body.isActive });
+  }
+
+  if (request.method === "POST" && pathname === "/api/cpanel/users/password") {
+    const body = (await request.json().catch(() => ({}))) as { userId?: string; newPassword?: string };
+    const userId = String(body.userId || "").trim();
+    const newPassword = String(body.newPassword || "");
+    if (!userId || newPassword.length < 6) {
+      return cpanelJson(request, { ok: false, error: "Contraseña mínima de 6 caracteres." }, 400);
+    }
+    const hash = await hashPassword(newPassword);
+    await sql.query(
+      "UPDATE public.users SET password_hash = $2, token_version = token_version + 1 WHERE id = $1",
+      [userId, hash],
+    );
+    return cpanelJson(request, { ok: true, userId });
+  }
+
+  return cpanelJson(request, { ok: false, error: "Ruta cPanel no encontrada." }, 404);
+}
+
 // ---------- Main API Router ----------
 export async function handleIblApiRequest(request: Request, env: NeonWorkerEnv): Promise<Response | null> {
   const url = new URL(request.url);
@@ -1254,6 +1494,9 @@ export async function handleIblApiRequest(request: Request, env: NeonWorkerEnv):
   const sql = neon(databaseUrl);
   await ensureSchemaUpgrades(sql);
 
+  if (pathname.startsWith("/api/cpanel/")) {
+    return handleCpanelRequest(request, pathname, sql, env);
+  }
   if (pathname.startsWith("/api/auth/")) {
     return handleAuthRequest(request, pathname, sql, authSecret, env);
   }
