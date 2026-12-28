@@ -3148,9 +3148,12 @@
 
         <!-- VISTA 4: CLIENTES -->
         <section id="view-tenants" aria-label="Clientes" hidden>
-          <div id="tenants-compat-banner" class="inline-notice warn" style="margin-block-end:14px;" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span id="tenants-compat-text"></span>
+          <div id="tenants-compat-banner" class="inline-notice warn" style="margin-block-end:14px;justify-content:space-between;flex-wrap:wrap;" hidden>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="tenants-compat-text"></span>
+            </div>
+            <button type="button" id="btn-switch-erp-tenants" class="btn btn-secondary btn-xs">Ir a NeuroLabs ERP (Clientes)</button>
           </div>
 
           <div class="panel">
@@ -4635,6 +4638,36 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       return Boolean(svc && (svc.serviceType === 'WEB' || svc.category === 'Sitio Web Corporativo'));
     }
 
+    function isStandaloneService(svc) {
+      if (!svc) return false;
+      return (
+        svc.id === 'svc-puntaje-perfecto' ||
+        svc.id === 'svc-cultura-sicp' ||
+        svc.id === 'svc-sgdea-alcaldias' ||
+        svc.id === 'svc-neurolabs-comercial' ||
+        svc.id === 'svc-ibl-connect' ||
+        /puntajeperfecto|cultura|sgdea|comercial|ibl/i.test(`${svc.workerUrl || ''} ${svc.name || ''}`)
+      );
+    }
+
+    function getPreferredViewForService(svc) {
+      if (!svc) return 'tenants';
+      if (isWebService(svc)) return 'web_demand';
+      if (svc.id === 'svc-ibl-connect') return 'support';
+      if (svc.id === 'svc-neurolabs-comercial') return 'commercial';
+      if (isStandaloneService(svc)) return 'infra';
+      return 'tenants';
+    }
+
+    function getServiceActionLabel(svc, isCurrent = false) {
+      if (!svc) return 'Abrir';
+      if (isWebService(svc)) return 'Ver demanda';
+      if (svc.id === 'svc-ibl-connect') return 'Gestionar roles';
+      if (svc.id === 'svc-neurolabs-comercial') return 'Área Comercial';
+      if (isStandaloneService(svc)) return 'Ver estado';
+      return isCurrent ? 'Ver clientes' : 'Abrir';
+    }
+
     function ensureDefaultServices() {
       let added = false;
       for (const def of DEFAULT_SERVICES) {
@@ -4945,15 +4978,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         return entry;
       }
 
-      const isStandaloneApp =
-        svc.id === 'svc-puntaje-perfecto' ||
-        svc.id === 'svc-cultura-sicp' ||
-        svc.id === 'svc-sgdea-alcaldias' ||
-        svc.id === 'svc-neurolabs-comercial' ||
-        svc.id === 'svc-ibl-connect' ||
-        /puntajeperfecto|cultura|sgdea|comercial|ibl/i.test(`${svc.workerUrl || ''} ${svc.name || ''}`);
-
-      if (isStandaloneApp) {
+      if (isStandaloneService(svc)) {
         entry.saasCompatible = false;
         if (!entry.info) {
           if (svc.id === 'svc-sgdea-alcaldias') entry.info = '9 Microservicios + Keycloak (Tunnel)';
@@ -5113,9 +5138,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             switchView('web_demand');
           });
         } else {
-          btn.textContent = itemSvc.id === state.activeServiceId ? 'Activo' : 'Abrir';
+          const targetView = getPreferredViewForService(itemSvc);
+          btn.textContent = itemSvc.id === state.activeServiceId ? 'Activo' : getServiceActionLabel(itemSvc, false);
           btn.disabled = itemSvc.id === state.activeServiceId;
-          btn.addEventListener('click', () => selectActiveService(itemSvc.id, 'tenants'));
+          btn.addEventListener('click', () => selectActiveService(itemSvc.id, targetView));
         }
 
         right.append(dot, btn);
@@ -5296,12 +5322,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             renderWebDemandView();
             switchView('web_demand');
           });
-        } else if (svc.id === 'svc-ibl-connect') {
-          btnSelect.textContent = 'Gestionar roles';
-          btnSelect.addEventListener('click', () => selectActiveService(svc.id, 'support'));
         } else {
-          btnSelect.textContent = svc.id === state.activeServiceId ? 'Ver clientes' : 'Seleccionar';
-          btnSelect.addEventListener('click', () => selectActiveService(svc.id, 'tenants'));
+          const targetView = getPreferredViewForService(svc);
+          btnSelect.textContent = getServiceActionLabel(svc, svc.id === state.activeServiceId);
+          btnSelect.addEventListener('click', () => selectActiveService(svc.id, targetView));
         }
 
         const btnProbe = document.createElement('button');
@@ -5626,7 +5650,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         td.style.textAlign = 'center';
         td.style.padding = '36px';
         td.style.color = 'var(--muted)';
-        td.textContent = state.tenantsCompatible ? 'No hay resultados.' : 'Agrega las rutas /admin/tenants al Worker.';
+        td.textContent = state.tenantsCompatible
+          ? 'No hay resultados.'
+          : 'Este sistema opera con su propia base de datos independiente. Usa "Ir a NeuroLabs ERP (Clientes)" o selecciona su módulo en Sistemas.';
         tr.appendChild(td);
         tbody.appendChild(tr);
         return;
@@ -7655,7 +7681,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         state.tenantsCompatible = false;
         state.tenantsCompatMsg = svc.id === 'svc-ibl-connect'
           ? 'IBL Connect no usa empresas multi-tenant (/admin/tenants); administra su personal y roles en "Usuarios → IBL Connect · Personal y Roles".'
-          : (st?.error || 'Servicio sin rutas /admin/tenants.');
+          : isStandaloneService(svc)
+            ? `${svc.name} es una plataforma independiente (no utiliza la tabla multi-tenant de NeuroLabs ERP).`
+            : (st?.error || 'Este sistema no implementa rutas /admin/tenants.');
         state.registrarConfigured = false;
       }
 
@@ -7690,14 +7718,24 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         state.selectedWebServiceId = chosen.id;
       }
       await loadActiveServiceData(false);
-      if (chosen?.id === 'svc-ibl-connect' && (!targetView || targetView === 'tenants' || state.activeView === 'tenants' || state.activeView === 'support')) {
+      const preferred = getPreferredViewForService(chosen);
+      if (targetView) {
+        if (!state.tenantsCompatible && (targetView === 'tenants' || (targetView === 'support' && chosen?.id !== 'svc-ibl-connect'))) {
+          switchView(preferred);
+        } else {
+          switchView(targetView);
+        }
+      } else if (chosen?.id === 'svc-ibl-connect' && (state.activeView === 'tenants' || state.activeView === 'support')) {
         switchView('support');
-      } else if (targetView) {
-        switchView(targetView);
-      } else if (isWebService(chosen) && (state.activeView === 'tenants' || state.activeView === 'support')) {
-        switchView('web_demand');
+      } else if (!state.tenantsCompatible && (state.activeView === 'tenants' || (state.activeView === 'support' && chosen?.id !== 'svc-ibl-connect'))) {
+        switchView(preferred);
       }
     }
+
+    $('btn-switch-erp-tenants').addEventListener('click', () => {
+      const erp = state.services.find((s) => s.id === 'svc-neurolabs-erp') || state.services[0];
+      if (erp) selectActiveService(erp.id, 'tenants');
+    });
 
     function enterWorkspace() {
       $('auth-screen').hidden = true;
