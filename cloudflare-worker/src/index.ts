@@ -580,6 +580,28 @@ function buildDefaultEcosystemItems(): EcosystemWorkItem[] {
       creadoEn: now,
       actualizadoEn: now,
     },
+    {
+      id: 'eco-ibl-connect',
+      titulo: 'IBL Connect · Instituto Bíblico Latinoamericano (LMS + ERP + Finanzas)',
+      proyectoId: 'svc-ibl-connect',
+      cliente: 'Instituto Bíblico Latinoamericano (IBL)',
+      area: 'Producto Cliente',
+      estado: 'PRODUCCION',
+      prioridad: 'ALTA',
+      progreso: 90,
+      responsable: 'Equipo NeuroLabs',
+      fechaObjetivo: '2026-12-30',
+      ramaGit: 'main',
+      urlProduccion: 'https://ibl.neurolabsolutions.org',
+      notas: 'Plataforma integral LMS + ERP Escolar + Finanzas migrada al monorepo neurolabs (ibl-connect/) sobre Cloudflare Workers (TanStack Start SSR + Vite) y Supabase PostgreSQL + Storage.',
+      subtareas: [
+        { id: 'st-ibl-1', texto: 'Migración de código al monorepo neurolabs (ibl-connect/)', hecha: true },
+        { id: 'st-ibl-2', texto: 'Despliegue Cloudflare Worker en ibl.neurolabsolutions.org', hecha: true },
+        { id: 'st-ibl-3', texto: 'Integración en cPanel NeuroLabs y monitoreo continuo /health', hecha: true },
+      ],
+      creadoEn: now,
+      actualizadoEn: now,
+    },
   ];
 }
 
@@ -980,6 +1002,7 @@ const DEFAULT_MONITOR_TARGETS = [
   { id: 'edge-cultura-api', nombre: 'SICP Cultura API', url: 'https://cultura-api.neurolabsolutions.org/health', isWebRoot: false },
   { id: 'edge-cultura-web', nombre: 'SICP Cultura Web', url: 'https://cultura.neurolabsolutions.org', isWebRoot: true },
   { id: 'edge-comercial', nombre: 'NeuroLabs Portal Comercial', url: 'https://comercial.neurolabsolutions.org', isWebRoot: true },
+  { id: 'edge-ibl-connect', nombre: 'IBL Connect (LMS + ERP)', url: 'https://ibl.neurolabsolutions.org', isWebRoot: true },
 ];
 
 function getClientIp(request: Request): string {
@@ -3097,7 +3120,7 @@ async function handleRoute(
             INSERT INTO cpanel_estado (id, datos, actualizado_en)
             VALUES (
               'ecosystem_config',
-              ${JSON.stringify({ ...cfg, githubRepo, zoneId, seededOnce: true, sgdeaAdded: true })}::jsonb,
+              ${JSON.stringify({ ...cfg, githubRepo, zoneId, seededOnce: true, sgdeaAdded: true, iblAdded: true })}::jsonb,
               NOW()
             )
             ON CONFLICT (id) DO UPDATE SET
@@ -3110,20 +3133,33 @@ async function handleRoute(
             FROM ecosistema_items
             ORDER BY actualizado_en DESC
           `;
-        } else if (!cfg.sgdeaAdded) {
-          const sgdeaEco = buildDefaultEcosystemItems().find((i) => i.id === 'eco-sgdea-saas-alcaldias');
-          if (sgdeaEco) {
-            await sql`
-              INSERT INTO ecosistema_items (id, datos, actualizado_en)
-              VALUES (${sgdeaEco.id}, ${JSON.stringify(sgdeaEco)}::jsonb, NOW())
-              ON CONFLICT (id) DO NOTHING
-            `;
+        } else if (!cfg.sgdeaAdded || !cfg.iblAdded) {
+          const defaults = buildDefaultEcosystemItems();
+          if (!cfg.sgdeaAdded) {
+            const sgdeaEco = defaults.find((i) => i.id === 'eco-sgdea-saas-alcaldias');
+            if (sgdeaEco) {
+              await sql`
+                INSERT INTO ecosistema_items (id, datos, actualizado_en)
+                VALUES (${sgdeaEco.id}, ${JSON.stringify(sgdeaEco)}::jsonb, NOW())
+                ON CONFLICT (id) DO NOTHING
+              `;
+            }
+          }
+          if (!cfg.iblAdded) {
+            const iblEco = defaults.find((i) => i.id === 'eco-ibl-connect');
+            if (iblEco) {
+              await sql`
+                INSERT INTO ecosistema_items (id, datos, actualizado_en)
+                VALUES (${iblEco.id}, ${JSON.stringify(iblEco)}::jsonb, NOW())
+                ON CONFLICT (id) DO NOTHING
+              `;
+            }
           }
           await sql`
             INSERT INTO cpanel_estado (id, datos, actualizado_en)
             VALUES (
               'ecosystem_config',
-              ${JSON.stringify({ ...cfg, githubRepo, zoneId, seededOnce: true, sgdeaAdded: true })}::jsonb,
+              ${JSON.stringify({ ...cfg, githubRepo, zoneId, seededOnce: true, sgdeaAdded: true, iblAdded: true })}::jsonb,
               NOW()
             )
             ON CONFLICT (id) DO UPDATE SET
@@ -3310,6 +3346,8 @@ async function handleRoute(
               { id: 'edge-pp-web', url: 'https://puntajeperfecto.neurolabsolutions.org' },
               { id: 'edge-cultura-api', url: 'https://cultura-api.neurolabsolutions.org/health' },
               { id: 'edge-cultura-web', url: 'https://cultura.neurolabsolutions.org' },
+              { id: 'edge-comercial', url: 'https://comercial.neurolabsolutions.org' },
+              { id: 'edge-ibl-connect', url: 'https://ibl.neurolabsolutions.org/health' },
             ];
         const results = await Promise.all(targets.map((t) => probeEndpointFromEdge(t, env)));
         return jsonResponse({

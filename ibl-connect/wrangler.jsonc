@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ibl-connect",
+  "compatibility_date": "2025-09-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "src/server.ts",
+  "routes": [
+    { "pattern": "ibl.neurolabsolutions.org", "custom_domain": true }
+  ],
+  "vars": {
+    "SUPABASE_URL": "https://vqtwoqkjlupbnunszufj.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZxdHdvcWtqbHVwYm51bnN6dWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0MTA5MjMsImV4cCI6MjA5NDk4NjkyM30.TrPEEQR5X0J6uukD58hJNBNP_4mT-uUipDuLkaGoWa8"
+  }
+}

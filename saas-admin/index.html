@@ -3485,6 +3485,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                     <button type="button" class="seg-btn eco-topo-filter" data-topo-filter="PUNTAJE" aria-pressed="false">Puntaje Perfecto</button>
                     <button type="button" class="seg-btn eco-topo-filter" data-topo-filter="CULTURA" aria-pressed="false">Cultura</button>
                     <button type="button" class="seg-btn eco-topo-filter" data-topo-filter="SGDEA" aria-pressed="false">SGDEA Alcaldías</button>
+                    <button type="button" class="seg-btn eco-topo-filter" data-topo-filter="IBL" aria-pressed="false">IBL Connect</button>
                   </div>
                   <span class="field-hint">Haz clic en cualquier nodo para inspeccionar su URL, base de datos, estado en vivo y tareas activas.</span>
                 </div>
@@ -3504,6 +3505,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                     <select id="eco-roadmap-project-filter" class="select" aria-label="Filtrar frentes por sistema o cliente" style="min-inline-size:210px;">
                       <option value="ALL">Todos los sistemas y clientes</option>
                       <option value="svc-puntaje-perfecto">Puntaje Perfecto (ICFES)</option>
+                      <option value="svc-ibl-connect">IBL Connect (Instituto Bíblico)</option>
                       <option value="svc-neurolabs-erp">NeuroLabs ERP Contable</option>
                       <option value="svc-cultura-sicp">SICP Secretaría de Cultura</option>
                       <option value="svc-sgdea-alcaldias">SGDEA Microservicios · Alcaldías</option>
@@ -4255,6 +4257,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             <label for="eco-item-proyecto">Sistema / Nodo vinculado</label>
             <select id="eco-item-proyecto">
               <option value="svc-puntaje-perfecto">Puntaje Perfecto (ICFES)</option>
+              <option value="svc-ibl-connect">IBL Connect (Instituto Bíblico)</option>
               <option value="svc-neurolabs-erp">NeuroLabs ERP Contable</option>
               <option value="svc-cultura-sicp">SICP Secretaría de Cultura</option>
               <option value="svc-sgdea-alcaldias">SGDEA Microservicios · Alcaldías</option>
@@ -4441,6 +4444,17 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         webUrl: 'https://comercial.neurolabsolutions.org',
         subApi: 'api',
         subWeb: 'comercial',
+        builtin: true,
+      },
+      {
+        id: 'svc-ibl-connect',
+        name: 'IBL Connect (Instituto Bíblico)',
+        category: 'Educación & LMS SaaS',
+        serviceType: 'SAAS',
+        workerUrl: 'https://ibl.neurolabsolutions.org',
+        webUrl: 'https://ibl.neurolabsolutions.org',
+        subApi: '',
+        subWeb: 'ibl',
         builtin: true,
       },
     ];
@@ -4834,13 +4848,15 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         svc.id === 'svc-cultura-sicp' ||
         svc.id === 'svc-sgdea-alcaldias' ||
         svc.id === 'svc-neurolabs-comercial' ||
-        /puntajeperfecto|cultura|sgdea|comercial/i.test(`${svc.workerUrl || ''} ${svc.name || ''}`);
+        svc.id === 'svc-ibl-connect' ||
+        /puntajeperfecto|cultura|sgdea|comercial|ibl/i.test(`${svc.workerUrl || ''} ${svc.name || ''}`);
 
       if (isStandaloneApp) {
         entry.saasCompatible = false;
         if (!entry.info) {
           if (svc.id === 'svc-sgdea-alcaldias') entry.info = '9 Microservicios + Keycloak (Tunnel)';
           else if (svc.id === 'svc-neurolabs-comercial') entry.info = 'CRM Comercial 24/7 (HTTP OK)';
+          else if (svc.id === 'svc-ibl-connect') entry.info = 'LMS + ERP IBL · Supabase (/health OK)';
           else entry.info = 'App independiente (/health OK)';
         }
         state.telemetryByService[svc.id] = null;
@@ -5795,6 +5811,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                 ['cultura-inventario-web', 'Cloudflare Pages', 'https://cultura.neurolabsolutions.org', 'Repo externo Cultura · Git Provider Yes (Next.js App Router)'],
                 ['puntajeperfecto-api', 'Cloudflare Worker + D1', 'https://puntajeperfecto-api.neurolabsolutions.org', 'puntaje-perfecto/worker · D1 puntajeperfecto-db (ENAM)'],
                 ['puntajeperfecto-web', 'Worker Static Assets', 'https://puntajeperfecto.neurolabsolutions.org', 'puntaje-perfecto/web · React + Tailwind SPA'],
+                ['ibl-connect', 'Worker SSR (TanStack Start)', 'https://ibl.neurolabsolutions.org', 'ibl-connect/ · LMS + ERP + Finanzas IBL (Supabase)'],
               ],
             },
           },
@@ -6194,6 +6211,38 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd deploy --config puntaje-perfecto/worker/wrangler.toml',
           'npm --prefix puntaje-perfecto/web run build',
           '.\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd deploy --config puntaje-perfecto/web/wrangler.jsonc',
+        ],
+      },
+      {
+        id: 'ibl-connect',
+        filename: '07-ibl-connect.md',
+        title: '07. IBL Connect (LMS + ERP + Finanzas)',
+        shortType: 'Worker SSR + Supabase',
+        serviceMatch: { id: 'svc-ibl-connect', host: 'ibl.neurolabsolutions.org' },
+        url: 'https://ibl.neurolabsolutions.org',
+        repoPath: 'ibl-connect/ (src/ + supabase/)',
+        summary: 'Plataforma integral LMS + ERP Escolar + Finanzas del Instituto Bíblico Latinoamericano (IBL), migrada al ecosistema NeuroLabs sobre Cloudflare Workers (TanStack Start SSR + Vite) y Supabase PostgreSQL + Storage.',
+        meta: [
+          { label: 'App SSR + Assets', value: 'https://ibl.neurolabsolutions.org', mono: true },
+          { label: 'Healthcheck Edge', value: 'https://ibl.neurolabsolutions.org/health', mono: true },
+          { label: 'Base de datos', value: 'Supabase PostgreSQL + RLS + Storage (student-docs)', mono: true },
+          { label: 'Auth / Seguridad', value: 'Supabase GoTrue + RLS por rol (admin, director, secretary, academic, tutor, student)' },
+        ],
+        sections: [
+          {
+            title: 'Módulos migrados al ecosistema NeuroLabs',
+            bullets: [
+              'Aula virtual LMS estilo Canvas con recursos multimedia, tareas, calificaciones, autoevaluación, horarios, biblioteca y certificados.',
+              'Panel administrativo y de secretaría para gestión de matrículas, sedes, programas, documentos digitales en Storage y pagos COP.',
+              'Portal de tutores con control de materias, calificaciones, asistencia y sesiones en vivo.',
+              'Entrypoint src/server.ts con endpoint /health, normalización de errores SSR y cabeceras de seguridad HSTS/CSP/XFO/nosniff.',
+            ],
+          },
+        ],
+        commands: [
+          'npm --prefix ibl-connect ci',
+          'npm --prefix ibl-connect run build',
+          '.\\ibl-connect\\node_modules\\.bin\\wrangler.cmd deploy --config ibl-connect/dist/server/wrangler.json',
         ],
       },
     ];
@@ -8074,7 +8123,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         url: 'https://github.com/neurolabstechsolutions/neurolabs',
         probeId: null,
         docId: 'global',
-        connections: ['src/ (ERP)', 'cloudflare-worker/', 'website/', 'saas-admin/', 'puntaje-perfecto/'],
+        connections: ['src/ (ERP)', 'cloudflare-worker/', 'website/', 'saas-admin/', 'puntaje-perfecto/', 'ibl-connect/'],
         tech: 'Rama principal: main · CI/CD Pages',
       },
       {
@@ -8272,6 +8321,45 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         connections: ['Ventanilla Única', 'TRD AGN Ley 594', 'Expedientes Digitales'],
         tech: 'React 19 + Vite 8 + Tailwind v4 + Keycloak JS',
       },
+      {
+        id: 'node-ibl-worker',
+        layer: 'WORKERS_PAGES',
+        group: 'IBL',
+        projectKey: 'svc-ibl-connect',
+        name: 'ibl-connect',
+        sub: 'ibl.neurolabsolutions.org',
+        url: 'https://ibl.neurolabsolutions.org',
+        probeId: 'edge-ibl-connect',
+        docId: 'ibl-connect',
+        connections: ['Supabase PostgreSQL + Storage', 'Cliente: Instituto Bíblico (IBL)'],
+        tech: 'Cloudflare Worker (TanStack Start SSR + Vite)',
+      },
+      {
+        id: 'node-ibl-supabase',
+        layer: 'DATABASES',
+        group: 'IBL',
+        projectKey: 'svc-ibl-connect',
+        name: 'Supabase IBL (PostgreSQL + Storage)',
+        sub: 'vqtwoqkjlupbnunszufj · RLS + GoTrue + student-docs',
+        url: '',
+        probeId: 'edge-ibl-connect',
+        docId: 'ibl-connect',
+        connections: ['profiles', 'enrollments', 'payments', 'Bucket student-docs'],
+        tech: 'PostgreSQL RLS Multi-Rol · Supabase Cloud',
+      },
+      {
+        id: 'node-ibl-web',
+        layer: 'CLIENTS_APPS',
+        group: 'IBL',
+        projectKey: 'svc-ibl-connect',
+        name: 'Cliente: Instituto Bíblico (IBL)',
+        sub: 'ibl.neurolabsolutions.org',
+        url: 'https://ibl.neurolabsolutions.org',
+        probeId: 'edge-ibl-connect',
+        docId: 'ibl-connect',
+        connections: ['Aula Virtual LMS', 'Secretaría y Matrículas', 'Portal Tutores y Finanzas'],
+        tech: 'React 19 + TanStack Router + Shadcn UI',
+      },
     ];
 
     const ECO_COLUMNS = [
@@ -8286,6 +8374,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
 
     const ECO_PROJECT_LABELS = {
       'svc-puntaje-perfecto': 'Puntaje Perfecto',
+      'svc-ibl-connect': 'IBL Connect',
       'svc-neurolabs-erp': 'ERP Contable',
       'svc-cultura-sicp': 'SICP Cultura',
       'svc-sgdea-alcaldias': 'SGDEA Alcaldías',

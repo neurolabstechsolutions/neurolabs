@@ -1,9 +1,13 @@
 # Dependencias
 node_modules/
+**/node_modules/
 cloudflare-worker/node_modules/
 
 # Compilados y empaquetados pesados (instaladores .exe > 100MB)
 dist/
+**/dist/
+**/.tanstack/
+**/.output/
 release/
 
 # Configuración local de Cloudflare Wrangler y secretos
