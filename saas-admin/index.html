@@ -5273,7 +5273,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         } else {
           addRow('Worker', svc.workerUrl.replace(/^https?:\/\//, ''));
           if (svc.webUrl) addRow('Web', svc.webUrl, true);
-          addRow('Subdominio', `${svc.subApi || 'api'}.${rootDom}`);
+          addRow('Subdominio', `${svc.subApi || svc.subWeb || 'api'}.${rootDom}`);
           if (st.saasCompatible) addRow('Clientes', `${st.count} activos`);
           else if (st.error) addRow('Diagnóstico', st.error);
           else if (st.info) addRow('Modo', st.info);
@@ -5296,6 +5296,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             renderWebDemandView();
             switchView('web_demand');
           });
+        } else if (svc.id === 'svc-ibl-connect') {
+          btnSelect.textContent = 'Gestionar roles';
+          btnSelect.addEventListener('click', () => selectActiveService(svc.id, 'support'));
         } else {
           btnSelect.textContent = svc.id === state.activeServiceId ? 'Ver clientes' : 'Seleccionar';
           btnSelect.addEventListener('click', () => selectActiveService(svc.id, 'tenants'));
@@ -7650,7 +7653,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       } else {
         state.tenants = [];
         state.tenantsCompatible = false;
-        state.tenantsCompatMsg = st?.error || 'Servicio sin rutas /admin/tenants.';
+        state.tenantsCompatMsg = svc.id === 'svc-ibl-connect'
+          ? 'IBL Connect no usa empresas multi-tenant (/admin/tenants); administra su personal y roles en "Usuarios → IBL Connect · Personal y Roles".'
+          : (st?.error || 'Servicio sin rutas /admin/tenants.');
         state.registrarConfigured = false;
       }
 
@@ -7685,7 +7690,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         state.selectedWebServiceId = chosen.id;
       }
       await loadActiveServiceData(false);
-      if (targetView) {
+      if (chosen?.id === 'svc-ibl-connect' && (!targetView || targetView === 'tenants' || state.activeView === 'tenants' || state.activeView === 'support')) {
+        switchView('support');
+      } else if (targetView) {
         switchView(targetView);
       } else if (isWebService(chosen) && (state.activeView === 'tenants' || state.activeView === 'support')) {
         switchView('web_demand');
