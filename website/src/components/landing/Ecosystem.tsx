@@ -7,7 +7,7 @@ const CAPABILITIES = [
     area: "Contabilidad e impuestos",
     description:
       "Sistema contable de partida doble automática bajo PUC Colombia, emisión oficial UBL 2.1, nómina electrónica, tesorería y reportes PDF listos para junta o revisoría.",
-    href: "/soluciones#software",
+    href: "/erp-dian",
   },
   {
     number: "02",
@@ -15,7 +15,7 @@ const CAPABILITIES = [
     area: "Automatización aplicada",
     description:
       "Asistentes entrenados con la información real de tu negocio para atender WhatsApp o web, responder preguntas técnicas sobre manuales y calificar prospectos.",
-    href: "/soluciones#agentes",
+    href: "/agentes-ia",
   },
   {
     number: "03",
@@ -23,7 +23,7 @@ const CAPABILITIES = [
     area: "Ley 594 de 2000 · AGN",
     description:
       "Radicación, series documentales TRD, custodia criptográfica SHA-256 y control de acceso por dependencia para alcaldías, secretarías y entidades.",
-    href: "/soluciones#software",
+    href: "/gestion-documental-ley-594",
   },
   {
     number: "04",
@@ -31,7 +31,7 @@ const CAPABILITIES = [
     area: "Comercio y nube",
     description:
       "Tiendas en línea y portales corporativos conectados a pasarelas colombianas (Wompi, PSE, PayU, Bold) con métricas de demanda en tiempo real.",
-    href: "/soluciones#software",
+    href: "/desarrollo-web-ecommerce",
   },
 ];
 

@@ -178,6 +178,35 @@
   pointer-events: none;
   transition: opacity 0.15s ease;
 }
+
+/* Accessible FAQ <details> Disclosure (modern-web-guidance accordion) */
+.nl-faq-summary {
+  list-style: none;
+  cursor: pointer;
+}
+.nl-faq-summary::-webkit-details-marker {
+  display: none;
+}
+.nl-faq-item[open] .nl-faq-chevron {
+  transform: rotate(180deg);
+}
+.nl-faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.nl-faq-item:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nl-faq-chevron {
+    transition: transform 0.2s ease;
+  }
+  .nl-faq-item::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
 .nl-copy-btn[data-copied] + .nl-copy-tip,
 .nl-copy-btn[data-failed] + .nl-copy-tip {
   opacity: 1;

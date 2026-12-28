@@ -34,9 +34,10 @@ export const Footer = () => {
             <div>
               <h4 className="font-semibold text-[#191816] mb-3 text-xs">Soluciones</h4>
               <ul className="space-y-2 list-none m-0 p-0">
-                <li><a href="/soluciones#software" className="text-[#57534B] hover:text-[#191816] transition-colors">ERP y Facturación DIAN</a></li>
-                <li><a href="/soluciones#agentes" className="text-[#57534B] hover:text-[#191816] transition-colors">Agentes de IA</a></li>
-                <li><a href="/soluciones#software" className="text-[#57534B] hover:text-[#191816] transition-colors">Gestión Documental</a></li>
+                <li><a href="/erp-dian" className="text-[#57534B] hover:text-[#191816] transition-colors">ERP y Facturación DIAN</a></li>
+                <li><a href="/agentes-ia" className="text-[#57534B] hover:text-[#191816] transition-colors">Agentes de IA WhatsApp</a></li>
+                <li><a href="/gestion-documental-ley-594" className="text-[#57534B] hover:text-[#191816] transition-colors">Gestión Documental Ley 594</a></li>
+                <li><a href="/desarrollo-web-ecommerce" className="text-[#57534B] hover:text-[#191816] transition-colors">Web y E-Commerce</a></li>
                 <li><a href="/marketplace" className="text-[#57534B] hover:text-[#191816] transition-colors">Marketplace B2B</a></li>
               </ul>
             </div>

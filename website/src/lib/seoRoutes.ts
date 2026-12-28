@@ -32,6 +32,46 @@ export const PUBLIC_SEO_ROUTES: SeoRouteMeta[] = [
     changefreq: "weekly",
   },
   {
+    path: "/erp-dian",
+    title: "Software Contable y Facturación Electrónica DIAN en Colombia | NeuroLabs ERP",
+    description:
+      "Emite factura electrónica DIAN UBL 2.1, nómina electrónica, documento soporte y partida doble automática PUC/NIIF con firma XAdES-BES y respaldo en la nube.",
+    keywords:
+      "software facturacion electronica dian colombia, programa contable partida doble puc niif, nomina electronica dian pymes, documento soporte electronico, erp barranquilla magdalena",
+    priority: "0.9",
+    changefreq: "weekly",
+  },
+  {
+    path: "/agentes-ia",
+    title: "Agentes de Inteligencia Artificial para WhatsApp y Ventas | NeuroLabs IA",
+    description:
+      "Asistentes de IA conectados a tu catálogo real para responder clientes por WhatsApp y web en segundos, calificar prospectos y automatizar soporte 24/7 en Colombia.",
+    keywords:
+      "agentes ia whatsapp colombia, chatbot inteligencia artificial ventas pymes, automatizacion atencion al cliente ia, asistente virtual empresa colombia",
+    priority: "0.9",
+    changefreq: "weekly",
+  },
+  {
+    path: "/gestion-documental-ley-594",
+    title: "Software de Gestión Documental Ley 594 AGN para Alcaldías | NeuroLabs SGDEA",
+    description:
+      "Radicación consecutiva, tablas de retención documental TRD, control por dependencia y custodia criptográfica SHA-256 bajo Ley 594 para alcaldías y entidades públicas.",
+    keywords:
+      "software gestion documental ley 594, sgdea alcaldias colombia, tablas retencion documental trd agn, archivo digital entidades publicas",
+    priority: "0.9",
+    changefreq: "weekly",
+  },
+  {
+    path: "/desarrollo-web-ecommerce",
+    title: "Desarrollo Web Corporativo y Tiendas E-Commerce Colombia | NeuroLabs",
+    description:
+      "Páginas web profesionales, portales cloud rápidos sobre Cloudflare Edge y tiendas online con pagos Wompi, PSE, Bold y PayU listas para posicionar en Google.",
+    keywords:
+      "desarrollo web colombia, tiendas virtuales ecommerce wompi pse bold, paginas web empresas barranquilla magdalena, posicionamiento seo colombia",
+    priority: "0.9",
+    changefreq: "weekly",
+  },
+  {
     path: "/nosotros",
     title: "Nosotros | NeuroLabs Tech Solutions S.A.S. — Visión y Equipo Directivo",
     description:

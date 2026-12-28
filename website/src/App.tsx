@@ -11,6 +11,7 @@ import AboutPage from "./pages/AboutPage";
 import Portfolio from "./pages/Portfolio";
 import ApiDocs from "./pages/ApiDocs";
 import MagdalenaTalentPage from "./pages/MagdalenaTalentPage";
+import SeoLandingPage from "./pages/SeoLandingPage";
 import NotFound from "./pages/NotFound";
 import PersonalAgent from "./pages/admin/PersonalAgent";
 import UsagePage from "./app/dashboard/usage/page";
@@ -71,6 +72,10 @@ const App = () => (
               <Routes>
                 <Route path="/" element={<Landing />} />
                 <Route path="/soluciones" element={<SolutionsPage />} />
+                <Route path="/erp-dian" element={<SeoLandingPage slug="/erp-dian" />} />
+                <Route path="/agentes-ia" element={<SeoLandingPage slug="/agentes-ia" />} />
+                <Route path="/gestion-documental-ley-594" element={<SeoLandingPage slug="/gestion-documental-ley-594" />} />
+                <Route path="/desarrollo-web-ecommerce" element={<SeoLandingPage slug="/desarrollo-web-ecommerce" />} />
                 <Route path="/nosotros" element={<AboutPage />} />
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/talento-magdalena" element={<MagdalenaTalentPage />} />
