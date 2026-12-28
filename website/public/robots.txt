@@ -1,16 +1,22 @@
 # NeuroLabs Tech Solutions S.A.S. - robots.txt
 User-agent: *
 Allow: /
+Allow: /gestion-documental-ley-594
+Allow: /agentes-ia
+Allow: /erp-dian
+Allow: /desarrollo-web-ecommerce
 
-# Bloquear rutas privadas internas de operación y contabilidad
+# Bloquear solo rutas privadas internas de operación y contabilidad
 Disallow: /ventas/
 Disallow: /contabilidad/
 Disallow: /admin/
 Disallow: /dashboard/
-Disallow: /gestion-documental
-Disallow: /documentos
-Disallow: /analytics
-Disallow: /automations
+Disallow: /gestion-documental$
+Disallow: /gestion-documental/
+Disallow: /documentos$
+Disallow: /documentos/
+Disallow: /analytics$
+Disallow: /automations$
 
 # Sitemap oficial
 Sitemap: https://neurolabsolutions.org/sitemap.xml
