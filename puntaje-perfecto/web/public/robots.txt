@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /activar-direccion
+
+Sitemap: https://puntajeperfecto.neurolabsolutions.org/sitemap.xml

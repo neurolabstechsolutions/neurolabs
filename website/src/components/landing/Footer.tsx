@@ -30,14 +30,23 @@ export const Footer = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 text-sm w-full lg:w-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm w-full lg:w-auto">
             <div>
               <h4 className="font-semibold text-[#191816] mb-3 text-xs">Soluciones</h4>
               <ul className="space-y-2 list-none m-0 p-0">
                 <li><a href="/soluciones#software" className="text-[#57534B] hover:text-[#191816] transition-colors">ERP y Facturación DIAN</a></li>
                 <li><a href="/soluciones#agentes" className="text-[#57534B] hover:text-[#191816] transition-colors">Agentes de IA</a></li>
                 <li><a href="/soluciones#software" className="text-[#57534B] hover:text-[#191816] transition-colors">Gestión Documental</a></li>
-                <li><a href="/soluciones#software" className="text-[#57534B] hover:text-[#191816] transition-colors">E-Commerce</a></li>
+                <li><a href="/marketplace" className="text-[#57534B] hover:text-[#191816] transition-colors">Marketplace B2B</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-[#191816] mb-3 text-xs">Plataformas</h4>
+              <ul className="space-y-2 list-none m-0 p-0">
+                <li><a href="https://puntajeperfecto.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">Puntaje Perfecto ICFES</a></li>
+                <li><a href="https://ibl.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">IBL Connect Académico</a></li>
+                <li><a href="https://cultura.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">Cultura Patrimonio</a></li>
+                <li><a href="https://sgdea.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">SGDEA Alcaldías</a></li>
               </ul>
             </div>
             <div>
@@ -45,7 +54,7 @@ export const Footer = () => {
               <ul className="space-y-2 list-none m-0 p-0">
                 <li><a href="/nosotros" className="text-[#57534B] hover:text-[#191816] transition-colors">Nosotros y Visión</a></li>
                 <li><a href="/talento-magdalena" className="text-[#57534B] hover:text-[#191816] transition-colors">Talento Magdalena (SENA / MinTIC)</a></li>
-                <li><a href="/#alianzas" className="text-[#57534B] hover:text-[#191816] transition-colors">Inversión y Alianzas</a></li>
+                <li><a href="/alianzas" className="text-[#57534B] hover:text-[#191816] transition-colors">Inversión y Alianzas</a></li>
                 <li><a href="/portfolio" className="text-[#57534B] hover:text-[#191816] transition-colors">Portafolio</a></li>
                 <li><a href="/docs" className="text-[#57534B] hover:text-[#191816] transition-colors">Documentación</a></li>
               </ul>

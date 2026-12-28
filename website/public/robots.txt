@@ -1,11 +1,16 @@
-# NeuroLabs - robots.txt
+# NeuroLabs Tech Solutions S.A.S. - robots.txt
 User-agent: *
 Allow: /
 
-# Bloquear rutas privadas del sistema de ventas
+# Bloquear rutas privadas internas de operación y contabilidad
 Disallow: /ventas/
-Disallow: /ventas/login
+Disallow: /contabilidad/
 Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /gestion-documental
+Disallow: /documentos
+Disallow: /analytics
+Disallow: /automations
 
-# Sitemap
-Sitemap: https://neurolabs.com.co/sitemap.xml
+# Sitemap oficial
+Sitemap: https://neurolabsolutions.org/sitemap.xml

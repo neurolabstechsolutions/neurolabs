@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /tutor/
+Disallow: /_authenticated/
+
+Sitemap: https://ibl.neurolabsolutions.org/sitemap.xml

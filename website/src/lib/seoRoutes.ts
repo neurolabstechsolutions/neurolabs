@@ -1,0 +1,132 @@
+export interface SeoRouteMeta {
+  path: string;
+  title: string;
+  description: string;
+  keywords?: string;
+  priority?: string;
+  changefreq?: "daily" | "weekly" | "monthly" | "yearly";
+  noindex?: boolean;
+}
+
+export const SITE_ORIGIN = "https://neurolabsolutions.org";
+
+export const PUBLIC_SEO_ROUTES: SeoRouteMeta[] = [
+  {
+    path: "/",
+    title: "NeuroLabs | Inteligencia Artificial, ERP DIAN y Software Empresarial en Colombia",
+    description:
+      "NeuroLabs Tech Solutions S.A.S. diseña software empresarial a medida, ERP contable con facturación electrónica DIAN, gestión documental Ley 594 y agentes de inteligencia artificial en Colombia.",
+    keywords:
+      "NeuroLabs, NeuroLabs Tech Solutions, inteligencia artificial Colombia, ERP contable DIAN, software empresarial Colombia, facturación electrónica UBL 2.1, gestión documental Ley 594, agentes IA",
+    priority: "1.0",
+    changefreq: "weekly",
+  },
+  {
+    path: "/soluciones",
+    title: "Soluciones Tecnológicas | NeuroLabs ERP DIAN, Agentes IA y Ley 594",
+    description:
+      "Conoce nuestras soluciones en producción: NeuroLabs ERP contable y nómina DIAN, gestión documental SGDEA Ley 594, plataformas e-commerce y agentes de inteligencia artificial aplicados.",
+    keywords:
+      "ERP Colombia DIAN, software contable NIIF, gestión documental Ley 594, agentes de IA WhatsApp, comercio electrónico Colombia, NeuroLabs soluciones",
+    priority: "0.95",
+    changefreq: "weekly",
+  },
+  {
+    path: "/nosotros",
+    title: "Nosotros | NeuroLabs Tech Solutions S.A.S. — Visión y Equipo Directivo",
+    description:
+      "Conoce la misión, visión, propósito institucional y equipo directivo joven de NeuroLabs Tech Solutions S.A.S. desde el Magdalena hacia toda Colombia.",
+    keywords:
+      "NeuroLabs Tech Solutions S.A.S., sobre NeuroLabs, equipo directivo NeuroLabs, tecnología Sitionuevo Magdalena, empresa de software Colombia",
+    priority: "0.9",
+    changefreq: "monthly",
+  },
+  {
+    path: "/portfolio",
+    title: "Portafolio y Casos Reales | NeuroLabs Tech Solutions S.A.S.",
+    description:
+      "Explora plataformas y sistemas reales construidos por NeuroLabs: ERP Contable v3.4, Puntaje Perfecto ICFES, IBL Connect, Control Patrimonial Cultura y SGDEA Alcaldías.",
+    keywords:
+      "portafolio NeuroLabs, casos de éxito software Colombia, Puntaje Perfecto ICFES, IBL Connect, SGDEA Alcaldías, sistema patrimonio cultural",
+    priority: "0.9",
+    changefreq: "weekly",
+  },
+  {
+    path: "/talento-magdalena",
+    title: "Talento Magdalena · SENA y MinTIC | NeuroLabs Tech Solutions",
+    description:
+      "Iniciativa regional de NeuroLabs junto al SENA, MinTIC, colegios e instituciones para formar talento digital joven y transformar el Magdalena con tecnología real.",
+    keywords:
+      "Talento Magdalena, NeuroLabs SENA, MinTIC Magdalena, formación software jóvenes Magdalena, semillero tecnología Colombia",
+    priority: "0.85",
+    changefreq: "monthly",
+  },
+  {
+    path: "/alianzas",
+    title: "Alianzas Institucionales e Inversión | NeuroLabs Tech Solutions",
+    description:
+      "Programas de articulación tecnológica, transformación digital pública y alianzas estratégicas con instituciones y empresas en Colombia.",
+    keywords:
+      "alianzas tecnológicas Colombia, transformación digital alcaldías, inversión software Colombia, NeuroLabs alianzas",
+    priority: "0.85",
+    changefreq: "monthly",
+  },
+  {
+    path: "/docs",
+    title: "Documentación Pública y Arquitectura API | NeuroLabs",
+    description:
+      "Guías públicas de integración, arquitectura en la nube, estándares de facturación electrónica DIAN y consulta técnica de los servicios NeuroLabs.",
+    keywords:
+      "documentación NeuroLabs, API NeuroLabs, arquitectura Cloudflare Neon, integración facturación DIAN Colombia",
+    priority: "0.8",
+    changefreq: "monthly",
+  },
+  {
+    path: "/marketplace",
+    title: "Marketplace B2B de Proveedores y Servicios | NeuroLabs",
+    description:
+      "Directorio comercial y marketplace empresarial impulsado por NeuroLabs Tech Solutions para conectar proveedores y negocios en Colombia.",
+    keywords:
+      "marketplace B2B Colombia, proveedores NeuroLabs, comercio digital Colombia",
+    priority: "0.8",
+    changefreq: "weekly",
+  },
+  {
+    path: "/proveedores/registro",
+    title: "Registro de Proveedores | Marketplace NeuroLabs",
+    description:
+      "Inscribe tu empresa o portafolio comercial en la red de proveedores verificados del ecosistema NeuroLabs.",
+    keywords:
+      "registro proveedores NeuroLabs, alta proveedores Colombia, red comercial NeuroLabs",
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+];
+
+export const PRIVATE_NOINDEX_PREFIXES = [
+  "/ventas",
+  "/contabilidad",
+  "/admin",
+  "/dashboard",
+  "/gestion-documental",
+  "/documentos",
+  "/analytics",
+  "/automations",
+];
+
+export function resolveSeoForPath(pathname: string): SeoRouteMeta {
+  const clean = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  const exact = PUBLIC_SEO_ROUTES.find((r) => r.path === clean);
+  if (exact) return exact;
+
+  if (PRIVATE_NOINDEX_PREFIXES.some((prefix) => clean === prefix || clean.startsWith(`${prefix}/`))) {
+    return {
+      path: clean,
+      title: "Acceso Privado | NeuroLabs Tech Solutions",
+      description: "Área operativa privada de NeuroLabs Tech Solutions S.A.S.",
+      noindex: true,
+    };
+  }
+
+  return PUBLIC_SEO_ROUTES[0];
+}

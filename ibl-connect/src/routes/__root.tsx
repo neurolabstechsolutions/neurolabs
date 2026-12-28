@@ -74,15 +74,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Instituto Bíblico Latinoamericano (IBL)" },
-      { name: "description", content: "Formación teológica integral inspirada en el modelo de Jesús. Programas presenciales en Barranquilla y virtuales desde N.Y." },
+      { title: "Instituto Bíblico Latinoamericano (IBL) — Plataforma Académica" },
+      { name: "description", content: "Formación teológica integral inspirada en el modelo de Jesús. Programas presenciales en Barranquilla y virtuales desde N.Y. Campus académico impulsado por NeuroLabs." },
       { name: "author", content: "Instituto Bíblico Latinoamericano" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: "Instituto Bíblico Latinoamericano (IBL)" },
-      { property: "og:description", content: "Instituto Bíblico Latinoamericano — una enseñanza inspiradora al modelo de Jesús." },
+      { property: "og:description", content: "Instituto Bíblico Latinoamericano — formación teológica presencial y virtual." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://ibl.neurolabsolutions.org/" },
+      { property: "og:image", content: "https://ibl.neurolabsolutions.org/favicon.png" },
+      { property: "og:locale", content: "es_CO" },
+      { property: "og:site_name", content: "IBL Connect" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Instituto Bíblico Latinoamericano (IBL)" },
+      { name: "twitter:description", content: "Programas teológicos presenciales en Barranquilla y virtuales desde Nueva York." },
+      { name: "twitter:image", content: "https://ibl.neurolabsolutions.org/favicon.png" },
     ],
     links: [
+      { rel: "canonical", href: "https://ibl.neurolabsolutions.org/" },
+      { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "shortcut icon", href: "/favicon.ico" },
       { rel: "stylesheet", href: appCss },
@@ -98,10 +108,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: "Instituto Bíblico Latinoamericano (IBL)",
+    url: "https://ibl.neurolabsolutions.org/",
+    logo: "https://ibl.neurolabsolutions.org/favicon.png",
+    description:
+      "Formación teológica integral presencial en Barranquilla y virtual desde Nueva York.",
+    parentOrganization: {
+      "@type": "Organization",
+      name: "NeuroLabs Tech Solutions S.A.S.",
+      url: "https://neurolabsolutions.org/",
+    },
+  };
+
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body>
         {children}
