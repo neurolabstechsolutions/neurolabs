@@ -30,7 +30,7 @@
 | **04** | `cultura-inventario-api` | Cloudflare Worker (API Edge) | `https://cultura-api.neurolabsolutions.org` | Externo (`C:\Users\jafet\Pictures\Cultura`) | En línea (`UP` en `/health`, DB `neon-postgresql`) | [04-cultura-inventario-api.md](./04-cultura-inventario-api.md) |
 | **05** | `cultura-inventario-web` | Cloudflare Pages (Next.js) | `https://cultura.neurolabsolutions.org` | Externo (`C:\Users\jafet\Pictures\Cultura`) | En línea (Git Provider `Yes`, Next.js App Router) | [05-cultura-inventario-web.md](./05-cultura-inventario-web.md) |
 | **06** | `puntajeperfecto-api` + `puntajeperfecto-web` | Cloudflare Worker + D1 + Assets SPA | `https://puntajeperfecto.neurolabsolutions.org` / `https://puntajeperfecto-api.neurolabsolutions.org` | `puntaje-perfecto/` (este repo) | En línea (`puntajeperfecto-db` D1 ENAM) | [06-puntaje-perfecto.md](./06-puntaje-perfecto.md) |
-| **07** | `ibl-connect` | Cloudflare Worker (TanStack Start SSR + Supabase) | `https://ibl.neurolabsolutions.org` | `ibl-connect/` (este repo) | En línea (LMS + ERP + Finanzas IBL) | [07-ibl-connect.md](./07-ibl-connect.md) |
+| **07** | `ibl-connect` | Cloudflare Worker (TanStack Start SSR + Neon) | `https://ibl.neurolabsolutions.org` | `ibl-connect/` (este repo) | En línea (LMS + ERP + Finanzas IBL · Neon) | [07-ibl-connect.md](./07-ibl-connect.md) |
 
 ---
 

@@ -87,8 +87,8 @@ function AdminRegisterPage() {
         emailRedirectTo: `${window.location.origin}/admin`,
         data: {
           full_name:   parsed.data.fullName,
-          role:        parsed.data.role,   // El trigger assign_default_role usará este rol
-          // No se envía program_id ni campus_id — son exclusivos de estudiantes
+          role:        parsed.data.role,
+          accessCode:  parsed.data.accessCode,
         },
       },
     });

@@ -4856,7 +4856,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         if (!entry.info) {
           if (svc.id === 'svc-sgdea-alcaldias') entry.info = '9 Microservicios + Keycloak (Tunnel)';
           else if (svc.id === 'svc-neurolabs-comercial') entry.info = 'CRM Comercial 24/7 (HTTP OK)';
-          else if (svc.id === 'svc-ibl-connect') entry.info = 'LMS + ERP IBL · Supabase (/health OK)';
+          else if (svc.id === 'svc-ibl-connect') entry.info = 'LMS + ERP IBL · Neon (/health OK)';
           else entry.info = 'App independiente (/health OK)';
         }
         state.telemetryByService[svc.id] = null;
@@ -5811,7 +5811,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                 ['cultura-inventario-web', 'Cloudflare Pages', 'https://cultura.neurolabsolutions.org', 'Repo externo Cultura · Git Provider Yes (Next.js App Router)'],
                 ['puntajeperfecto-api', 'Cloudflare Worker + D1', 'https://puntajeperfecto-api.neurolabsolutions.org', 'puntaje-perfecto/worker · D1 puntajeperfecto-db (ENAM)'],
                 ['puntajeperfecto-web', 'Worker Static Assets', 'https://puntajeperfecto.neurolabsolutions.org', 'puntaje-perfecto/web · React + Tailwind SPA'],
-                ['ibl-connect', 'Worker SSR (TanStack Start)', 'https://ibl.neurolabsolutions.org', 'ibl-connect/ · LMS + ERP + Finanzas IBL (Supabase)'],
+                ['ibl-connect', 'Worker SSR + Edge API (TanStack)', 'https://ibl.neurolabsolutions.org', 'ibl-connect/ · LMS + ERP + Finanzas IBL (Neon PostgreSQL)'],
               ],
             },
           },
@@ -6217,30 +6217,32 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         id: 'ibl-connect',
         filename: '07-ibl-connect.md',
         title: '07. IBL Connect (LMS + ERP + Finanzas)',
-        shortType: 'Worker SSR + Supabase',
+        shortType: 'Worker SSR + Neon',
         serviceMatch: { id: 'svc-ibl-connect', host: 'ibl.neurolabsolutions.org' },
         url: 'https://ibl.neurolabsolutions.org',
-        repoPath: 'ibl-connect/ (src/ + supabase/)',
-        summary: 'Plataforma integral LMS + ERP Escolar + Finanzas del Instituto Bíblico Latinoamericano (IBL), migrada al ecosistema NeuroLabs sobre Cloudflare Workers (TanStack Start SSR + Vite) y Supabase PostgreSQL + Storage.',
+        repoPath: 'ibl-connect/ (src/ + schema_neon.sql)',
+        summary: 'Plataforma integral LMS + ERP Escolar + Finanzas del Instituto Bíblico Latinoamericano (IBL), migrada al ecosistema NeuroLabs sobre Cloudflare Workers (TanStack Start SSR + Edge API /api/*) y Neon PostgreSQL.',
         meta: [
-          { label: 'App SSR + Assets', value: 'https://ibl.neurolabsolutions.org', mono: true },
+          { label: 'App SSR + Edge API', value: 'https://ibl.neurolabsolutions.org', mono: true },
           { label: 'Healthcheck Edge', value: 'https://ibl.neurolabsolutions.org/health', mono: true },
-          { label: 'Base de datos', value: 'Supabase PostgreSQL + RLS + Storage (student-docs)', mono: true },
-          { label: 'Auth / Seguridad', value: 'Supabase GoTrue + RLS por rol (admin, director, secretary, academic, tutor, student)' },
+          { label: 'Base de datos', value: 'Neon PostgreSQL (@neondatabase/serverless · secret DATABASE_URL)', mono: true },
+          { label: 'Auth / Seguridad', value: 'JWT HS256 (AUTH_SECRET) + PBKDF2-SHA256 + RBAC servidor por rol' },
         ],
         sections: [
           {
-            title: 'Módulos migrados al ecosistema NeuroLabs',
+            title: 'Arquitectura migrada a Neon + Cloudflare',
             bullets: [
-              'Aula virtual LMS estilo Canvas con recursos multimedia, tareas, calificaciones, autoevaluación, horarios, biblioteca y certificados.',
-              'Panel administrativo y de secretaría para gestión de matrículas, sedes, programas, documentos digitales en Storage y pagos COP.',
-              'Portal de tutores con control de materias, calificaciones, asistencia y sesiones en vivo.',
-              'Entrypoint src/server.ts con endpoint /health, normalización de errores SSR y cabeceras de seguridad HSTS/CSP/XFO/nosniff.',
+              'Backend Edge en ibl-connect/src/integrations/neon/apiServer.ts (/api/auth/*, /api/db, /api/rpc, /api/storage/*, /api/files/*) sin dependencias de Supabase.',
+              'Esquema consolidado en ibl-connect/schema_neon.sql con 28 tablas académicas/LMS, tabla stored_files para documentos/avatares y triggers de notas y fallas.',
+              'Aula virtual LMS, panel de Secretaría, Portal de Tutores, Finanzas y Certificados con RBAC estricto en servidor.',
+              'Entrypoint src/server.ts con endpoint /health conectado a Neon y cabeceras de seguridad HSTS/CSP/XFO/nosniff.',
             ],
           },
         ],
         commands: [
-          'npm --prefix ibl-connect ci',
+          'node .\\ibl-connect\\scripts\\apply-neon-schema.mjs',
+          '.\\ibl-connect\\node_modules\\.bin\\wrangler.cmd secret put DATABASE_URL --name ibl-connect',
+          '.\\ibl-connect\\node_modules\\.bin\\wrangler.cmd secret put AUTH_SECRET --name ibl-connect',
           'npm --prefix ibl-connect run build',
           '.\\ibl-connect\\node_modules\\.bin\\wrangler.cmd deploy --config ibl-connect/dist/server/wrangler.json',
         ],
@@ -8331,21 +8333,21 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         url: 'https://ibl.neurolabsolutions.org',
         probeId: 'edge-ibl-connect',
         docId: 'ibl-connect',
-        connections: ['Supabase PostgreSQL + Storage', 'Cliente: Instituto Bíblico (IBL)'],
-        tech: 'Cloudflare Worker (TanStack Start SSR + Vite)',
+        connections: ['Neon PostgreSQL (IBL)', 'Cliente: Instituto Bíblico (IBL)'],
+        tech: 'Cloudflare Worker (TanStack Start SSR + Edge API /api/*)',
       },
       {
-        id: 'node-ibl-supabase',
+        id: 'node-ibl-neon',
         layer: 'DATABASES',
         group: 'IBL',
         projectKey: 'svc-ibl-connect',
-        name: 'Supabase IBL (PostgreSQL + Storage)',
-        sub: 'vqtwoqkjlupbnunszufj · RLS + GoTrue + student-docs',
+        name: 'Neon PostgreSQL (IBL)',
+        sub: '28 tablas académicas/LMS + stored_files + Auth PBKDF2',
         url: '',
         probeId: 'edge-ibl-connect',
         docId: 'ibl-connect',
-        connections: ['profiles', 'enrollments', 'payments', 'Bucket student-docs'],
-        tech: 'PostgreSQL RLS Multi-Rol · Supabase Cloud',
+        connections: ['users', 'profiles', 'enrollments', 'payments', 'stored_files'],
+        tech: 'Serverless Postgres (@neondatabase/serverless)',
       },
       {
         id: 'node-ibl-web',

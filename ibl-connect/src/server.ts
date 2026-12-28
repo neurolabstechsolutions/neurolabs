@@ -1,7 +1,9 @@
+import { neon } from "@neondatabase/serverless";
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { handleIblApiRequest, type NeonWorkerEnv } from "./integrations/neon/apiServer";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -25,7 +27,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
   "Content-Security-Policy":
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: blob: https:; frame-src 'self' https://www.youtube.com https://youtube.com https://drive.google.com https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'",
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self'; img-src 'self' data: blob: https:; frame-src 'self' https://www.youtube.com https://youtube.com https://drive.google.com; frame-ancestors 'none'; base-uri 'self'",
 };
 
 function withSecurityHeaders(response: Response): Response {
@@ -93,15 +95,26 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const workerEnv = (env || {}) as NeonWorkerEnv;
       const url = new URL(request.url);
       if (request.method === "GET" && url.pathname === "/health") {
+        let dbStatus = "neon-postgresql (pending DATABASE_URL)";
+        let pingMs: number | null = null;
+        if (workerEnv.DATABASE_URL) {
+          const started = Date.now();
+          const sql = neon(workerEnv.DATABASE_URL);
+          await sql`SELECT 1 AS ok`;
+          pingMs = Date.now() - started;
+          dbStatus = "neon-postgresql";
+        }
         return withSecurityHeaders(
           new Response(
             JSON.stringify({
               ok: true,
               service: "ibl-connect",
               runtime: "cloudflare-workers-tanstack-start",
-              database: "supabase-postgresql",
+              database: dbStatus,
+              pingMs,
               timestamp: new Date().toISOString(),
             }),
             {
@@ -114,6 +127,11 @@ export default {
             },
           ),
         );
+      }
+
+      const apiResponse = await handleIblApiRequest(request, workerEnv);
+      if (apiResponse) {
+        return withSecurityHeaders(apiResponse);
       }
 
       const handler = await getServerEntry();
