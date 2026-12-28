@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NeuroLabs Comercial · Dirección de Ventas</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #FFFFFF;
+      --canvas-soft: #FAF9F6;
+      --sidebar-bg: #F5F3EE;
+      --stone: #F1EFE9;
+      --stone-hover: #E7E3DA;
+      --border: #E6E2D8;
+      --border-strong: #CFC9BC;
+      --ink: #141311;
+      --ink-soft: #3F3C36;
+      --muted: #6E685E;
+      --brand: #0F5132;
+      --brand-hover: #0B3D26;
+      --brand-soft: #ECFDF5;
+      --brand-border: #A7F3D0;
+      --clay: #B55233;
+      --clay-soft: #FDF2EE;
+      --clay-border: #F5C2B2;
+      --warn: #B45309;
+      --warn-soft: #FFFBEB;
+      --info: #1D4ED8;
+      --info-soft: #EFF6FF;
+      --violet: #6D28D9;
+      --violet-soft: #F5F3FF;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 6px;
+      --radius-md: 9px;
+      --radius-lg: 12px;
+      --shadow-xs: 0 1px 2px rgba(20, 19, 17, 0.04);
+      --shadow-md: 0 14px 34px rgba(20, 19, 17, 0.10);
+      --shadow-lg: 0 24px 60px rgba(20, 19, 17, 0.20);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-block-size: 100dvh;
+      inline-size: 100%;
+      overflow-x: clip;
+      font-family: var(--font-sans);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    [hidden] { display: none !important; }
+    img, svg { max-inline-size: 100%; }
+    h1, h2, h3, h4 { text-wrap: balance; margin: 0; }
+    p { text-wrap: pretty; margin: 0; }
+
+    .serif { font-family: var(--font-serif); letter-spacing: -0.02em; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* =====================================================================
+       CONTROLS & FORM FIELDS
+    ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+    }
+    .btn svg { inline-size: 14px; block-size: 14px; flex: none; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+    .btn-primary { background: var(--ink); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: #2D2B27; }
+    .btn-brand { background: var(--brand); color: #FFFFFF; }
+    .btn-brand:hover:not(:disabled) { background: var(--brand-hover); }
+    .btn-secondary {
+      background: var(--canvas);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--stone); border-color: var(--ink); }
+    .btn-ghost { background: transparent; color: var(--ink-soft); }
+    .btn-ghost:hover:not(:disabled) { background: var(--stone); color: var(--ink); }
+    .btn-danger-ghost { background: transparent; color: var(--danger); border-color: #FECACA; }
+    .btn-danger-ghost:hover:not(:disabled) { background: var(--danger-soft); }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+    .btn-xs { padding: 4px 8px; font-size: 11.5px; gap: 4px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+    .input, .select, .textarea {
+      inline-size: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.4;
+      transition: border-color 0.13s ease;
+    }
+    .input:hover, .select:hover, .textarea:hover { border-color: #9A9285; }
+    .textarea { resize: vertical; min-block-size: 80px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--stone);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .badge-brand { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand); }
+    .badge-clay { background: var(--clay-soft); border-color: var(--clay-border); color: var(--clay); }
+    .badge-warn { background: var(--warn-soft); border-color: #FDE68A; color: var(--warn); }
+    .badge-info { background: var(--info-soft); border-color: #BFDBFE; color: var(--info); }
+    .badge-violet { background: var(--violet-soft); border-color: #DDD6FE; color: var(--violet); }
+    .badge-danger { background: var(--danger-soft); border-color: #FECACA; color: var(--danger); }
+
+    /* =====================================================================
+       SPLIT-SCREEN LOGIN GATE
+    ===================================================================== */
+    .login-split {
+      min-block-size: 100dvh;
+      inline-size: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 920px) {
+      .login-split { grid-template-columns: 1.15fr 1fr; }
+    }
+    .login-hero {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(15, 81, 50, 0.45), transparent 52%),
+        radial-gradient(circle at 85% 84%, rgba(181, 82, 51, 0.18), transparent 45%),
+        #141311;
+      color: #FAF8F4;
+      padding: 40px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    @media (min-width: 920px) {
+      .login-hero { padding: 56px 60px; }
+    }
+    .login-pillar {
+      padding-block: 12px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .login-form-pane {
+      background: var(--canvas-soft);
+      display: grid;
+      place-items: center;
+      padding: 32px 24px;
+    }
+    .login-card {
+      inline-size: 100%;
+      max-inline-size: 400px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .alert-error { background: var(--danger-soft); border-color: #FECACA; color: var(--danger); }
+
+    /* =====================================================================
+       FULL-BLEED SAAS WORKSPACE (LINEAR / STRIPE INSPIRED, ZERO CARD NOISE)
+    ===================================================================== */
+    .workspace-shell {
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr);
+      min-block-size: 100dvh;
+      inline-size: 100%;
+    }
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-inline-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      block-size: 100dvh;
+      inline-size: 100%;
+      min-inline-size: 0;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      z-index: 50;
+    }
+    .sidebar-top {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-inline-size: 0;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-inline: 4px;
+      min-inline-size: 0;
+    }
+    .brand-mark { display: flex; align-items: center; gap: 10px; min-inline-size: 0; }
+    .brand-logo {
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--canvas);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex: none;
+    }
+    .brand-logo img { inline-size: 24px; block-size: 24px; object-fit: contain; }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding-inline: 10px;
+      margin-block-end: 5px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+    .nav-btn {
+      inline-size: 100%;
+      min-inline-size: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .nav-btn:hover { background: rgba(20, 19, 17, 0.05); color: var(--ink); }
+    .nav-btn[aria-current="page"] {
+      background: var(--canvas);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+    .nav-btn[aria-current="page"] .nav-icon { color: var(--brand); }
+    .nav-main { display: flex; align-items: center; gap: 8px; min-inline-size: 0; overflow: hidden; }
+    .nav-main span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-icon { inline-size: 15px; block-size: 15px; flex: none; color: var(--muted); }
+    .nav-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--stone-hover);
+      color: var(--ink-soft);
+      flex: none;
+    }
+
+    /* Fixed Sidebar Footer (strict zero-overflow flexbox) */
+    .sidebar-foot {
+      padding: 12px;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-inline-size: 0;
+    }
+    .goal-mini-box {
+      background: #191816;
+      color: #FAF8F4;
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-inline-size: 0;
+      inline-size: 100%;
+    }
+    .progress-track {
+      inline-size: 100%;
+      block-size: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .progress-track.light { background: var(--stone-hover); }
+    .progress-fill {
+      block-size: 100%;
+      border-radius: 999px;
+      background: #34D399;
+      transition: inline-size 0.25s ease;
+    }
+    .progress-fill.brand { background: var(--brand); }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-inline-size: 0;
+      inline-size: 100%;
+    }
+    .user-chip-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-inline-size: 0;
+      flex: 1;
+    }
+    .user-chip-text {
+      min-inline-size: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+    .user-chip-text > div {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .avatar-initials {
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    /* Main Fluid Area */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      min-inline-size: 0;
+      inline-size: 100%;
+      background: var(--canvas);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-block-end: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-inline-size: 0; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mobile-menu-btn { display: none; }
+    .sidebar-backdrop { display: none; }
+
+    @media (max-width: 980px) {
+      .workspace-shell { grid-template-columns: minmax(0, 1fr); }
+      .sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: min(272px, 85dvw);
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+        box-shadow: var(--shadow-lg);
+      }
+      .workspace-shell.drawer-open .sidebar { transform: translateX(0); }
+      .workspace-shell.drawer-open .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(20, 19, 17, 0.45);
+        z-index: 45;
+      }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar { padding-inline: 16px; }
+    }
+
+    /* Architectural Hairline Sections (NO basic boxes stacked inside boxes!) */
+    .surface-section {
+      padding: 20px 24px;
+      border-block-end: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .surface-section { padding: 16px; }
+    }
+
+    /* Unified Seamless Metric Strip */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--canvas-soft);
+      border-block-end: 1px solid var(--border);
+    }
+    .metric-cell {
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-inline-size: 0;
+    }
+    .metric-cell + .metric-cell {
+      border-inline-start: 1px solid var(--border);
+    }
+    @media (max-width: 1080px) {
+      .metric-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric-cell:nth-child(3) { border-inline-start: 0; border-block-start: 1px solid var(--border); }
+      .metric-cell:nth-child(4) { border-block-start: 1px solid var(--border); }
+    }
+    @media (max-width: 560px) {
+      .metric-strip { grid-template-columns: minmax(0, 1fr); }
+      .metric-cell + .metric-cell { border-inline-start: 0; border-block-start: 1px solid var(--border); }
+    }
+    .metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.08;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-sub { font-size: 12px; color: var(--muted); }
+
+    /* Funnel Strip */
+    .stage-bar {
+      display: flex;
+      block-size: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--stone);
+      gap: 2px;
+    }
+    .stage-seg { block-size: 100%; min-inline-size: 4px; }
+
+    /* Split Panes (Hairline architectural columns, zero floating cards) */
+    .split-workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      min-block-size: calc(100dvh - 280px);
+    }
+    .split-pane-main {
+      padding: 22px 24px;
+      min-inline-size: 0;
+    }
+    .split-pane-side {
+      padding: 22px 24px;
+      border-inline-start: 1px solid var(--border);
+      background: var(--canvas-soft);
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    @media (max-width: 1040px) {
+      .split-workspace { grid-template-columns: minmax(0, 1fr); min-block-size: auto; }
+      .split-pane-side { border-inline-start: 0; border-block-start: 1px solid var(--border); }
+    }
+    @media (max-width: 640px) {
+      .split-pane-main, .split-pane-side { padding: 16px; }
+    }
+
+    .list-divide > * + * { border-block-start: 1px solid var(--border); }
+    .follow-row {
+      padding-block: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .follow-row { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    /* Quick Inline Add Bar inside empty/active agenda */
+    .quick-inline-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.9fr auto;
+      gap: 8px;
+      padding: 12px;
+      background: var(--canvas-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-block-end: 14px;
+    }
+    @media (max-width: 780px) {
+      .quick-inline-bar { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Full-width Kanban & Table */
+    .view-pad { padding: 20px 24px 48px; }
+    @media (max-width: 640px) { .view-pad { padding: 16px; } }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-block-end: 16px;
+    }
+    .toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; }
+
+    .inline-tablist {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--canvas);
+      padding: 2px;
+      gap: 2px;
+    }
+    .inline-tab {
+      position: relative;
+      border: 0;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .inline-tab[aria-selected="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .inline-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 2px;
+      border-block-end: 2px solid #34D399;
+    }
+
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(215px, 1fr));
+      gap: 12px;
+      inline-size: 100%;
+      overflow-x: auto;
+      padding-block-end: 10px;
+      align-items: start;
+    }
+    .kanban-col {
+      background: var(--canvas-soft);
+      border: 1px solid var(--border);
+      border-block-start: 3px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      min-block-size: calc(100dvh - 210px);
+    }
+    .kanban-col[data-stage="PROSPECTO"] { border-block-start-color: #6B7280; }
+    .kanban-col[data-stage="CONTACTADO"] { border-block-start-color: var(--info); }
+    .kanban-col[data-stage="DEMO_AGENDADA"] { border-block-start-color: var(--warn); }
+    .kanban-col[data-stage="COTIZACION"] { border-block-start-color: var(--clay); }
+    .kanban-col[data-stage="NEGOCIACION"] { border-block-start-color: var(--violet); }
+    .kanban-col[data-stage="GANADO"] { border-block-start-color: var(--brand); }
+    .kanban-col[data-stage="PERDIDO"] { border-block-start-color: var(--danger); }
+
+    .kanban-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 10px;
+      border-block-end: 1px solid var(--border);
+      margin-block-end: 10px;
+    }
+    .kanban-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-block-end: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.12s ease;
+    }
+    .kanban-card:hover { border-color: var(--ink); }
+
+    .table-wrap {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      inline-size: 100%;
+    }
+    table { inline-size: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    thead tr { background: var(--canvas-soft); border-block-end: 1px solid var(--border); }
+    th {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    td { padding: 12px 14px; border-block-end: 1px solid var(--border); vertical-align: top; }
+    tbody tr:last-child td { border-block-end: 0; }
+    tbody tr:hover { background: var(--canvas-soft); }
+
+    /* Projects Full-Width Directory (editorial hairline rows or wide 2-col layout) */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      border-block-start: 1px solid var(--border);
+      border-inline-start: 1px solid var(--border);
+    }
+    @media (max-width: 460px) {
+      .proj-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .proj-cell {
+      padding: 22px 24px;
+      border-inline-end: 1px solid var(--border);
+      border-block-end: 1px solid var(--border);
+      background: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .task-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+    .task-item input[type="checkbox"] {
+      margin-block-start: 3px;
+      accent-color: var(--brand);
+      inline-size: 15px;
+      block-size: 15px;
+      cursor: pointer;
+    }
+    .task-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    /* Native <dialog> Modals */
+    dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--canvas);
+      color: var(--ink);
+      inline-size: min(640px, calc(100dvw - 24px));
+      max-block-size: min(88dvh, 800px);
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(20, 19, 17, 0.52);
+      backdrop-filter: blur(3px);
+    }
+    .dlg-head {
+      padding: 18px 22px;
+      border-block-end: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--canvas);
+      z-index: 2;
+    }
+    .dlg-head h1 { font-family: var(--font-serif); font-size: 22px; font-weight: 500; line-height: 1.2; }
+    .dlg-body { padding: 18px 22px; display: grid; gap: 14px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 540px) { .form-row-2 { grid-template-columns: 1fr 1fr; } }
+    .dlg-foot {
+      padding: 14px 22px;
+      border-block-start: 1px solid var(--border);
+      background: var(--canvas-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      inset-block-end: 20px;
+      inset-inline-end: 20px;
+      z-index: 95;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =================================================================== -->
+  <!-- SPLIT LOGIN VIEW                                                    -->
+  <!-- =================================================================== -->
+  <section id="login-view" class="login-split" aria-label="Acceso Dirección Comercial">
+    <div class="login-hero">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="brand-logo" style="background: rgba(255,255,255,0.96); border-color: rgba(255,255,255,0.2);">
+          <img src="/logo.png" alt="NeuroLabs Tech" />
+        </div>
+        <div>
+          <div style="font-weight: 700; font-size: 16px; letter-spacing: -0.01em;">NeuroLabs Tech Solutions</div>
+          <div style="font-size: 12px; color: #86EFAC; font-weight: 600;">Dirección Comercial · Plan Estratégico 2027</div>
+        </div>
+      </div>
+
+      <div style="max-inline-size: 520px;">
+        <h1 class="serif" style="font-size: clamp(32px, 4vw, 46px); font-weight: 500; line-height: 1.08; margin-block-end: 14px;">
+          Centro de operaciones comerciales, cierres y alianzas.
+        </h1>
+        <p style="font-size: 15px; color: #CFCAC0; line-height: 1.6;">
+          Organiza cada prospecto desde la primera llamada hasta la firma del contrato, controla tus proyectos regionales y arma propuestas exactas en segundos.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px;">
+        <div class="login-pillar">
+          <strong style="font-size: 13px; display: block; margin-block-end: 4px;">Embudo y Agenda Diaria</strong>
+          <span style="font-size: 12.5px; color: #A8A298;">Seguimientos con recordatorio de vencimiento y contacto directo por WhatsApp.</span>
+        </div>
+        <div class="login-pillar">
+          <strong style="font-size: 13px; display: block; margin-block-end: 4px;">Proyectos y Cotizador 2027</strong>
+          <span style="font-size: 12.5px; color: #A8A298;">Checklists sincronizados en la nube y generador de propuestas por solución.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-form-pane">
+      <div class="login-card">
+        <p style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand); margin-block-end: 6px;">
+          Ingreso Autorizado
+        </p>
+        <h2 class="serif" style="font-size: 28px; font-weight: 500; line-height: 1.15; margin-block-end: 8px;">
+          Bienvenido, Richard
+        </h2>
+        <p style="font-size: 13.5px; color: var(--muted); margin-block-end: 20px;">
+          Usa tu correo corporativo y la clave asignada por Dirección General.
+        </p>
+
+        <div id="login-error" class="alert-box alert-error" role="alert" hidden style="margin-block-end: 14px;"></div>
+
+        <form id="login-form" style="display: grid; gap: 14px;">
+          <div class="field">
+            <label for="login-user">Usuario o correo corporativo</label>
+            <input id="login-user" class="input" type="text" autocomplete="username" value="richard@neurolabsolutions.org" required />
+          </div>
+
+          <div class="field">
+            <label for="login-pass">Clave comercial</label>
+            <div style="display: flex; gap: 6px;">
+              <input id="login-pass" class="input" type="password" autocomplete="current-password" placeholder="Ingresa tu clave comercial" required />
+              <button type="button" id="toggle-pass-btn" class="btn btn-secondary btn-sm">Ver</button>
+            </div>
+          </div>
+
+          <button type="submit" id="login-submit" class="btn btn-brand" style="padding-block: 10px; margin-block-start: 4px;">
+            Abrir Espacio Comercial
+          </button>
+        </form>
+
+        <p style="font-size: 11.5px; color: var(--muted); margin-block-start: 18px; padding-block-start: 14px; border-block-start: 1px solid var(--border);">
+          Conexión cifrada con <span class="mono">api.neurolabsolutions.org</span>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- FULL-BLEED WORKSPACE APP (SEAMLESS ARCHITECTURAL LAYOUT)            -->
+  <!-- =================================================================== -->
+  <div id="app-view" class="workspace-shell" hidden>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside class="sidebar" aria-label="Menú comercial">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <div class="brand-mark">
+            <div class="brand-logo">
+              <img src="/logo.png" alt="NeuroLabs Tech" />
+            </div>
+            <div style="min-inline-size: 0;">
+              <div style="font-weight: 700; font-size: 14px; line-height: 1.15;">NeuroLabs</div>
+              <div style="font-size: 11.5px; color: var(--brand); font-weight: 600;">Dirección Comercial</div>
+            </div>
+          </div>
+          <button type="button" id="btn-close-drawer" class="btn btn-ghost btn-xs mobile-menu-btn">Cerrar</button>
+        </div>
+
+        <nav aria-label="Áreas de trabajo comercial">
+          <div class="nav-section-label">Operación Diaria</div>
+          <div class="nav-list">
+            <button type="button" class="nav-btn" data-nav="resumen" aria-current="page">
+              <span class="nav-main">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                <span>Hoy y Resumen</span>
+              </span>
+              <span id="nav-count-agenda" class="nav-pill">0</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-nav="embudo">
+              <span class="nav-main">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                <span>Embudo de Ventas</span>
+              </span>
+              <span id="nav-count-opps" class="nav-pill">0</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-nav="proyectos">
+              <span class="nav-main">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>Proyectos y Alianzas</span>
+              </span>
+              <span id="nav-count-projs" class="nav-pill">0</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-nav="tarifario">
+              <span class="nav-main">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="14" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+                <span>Tarifario y Cotizador</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="nav-section-label" style="margin-block-start: 18px;">Accesos NeuroLabs</div>
+          <div class="nav-list">
+            <a href="https://neurolabsolutions.org" target="_blank" rel="noopener noreferrer" class="nav-btn">
+              <span class="nav-main">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Web Corporativa ↗</span>
+              </span>
+            </a>
+            <a href="https://neurolabsolutions.org/portfolio" target="_blank" rel="noopener noreferrer" class="nav-btn">
+              <span class="nav-main">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>Portafolio en Vivo ↗</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="goal-mini-box">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-inline-size: 0;">
+            <span style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #A8A298;">Meta Q1 2027</span>
+            <span id="sidebar-goal-pct" class="mono" style="font-size: 11px; color: #86EFAC; font-weight: 600;">0%</span>
+          </div>
+          <div id="sidebar-goal-val" class="serif" style="font-size: 18px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">COP $0 / mes</div>
+          <div class="progress-track">
+            <div id="sidebar-goal-bar" class="progress-fill" style="inline-size: 0%;"></div>
+          </div>
+          <div id="sidebar-goal-contracts" class="mono" style="font-size: 11px; color: #CFCAC0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">0 de 8 contratos</div>
+        </div>
+
+        <div class="user-chip">
+          <div class="user-chip-left">
+            <div class="avatar-initials" aria-hidden="true">RA</div>
+            <div class="user-chip-text">
+              <div id="sidebar-user-name" style="font-size: 12px; font-weight: 700;">Richard Acosta</div>
+              <div style="font-size: 11px; color: var(--muted);">ventas@neurolabsolutions.org</div>
+            </div>
+          </div>
+          <button type="button" id="btn-logout" class="btn btn-secondary btn-xs" style="flex: none;">Salir</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-open-drawer" class="btn btn-secondary btn-sm mobile-menu-btn">Menú</button>
+          <div>
+            <h1 id="page-title" class="serif" style="font-size: 22px; font-weight: 500; line-height: 1.1;">Hoy y Resumen Comercial</h1>
+            <div id="page-subtitle" style="font-size: 12px; color: var(--muted);">Conectado a Neon PostgreSQL · Plan 2027</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="btn-sync" class="btn btn-secondary btn-sm">Actualizar</button>
+          <button type="button" id="btn-quick-activity" class="btn btn-secondary btn-sm">+ Nota / Llamada</button>
+          <button type="button" id="btn-new-project" class="btn btn-secondary btn-sm">+ Proyecto</button>
+          <button type="button" id="btn-new-opp" class="btn btn-brand btn-sm">+ Nuevo Prospecto</button>
+        </div>
+      </header>
+
+      <main style="inline-size: 100%; flex: 1;">
+        <!-- SECCIÓN 1: HOY Y RESUMEN (SEAMLESS ARCHITECTURAL WORKSPACE) -->
+        <section id="sec-resumen" aria-label="Resumen comercial diario">
+          <!-- Seamless Metric Strip (NO floating card boxes) -->
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <div class="metric-label">Pipeline Activo (Setup)</div>
+              <div id="kpi-pipeline-setup" class="metric-val">$0</div>
+              <div id="kpi-abiertas-sub" class="metric-sub">0 negociaciones en curso</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label" style="color: var(--info);">MRR Potencial Mensual</div>
+              <div id="kpi-pipeline-mrr" class="metric-val">$0</div>
+              <div id="kpi-ponderado-sub" class="metric-sub">Proyección ponderada: $0</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label" style="color: var(--brand);">Ventas Cerradas</div>
+              <div id="kpi-cerrado" class="metric-val">$0</div>
+              <div id="kpi-ganadas-sub" class="metric-sub">0 contratos · MRR $0</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label" style="color: var(--clay);">Seguimientos Hoy</div>
+              <div id="kpi-seguimientos" class="metric-val">0</div>
+              <div id="kpi-proyectos-sub" class="metric-sub">0 proyectos activos</div>
+            </div>
+          </div>
+
+          <!-- Seamless Directive & Funnel Health Band -->
+          <div class="surface-section" style="display: grid; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand);">Directriz Q1 2027 ·</span>
+                <span id="ceo-directive-note" style="font-size: 13px; color: var(--ink-soft);">Cargando lineamientos...</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span id="goal-setup-pill" class="badge badge-brand mono">Meta Setup Q1: $12.000.000</span>
+                <button type="button" id="btn-go-cotizador" class="btn btn-secondary btn-xs">Cotizador de llamada →</button>
+              </div>
+            </div>
+            <div id="stage-bar" class="stage-bar" aria-label="Distribución por etapa"></div>
+            <div id="stage-legend" style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted);"></div>
+          </div>
+
+          <!-- Architectural Split Workspace (Edge-to-Edge, No Nested Cards) -->
+          <div class="split-workspace">
+            <div class="split-pane-main">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-block-end: 12px;">
+                <div>
+                  <h2 class="serif" style="font-size: 22px; font-weight: 500;">Agenda de Seguimiento</h2>
+                  <p style="font-size: 12.5px; color: var(--muted);">Registra un prospecto rápido aquí mismo o abre el detalle completo.</p>
+                </div>
+                <button type="button" id="btn-agenda-new-opp" class="btn btn-secondary btn-xs">Formulario completo</button>
+              </div>
+
+              <!-- Quick Inline Capture Bar -->
+              <form id="quick-opp-form" class="quick-inline-bar">
+                <input id="qopp-empresa" class="input" type="text" required placeholder="Empresa o cliente (ej. Ferretería La 14)" />
+                <input id="qopp-contacto" class="input" type="text" placeholder="Contacto / WhatsApp" />
+                <select id="qopp-producto" class="select" aria-label="Solución de interés">
+                  <option value="ERP_DIAN">ERP DIAN</option>
+                  <option value="SGDEA_ALCALDIAS">SGDEA Alcaldías</option>
+                  <option value="SICP_PATRIMONIO">SICP Cultura / Público</option>
+                  <option value="LMS_EDUCATIVO">LMS Puntaje Perfecto</option>
+                  <option value="AGENTE_IA">Agente IA</option>
+                  <option value="GESTION_DOCUMENTAL">Ley 594 / Lite</option>
+                  <option value="ECOMMERCE">E-Commerce</option>
+                </select>
+                <button type="submit" class="btn btn-brand btn-sm">+ Agregar</button>
+              </form>
+
+              <div id="followups-list" class="list-divide"></div>
+            </div>
+
+            <div class="split-pane-side">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block-end: 10px;">
+                  <div>
+                    <h2 class="serif" style="font-size: 20px; font-weight: 500;">Frentes y Proyectos 2027</h2>
+                    <p style="font-size: 12px; color: var(--muted);">Avance actual del área comercial</p>
+                  </div>
+                  <button type="button" id="btn-go-projects" class="btn btn-secondary btn-xs">Ver todos →</button>
+                </div>
+                <div id="home-projects-summary" class="list-divide"></div>
+              </div>
+
+              <div style="padding-block-start: 18px; border-block-start: 1px solid var(--border);">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block-end: 8px;">
+                  <div>
+                    <h3 class="serif" style="font-size: 19px; font-weight: 500;">Bitácora Reciente</h3>
+                  </div>
+                  <button type="button" id="btn-log-act-top" class="btn btn-secondary btn-xs">+ Nota</button>
+                </div>
+                <div id="activities-list" class="list-divide"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: EMBUDO DE VENTAS -->
+        <section id="sec-embudo" aria-label="Embudo de ventas" class="view-pad" hidden>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="opp-search" class="input" type="search" placeholder="Buscar empresa, contacto, ciudad o nota..." style="max-inline-size: 310px;" />
+              <select id="opp-product-filter" class="select" style="max-inline-size: 220px;" aria-label="Filtrar por producto">
+                <option value="ALL">Todos los productos</option>
+                <option value="ERP_DIAN">ERP Contable DIAN</option>
+                <option value="SGDEA_ALCALDIAS">SGDEA Alcaldías (Microservicios)</option>
+                <option value="SICP_PATRIMONIO">SICP Control Patrimonial</option>
+                <option value="LMS_EDUCATIVO">LMS Puntaje Perfecto</option>
+                <option value="AGENTE_IA">Agente Comercial IA</option>
+                <option value="GESTION_DOCUMENTAL">Gestión Documental Ley 594</option>
+                <option value="ECOMMERCE">E-Commerce &amp; Web</option>
+                <option value="A_MEDIDA">Desarrollo a Medida</option>
+              </select>
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-soft); cursor: pointer;">
+                <input type="checkbox" id="opp-show-lost" />
+                <span>Incluir perdidos</span>
+              </label>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div role="tablist" aria-label="Modo de visualización del embudo" class="inline-tablist">
+                <button type="button" role="tab" id="view-mode-kanban" aria-selected="true" class="inline-tab">Tablero</button>
+                <button type="button" role="tab" id="view-mode-table" aria-selected="false" class="inline-tab">Tabla</button>
+              </div>
+              <button type="button" id="btn-embudo-new-opp" class="btn btn-brand btn-sm">+ Nuevo Prospecto</button>
+            </div>
+          </div>
+
+          <div id="kanban-container" role="tabpanel" aria-labelledby="view-mode-kanban" class="kanban-grid"></div>
+          <div id="table-container" role="tabpanel" aria-labelledby="view-mode-table" class="table-wrap" hidden></div>
+        </section>
+
+        <!-- SECCIÓN 3: PROYECTOS Y ALIANZAS -->
+        <section id="sec-proyectos" aria-label="Proyectos y alianzas comerciales" hidden>
+          <div class="surface-section" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <p style="font-size: 13.5px; color: var(--muted);">
+              Organiza campañas, alianzas con alcaldías/contadores y metas de expansión del área comercial.
+            </p>
+            <button type="button" id="btn-proj-tab-new" class="btn btn-brand btn-sm">+ Nuevo Proyecto</button>
+          </div>
+          <div id="projects-grid" class="proj-grid"></div>
+        </section>
+
+        <!-- SECCIÓN 4: TARIFARIO Y COTIZADOR -->
+        <section id="sec-tarifario" aria-label="Tarifario y cotizador rápido" hidden>
+          <div class="split-workspace" style="grid-template-columns: 1.05fr 1fr;">
+            <div class="split-pane-main">
+              <div style="margin-block-end: 14px;">
+                <h2 class="serif" style="font-size: 24px; font-weight: 500;">Tarifario Base NeuroLabs 2027</h2>
+                <p style="font-size: 13px; color: var(--muted);">Haz clic en cualquier paquete para cargar precios y entregables en el cotizador.</p>
+              </div>
+              <div id="pricing-list" class="list-divide"></div>
+            </div>
+
+            <div class="split-pane-side" style="gap: 14px;">
+              <div>
+                <h2 class="serif" style="font-size: 24px; font-weight: 500;">Cotizador Rápido de Llamada</h2>
+                <p style="font-size: 13px; color: var(--muted);">Arma la propuesta en segundos y envíala por WhatsApp o correo.</p>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="calc-pkg">Solución / Paquete</label>
+                  <select id="calc-pkg" class="select"></select>
+                </div>
+                <div class="field">
+                  <label for="calc-client">Empresa cliente</label>
+                  <input id="calc-client" class="input" type="text" placeholder="Ej. Distribuidora del Norte" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="calc-qty">Sedes / Usuarios extra</label>
+                  <input id="calc-qty" class="input mono" type="number" min="1" max="50" value="1" />
+                </div>
+                <div class="field">
+                  <label for="calc-discount">Descuento autorizado (%)</label>
+                  <select id="calc-discount" class="select mono">
+                    <option value="0">0% (Lista oficial)</option>
+                    <option value="5">5% (Pronto pago)</option>
+                    <option value="10">10% (Anual / Convenio)</option>
+                    <option value="15">15% (Alianza estratégica)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="background: var(--canvas); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px;">
+                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-block-end: 6px;">
+                  <span style="color: var(--muted);">Implementación inicial (Setup):</span>
+                  <strong id="calc-out-setup" class="mono">$0</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-block-end: 10px;">
+                  <span style="color: var(--muted);">Mensualidad soporte y nube:</span>
+                  <strong id="calc-out-mrr" class="mono" style="color: var(--brand);">$0 / mes</strong>
+                </div>
+                <textarea id="calc-preview" class="textarea mono" style="font-size: 12px; min-block-size: 170px; background: var(--canvas-soft);" readonly></textarea>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button type="button" id="btn-copy-quote" class="btn btn-primary btn-sm">Copiar Propuesta</button>
+                <a id="btn-wa-quote" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-sm">Enviar por WhatsApp</a>
+                <a id="btn-mail-quote" href="#" class="btn btn-secondary btn-sm">Enviar por Correo</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS (NATIVE <dialog>) -->
+  <dialog id="dlg-opp" closedby="any" aria-labelledby="dlg-opp-title">
+    <div class="dlg-head">
+      <h1 id="dlg-opp-title">Nuevo Prospecto</h1>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="dlg-opp" aria-label="Cerrar ventana">Cerrar</button>
+    </div>
+    <form id="form-opp">
+      <input type="hidden" id="opp-id" />
+      <div class="dlg-body">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="opp-empresa">Empresa o entidad *</label>
+            <input id="opp-empresa" class="input" type="text" required autofocus placeholder="Ej. Ferretería La 14 S.A.S." />
+          </div>
+          <div class="field">
+            <label for="opp-contacto">Persona de contacto</label>
+            <input id="opp-contacto" class="input" type="text" placeholder="Nombre y cargo" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="opp-telefono">WhatsApp / Teléfono</label>
+            <input id="opp-telefono" class="input mono" type="tel" placeholder="3001234567" />
+          </div>
+          <div class="field">
+            <label for="opp-correo">Correo del cliente</label>
+            <input id="opp-correo" class="input" type="email" placeholder="gerencia@empresa.com" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="opp-ciudad">Ciudad / Municipio</label>
+            <input id="opp-ciudad" class="input" type="text" placeholder="Barranquilla / Santa Marta / Sitionuevo" />
+          </div>
+          <div class="field">
+            <label for="opp-sector">Sector</label>
+            <select id="opp-sector" class="select">
+              <option value="PYME">PYME / Empresa privada</option>
+              <option value="CONTADOR">Firma Contable / Contador</option>
+              <option value="COMERCIO">Comercio / Tienda</option>
+              <option value="PUBLICO">Sector Público / Alcaldía</option>
+              <option value="SALUD">Salud / Clínica</option>
+              <option value="EDUCACION">Educación / Colegio</option>
+              <option value="OTRO">Otro sector</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="opp-producto">Solución de interés</label>
+            <select id="opp-producto" class="select">
+              <option value="ERP_DIAN">ERP Contable y DIAN</option>
+              <option value="SGDEA_ALCALDIAS">SGDEA Microservicios · Alcaldías (Ley 594 / AGN)</option>
+              <option value="SICP_PATRIMONIO">SICP · Control Patrimonial e Inventario Público</option>
+              <option value="LMS_EDUCATIVO">LMS &amp; Analítica Académica (Modelo Puntaje Perfecto)</option>
+              <option value="AGENTE_IA">Agente Comercial IA (WhatsApp)</option>
+              <option value="GESTION_DOCUMENTAL">Gestión Documental Lite (Secretarías)</option>
+              <option value="ECOMMERCE">E-Commerce y Portal Web</option>
+              <option value="A_MEDIDA">Software a Medida</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="opp-etapa">Etapa en el embudo</label>
+            <select id="opp-etapa" class="select">
+              <option value="PROSPECTO">Prospecto</option>
+              <option value="CONTACTADO">Contactado</option>
+              <option value="DEMO_AGENDADA">Demo Agendada</option>
+              <option value="COTIZACION">Cotización Enviada</option>
+              <option value="NEGOCIACION">Negociación / Cierre</option>
+              <option value="GANADO">Ganado (Cerrado)</option>
+              <option value="PERDIDO">Perdido</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="opp-setup">Valor Implementación (COP)</label>
+            <input id="opp-setup" class="input mono" type="number" min="0" step="50000" value="1400000" />
+          </div>
+          <div class="field">
+            <label for="opp-mrr">Mensualidad / MRR (COP)</label>
+            <input id="opp-mrr" class="input mono" type="number" min="0" step="10000" value="280000" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="opp-fecha">Próximo seguimiento</label>
+            <input id="opp-fecha" class="input mono" type="date" />
+          </div>
+          <div class="field">
+            <label for="opp-origen">Origen del lead</label>
+            <select id="opp-origen" class="select">
+              <option value="DIRECTO">Prospección directa</option>
+              <option value="WHATSAPP">WhatsApp</option>
+              <option value="WEB">Web neurolabsolutions.org</option>
+              <option value="REFERIDO">Referido</option>
+              <option value="ALIANZA">Alianza / Evento</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="opp-paso">Próximo paso concreto</label>
+          <input id="opp-paso" class="input" type="text" placeholder="Ej. Enviar propuesta PDF y confirmar demo del jueves" />
+        </div>
+        <div class="field">
+          <label for="opp-notas">Notas de la negociación</label>
+          <textarea id="opp-notas" class="textarea" placeholder="Necesidades detectadas, objeciones o acuerdos..."></textarea>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" id="btn-delete-opp" class="btn btn-danger-ghost btn-sm" hidden>Eliminar</button>
+        <div style="display: flex; gap: 8px; margin-inline-start: auto;">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-dialog="dlg-opp">Cancelar</button>
+          <button type="submit" class="btn btn-brand btn-sm">Guardar Prospecto</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-proj" closedby="any" aria-labelledby="dlg-proj-title">
+    <div class="dlg-head">
+      <h1 id="dlg-proj-title">Nuevo Proyecto Comercial</h1>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="dlg-proj" aria-label="Cerrar ventana">Cerrar</button>
+    </div>
+    <form id="form-proj">
+      <input type="hidden" id="proj-id" />
+      <div class="dlg-body">
+        <div class="field">
+          <label for="proj-titulo">Título del proyecto o iniciativa *</label>
+          <input id="proj-titulo" class="input" type="text" required autofocus placeholder="Ej. Campaña Q1 Firmas Contables Atlántico" />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="proj-categoria">Categoría</label>
+            <select id="proj-categoria" class="select">
+              <option value="EXPANSION">Expansión de Mercado</option>
+              <option value="ALIANZA">Alianza Estratégica</option>
+              <option value="SECTOR_PUBLICO">Sector Público / Licitación</option>
+              <option value="CAMPANA">Campaña de Ventas</option>
+              <option value="PRODUCTO">Lanzamiento Comercial</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="proj-estado">Estado</label>
+            <select id="proj-estado" class="select">
+              <option value="PLANEACION">En Planeación</option>
+              <option value="EN_CURSO">En Curso</option>
+              <option value="EN_REVISION">En Revisión</option>
+              <option value="COMPLETADO">Completado</option>
+              <option value="PAUSADO">Pausado</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="proj-prioridad">Prioridad</label>
+            <select id="proj-prioridad" class="select">
+              <option value="ALTA">Alta</option>
+              <option value="MEDIA">Media</option>
+              <option value="BAJA">Baja</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="proj-meta">Meta de ingresos proyectada (COP)</label>
+            <input id="proj-meta" class="input mono" type="number" min="0" step="100000" value="10000000" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="proj-entidad">Sector o entidades objetivo</label>
+            <input id="proj-entidad" class="input" type="text" placeholder="Ej. Alcaldías ribereñas / 20 pymes" />
+          </div>
+          <div class="field">
+            <label for="proj-fecha">Fecha objetivo</label>
+            <input id="proj-fecha" class="input mono" type="date" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="proj-desc">Descripción y estrategia</label>
+          <textarea id="proj-desc" class="textarea" placeholder="Objetivo, enfoque de abordaje y recursos necesarios..."></textarea>
+        </div>
+        <div class="field">
+          <label for="proj-tareas">Lista de tareas (una por línea)</label>
+          <textarea id="proj-tareas" class="textarea" placeholder="Contactar 15 prospectos&#10;Preparar presentación comercial&#10;Agendar reuniones de cierre"></textarea>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" id="btn-delete-proj" class="btn btn-danger-ghost btn-sm" hidden>Eliminar</button>
+        <div style="display: flex; gap: 8px; margin-inline-start: auto;">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-dialog="dlg-proj">Cancelar</button>
+          <button type="submit" class="btn btn-brand btn-sm">Guardar Proyecto</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-act" closedby="any" aria-labelledby="dlg-act-title">
+    <div class="dlg-head">
+      <h1 id="dlg-act-title">Registrar Seguimiento</h1>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="dlg-act" aria-label="Cerrar ventana">Cerrar</button>
+    </div>
+    <form id="form-act">
+      <div class="dlg-body">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="act-tipo">Canal / Tipo</label>
+            <select id="act-tipo" class="select">
+              <option value="LLAMADA">Llamada telefónica</option>
+              <option value="WHATSAPP">WhatsApp</option>
+              <option value="DEMO">Demo en vivo</option>
+              <option value="REUNION">Reunión presencial / Meet</option>
+              <option value="CORREO">Correo electrónico</option>
+              <option value="NOTA">Nota comercial</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="act-opp">Prospecto relacionado (opcional)</label>
+            <select id="act-opp" class="select">
+              <option value="">General del área</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="act-titulo">Resumen corto *</label>
+          <input id="act-titulo" class="input" type="text" required autofocus placeholder="Ej. Demo realizada con el gerente de finanzas" />
+        </div>
+        <div class="field">
+          <label for="act-detalle">Acuerdos o detalle</label>
+          <textarea id="act-detalle" class="textarea" placeholder="Qué respondió el cliente, fecha de próximo contacto..."></textarea>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <div style="display: flex; gap: 8px; margin-inline-start: auto;">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-dialog="dlg-act">Cancelar</button>
+          <button type="submit" class="btn btn-brand btn-sm">Guardar Registro</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const API_BASE = 'https://api.neurolabsolutions.org';
+      const TOKEN_KEY = 'nl_commercial_jwt_v1';
+
+      const STAGES = [
+        { id: 'PROSPECTO', label: 'Prospecto', badge: '', color: '#6B7280' },
+        { id: 'CONTACTADO', label: 'Contactado', badge: 'badge-info', color: '#1D4ED8' },
+        { id: 'DEMO_AGENDADA', label: 'Demo Agendada', badge: 'badge-warn', color: '#B45309' },
+        { id: 'COTIZACION', label: 'Cotización', badge: 'badge-clay', color: '#B55233' },
+        { id: 'NEGOCIACION', label: 'Negociación', badge: 'badge-violet', color: '#6D28D9' },
+        { id: 'GANADO', label: 'Ganado', badge: 'badge-brand', color: '#0F5132' },
+        { id: 'PERDIDO', label: 'Perdido', badge: 'badge-danger', color: '#B91C1C' },
+      ];
+
+      const PRODUCT_LABELS = {
+        ERP_DIAN: 'ERP Contable DIAN',
+        SGDEA_ALCALDIAS: 'SGDEA Alcaldías (AGN)',
+        SICP_PATRIMONIO: 'SICP Control Patrimonial',
+        LMS_EDUCATIVO: 'LMS & Analítica Académica',
+        AGENTE_IA: 'Agente IA WhatsApp',
+        GESTION_DOCUMENTAL: 'Gestión Documental Lite',
+        ECOMMERCE: 'E-Commerce / Web',
+        A_MEDIDA: 'A Medida',
+      };
+
+      const PRODUCT_PRICES = {
+        ERP_DIAN: { setup: 1400000, mrr: 280000 },
+        SGDEA_ALCALDIAS: { setup: 25000000, mrr: 4000000 },
+        SICP_PATRIMONIO: { setup: 4500000, mrr: 850000 },
+        LMS_EDUCATIVO: { setup: 3500000, mrr: 650000 },
+        AGENTE_IA: { setup: 1800000, mrr: 450000 },
+        GESTION_DOCUMENTAL: { setup: 6500000, mrr: 1200000 },
+        ECOMMERCE: { setup: 2500000, mrr: 320000 },
+        A_MEDIDA: { setup: 3500000, mrr: 450000 },
+      };
+
+      const PROJ_STATUS_LABELS = {
+        PLANEACION: { text: 'Planeación', cls: '' },
+        EN_CURSO: { text: 'En curso', cls: 'badge-brand' },
+        EN_REVISION: { text: 'En revisión', cls: 'badge-warn' },
+        COMPLETADO: { text: 'Completado', cls: 'badge-brand' },
+        PAUSADO: { text: 'Pausado', cls: 'badge-danger' },
+      };
+
+      const SECTION_TITLES = {
+        resumen: 'Hoy y Resumen Comercial',
+        embudo: 'Embudo de Ventas y Prospectos',
+        proyectos: 'Proyectos y Alianzas 2027',
+        tarifario: 'Tarifario y Cotizador Rápido',
+      };
+
+      const state = {
+        token: localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || '',
+        user: null,
+        config: null,
+        oportunidades: [],
+        proyectos: [],
+        actividades: [],
+        kpis: null,
+        viewMode: 'kanban',
+        activeSection: 'resumen',
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function esc(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function cop(amount) {
+        return 'COP $' + Math.round(Number(amount || 0)).toLocaleString('es-CO');
+      }
+
+      function shortCop(amount) {
+        return '$' + Math.round(Number(amount || 0)).toLocaleString('es-CO');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      async function apiFetch(path, options = {}) {
+        const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+        if (state.token) headers.Authorization = `Bearer ${state.token}`;
+        const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+        const data = await res.json().catch(() => ({ ok: false, error: 'Respuesta inválida del servidor' }));
+        if (res.status === 401 && path !== '/commercial/auth/login') {
+          logout('Tu sesión expiró. Ingresa nuevamente.');
+          throw new Error(data.error || 'Sesión expirada');
+        }
+        if (!res.ok || data.ok === false) throw new Error(data.error || `Error HTTP ${res.status}`);
+        return data;
+      }
+
+      function logout(reason) {
+        state.token = '';
+        localStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(TOKEN_KEY);
+        $('app-view').hidden = true;
+        $('login-view').hidden = false;
+        if (reason) {
+          $('login-error').textContent = reason;
+          $('login-error').hidden = false;
+        }
+      }
+
+      function switchSection(sectionId) {
+        state.activeSection = sectionId;
+        Object.keys(SECTION_TITLES).forEach((k) => {
+          $(`sec-${k}`).hidden = k !== sectionId;
+        });
+        document.querySelectorAll('[data-nav]').forEach((btn) => {
+          if (btn.getAttribute('data-nav') === sectionId) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
+        });
+        $('page-title').textContent = SECTION_TITLES[sectionId] || 'Área Comercial';
+        $('app-view').classList.remove('drawer-open');
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => switchSection(btn.getAttribute('data-nav')));
+      });
+
+      $('btn-open-drawer').addEventListener('click', () => $('app-view').classList.add('drawer-open'));
+      $('btn-close-drawer').addEventListener('click', () => $('app-view').classList.remove('drawer-open'));
+      $('sidebar-backdrop').addEventListener('click', () => $('app-view').classList.remove('drawer-open'));
+
+      const viewTabs = [
+        { btn: $('view-mode-kanban'), panel: $('kanban-container'), mode: 'kanban' },
+        { btn: $('view-mode-table'), panel: $('table-container'), mode: 'table' },
+      ];
+      function selectViewTab(mode) {
+        state.viewMode = mode;
+        viewTabs.forEach((vt) => {
+          const active = vt.mode === mode;
+          vt.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          vt.panel.hidden = !active;
+        });
+        renderEmbudo();
+      }
+      viewTabs.forEach((vt, idx) => {
+        vt.btn.addEventListener('click', () => selectViewTab(vt.mode));
+        vt.btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = viewTabs[(idx + 1) % viewTabs.length];
+            next.btn.focus();
+            selectViewTab(next.mode);
+          }
+        });
+      });
+
+      function setupDialog(dlgId) {
+        const dlg = $(dlgId);
+        if (!dlg) return;
+        dlg.addEventListener('close', () => { dlg.returnValue = ''; });
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          let pressedOutside = false;
+          const isOutside = (e) => {
+            const r = dlg.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          dlg.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e); });
+          dlg.addEventListener('pointerup', (e) => { if (pressedOutside && isOutside(e)) dlg.close(); });
+        }
+      }
+      ['dlg-opp', 'dlg-proj', 'dlg-act'].forEach(setupDialog);
+
+      document.addEventListener('click', (e) => {
+        const closeBtn = e.target.closest('[data-close-dialog]');
+        if (closeBtn) {
+          const dlg = $(closeBtn.getAttribute('data-close-dialog'));
+          if (dlg && dlg.open) dlg.close();
+        }
+      });
+
+      function renderAll() {
+        renderResumen();
+        renderEmbudo();
+        renderProyectos();
+        renderTarifario();
+      }
+
+      function renderResumen() {
+        const k = state.kpis || {};
+        const cfg = state.config || {};
+
+        if (state.user) {
+          $('sidebar-user-name').textContent = state.user.nombreCompleto || 'Richard Acosta';
+          $('page-subtitle').textContent = `${state.user.nombreCompleto} · Conectado a Neon PostgreSQL`;
+        }
+
+        $('ceo-directive-note').textContent =
+          cfg.notasDireccion ||
+          'Enfoque 2027: pymes con ERP DIAN, comercios con Agente IA WhatsApp y entidades públicas con Ley 594.';
+
+        const mrrCerrado = Number(k.mrrCerradoCop || 0);
+        const mrrMeta = Math.max(1, Number(cfg.metaMrrQ1Cop || 4500000));
+        const pct = Math.min(100, Math.round((mrrCerrado / mrrMeta) * 100));
+
+        $('sidebar-goal-val').textContent = `${cop(mrrCerrado)} / mes`;
+        $('sidebar-goal-pct').textContent = `${pct}%`;
+        $('sidebar-goal-bar').style.inlineSize = `${pct}%`;
+        $('sidebar-goal-contracts').textContent = `${k.ganadas || 0} de ${cfg.metaContratosQ1 || 8} contratos cerrados`;
+        $('goal-setup-pill').textContent = `Meta Setup Q1: ${shortCop(cfg.metaSetupQ1Cop || 12000000)}`;
+
+        $('nav-count-agenda').textContent = String(k.seguimientosPendientes || 0);
+        $('nav-count-opps').textContent = String(k.abiertas || 0);
+        $('nav-count-projs').textContent = String(k.proyectosActivos || 0);
+
+        $('kpi-pipeline-setup').textContent = shortCop(k.pipelineSetupCop || 0);
+        $('kpi-abiertas-sub').textContent = `${k.abiertas || 0} negociaciones en curso`;
+        $('kpi-pipeline-mrr').textContent = `${shortCop(k.pipelineMrrCop || 0)}/m`;
+        $('kpi-ponderado-sub').textContent = `Ponderado 6m: ${shortCop(k.pipelinePonderadoCop || 0)}`;
+        $('kpi-cerrado').textContent = shortCop((k.setupCerradoCop || 0) + (k.mrrCerradoCop || 0));
+        $('kpi-ganadas-sub').textContent = `${k.ganadas || 0} ganados · MRR ${shortCop(k.mrrCerradoCop || 0)}/m`;
+        $('kpi-seguimientos').textContent = String(k.seguimientosPendientes || 0);
+        $('kpi-proyectos-sub').textContent = `${k.proyectosActivos || 0} proyectos activos`;
+
+        const activeStages = STAGES.filter((s) => s.id !== 'PERDIDO');
+        const counts = activeStages.map((s) => ({
+          ...s,
+          count: state.oportunidades.filter((o) => o.etapa === s.id).length,
+        }));
+        const totalVisible = counts.reduce((acc, c) => acc + c.count, 0);
+        $('stage-bar').innerHTML = totalVisible === 0
+          ? `<div class="stage-seg" style="flex-grow:1; background: var(--stone-hover);"></div>`
+          : counts
+              .filter((c) => c.count > 0)
+              .map((c) => `<div class="stage-seg" title="${esc(c.label)}: ${c.count}" style="flex-grow:${c.count}; background:${c.color};"></div>`)
+              .join('');
+
+        $('stage-legend').innerHTML = counts
+          .map(
+            (c) => `
+              <span style="display:inline-flex; align-items:center; gap:6px;">
+                <span style="inline-size:8px; block-size:8px; border-radius:999px; background:${c.color};"></span>
+                <span>${esc(c.label)}</span>
+                <strong class="mono" style="color:var(--ink);">${c.count}</strong>
+              </span>
+            `
+          )
+          .join('');
+
+        const today = new Date().toISOString().slice(0, 10);
+        const nextWeek = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+        const openOpps = state.oportunidades.filter((o) => o.etapa !== 'GANADO' && o.etapa !== 'PERDIDO');
+        const agenda = openOpps
+          .filter((o) => !o.fechaSeguimiento || o.fechaSeguimiento <= nextWeek)
+          .sort((a, b) => (a.fechaSeguimiento || '9999-99-99').localeCompare(b.fechaSeguimiento || '9999-99-99'))
+          .slice(0, 10);
+
+        const followEl = $('followups-list');
+        if (agenda.length === 0) {
+          followEl.innerHTML = `
+            <p style="padding-block: 18px; font-size: 13px; color: var(--muted);">
+              No hay seguimientos vencidos o próximos. Usa la barra superior para agregar tu primer prospecto en 10 segundos.
+            </p>
+          `;
+        } else {
+          followEl.innerHTML = agenda
+            .map((o) => {
+              const overdue = o.fechaSeguimiento && o.fechaSeguimiento < today;
+              const isToday = o.fechaSeguimiento === today;
+              const dateBadge = overdue
+                ? `<span class="badge badge-danger">Vencido · ${esc(o.fechaSeguimiento)}</span>`
+                : isToday
+                  ? `<span class="badge badge-clay">Hoy · ${esc(o.fechaSeguimiento)}</span>`
+                  : `<span class="badge">${esc(o.fechaSeguimiento || 'Sin fecha')}</span>`;
+              const cleanPhone = String(o.telefono || '').replace(/\D/g, '');
+              const waHref = cleanPhone
+                ? `https://wa.me/${cleanPhone.startsWith('57') ? cleanPhone : '57' + cleanPhone}?text=${encodeURIComponent(
+                    `Hola ${o.contacto || ''}, te saluda Richard Acosta de NeuroLabs Tech Solutions sobre nuestra solución ${PRODUCT_LABELS[o.producto] || ''}.`
+                  )}`
+                : '';
+
+              return `
+                <div class="follow-row">
+                  <div style="min-inline-size: 0;">
+                    <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-block-end: 3px;">
+                      <strong style="font-size: 13.5px;">${esc(o.empresa)}</strong>
+                      ${dateBadge}
+                      <span class="badge">${esc(PRODUCT_LABELS[o.producto] || o.producto)}</span>
+                    </div>
+                    <div style="font-size: 12.5px; color: var(--ink-soft);">
+                      ${esc(o.proximoPaso || 'Definir siguiente paso')}
+                      ${o.contacto ? ` · ${esc(o.contacto)}` : ''}
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    ${waHref ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-xs">WhatsApp</a>` : ''}
+                    ${o.correo ? `<a href="mailto:${esc(o.correo)}" class="btn btn-secondary btn-xs">Correo</a>` : ''}
+                    <button type="button" class="btn btn-secondary btn-xs" data-edit-opp="${esc(o.id)}">Editar</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+
+        // Home Projects Summary (always populated & useful)
+        const projSumEl = $('home-projects-summary');
+        if (state.proyectos.length === 0) {
+          projSumEl.innerHTML = `<p style="padding-block: 12px; font-size: 12.5px; color: var(--muted);">Sin proyectos comerciales.</p>`;
+        } else {
+          projSumEl.innerHTML = state.proyectos
+            .slice(0, 4)
+            .map((p) => `
+              <div style="padding-block: 11px;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-block-end: 5px;">
+                  <strong style="font-size: 13px; line-height: 1.3;">${esc(p.titulo)}</strong>
+                  <span class="mono" style="font-size: 11.5px; color: var(--brand); font-weight: 600; flex: none;">${Number(p.progreso || 0)}%</span>
+                </div>
+                <div class="progress-track light" style="margin-block-end: 5px;">
+                  <div class="progress-fill brand" style="inline-size: ${Math.min(100, Number(p.progreso || 0))}%;"></div>
+                </div>
+                <div style="font-size: 11.5px; color: var(--muted);">
+                  Meta: <span class="mono">${shortCop(p.metaIngresosCop)}</span> · ${esc((p.tareas || []).filter((t) => t.hecha).length)}/${(p.tareas || []).length} tareas
+                </div>
+              </div>
+            `)
+            .join('');
+        }
+
+        const actEl = $('activities-list');
+        if (state.actividades.length === 0) {
+          actEl.innerHTML = `<p style="padding-block: 14px; font-size: 12.5px; color: var(--muted);">Sin actividades registradas todavía.</p>`;
+        } else {
+          actEl.innerHTML = state.actividades
+            .slice(0, 6)
+            .map((a) => `
+              <div style="padding-block: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block-end: 2px;">
+                  <span class="badge">${esc(a.tipo)}</span>
+                  <span class="mono" style="font-size: 11px; color: var(--muted);">${esc(String(a.fecha || '').slice(0, 10))}</span>
+                </div>
+                <div style="font-weight: 600; font-size: 13px;">${esc(a.titulo)}</div>
+                ${a.detalle ? `<p style="font-size: 12px; color: var(--muted); margin-block-start: 2px;">${esc(a.detalle)}</p>` : ''}
+              </div>
+            `)
+            .join('');
+        }
+      }
+
+      function getFilteredOpportunities() {
+        const q = String($('opp-search').value || '').toLowerCase().trim();
+        const prod = $('opp-product-filter').value;
+        const showLost = $('opp-show-lost').checked;
+        return state.oportunidades.filter((o) => {
+          if (!showLost && o.etapa === 'PERDIDO') return false;
+          if (prod !== 'ALL' && o.producto !== prod) return false;
+          if (q) {
+            const hay = `${o.empresa} ${o.contacto} ${o.ciudad} ${o.proximoPaso} ${o.notas}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderEmbudo() {
+        const list = getFilteredOpportunities();
+        const kanban = $('kanban-container');
+        const table = $('table-container');
+        const showLost = $('opp-show-lost').checked;
+
+        if (state.viewMode === 'kanban') {
+          const visibleStages = showLost ? STAGES : STAGES.filter((s) => s.id !== 'PERDIDO');
+          kanban.style.gridTemplateColumns = `repeat(${visibleStages.length}, minmax(215px, 1fr))`;
+
+          const today = new Date().toISOString().slice(0, 10);
+          kanban.innerHTML = visibleStages
+            .map((st) => {
+              const items = list.filter((o) => o.etapa === st.id);
+              const stageSum = items.reduce((s, o) => s + Number(o.valorSetupCop || 0), 0);
+              return `
+                <div class="kanban-col" data-stage="${esc(st.id)}">
+                  <div class="kanban-col-head">
+                    <div>
+                      <div style="font-weight: 700; font-size: 12.5px;">${esc(st.label)}</div>
+                      <div class="mono" style="font-size: 11px; color: var(--muted);">${shortCop(stageSum)}</div>
+                    </div>
+                    <span class="badge ${st.badge}">${items.length}</span>
+                  </div>
+                  ${
+                    items.length === 0
+                      ? `<p style="font-size: 12px; color: var(--muted); text-align: center; padding-block: 24px;">Sin prospectos</p>`
+                      : items
+                          .map((o) => {
+                            const overdue = o.fechaSeguimiento && o.fechaSeguimiento <= today && o.etapa !== 'GANADO' && o.etapa !== 'PERDIDO';
+                            return `
+                              <article class="kanban-card">
+                                <div style="display: flex; justify-content: space-between; align-items: start; gap: 6px;">
+                                  <strong style="font-size: 13px; line-height: 1.3;">${esc(o.empresa)}</strong>
+                                  <button type="button" class="btn btn-ghost btn-xs" data-edit-opp="${esc(o.id)}">Editar</button>
+                                </div>
+                                <div style="font-size: 11.5px; color: var(--muted);">
+                                  ${esc(PRODUCT_LABELS[o.producto] || o.producto)}${o.ciudad ? ` · ${esc(o.ciudad)}` : ''}
+                                </div>
+                                <div class="mono" style="font-size: 12px; font-weight: 600; color: var(--ink);">
+                                  ${shortCop(o.valorSetupCop)} · ${shortCop(o.valorMensualCop)}/m
+                                </div>
+                                ${o.proximoPaso ? `<div style="font-size: 11.5px; color: var(--ink-soft); line-height: 1.35;">${esc(o.proximoPaso)}</div>` : ''}
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-block-start: 6px; border-block-start: 1px solid var(--border);">
+                                  <span class="mono" style="font-size: 11px; color: ${overdue ? 'var(--clay)' : 'var(--muted)'}; font-weight: ${overdue ? '600' : '400'};">
+                                    ${esc(o.fechaSeguimiento || 'Sin fecha')}
+                                  </span>
+                                  <select class="select" data-stage-opp="${esc(o.id)}" aria-label="Cambiar etapa de ${esc(o.empresa)}" style="padding: 3px 6px; font-size: 11px; max-inline-size: 124px;">
+                                    ${STAGES.map((opt) => `<option value="${opt.id}" ${opt.id === o.etapa ? 'selected' : ''}>${esc(opt.label)}</option>`).join('')}
+                                  </select>
+                                </div>
+                              </article>
+                            `;
+                          })
+                          .join('')
+                  }
+                </div>
+              `;
+            })
+            .join('');
+        } else {
+          table.innerHTML =
+            list.length === 0
+              ? `<p style="padding: 28px; text-align: center; color: var(--muted);">No hay prospectos con ese filtro.</p>`
+              : `
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Empresa / Contacto</th>
+                      <th>Solución</th>
+                      <th>Etapa</th>
+                      <th>Setup COP</th>
+                      <th>MRR COP</th>
+                      <th>Seguimiento</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${list
+                      .map((o) => {
+                        const st = STAGES.find((s) => s.id === o.etapa) || STAGES[0];
+                        return `
+                          <tr>
+                            <td>
+                              <strong>${esc(o.empresa)}</strong>
+                              <div style="font-size: 12px; color: var(--muted);">${esc(o.contacto || 'Sin contacto')}${o.ciudad ? ` · ${esc(o.ciudad)}` : ''}</div>
+                            </td>
+                            <td>${esc(PRODUCT_LABELS[o.producto] || o.producto)}</td>
+                            <td><span class="badge ${st.badge}">${esc(st.label)}</span></td>
+                            <td class="mono">${shortCop(o.valorSetupCop)}</td>
+                            <td class="mono">${shortCop(o.valorMensualCop)}/m</td>
+                            <td>
+                              <div class="mono" style="font-size: 12px;">${esc(o.fechaSeguimiento || '—')}</div>
+                              <div style="font-size: 11.5px; color: var(--muted);">${esc(o.proximoPaso || '')}</div>
+                            </td>
+                            <td>
+                              <button type="button" class="btn btn-secondary btn-xs" data-edit-opp="${esc(o.id)}">Gestionar</button>
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join('')}
+                  </tbody>
+                </table>
+              `;
+        }
+      }
+
+      function renderProyectos() {
+        const grid = $('projects-grid');
+        if (state.proyectos.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 48px;">
+              <p style="color: var(--muted); margin-block-end: 12px;">No hay proyectos comerciales aún.</p>
+              <button type="button" class="btn btn-brand btn-sm" id="empty-proj-btn">+ Crear primer proyecto</button>
+            </div>
+          `;
+          const b = $('empty-proj-btn');
+          if (b) b.addEventListener('click', () => openProjModal());
+          return;
+        }
+
+        grid.innerHTML = state.proyectos
+          .map((p) => {
+            const st = PROJ_STATUS_LABELS[p.estado] || { text: p.estado, cls: '' };
+            const prioCls = p.prioridad === 'ALTA' ? 'badge-clay' : p.prioridad === 'MEDIA' ? 'badge-warn' : '';
+            const tareas = Array.isArray(p.tareas) ? p.tareas : [];
+            return `
+              <article class="proj-cell">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-block-end: 6px;">
+                      <span class="badge ${st.cls}">${esc(st.text)}</span>
+                      <span class="badge ${prioCls}">${esc(p.prioridad)}</span>
+                      <span class="mono" style="font-size: 11px; color: var(--muted);">Meta: ${shortCop(p.metaIngresosCop)}</span>
+                    </div>
+                    <h3 class="serif" style="font-size: 21px; font-weight: 500; line-height: 1.2;">${esc(p.titulo)}</h3>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-xs" data-edit-proj="${esc(p.id)}">Editar</button>
+                </div>
+
+                ${p.entidadObjetivo ? `<div style="font-size: 12px; color: var(--brand); font-weight: 600;">Objetivo: ${esc(p.entidadObjetivo)}</div>` : ''}
+                ${p.descripcion ? `<p style="font-size: 13px; color: var(--ink-soft); line-height: 1.5;">${esc(p.descripcion)}</p>` : ''}
+
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-block-end: 5px;">
+                    <span>Avance operativo</span>
+                    <span class="mono">${Number(p.progreso || 0)}% · Entrega: ${esc(p.fechaObjetivo || 'Por definir')}</span>
+                  </div>
+                  <div class="progress-track light">
+                    <div class="progress-fill brand" style="inline-size: ${Math.min(100, Number(p.progreso || 0))}%;"></div>
+                  </div>
+                </div>
+
+                <ul class="task-list">
+                  ${tareas
+                    .map(
+                      (t) => `
+                        <li class="task-item ${t.hecha ? 'done' : ''}">
+                          <input type="checkbox" ${t.hecha ? 'checked' : ''} data-toggle-task-proj="${esc(p.id)}" data-toggle-task-id="${esc(t.id)}" />
+                          <span>${esc(t.texto)}</span>
+                        </li>
+                      `
+                    )
+                    .join('')}
+                </ul>
+
+                <form class="inline-task-form" data-inline-proj="${esc(p.id)}" style="display: flex; gap: 6px; margin-block-start: auto; padding-block-start: 10px; border-block-start: 1px solid var(--border);">
+                  <input type="text" class="input" placeholder="Agregar nueva tarea..." style="padding: 6px 9px; font-size: 12.5px;" />
+                  <button type="submit" class="btn btn-secondary btn-xs">+ Añadir</button>
+                </form>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function renderTarifario() {
+        const list = (state.config && Array.isArray(state.config.tarifario)) ? state.config.tarifario : [];
+        const container = $('pricing-list');
+        const sel = $('calc-pkg');
+
+        container.innerHTML = list
+          .map(
+            (pkg, idx) => `
+              <div style="padding-block: 14px; display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: start; gap: 10px; flex-wrap: wrap;">
+                  <div>
+                    <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--brand);">${esc(pkg.segmento)}</div>
+                    <strong style="font-size: 15px;">${esc(pkg.nombre)}</strong>
+                  </div>
+                  <div class="mono" style="text-align: right;">
+                    <div style="font-size: 13px; font-weight: 600;">Setup: ${shortCop(pkg.setupCop)}</div>
+                    <div style="font-size: 12px; color: var(--brand);">Mensual: ${shortCop(pkg.mensualCop)}/mes</div>
+                  </div>
+                </div>
+                <p style="font-size: 12.5px; color: var(--ink-soft);">${esc(pkg.incluye)}</p>
+                <div>
+                  <button type="button" class="btn btn-secondary btn-xs" data-use-pkg="${idx}">Usar en cotizador →</button>
+                </div>
+              </div>
+            `
+          )
+          .join('');
+
+        const prevIdx = sel.value || '0';
+        sel.innerHTML = list.map((pkg, idx) => `<option value="${idx}">${esc(pkg.nombre)}</option>`).join('');
+        if (list[Number(prevIdx)]) sel.value = prevIdx;
+        recalcQuote();
+      }
+
+      function recalcQuote() {
+        const list = (state.config && Array.isArray(state.config.tarifario)) ? state.config.tarifario : [];
+        const pkg = list[Number($('calc-pkg').value || 0)] || list[0];
+        if (!pkg) return;
+
+        const qty = Math.max(1, Number($('calc-qty').value || 1));
+        const disc = Math.max(0, Math.min(30, Number($('calc-discount').value || 0)));
+        const client = String($('calc-client').value || '').trim() || 'su empresa';
+
+        const factorExtra = 1 + (qty - 1) * 0.35;
+        const setupFinal = Math.round(pkg.setupCop * factorExtra * (1 - disc / 100));
+        const mrrFinal = Math.round(pkg.mensualCop * (1 + (qty - 1) * 0.25) * (1 - disc / 100));
+
+        $('calc-out-setup').textContent = cop(setupFinal);
+        $('calc-out-mrr').textContent = `${cop(mrrFinal)} / mes`;
+
+        const text =
+          `Propuesta Comercial NeuroLabs Tech Solutions S.A.S.\n` +
+          `Para: ${client}\n` +
+          `Solución: ${pkg.nombre} (${qty} ${qty === 1 ? 'sede/unidad' : 'sedes/unidades'})\n` +
+          `Incluye: ${pkg.incluye}\n\n` +
+          `• Implementación y puesta en marcha (única vez): ${cop(setupFinal)}\n` +
+          `• Servicio mensual (nube, respaldo y soporte): ${cop(mrrFinal)} / mes\n` +
+          (disc > 0 ? `• Descuento aplicado: ${disc}%\n` : '') +
+          `\nQuedo atento para agendar la demostración en vivo.\nRichard Nixon Acosta — Director Comercial\nventas@neurolabsolutions.org · neurolabsolutions.org`;
+
+        $('calc-preview').value = text;
+        $('btn-wa-quote').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        $('btn-mail-quote').href = `mailto:?subject=${encodeURIComponent(`Propuesta ${pkg.nombre} — NeuroLabs Tech`)}&body=${encodeURIComponent(text)}`;
+      }
+
+      function openOppModal(oppId) {
+        const opp = oppId ? state.oportunidades.find((o) => o.id === oppId) : null;
+        $('dlg-opp-title').textContent = opp ? `Editar: ${opp.empresa}` : 'Nuevo Prospecto Comercial';
+        $('opp-id').value = opp ? opp.id : '';
+        $('opp-empresa').value = opp ? opp.empresa : '';
+        $('opp-contacto').value = opp ? opp.contacto : '';
+        $('opp-telefono').value = opp ? opp.telefono : '';
+        $('opp-correo').value = opp ? opp.correo : '';
+        $('opp-ciudad').value = opp ? opp.ciudad : '';
+        $('opp-sector').value = opp ? opp.sector : 'PYME';
+        $('opp-producto').value = opp ? opp.producto : 'ERP_DIAN';
+        $('opp-etapa').value = opp ? opp.etapa : 'PROSPECTO';
+        $('opp-setup').value = opp ? String(opp.valorSetupCop || 0) : '1400000';
+        $('opp-mrr').value = opp ? String(opp.valorMensualCop || 0) : '280000';
+        $('opp-fecha').value = opp ? opp.fechaSeguimiento : new Date().toISOString().slice(0, 10);
+        $('opp-origen').value = opp ? opp.origen : 'DIRECTO';
+        $('opp-paso').value = opp ? opp.proximoPaso : '';
+        $('opp-notas').value = opp ? opp.notas : '';
+        $('btn-delete-opp').hidden = !opp;
+        $('dlg-opp').showModal();
+      }
+
+      function openProjModal(projId) {
+        const proj = projId ? state.proyectos.find((p) => p.id === projId) : null;
+        $('dlg-proj-title').textContent = proj ? `Editar Proyecto` : 'Nuevo Proyecto Comercial';
+        $('proj-id').value = proj ? proj.id : '';
+        $('proj-titulo').value = proj ? proj.titulo : '';
+        $('proj-categoria').value = proj ? proj.categoria : 'EXPANSION';
+        $('proj-estado').value = proj ? proj.estado : 'PLANEACION';
+        $('proj-prioridad').value = proj ? proj.prioridad : 'ALTA';
+        $('proj-meta').value = proj ? String(proj.metaIngresosCop || 0) : '10000000';
+        $('proj-entidad').value = proj ? proj.entidadObjetivo : '';
+        $('proj-fecha').value = proj ? proj.fechaObjetivo : '';
+        $('proj-desc').value = proj ? proj.descripcion : '';
+        $('proj-tareas').value = proj && Array.isArray(proj.tareas)
+          ? proj.tareas.map((t) => (t.hecha ? `[x] ${t.texto}` : t.texto)).join('\n')
+          : '';
+        $('btn-delete-proj').hidden = !proj;
+        $('dlg-proj').showModal();
+      }
+
+      function openActModal() {
+        const sel = $('act-opp');
+        sel.innerHTML =
+          `<option value="">General del área comercial</option>` +
+          state.oportunidades.map((o) => `<option value="${esc(o.id)}">${esc(o.empresa)}</option>`).join('');
+        $('act-tipo').value = 'LLAMADA';
+        $('act-titulo').value = '';
+        $('act-detalle').value = '';
+        $('dlg-act').showModal();
+      }
+
+      async function loadOverview(silent = false) {
+        const data = await apiFetch('/commercial/overview');
+        state.user = data.user;
+        state.config = data.config;
+        state.oportunidades = data.oportunidades || [];
+        state.proyectos = data.proyectos || [];
+        state.actividades = data.actividades || [];
+        state.kpis = data.kpis || {};
+        $('login-view').hidden = true;
+        $('app-view').hidden = false;
+        renderAll();
+        if (!silent) showToast('Información comercial actualizada');
+      }
+
+      $('toggle-pass-btn').addEventListener('click', () => {
+        const inp = $('login-pass');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      $('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('login-error').hidden = true;
+        $('login-submit').disabled = true;
+        try {
+          const res = await apiFetch('/commercial/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({
+              usuario: $('login-user').value.trim(),
+              password: $('login-pass').value,
+            }),
+          });
+          state.token = res.token;
+          localStorage.setItem(TOKEN_KEY, res.token);
+          await loadOverview(true);
+        } catch (err) {
+          $('login-error').textContent = err.message || 'No se pudo iniciar sesión';
+          $('login-error').hidden = false;
+        } finally {
+          $('login-submit').disabled = false;
+        }
+      });
+
+      $('btn-logout').addEventListener('click', () => logout());
+      $('btn-sync').addEventListener('click', () => loadOverview(false).catch((e) => showToast(e.message)));
+      $('btn-new-opp').addEventListener('click', () => openOppModal());
+      $('btn-agenda-new-opp').addEventListener('click', () => openOppModal());
+      $('btn-embudo-new-opp').addEventListener('click', () => openOppModal());
+      $('btn-new-project').addEventListener('click', () => openProjModal());
+      $('btn-proj-tab-new').addEventListener('click', () => openProjModal());
+      $('btn-quick-activity').addEventListener('click', () => openActModal());
+      $('btn-log-act-top').addEventListener('click', () => openActModal());
+      $('btn-go-cotizador').addEventListener('click', () => switchSection('tarifario'));
+      $('btn-go-projects').addEventListener('click', () => switchSection('proyectos'));
+
+      // Quick Inline Prospect Creation
+      $('quick-opp-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const empresa = $('qopp-empresa').value.trim();
+        if (!empresa) return;
+        const contactoRaw = $('qopp-contacto').value.trim();
+        const producto = $('qopp-producto').value;
+        const prices = PRODUCT_PRICES[producto] || { setup: 1400000, mrr: 280000 };
+        const digits = contactoRaw.replace(/\D/g, '');
+        const isPhone = digits.length >= 7;
+
+        try {
+          await apiFetch('/commercial/opportunities', {
+            method: 'POST',
+            body: JSON.stringify({
+              empresa,
+              contacto: isPhone ? '' : contactoRaw,
+              telefono: isPhone ? digits : '',
+              producto,
+              etapa: 'PROSPECTO',
+              valorSetupCop: prices.setup,
+              valorMensualCop: prices.mrr,
+              fechaSeguimiento: new Date().toISOString().slice(0, 10),
+              proximoPaso: 'Primer contacto / llamada comercial',
+              origen: 'DIRECTO',
+            }),
+          });
+          $('qopp-empresa').value = '';
+          $('qopp-contacto').value = '';
+          await loadOverview(true);
+          showToast(`Prospecto "${empresa}" agregado a tu agenda`);
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      $('opp-search').addEventListener('input', renderEmbudo);
+      $('opp-product-filter').addEventListener('change', renderEmbudo);
+      $('opp-show-lost').addEventListener('change', renderEmbudo);
+
+      $('form-opp').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await apiFetch('/commercial/opportunities', {
+            method: 'POST',
+            body: JSON.stringify({
+              id: $('opp-id').value || undefined,
+              empresa: $('opp-empresa').value.trim(),
+              contacto: $('opp-contacto').value.trim(),
+              telefono: $('opp-telefono').value.trim(),
+              correo: $('opp-correo').value.trim(),
+              ciudad: $('opp-ciudad').value.trim(),
+              sector: $('opp-sector').value,
+              producto: $('opp-producto').value,
+              etapa: $('opp-etapa').value,
+              valorSetupCop: Number($('opp-setup').value || 0),
+              valorMensualCop: Number($('opp-mrr').value || 0),
+              fechaSeguimiento: $('opp-fecha').value,
+              origen: $('opp-origen').value,
+              proximoPaso: $('opp-paso').value.trim(),
+              notas: $('opp-notas').value.trim(),
+            }),
+          });
+          $('dlg-opp').close();
+          await loadOverview(true);
+          showToast('Prospecto guardado en la nube');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      $('btn-delete-opp').addEventListener('click', async () => {
+        const id = $('opp-id').value;
+        if (!id || !confirm('¿Eliminar este prospecto del embudo?')) return;
+        try {
+          await apiFetch('/commercial/opportunities', { method: 'DELETE', body: JSON.stringify({ id }) });
+          $('dlg-opp').close();
+          await loadOverview(true);
+          showToast('Prospecto eliminado');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      $('form-proj').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const existing = $('proj-id').value ? state.proyectos.find((p) => p.id === $('proj-id').value) : null;
+        const lines = String($('proj-tareas').value || '')
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .map((l, idx) => {
+            const done = /^\[x\]/i.test(l);
+            const clean = l.replace(/^\[[x\s]\]\s*/i, '').trim();
+            return {
+              id: (existing?.tareas?.[idx]?.id) || `cpt-${Date.now()}-${idx}`,
+              texto: clean,
+              hecha: done,
+            };
+          });
+
+        try {
+          await apiFetch('/commercial/projects', {
+            method: 'POST',
+            body: JSON.stringify({
+              id: $('proj-id').value || undefined,
+              titulo: $('proj-titulo').value.trim(),
+              categoria: $('proj-categoria').value,
+              estado: $('proj-estado').value,
+              prioridad: $('proj-prioridad').value,
+              metaIngresosCop: Number($('proj-meta').value || 0),
+              entidadObjetivo: $('proj-entidad').value.trim(),
+              fechaObjetivo: $('proj-fecha').value,
+              descripcion: $('proj-desc').value.trim(),
+              tareas: lines,
+            }),
+          });
+          $('dlg-proj').close();
+          await loadOverview(true);
+          showToast('Proyecto comercial guardado');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      $('btn-delete-proj').addEventListener('click', async () => {
+        const id = $('proj-id').value;
+        if (!id || !confirm('¿Eliminar este proyecto comercial?')) return;
+        try {
+          await apiFetch('/commercial/projects', { method: 'DELETE', body: JSON.stringify({ id }) });
+          $('dlg-proj').close();
+          await loadOverview(true);
+          showToast('Proyecto eliminado');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      $('form-act').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await apiFetch('/commercial/activities', {
+            method: 'POST',
+            body: JSON.stringify({
+              tipo: $('act-tipo').value,
+              oportunidadId: $('act-opp').value,
+              titulo: $('act-titulo').value.trim(),
+              detalle: $('act-detalle').value.trim(),
+            }),
+          });
+          $('dlg-act').close();
+          await loadOverview(true);
+          showToast('Actividad registrada');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const editOpp = e.target.closest('[data-edit-opp]');
+        if (editOpp) { openOppModal(editOpp.getAttribute('data-edit-opp')); return; }
+        const editProj = e.target.closest('[data-edit-proj]');
+        if (editProj) { openProjModal(editProj.getAttribute('data-edit-proj')); return; }
+        const usePkg = e.target.closest('[data-use-pkg]');
+        if (usePkg) {
+          $('calc-pkg').value = usePkg.getAttribute('data-use-pkg');
+          recalcQuote();
+          $('calc-client').focus();
+          showToast('Paquete cargado en el cotizador');
+        }
+      });
+
+      document.addEventListener('change', async (e) => {
+        const stageSel = e.target.closest('[data-stage-opp]');
+        if (stageSel) {
+          const id = stageSel.getAttribute('data-stage-opp');
+          const opp = state.oportunidades.find((o) => o.id === id);
+          if (!opp) return;
+          try {
+            await apiFetch('/commercial/opportunities', {
+              method: 'POST',
+              body: JSON.stringify({ ...opp, etapa: stageSel.value }),
+            });
+            await loadOverview(true);
+            showToast(`Etapa actualizada: ${stageSel.value}`);
+          } catch (err) {
+            showToast(err.message);
+          }
+          return;
+        }
+
+        const taskCb = e.target.closest('[data-toggle-task-proj]');
+        if (taskCb) {
+          const projId = taskCb.getAttribute('data-toggle-task-proj');
+          const taskId = taskCb.getAttribute('data-toggle-task-id');
+          const proj = state.proyectos.find((p) => p.id === projId);
+          if (!proj) return;
+          const nextTasks = (proj.tareas || []).map((t) =>
+            t.id === taskId ? { ...t, hecha: Boolean(taskCb.checked) } : t
+          );
+          try {
+            await apiFetch('/commercial/projects', {
+              method: 'POST',
+              body: JSON.stringify({ ...proj, tareas: nextTasks }),
+            });
+            await loadOverview(true);
+          } catch (err) {
+            showToast(err.message);
+          }
+        }
+      });
+
+      document.addEventListener('submit', async (e) => {
+        const inlineForm = e.target.closest('.inline-task-form');
+        if (!inlineForm) return;
+        e.preventDefault();
+        const projId = inlineForm.getAttribute('data-inline-proj');
+        const input = inlineForm.querySelector('input');
+        const text = String(input?.value || '').trim();
+        const proj = state.proyectos.find((p) => p.id === projId);
+        if (!text || !proj) return;
+        const nextTasks = [...(proj.tareas || []), { id: `cpt-${Date.now()}`, texto: text, hecha: false }];
+        try {
+          await apiFetch('/commercial/projects', {
+            method: 'POST',
+            body: JSON.stringify({ ...proj, tareas: nextTasks }),
+          });
+          await loadOverview(true);
+          showToast('Tarea agregada al proyecto');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      ['calc-pkg', 'calc-qty', 'calc-discount'].forEach((id) => $(id).addEventListener('change', recalcQuote));
+      $('calc-client').addEventListener('input', recalcQuote);
+      $('calc-qty').addEventListener('input', recalcQuote);
+
+      $('btn-copy-quote').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText($('calc-preview').value);
+          showToast('Propuesta copiada al portapapeles');
+        } catch {
+          showToast('No se pudo copiar automáticamente');
+        }
+      });
+
+      if (state.token) {
+        loadOverview(true).catch(() => logout());
+      }
+    })();
+  </script>
+</body>
+</html>

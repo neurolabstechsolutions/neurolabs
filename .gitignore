@@ -8,8 +8,10 @@ release/
 
 # Configuración local de Cloudflare Wrangler y secretos
 .wrangler/
+**/.wrangler/
 cloudflare-worker/.wrangler/
 .dev.vars
+**/.dev.vars
 cloudflare-worker/.dev.vars
 .env
 .env.*

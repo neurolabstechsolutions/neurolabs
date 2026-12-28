@@ -1,3 +1,6 @@
+import { Mail } from "lucide-react";
+import { BRAND, getMailtoUrl } from "@/lib/brand";
+
 export interface ExecutiveMember {
   id: string;
   name: string;
@@ -5,6 +8,8 @@ export interface ExecutiveMember {
   bio: string;
   image: string;
   objectPosition: string;
+  email: string;
+  subject: string;
 }
 
 const EXECUTIVES: ExecutiveMember[] = [
@@ -15,6 +20,8 @@ const EXECUTIVES: ExecutiveMember[] = [
     bio: "Lidera la visión estratégica de la empresa y el desarrollo tecnológico de sus soluciones.",
     image: "/team/jesus-cantillo.jpg",
     objectPosition: "50% 20%",
+    email: BRAND.emails.general,
+    subject: "Contacto Dirección General / Tecnología — NeuroLabs Tech",
   },
   {
     id: "richard-acosta",
@@ -23,6 +30,8 @@ const EXECUTIVES: ExecutiveMember[] = [
     bio: "Lidera la estrategia comercial, las alianzas y la relación con los clientes.",
     image: "/team/richard-acosta.jpg",
     objectPosition: "50% 18%",
+    email: BRAND.emails.richard,
+    subject: "Consulta Comercial — Richard Acosta · NeuroLabs Tech",
   },
   {
     id: "jafet-navarro",
@@ -31,6 +40,8 @@ const EXECUTIVES: ExecutiveMember[] = [
     bio: "Lidera la marca, la comunicación y el marketing digital de NeuroLabs.",
     image: "/team/jafet-navarro.jpg",
     objectPosition: "50% 15%",
+    email: BRAND.emails.jafet,
+    subject: "Contacto Marketing y Marca — Jafet Navarro · NeuroLabs Tech",
   },
 ];
 
@@ -82,9 +93,17 @@ export const ExecutiveTeam = () => {
               <p className="text-xs sm:text-sm font-medium text-[#1F4E3D] mt-1 mb-2.5">
                 {person.role}
               </p>
-              <p className="text-sm text-[#57534B] leading-relaxed">
+              <p className="text-sm text-[#57534B] leading-relaxed mb-3.5">
                 {person.bio}
               </p>
+
+              <a
+                href={getMailtoUrl(person.email, person.subject)}
+                className="mt-auto inline-flex items-center gap-1.5 text-xs font-mono text-[#57534B] hover:text-[#1F4E3D] transition-colors"
+              >
+                <Mail aria-hidden="true" className="w-3.5 h-3.5 text-[#1F4E3D] shrink-0" />
+                <span>{person.email}</span>
+              </a>
             </article>
           ))}
         </div>

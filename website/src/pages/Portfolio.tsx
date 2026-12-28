@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Mail } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { AgentDemoWidget } from "@/components/landing/AgentDemoWidget";
-import { BRAND, getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
+import { BRAND, getMailtoUrl, getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
 
 interface ProjectEntry {
   id: string;
@@ -376,10 +376,13 @@ const Portfolio = () => {
                 <ArrowRight aria-hidden="true" className="w-4 h-4" />
               </a>
               <a
-                href={`mailto:${BRAND.email}?subject=${encodeURIComponent("Solicitud de Proyecto — NeuroLabs")}`}
-                className="inline-flex items-center justify-center px-5 py-3.5 border border-white/25 text-[#FAF8F4] font-semibold rounded-lg hover:bg-white/10 transition-colors text-sm whitespace-nowrap"
+                href={getMailtoUrl(BRAND.emails.sales, "Solicitud de Proyecto Personalizado — NeuroLabs Tech")}
+                data-track="cta:email_ventas"
+                onClick={() => trackLandingEvent("cta_portfolio_email_sales", "portafolio", "ventas")}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-white/25 text-[#FAF8F4] font-semibold rounded-lg hover:bg-white/10 transition-colors text-sm whitespace-nowrap"
               >
-                Enviar correo
+                <Mail aria-hidden="true" className="w-4 h-4 text-[#E09278]" />
+                <span>Cotizar por correo</span>
               </a>
             </div>
           </div>

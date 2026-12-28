@@ -1,12 +1,20 @@
-import { BRAND, getWhatsAppUrl } from "@/lib/brand";
+import { BRAND, getMailtoUrl, getWhatsAppUrl } from "@/lib/brand";
+
+const FOOTER_EMAILS = [
+  { label: "Ventas", email: BRAND.emails.sales, subject: "Cotización / Demo — NeuroLabs Tech" },
+  { label: "Marketing", email: BRAND.emails.marketing, subject: "Marketing y Prensa — NeuroLabs Tech" },
+  { label: "Soporte", email: BRAND.emails.support, subject: "Soporte Técnico — NeuroLabs Tech" },
+  { label: "Admin", email: BRAND.emails.admin, subject: "Asunto Administrativo — NeuroLabs Tech" },
+  { label: "General", email: BRAND.emails.general, subject: "Contacto General — NeuroLabs Tech" },
+];
 
 export const Footer = () => {
   return (
     <footer className="bg-[#FAF8F4] pt-14 pb-8 border-t border-[#E3DED4]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-10">
+        <div className="flex flex-col lg:flex-row justify-between items-start gap-10 mb-10">
           <div className="flex items-start gap-3">
-            <div className="flex items-center justify-center w-10 h-10 bg-white border border-[#E3DED4] rounded-lg overflow-hidden">
+            <div className="flex items-center justify-center w-10 h-10 bg-white border border-[#E3DED4] rounded-lg overflow-hidden shrink-0">
               <img src="/logo.png" alt="Logo de NeuroLabs" className="w-8 h-8 object-contain" />
             </div>
             <div className="flex flex-col notranslate" translate="no">
@@ -22,7 +30,7 @@ export const Footer = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 text-sm">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 text-sm w-full lg:w-auto">
             <div>
               <h4 className="font-semibold text-[#191816] mb-3 text-xs">Soluciones</h4>
               <ul className="space-y-2 list-none m-0 p-0">
@@ -42,8 +50,8 @@ export const Footer = () => {
                 <li><a href="/docs" className="text-[#57534B] hover:text-[#191816] transition-colors">Documentación</a></li>
               </ul>
             </div>
-            <div>
-              <h4 className="font-semibold text-[#191816] mb-3 text-xs">Contacto</h4>
+            <div className="col-span-2 md:col-span-1">
+              <h4 className="font-semibold text-[#191816] mb-3 text-xs">Canales de Contacto</h4>
               <ul className="space-y-2 list-none m-0 p-0">
                 <li>
                   <a
@@ -51,19 +59,22 @@ export const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-track="cta:whatsapp"
-                    className="text-[#57534B] hover:text-[#191816] transition-colors"
+                    className="font-medium text-[#1F4E3D] hover:text-[#191816] transition-colors"
                   >
-                    WhatsApp
+                    WhatsApp directo →
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={`mailto:${BRAND.email}`}
-                    className="text-[#57534B] hover:text-[#191816] transition-colors"
-                  >
-                    {BRAND.email}
-                  </a>
-                </li>
+                {FOOTER_EMAILS.map((item) => (
+                  <li key={item.email} className="text-xs leading-snug">
+                    <span className="text-[#8C857B]">{item.label}: </span>
+                    <a
+                      href={getMailtoUrl(item.email, item.subject)}
+                      className="text-[#57534B] hover:text-[#191816] transition-colors"
+                    >
+                      {item.email}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

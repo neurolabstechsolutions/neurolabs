@@ -31,8 +31,11 @@ Es el núcleo backend serverless de NeuroLabs en Cloudflare. Cumple cuatro funci
 | `DATABASE_URL` | Sí | Cadena de conexión a Neon PostgreSQL (`@neondatabase/serverless`). |
 | `AUTH_SECRET` | Sí | Secreto HMAC-SHA256 para firmar y verificar tokens JWT de sesión (`7` días de vigencia). |
 | `MASTER_ADMIN_KEY` | Sí | Llave maestra comparada contra el header `X-Master-Key` para rutas `/auth/bootstrap-tenant` y `/admin/*`. |
-| `CLOUDFLARE_ACCOUNT_ID` | Opcional | ID de cuenta Cloudflare usado por `/admin/domains/*` para consultar Cloudflare Registrar. |
-| `CLOUDFLARE_API_TOKEN` | Opcional | Token API de Cloudflare usado por `/admin/domains/*` para buscar, validar y registrar dominios. |
+| `CLOUDFLARE_ACCOUNT_ID` | Opcional | ID de cuenta Cloudflare usado por `/admin/domains/*` y `/admin/ecosystem/cloudflare`. |
+| `CLOUDFLARE_API_TOKEN` | Opcional | Token API de Cloudflare usado por `/admin/domains/*` y `/admin/ecosystem/cloudflare`. |
+| `CLOUDFLARE_ZONE_ID` | Opcional | ID de zona DNS (por defecto `0874463b4805d9f65edf1919b8f8c3a1` de `neurolabsolutions.org`). |
+| `GITHUB_TOKEN` | Opcional | Token GitHub para consultar repositorio privado, ramas, commits, PRs y Actions en `/admin/ecosystem/github`. |
+| `GITHUB_REPO` | Opcional | Repositorio principal en formato `owner/repo` (por defecto `neurolabstechsolutions/neurolabs`). |
 
 ---
 
@@ -52,7 +55,8 @@ Es el núcleo backend serverless de NeuroLabs en Cloudflare. Cumple cuatro funci
 ### Tablas y Evolución Automática (`ensureSchemaUpgrades` en `index.ts`)
 El Worker ejecuta `ensureSchemaUpgrades` para garantizar columnas adicionales en `empresas` y crear las tablas operativas:
 - `api_metricas_diarias`: conteo diario de peticiones clasificadas por `classifyPath` y registradas vía `recordRequestMetric` en `ctx.waitUntil`.
-- `cpanel_estado`: persistencia compartida de sistemas registrados en `neurolabs-saas-admin`.
+- `cpanel_estado`: persistencia compartida de sistemas registrados en `neurolabs-saas-admin` y configuración `ecosystem_config`.
+- `ecosistema_items`: frentes de trabajo, subtareas, prioridades y estados del Mapa de Trabajo Tecnológico en Neon.
 - `web_metricas_diarias`: hits diarios web (`pageview`, `cta:*`), rutas y países.
 - `web_referrers_diarios`: fuentes de referencia diarias por servicio web.
 
@@ -104,6 +108,13 @@ El Worker ejecuta `ensureSchemaUpgrades` para garantizar columnas adicionales en
 | `POST` | `/admin/domains/register` | Ejecuta solicitud de registro de dominio en Cloudflare Registrar. |
 | `GET` | `/admin/cpanel-state` | Lee el estado compartido del cPanel (`cpanel_estado`: lista de sistemas/servicios y configuraciones asociadas). |
 | `POST` | `/admin/cpanel-state` | Persiste en `cpanel_estado` los sistemas registrados desde `neurolabs-saas-admin`. |
+| `GET` | `/admin/ecosystem/overview` | Devuelve frentes de trabajo de `ecosistema_items` (con siembra inicial) y estado de integraciones Cloudflare/GitHub. |
+| `POST` | `/admin/ecosystem/items` | Crea o actualiza un frente de trabajo y sus subtareas en `ecosistema_items`. |
+| `DELETE` | `/admin/ecosystem/items` | Elimina un frente de trabajo por `id`. |
+| `POST` | `/admin/ecosystem/config` | Guarda `githubRepo` y `zoneId` del ecosistema en `cpanel_estado` (`ecosystem_config`). |
+| `GET` | `/admin/ecosystem/cloudflare` | Consulta Workers, Pages, bases D1 y registros DNS en vivo desde la API de Cloudflare. |
+| `GET` | `/admin/ecosystem/github` | Consulta repositorio, ramas, últimos commits, PRs, issues y Actions desde la API de GitHub. |
+| `POST` | `/admin/ecosystem/probe` | Sondea desde el edge la disponibilidad y latencia de los endpoints de producción. |
 
 ---
 

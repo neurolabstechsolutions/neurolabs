@@ -7,6 +7,9 @@ routes = [
   { pattern = "api.neurolabsolutions.org", custom_domain = true }
 ]
 
+[triggers]
+crons = ["*/5 * * * *"]
+
 # Variables secretas (configurar con `npx wrangler secret put ...`, NUNCA poner claves aquí):
 # npx wrangler secret put DATABASE_URL
 # npx wrangler secret put AUTH_SECRET

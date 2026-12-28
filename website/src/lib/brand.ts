@@ -8,8 +8,24 @@ export const BRAND = {
   tagline: "Solutions SAS",
   location: "Sitionuevo, Magdalena · Colombia",
   email: "contacto@neurolabsolutions.org",
+  emails: {
+    general: "contacto@neurolabsolutions.org",
+    sales: "ventas@neurolabsolutions.org",
+    marketing: "marketing@neurolabsolutions.org",
+    support: "soporte@neurolabsolutions.org",
+    admin: "admin@neurolabsolutions.org",
+    richard: "richard@neurolabsolutions.org",
+    jafet: "jafet@neurolabsolutions.org",
+  },
   whatsappNumber: "573001234567",
 } as const;
+
+export function getMailtoUrl(email: string, subject?: string, body?: string): string {
+  const parts: string[] = [];
+  if (subject) parts.push(`subject=${encodeURIComponent(subject)}`);
+  if (body) parts.push(`body=${encodeURIComponent(body)}`);
+  return parts.length > 0 ? `mailto:${email}?${parts.join("&")}` : `mailto:${email}`;
+}
 
 export function getWhatsAppUrl(message: string): string {
   return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`;

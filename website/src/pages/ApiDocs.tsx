@@ -1,9 +1,9 @@
 import { useId, useRef, useState } from "react";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { ArrowRight, Check, Copy, Mail } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { AgentDemoWidget } from "@/components/landing/AgentDemoWidget";
-import { getWhatsAppUrl } from "@/lib/brand";
+import { BRAND, getMailtoUrl, getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
 
 interface CodeBlockProps {
   id: string;
@@ -401,7 +401,7 @@ const ApiDocs = () => {
                   </div>
                 </div>
 
-                <div className="mt-8 p-6 rounded-xl bg-white border border-[#E3DED4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="mt-8 p-6 rounded-xl bg-white border border-[#E3DED4] flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <p className="text-sm font-semibold text-[#191816]">
                       ¿Requieres acceso técnico o ficha de seguridad para tu equipo?
@@ -410,16 +410,27 @@ const ApiDocs = () => {
                       Compartimos la guía de integración completa directamente con los responsables autorizados de tu proyecto.
                     </p>
                   </div>
-                  <a
-                    href={getWhatsAppUrl("Hola NeuroLabs, solicitamos información técnica para integración")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track="cta:whatsapp"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#191816] text-[#FAF8F4] text-sm font-semibold hover:bg-[#32302C] transition-colors whitespace-nowrap"
-                  >
-                    <span>Solicitar acceso técnico</span>
-                    <ArrowRight aria-hidden="true" className="w-4 h-4" />
-                  </a>
+                  <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
+                    <a
+                      href={getWhatsAppUrl("Hola NeuroLabs, solicitamos información técnica para integración")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track="cta:whatsapp"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#191816] text-[#FAF8F4] text-sm font-semibold hover:bg-[#32302C] transition-colors whitespace-nowrap"
+                    >
+                      <span>Solicitar acceso técnico</span>
+                      <ArrowRight aria-hidden="true" className="w-4 h-4" />
+                    </a>
+                    <a
+                      href={getMailtoUrl(BRAND.emails.support, "Acceso Técnico / Integración API — NeuroLabs Tech")}
+                      data-track="cta:email_soporte"
+                      onClick={() => trackLandingEvent("cta_docs_email_support", "documentacion", "soporte")}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#FAF8F4] border border-[#CEC7BA] text-[#191816] text-sm font-semibold hover:border-[#191816] transition-colors whitespace-nowrap"
+                    >
+                      <Mail aria-hidden="true" className="w-4 h-4 text-[#1F4E3D]" />
+                      <span>Soporte por correo</span>
+                    </a>
+                  </div>
                 </div>
               </section>
             </div>

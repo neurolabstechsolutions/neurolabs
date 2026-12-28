@@ -1807,6 +1807,644 @@
       }
     }
 
+    /* =====================================================================
+       ECOSYSTEM & WORK MAP MODULE
+    ===================================================================== */
+    #view-ecosystem {
+      display: grid;
+      gap: 16px;
+      min-inline-size: 0;
+    }
+    #view-ecosystem[hidden] { display: none; }
+
+    #view-ecosystem .metric-val {
+      font-size: clamp(18px, 1.9vw, 23px);
+      overflow-wrap: anywhere;
+    }
+    #view-ecosystem .metric-sub {
+      overflow-wrap: anywhere;
+    }
+
+    .eco-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-inline-size: 0;
+    }
+
+    .eco-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-inline-size: 0;
+    }
+
+    .eco-tabs-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+
+    .eco-tablist {
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      gap: 4px;
+      padding-inline: 12px;
+      background: var(--surface-subtle);
+      border-block-end: 1px solid var(--border);
+      scroll-snap-type: inline proximity;
+      scrollbar-width: none;
+    }
+    .eco-tablist::-webkit-scrollbar { display: none; }
+
+    .eco-tab {
+      position: relative;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 14px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      scroll-snap-align: start;
+      transition: color 0.12s ease;
+    }
+    .eco-tab:hover { color: var(--ink); }
+    .eco-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; border-radius: 4px; }
+    .eco-tab[aria-selected="true"] { color: var(--ink); }
+    .eco-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 3px solid var(--brand);
+    }
+
+    .eco-tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .eco-panel-wrap {
+      padding: 16px;
+      display: grid;
+      gap: 16px;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .eco-panel-wrap > * { min-inline-size: 0; }
+
+    .eco-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-inline-size: 0;
+    }
+
+    .eco-topology-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      min-inline-size: 0;
+    }
+
+    .eco-layers-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(circle at 1px 1px, #E5E7EB 1px, transparent 0) 0 0 / 18px 18px,
+        var(--surface-subtle);
+      min-inline-size: 0;
+    }
+    @media (max-width: 1120px) {
+      .eco-layers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .eco-layers-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .eco-layer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-inline-size: 0;
+    }
+
+    .eco-layer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      min-inline-size: 0;
+    }
+    .eco-layer-head span:first-child {
+      overflow-wrap: anywhere;
+      min-inline-size: 0;
+    }
+
+    .eco-node-card {
+      text-align: start;
+      inline-size: 100%;
+      min-inline-size: 0;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      display: grid;
+      gap: 6px;
+      font-family: inherit;
+      color: var(--ink);
+      overflow: hidden;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+    }
+    .eco-node-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .eco-node-card[aria-pressed="true"] {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(15, 81, 50, 0.14);
+    }
+    .eco-node-card.dimmed { opacity: 0.42; }
+
+    .eco-node-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      min-inline-size: 0;
+    }
+    .eco-node-top .dot { flex: none; margin-block-start: 4px; }
+    .eco-node-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .eco-node-host {
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--muted);
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .eco-node-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      padding-block-start: 6px;
+      border-block-start: 1px dashed var(--border);
+      min-inline-size: 0;
+    }
+    .eco-node-foot span {
+      overflow-wrap: anywhere;
+      min-inline-size: 0;
+    }
+
+    .eco-inspector {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      min-inline-size: 0;
+    }
+    .eco-inspector > * { min-inline-size: 0; }
+    .eco-insp-full { grid-column: 1 / -1; }
+    @media (max-width: 760px) {
+      .eco-inspector { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .eco-insp-item-btn {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      inline-size: 100%;
+      min-inline-size: 0;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: start;
+      white-space: normal;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .eco-insp-item-btn:hover {
+      background: #F4F4F5;
+      border-color: var(--border-strong);
+    }
+    .eco-insp-item-btn span:first-child {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .eco-insp-item-btn span:last-child {
+      flex: none;
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .eco-badges-row .tag,
+    .eco-inspector .tag,
+    .eco-work-card .tag,
+    .eco-list-card .tag {
+      white-space: normal;
+      max-inline-size: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.3;
+      text-align: start;
+    }
+
+    .eco-kanban {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      align-items: start;
+      min-inline-size: 0;
+    }
+
+    .eco-col {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: grid;
+      gap: 9px;
+      min-block-size: 180px;
+      min-inline-size: 0;
+    }
+
+    .eco-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-inline: 2px;
+      min-inline-size: 0;
+    }
+    .eco-col-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-inline-size: 0;
+    }
+
+    .eco-work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      display: grid;
+      gap: 8px;
+      box-shadow: var(--shadow-xs);
+      min-inline-size: 0;
+      overflow: hidden;
+    }
+    .eco-work-card:hover { border-color: var(--border-strong); }
+    .eco-work-card strong {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .eco-work-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-inline-size: 0;
+    }
+    .eco-work-meta > span {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .eco-prio {
+      flex: none;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .eco-prio.ALTA { background: var(--danger-soft); color: var(--danger); border-color: #FECACA; }
+    .eco-prio.MEDIA { background: var(--warn-soft); color: var(--warn); border-color: #FDE68A; }
+    .eco-prio.BAJA { background: var(--surface-subtle); color: var(--muted); border-color: var(--border); }
+
+    .eco-progress-bar {
+      block-size: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .eco-progress-fill {
+      block-size: 100%;
+      background: var(--brand);
+      transition: inline-size 0.2s ease;
+    }
+
+    .eco-subtasks {
+      display: grid;
+      gap: 5px;
+      padding-block-start: 6px;
+      border-block-start: 1px solid var(--border);
+      min-inline-size: 0;
+    }
+    .eco-subtask-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      min-inline-size: 0;
+    }
+    .eco-subtask-row input { margin-block-start: 2px; flex: none; }
+    .eco-subtask-row span {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .eco-subtask-row.done span { text-decoration: line-through; color: var(--muted); }
+
+    table.eco-roadmap-table {
+      --label-2: "Sistema / Cliente";
+      --label-3: "Estado";
+      --label-4: "Avance";
+      --label-5: "Rama / Objetivo";
+      --label-6: "Acciones";
+    }
+    table.eco-commits-table {
+      --label-2: "Mensaje";
+      --label-3: "Autor";
+      --label-4: "Fecha";
+    }
+    table.eco-dns-table {
+      --label-2: "Nombre";
+      --label-3: "Destino";
+      --label-4: "Proxy";
+    }
+    table.eco-sec-audit-table {
+      --label-2: "Estado / Uptime 24h";
+      --label-3: "Score";
+      --label-4: "Hallazgos / Cabeceras";
+    }
+    table.eco-sec-events-table {
+      --label-2: "País / Ruta";
+      --label-3: "Evento";
+      --label-4: "Acción";
+    }
+
+    .sev-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      flex: none;
+    }
+    .sev-pill.CRITICAL { background: var(--danger-soft); color: var(--danger); border-color: #FECACA; }
+    .sev-pill.HIGH { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+    .sev-pill.MEDIUM { background: var(--warn-soft); color: var(--warn); border-color: #FDE68A; }
+    .sev-pill.INFO { background: var(--ok-soft); color: var(--ok); border-color: #A7F3D0; }
+
+    /* Live SOC Telemetry & Scan Pipeline */
+    .sec-console-card {
+      border: 1px solid #1E293B;
+      border-radius: var(--radius-md);
+      background: #0B1120;
+      color: #E2E8F0;
+      overflow: hidden;
+      min-inline-size: 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sec-console-head {
+      padding: 11px 14px;
+      background: #111827;
+      border-block-end: 1px solid #1E293B;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sec-console-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .sec-pulse-dot {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      flex: none;
+    }
+    .sec-pulse-dot.running {
+      background: #38BDF8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+    }
+
+    .sec-pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 14px;
+      background: #0F172A;
+      border-block-end: 1px solid #1E293B;
+    }
+    @media (max-width: 780px) {
+      .sec-pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 460px) {
+      .sec-pipeline { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .sec-stage {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #1E293B;
+      background: #0B1120;
+      display: grid;
+      gap: 3px;
+      min-inline-size: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .sec-stage.active {
+      border-color: #38BDF8;
+      background: rgba(56, 189, 248, 0.09);
+    }
+    .sec-stage.done {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .sec-stage.warn {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .sec-stage.fail {
+      border-color: #EF4444;
+      background: rgba(239, 68, 68, 0.1);
+    }
+    .sec-stage-k {
+      font-size: 10.5px;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sec-stage-v {
+      font-size: 12px;
+      font-weight: 600;
+      color: #F1F5F9;
+      overflow-wrap: anywhere;
+    }
+
+    .sec-progress-track {
+      block-size: 3px;
+      background: #1E293B;
+      inline-size: 100%;
+    }
+    .sec-progress-fill {
+      block-size: 100%;
+      inline-size: 0%;
+      background: linear-gradient(90deg, #38BDF8, #10B981);
+      transition: inline-size 0.22s ease;
+    }
+
+    .sec-terminal {
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.8px;
+      line-height: 1.55;
+      max-block-size: 280px;
+      overflow-y: auto;
+      display: grid;
+      gap: 3px;
+      min-inline-size: 0;
+    }
+
+    .sec-log-line {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .sec-log-ts { color: #64748B; flex: none; }
+    .sec-log-tag { color: #38BDF8; font-weight: 600; flex: none; }
+    .sec-log-tag.ok { color: #34D399; }
+    .sec-log-tag.warn { color: #FBBF24; }
+    .sec-log-tag.fail { color: #F87171; }
+    .sec-log-msg { color: #E2E8F0; min-inline-size: 0; }
+    .eco-list-card .table-wrapper tbody th,
+    .eco-list-card .table-wrapper td,
+    #eco-table-region tbody th,
+    #eco-table-region td {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .eco-list-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .eco-list-card .list-row {
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .eco-list-card .list-row-main strong,
+    .eco-list-card .list-row-main span {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .eco-subtask-editor {
+      display: grid;
+      gap: 6px;
+    }
+    .eco-subtask-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-inline-size: 0;
+    }
+    .eco-subtask-edit-row input[type="text"] { flex: 1; min-inline-size: 0; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -1839,21 +2477,21 @@
             <div class="auth-dir-row">
               <div class="auth-dir-main">
                 <span class="auth-dir-name">ERP Cloud &amp; Neon</span>
-                <span class="auth-dir-host mono">neurolabs-erp-cloud.workers.dev</span>
+                <span class="auth-dir-host mono">api.neurolabsolutions.org</span>
               </div>
               <span class="auth-dir-meta mono" id="login-node-erp-pill">-- ms</span>
             </div>
             <div class="auth-dir-row">
               <div class="auth-dir-main">
                 <span class="auth-dir-name">Sitio Corporativo</span>
-                <span class="auth-dir-host mono">neurolabs-web.workers.dev</span>
+                <span class="auth-dir-host mono">neurolabsolutions.org</span>
               </div>
               <span class="auth-dir-meta mono">SPA</span>
             </div>
             <div class="auth-dir-row">
               <div class="auth-dir-main">
                 <span class="auth-dir-name">Sector Público Cultura</span>
-                <span class="auth-dir-host mono">cultura-inventario-web.pages.dev</span>
+                <span class="auth-dir-host mono">cultura.neurolabsolutions.org</span>
               </div>
               <span class="auth-dir-meta mono">Pages</span>
             </div>
@@ -1953,7 +2591,7 @@
                   id="worker-url"
                   name="worker-url"
                   type="url"
-                  value="https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev"
+                  value="https://api.neurolabsolutions.org"
                   aria-describedby="worker-url-hint"
                   aria-invalid="false"
                   data-error="worker-url-error"
@@ -2016,6 +2654,20 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
                   <span>Resumen</span>
                 </span>
+              </button>
+              <button type="button" class="nav-item" data-view="ecosystem">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.5L15.4 7.5"/><path d="M7.5 8.6L10.8 15.4"/><path d="M16.5 8.6L13.2 15.4"/></svg>
+                  <span>Mapa Tecnológico</span>
+                </span>
+                <span id="nav-ecosystem-count" class="nav-count mono">0</span>
+              </button>
+              <button type="button" class="nav-item" data-view="commercial">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M10 5h4v2h-4z"/></svg>
+                  <span>Área Comercial</span>
+                </span>
+                <span id="nav-commercial-count" class="nav-count mono">0</span>
               </button>
               <button type="button" class="nav-item" data-view="systems">
                 <span class="nav-item-main">
@@ -2761,6 +3413,346 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           </div>
         </section>
 
+        <!-- ===== ECOSYSTEM & TECH WORK MAP ===== -->
+        <section id="view-ecosystem" aria-label="Ecosistema y mapa de trabajo tecnológico" hidden>
+          <div class="eco-toolbar">
+            <div class="eco-badges-row">
+              <span class="tag status-inline"><span id="eco-dot-edge" class="dot"></span><span id="eco-badge-edge" class="mono">Edge: sin sondeo</span></span>
+              <span class="tag status-inline"><span id="eco-dot-cf" class="dot"></span><span id="eco-badge-cf" class="mono">Cloudflare API: verificando</span></span>
+              <span class="tag status-inline"><span id="eco-dot-gh" class="dot"></span><span id="eco-badge-gh" class="mono">GitHub: verificando</span></span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-eco-probe">Probar red en vivo</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-eco-sync-live">Sincronizar CF + GitHub</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-eco-new-item">+ Nuevo frente de trabajo</button>
+            </div>
+          </div>
+
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <span class="metric-label">Endpoints en línea</span>
+              <span class="metric-val mono" id="eco-kpi-online">--/--</span>
+              <span class="metric-sub" id="eco-kpi-online-sub">Pendiente de sondeo</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Frentes de trabajo</span>
+              <span class="metric-val mono" id="eco-kpi-items">0</span>
+              <span class="metric-sub" id="eco-kpi-items-sub">0% avance global</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Cloudflare Stack</span>
+              <span class="metric-val mono" id="eco-kpi-cf">5W · 2P · 1D1</span>
+              <span class="metric-sub" id="eco-kpi-cf-sub">neurolabsolutions.org</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">GitHub Actividad</span>
+              <span class="metric-val mono" id="eco-kpi-gh">--</span>
+              <span class="metric-sub" id="eco-kpi-gh-sub">neurolabstechsolutions/neurolabs</span>
+            </div>
+          </div>
+
+          <div class="eco-tabs-shell">
+            <div class="eco-tablist" role="tablist" aria-label="Vistas del ecosistema tecnológico NeuroLabs">
+              <button type="button" class="eco-tab" role="tab" id="eco-tab-topology" data-eco-tab="topology" aria-selected="true" tabindex="0">
+                <span>Mapa de Arquitectura</span>
+                <span class="eco-tab-count mono" id="eco-count-nodes">12</span>
+              </button>
+              <button type="button" class="eco-tab" role="tab" id="eco-tab-roadmap" data-eco-tab="roadmap" aria-selected="false" tabindex="-1">
+                <span>Mapa de Trabajo &amp; Roadmap</span>
+                <span class="eco-tab-count mono" id="eco-count-roadmap">0</span>
+              </button>
+              <button type="button" class="eco-tab" role="tab" id="eco-tab-github" data-eco-tab="github" aria-selected="false" tabindex="-1">
+                <span>GitHub &amp; Commits</span>
+                <span class="eco-tab-count mono" id="eco-count-commits">--</span>
+              </button>
+              <button type="button" class="eco-tab" role="tab" id="eco-tab-cloudflare" data-eco-tab="cloudflare" aria-selected="false" tabindex="-1">
+                <span>Cloudflare Live (DNS / Workers / D1)</span>
+                <span class="eco-tab-count mono" id="eco-count-cf">--</span>
+              </button>
+              <button type="button" class="eco-tab" role="tab" id="eco-tab-security" data-eco-tab="security" aria-selected="false" tabindex="-1">
+                <span>Seguridad &amp; Alertas 24/7</span>
+                <span class="eco-tab-count mono" id="eco-count-alerts">0</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Topología -->
+            <div role="tabpanel" id="eco-panel-topology" aria-labelledby="eco-tab-topology" tabindex="0">
+              <div class="eco-panel-wrap">
+                <div class="eco-filter-bar">
+                  <div class="segmented" role="group" aria-label="Filtrar nodos del ecosistema">
+                    <button type="button" class="seg-btn eco-topo-filter" data-topo-filter="ALL" aria-pressed="true">Todo el ecosistema</button>
+                    <button type="button" class="seg-btn eco-topo-filter" data-topo-filter="CORE" aria-pressed="false">Núcleo NeuroLabs</button>
+                    <button type="button" class="seg-btn eco-topo-filter" data-topo-filter="PUNTAJE" aria-pressed="false">Puntaje Perfecto</button>
+                    <button type="button" class="seg-btn eco-topo-filter" data-topo-filter="CULTURA" aria-pressed="false">Cultura</button>
+                    <button type="button" class="seg-btn eco-topo-filter" data-topo-filter="SGDEA" aria-pressed="false">SGDEA Alcaldías</button>
+                  </div>
+                  <span class="field-hint">Haz clic en cualquier nodo para inspeccionar su URL, base de datos, estado en vivo y tareas activas.</span>
+                </div>
+
+                <div class="eco-topology-stage">
+                  <div id="eco-layers-grid" class="eco-layers-grid" aria-label="Topología de arquitectura NeuroLabs"></div>
+                  <aside id="eco-node-inspector" class="eco-inspector" aria-label="Inspector del nodo seleccionado"></aside>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Mapa de Trabajo & Roadmap -->
+            <div role="tabpanel" id="eco-panel-roadmap" aria-labelledby="eco-tab-roadmap" hidden="until-found">
+              <div class="eco-panel-wrap">
+                <div class="eco-filter-bar">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <select id="eco-roadmap-project-filter" class="select" aria-label="Filtrar frentes por sistema o cliente" style="min-inline-size:210px;">
+                      <option value="ALL">Todos los sistemas y clientes</option>
+                      <option value="svc-puntaje-perfecto">Puntaje Perfecto (ICFES)</option>
+                      <option value="svc-neurolabs-erp">NeuroLabs ERP Contable</option>
+                      <option value="svc-cultura-sicp">SICP Secretaría de Cultura</option>
+                      <option value="svc-sgdea-alcaldias">SGDEA Microservicios · Alcaldías</option>
+                      <option value="svc-neurolabs-web">Web Corporativa (neurolabsolutions.org)</option>
+                      <option value="infra-cloudflare">Infraestructura Cloudflare &amp; cPanel</option>
+                    </select>
+                    <select id="eco-roadmap-prio-filter" class="select" aria-label="Filtrar por prioridad">
+                      <option value="ALL">Todas las prioridades</option>
+                      <option value="ALTA">Prioridad Alta</option>
+                      <option value="MEDIA">Prioridad Media</option>
+                      <option value="BAJA">Prioridad Baja</option>
+                    </select>
+                  </div>
+                  <div class="segmented" role="group" aria-label="Modo de visualización del mapa de trabajo">
+                    <button type="button" class="seg-btn eco-roadmap-mode" data-rm-mode="kanban" aria-pressed="true">Tablero Kanban</button>
+                    <button type="button" class="seg-btn eco-roadmap-mode" data-rm-mode="table" aria-pressed="false">Tabla Ejecutiva</button>
+                  </div>
+                </div>
+
+                <div id="eco-kanban-board" class="eco-kanban"></div>
+
+                <div id="eco-table-region" tabindex="0" role="region" aria-labelledby="eco-roadmap-table-caption" class="table-wrapper" style="border:1px solid var(--border);border-radius:var(--radius-md);" hidden>
+                  <table class="eco-roadmap-table">
+                    <caption id="eco-roadmap-table-caption" class="sr-only">Frentes de trabajo y entregables tecnológicos de NeuroLabs</caption>
+                    <thead>
+                      <tr>
+                        <th>Frente / Entregable</th>
+                        <th>Sistema / Cliente</th>
+                        <th>Estado</th>
+                        <th>Avance</th>
+                        <th>Rama / Objetivo</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="eco-roadmap-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: GitHub & Commits -->
+            <div role="tabpanel" id="eco-panel-github" aria-labelledby="eco-tab-github" hidden="until-found">
+              <div class="eco-panel-wrap">
+                <form id="eco-gh-repo-form" style="display:flex;align-items:end;gap:10px;flex-wrap:wrap;">
+                  <div class="field" style="flex:1 1 260px;max-inline-size:380px;">
+                    <label for="eco-gh-repo-input">Repositorio GitHub (owner/repo)</label>
+                    <input id="eco-gh-repo-input" type="text" placeholder="neurolabstechsolutions/neurolabs" required />
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm" style="padding-block:8.5px;">Guardar y sincronizar</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-eco-gh-refresh" style="padding-block:8.5px;">Actualizar GitHub</button>
+                </form>
+
+                <div id="eco-gh-notice" class="inline-notice warn" hidden></div>
+                <div id="eco-gh-content" style="display:grid;gap:14px;"></div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Cloudflare Live -->
+            <div role="tabpanel" id="eco-panel-cloudflare" aria-labelledby="eco-tab-cloudflare" hidden="until-found">
+              <div class="eco-panel-wrap">
+                <div class="eco-filter-bar">
+                  <span class="field-hint">Inventario real de Workers, Pages, bases D1 y registros DNS de <span class="mono">neurolabsolutions.org</span>.</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-eco-cf-refresh">Actualizar desde Cloudflare</button>
+                </div>
+                <div id="eco-cf-notice" class="inline-notice warn" hidden></div>
+                <div id="eco-cf-content" style="display:grid;gap:14px;"></div>
+              </div>
+            </div>
+
+            <!-- Panel 5: Seguridad, Vulnerabilidades y Notificaciones 24/7 -->
+            <div role="tabpanel" id="eco-panel-security" aria-labelledby="eco-tab-security" hidden="until-found">
+              <div class="eco-panel-wrap">
+                <div class="eco-filter-bar">
+                  <span class="field-hint">Escaneo automático cada 5 min (Cron Cloudflare), auditoría de cabeceras/exposición, bloqueo anti-fuerza bruta y alertas en vivo.</span>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-sec-scan">Ejecutar escaneo ahora</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-sec-test-alert">Enviar alerta de prueba</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-sec-resolve-all">Marcar alertas resueltas</button>
+                  </div>
+                </div>
+
+                <!-- Consola SOC en Vivo (Conexión y Trazas Reales) -->
+                <div id="sec-live-console" class="sec-console-card" hidden>
+                  <div class="sec-console-head">
+                    <div class="sec-console-title">
+                      <span id="sec-pulse-dot" class="sec-pulse-dot"></span>
+                      <span>Inspector Edge &amp; Telemetría de Seguridad en Vivo</span>
+                      <span id="sec-scan-target-pill" class="tag mono" style="background:#1E293B;color:#93C5FD;border-color:#334155;">Listo</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span id="sec-scan-pct" class="mono" style="font-size:12px;color:#94A3B8;">0%</span>
+                      <button type="button" id="btn-sec-hide-console" class="btn btn-ghost btn-xs" style="color:#CBD5E1;">Ocultar</button>
+                    </div>
+                  </div>
+                  <div class="sec-progress-track">
+                    <div id="sec-scan-bar" class="sec-progress-fill"></div>
+                  </div>
+                  <div class="sec-pipeline" aria-label="Etapas de conexión del escaneo">
+                    <div id="sec-stg-edge" class="sec-stage">
+                      <span class="sec-stage-k">1 · Enlace Edge</span>
+                      <span class="sec-stage-v" id="sec-stg-edge-v">En espera</span>
+                    </div>
+                    <div id="sec-stg-auth" class="sec-stage">
+                      <span class="sec-stage-k">2 · TLS / Zero Trust / BD</span>
+                      <span class="sec-stage-v" id="sec-stg-auth-v">En espera</span>
+                    </div>
+                    <div id="sec-stg-hdr" class="sec-stage">
+                      <span class="sec-stage-k">3 · Cabeceras HTTP</span>
+                      <span class="sec-stage-v" id="sec-stg-hdr-v">En espera</span>
+                    </div>
+                    <div id="sec-stg-vuln" class="sec-stage">
+                      <span class="sec-stage-k">4 · Sonda /.env /.git</span>
+                      <span class="sec-stage-v" id="sec-stg-vuln-v">En espera</span>
+                    </div>
+                  </div>
+                  <div id="sec-scan-log" class="sec-terminal" role="log" aria-live="polite" aria-label="Registro en vivo del escaneo de seguridad"></div>
+                </div>
+
+                <div class="metric-strip">
+                  <div class="metric-cell">
+                    <span class="metric-label">Salud 24h</span>
+                    <span class="metric-val mono" id="sec-kpi-uptime">--%</span>
+                    <span class="metric-sub" id="sec-kpi-uptime-sub">Cron cada 5 min</span>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">Postura Seguridad</span>
+                    <span class="metric-val mono" id="sec-kpi-score">--/100</span>
+                    <span class="metric-sub" id="sec-kpi-score-sub">Cabeceras y sondas</span>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">Alertas Abiertas</span>
+                    <span class="metric-val mono" id="sec-kpi-alerts">0</span>
+                    <span class="metric-sub" id="sec-kpi-alerts-sub">Sin incidentes activos</span>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">Defensa Activa</span>
+                    <span class="metric-val mono" id="sec-kpi-blocked">0</span>
+                    <span class="metric-sub" id="sec-kpi-blocked-sub">IPs bloqueadas · eventos</span>
+                  </div>
+                </div>
+
+                <div class="eco-list-card">
+                  <div class="panel-head">
+                    <h2>Auditoría de disponibilidad y vulnerabilidades por dominio</h2>
+                    <span class="mono" style="font-size:12px;color:var(--muted);" id="sec-last-scan-label">Pendiente</span>
+                  </div>
+                  <div tabindex="0" role="region" aria-label="Auditoría de seguridad por dominio" class="table-wrapper">
+                    <table class="eco-sec-audit-table">
+                      <thead>
+                        <tr>
+                          <th>Servicio / URL</th>
+                          <th>Estado / Uptime 24h</th>
+                          <th>Score</th>
+                          <th>Hallazgos y cabeceras</th>
+                        </tr>
+                      </thead>
+                      <tbody id="sec-audit-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="split-2">
+                  <div class="eco-list-card">
+                    <div class="panel-head">
+                      <h2>Alertas e incidentes</h2>
+                      <span class="tag mono" id="sec-alerts-pill">0 abiertas</span>
+                    </div>
+                    <div id="sec-alerts-list" class="list-rows"></div>
+                  </div>
+
+                  <div class="eco-list-card">
+                    <div class="panel-head">
+                      <h2>Intrusiones e IPs bloqueadas</h2>
+                      <span class="tag mono" id="sec-blocked-pill">0 bloqueadas</span>
+                    </div>
+                    <div class="panel-body" style="border-block-end:1px solid var(--border);padding:12px 16px;">
+                      <form id="sec-manual-block-form" style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;">
+                        <div class="field" style="flex:1 1 170px;">
+                          <label for="sec-block-ip">Bloquear IP manualmente</label>
+                          <input id="sec-block-ip" type="text" placeholder="Ej. 190.24.xx.xx" required />
+                        </div>
+                        <button type="submit" class="btn btn-danger btn-sm" style="padding-block:8.5px;">Bloquear 24h</button>
+                      </form>
+                    </div>
+                    <div tabindex="0" role="region" aria-label="Eventos de seguridad e intrusiones" class="table-wrapper">
+                      <table class="eco-sec-events-table">
+                        <thead>
+                          <tr>
+                            <th>IP</th>
+                            <th>País / Ruta</th>
+                            <th>Evento</th>
+                            <th>Acción</th>
+                          </tr>
+                        </thead>
+                        <tbody id="sec-events-tbody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="eco-list-card">
+                  <div class="panel-head">
+                    <h2>Canales de notificación en tiempo real (Telegram / Discord / Slack / Webhook)</h2>
+                    <span class="tag mono" id="sec-channels-status-pill">Sin configurar</span>
+                  </div>
+                  <div class="panel-body">
+                    <form id="sec-channels-form" style="display:grid;gap:12px;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                        <label class="checkbox-row">
+                          <input id="sec-ch-enabled" type="checkbox" checked />
+                          <span>Activar envío automático de alertas ante caídas, vulnerabilidades y ataques</span>
+                        </label>
+                        <div class="field" style="flex:0 1 250px;">
+                          <label for="sec-ch-severity">Severidad mínima a notificar</label>
+                          <select id="sec-ch-severity">
+                            <option value="HIGH">Altas y Críticas (Recomendado)</option>
+                            <option value="CRITICAL">Solo Críticas</option>
+                            <option value="ALL">Todas (incluye recuperaciones)</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-grid-2">
+                        <div class="field">
+                          <label for="sec-ch-tg-token">Telegram Bot Token (de @BotFather)</label>
+                          <input id="sec-ch-tg-token" type="password" placeholder="Deja vacío para conservar el actual..." autocomplete="off" />
+                        </div>
+                        <div class="field">
+                          <label for="sec-ch-tg-chat">Telegram Chat ID (tuyo o de grupo)</label>
+                          <input id="sec-ch-tg-chat" type="text" placeholder="Ej. 123456789 o -100..." />
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="sec-ch-webhook">Webhook URL (Discord, Slack, n8n o Zapier)</label>
+                        <input id="sec-ch-webhook" type="url" placeholder="https://discord.com/api/webhooks/... (deja vacío para conservar)" />
+                      </div>
+
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                        <button type="submit" class="btn btn-primary btn-sm">Guardar configuración</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- ===== CLOUDFLARE DOCS (PRIVATE SAAS) ===== -->
         <section id="view-docs" aria-label="Documentación técnica de proyectos Cloudflare" hidden>
           <div class="panel">
@@ -2783,6 +3775,121 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             </div>
           </div>
         </section>
+
+        <!-- ===== ÁREA COMERCIAL (RICHARD ACOSTA · PORTAL INDEPENDIENTE) ===== -->
+        <section id="view-commercial" aria-label="Supervisión del Área Comercial" hidden>
+          <div class="panel" style="margin-block-end:16px;">
+            <div class="panel-head">
+              <div>
+                <h2>Área Comercial — Richard Nixon Acosta Almarales</h2>
+                <p>Subdominio independiente <a href="https://comercial.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" class="mono">comercial.neurolabsolutions.org</a> con rol aislado (sin acceso a claves maestras ni finanzas).</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="https://comercial.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Abrir Portal Comercial ↗</a>
+                <button type="button" id="btn-comm-refresh" class="btn btn-primary btn-sm">Actualizar Comercial</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="comm-access-summary" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface-subtle); margin-block-end:14px;">
+                <div>
+                  <strong style="font-size:13.5px;">Richard Nixon Acosta Almarales</strong>
+                  <div class="mono" style="font-size:12px; color:var(--muted);">Usuario: richard · Correo: richard@neurolabsolutions.org</div>
+                </div>
+                <div id="comm-access-badges" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"></div>
+              </div>
+
+              <form id="comm-access-form" style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+                <div class="field" style="flex:1; min-inline-size:220px;">
+                  <label for="comm-new-pass">Asignar o cambiar clave de Richard (mín. 6 caracteres)</label>
+                  <input id="comm-new-pass" type="text" placeholder="Escribe o genera una clave segura para Richard" autocomplete="off" />
+                </div>
+                <button type="button" id="btn-comm-gen-pass" class="btn btn-secondary btn-sm">Generar clave</button>
+                <button type="submit" class="btn btn-primary btn-sm">Guardar Clave y Activar</button>
+                <button type="button" id="btn-comm-toggle-active" class="btn btn-secondary btn-sm">Suspender / Reactivar</button>
+                <button type="button" id="btn-comm-revoke" class="btn btn-danger-ghost btn-sm">Cerrar Sesiones</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-block-end:16px;" id="comm-admin-kpis">
+            <div class="kpi-card">
+              <div class="kpi-label">Pipeline Abierto (Setup)</div>
+              <div id="comm-kpi-setup" class="kpi-value mono">$0</div>
+              <div id="comm-kpi-open-sub" class="kpi-sub">0 negociaciones activas</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">MRR Potencial</div>
+              <div id="comm-kpi-mrr" class="kpi-value mono">$0</div>
+              <div id="comm-kpi-weighted-sub" class="kpi-sub">Ponderado: $0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Ventas Cerradas</div>
+              <div id="comm-kpi-won" class="kpi-value mono">$0</div>
+              <div id="comm-kpi-won-sub" class="kpi-sub">0 contratos ganados</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Proyectos Comerciales</div>
+              <div id="comm-kpi-projs" class="kpi-value mono">0</div>
+              <div id="comm-kpi-follow-sub" class="kpi-sub">0 seguimientos pendientes</div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; margin-block-end:16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Prospectos y Negociaciones de Ventas</h2>
+                  <p>Sincronizado desde <span class="mono">comercial.neurolabsolutions.org</span></p>
+                </div>
+              </div>
+              <div class="panel-body" id="comm-admin-opps"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Proyectos y Alianzas Comerciales</h2>
+                  <p>Iniciativas activas del Director Comercial</p>
+                </div>
+              </div>
+              <div class="panel-body" id="comm-admin-projs"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Metas 2027 y Directriz de Dirección</h2>
+                <p>Valores visibles en la barra de objetivos de Richard</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <form id="comm-config-form" style="display:grid; gap:12px;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+                  <div class="field">
+                    <label for="comm-cfg-mrr">Meta MRR Q1 (COP)</label>
+                    <input id="comm-cfg-mrr" type="number" min="0" step="100000" />
+                  </div>
+                  <div class="field">
+                    <label for="comm-cfg-setup">Meta Setup Q1 (COP)</label>
+                    <input id="comm-cfg-setup" type="number" min="0" step="100000" />
+                  </div>
+                  <div class="field">
+                    <label for="comm-cfg-contracts">Meta Contratos Q1</label>
+                    <input id="comm-cfg-contracts" type="number" min="1" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="comm-cfg-notes">Directriz estratégica visible para Richard</label>
+                  <input id="comm-cfg-notes" type="text" />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary btn-sm">Guardar Metas Comerciales</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -2790,6 +3897,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       <button type="button" class="mbn-btn" data-view="overview" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
         <span>Resumen</span>
+      </button>
+      <button type="button" class="mbn-btn" data-view="ecosystem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.5L15.4 7.5"/><path d="M7.5 8.6L10.8 15.4"/><path d="M16.5 8.6L13.2 15.4"/></svg>
+        <span>Mapa</span>
       </button>
       <button type="button" class="mbn-btn" data-view="systems">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
@@ -2802,10 +3913,6 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       <button type="button" class="mbn-btn" data-view="domains">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         <span>Dominios</span>
-      </button>
-      <button type="button" class="mbn-btn" data-view="costs">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
-        <span>Costos</span>
       </button>
       <button type="button" class="mbn-btn" data-view="tenants">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
@@ -3131,6 +4238,107 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     </form>
   </dialog>
 
+  <dialog id="modal-eco-item" class="dialog-wide" closedby="any" aria-labelledby="eco-modal-title">
+    <div class="dialog-head">
+      <h1 id="eco-modal-title">Nuevo frente de trabajo</h1>
+      <button type="button" class="btn btn-sm btn-ghost" data-close="modal-eco-item">Cerrar</button>
+    </div>
+    <form id="eco-item-form">
+      <div class="dialog-body">
+        <input id="eco-item-id" type="hidden" />
+        <div class="field">
+          <label for="eco-item-titulo">Título del frente o entregable</label>
+          <input id="eco-item-titulo" type="text" placeholder="Ej. Puntaje Perfecto · Módulo de simulacros en vivo" required autofocus />
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="eco-item-proyecto">Sistema / Nodo vinculado</label>
+            <select id="eco-item-proyecto">
+              <option value="svc-puntaje-perfecto">Puntaje Perfecto (ICFES)</option>
+              <option value="svc-neurolabs-erp">NeuroLabs ERP Contable</option>
+              <option value="svc-cultura-sicp">SICP Secretaría de Cultura</option>
+              <option value="svc-sgdea-alcaldias">SGDEA Microservicios · Alcaldías</option>
+              <option value="svc-neurolabs-web">Web Corporativa (neurolabsolutions.org)</option>
+              <option value="infra-cloudflare">Infraestructura Cloudflare &amp; cPanel</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="eco-item-cliente">Cliente / Producto</label>
+            <input id="eco-item-cliente" type="text" placeholder="Ej. Puntaje Perfecto (ICFES)" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="eco-item-estado">Estado del flujo</label>
+            <select id="eco-item-estado">
+              <option value="BACKLOG">Por hacer (Backlog)</option>
+              <option value="EN_PROGRESO">En progreso</option>
+              <option value="REVISION">En revisión / QA</option>
+              <option value="PRODUCCION">En producción</option>
+              <option value="BLOQUEADO">Bloqueado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="eco-item-prioridad">Prioridad</label>
+            <select id="eco-item-prioridad">
+              <option value="ALTA">Alta</option>
+              <option value="MEDIA">Media</option>
+              <option value="BAJA">Baja</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="eco-item-area">Área tecnológica</label>
+            <input id="eco-item-area" type="text" placeholder="Frontend / Worker API / D1 / DIAN" />
+          </div>
+          <div class="field">
+            <label for="eco-item-responsable">Responsable</label>
+            <input id="eco-item-responsable" type="text" placeholder="Equipo NeuroLabs" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="eco-item-rama">Rama Git</label>
+            <input id="eco-item-rama" type="text" placeholder="main" />
+          </div>
+          <div class="field">
+            <label for="eco-item-fecha">Fecha objetivo</label>
+            <input id="eco-item-fecha" type="date" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="eco-item-url">URL de despliegue / prueba</label>
+            <input id="eco-item-url" type="url" placeholder="https://puntajeperfecto.neurolabsolutions.org" />
+          </div>
+          <div class="field">
+            <label for="eco-item-progreso">Avance manual (%) si no hay subtareas</label>
+            <input id="eco-item-progreso" type="number" min="0" max="100" value="0" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="eco-item-notas">Notas técnicas</label>
+          <input id="eco-item-notas" type="text" placeholder="Contexto técnico, dependencias o entregables clave..." />
+        </div>
+        <div class="field">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <label>Subtareas / Checklist</label>
+            <button type="button" class="btn btn-secondary btn-xs" id="btn-eco-add-subtask">+ Agregar subtarea</button>
+          </div>
+          <div id="eco-subtasks-editor" class="eco-subtask-editor"></div>
+        </div>
+      </div>
+      <div class="dialog-foot" style="justify-content:space-between;">
+        <button type="button" class="btn btn-danger btn-sm" id="btn-eco-delete-item" hidden>Eliminar frente</button>
+        <div style="display:flex;gap:8px;margin-inline-start:auto;">
+          <button type="button" class="btn btn-secondary" data-close="modal-eco-item">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-eco-save-item">Guardar en Neon</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
       const s = document.createElement('script');
@@ -3142,7 +4350,30 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     const SERVICES_CATALOG_KEY = 'nl_cpanel_services_v1';
     const DOMAIN_PLAN_KEY = 'nl_cpanel_domain_v1';
     const CLIENT_DOMAINS_KEY = 'nl_cpanel_client_domains_v1';
-    const DEFAULT_WORKER = 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev';
+    const DEFAULT_WORKER = 'https://api.neurolabsolutions.org';
+    const LEGACY_URL_MAP = {
+      'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev': 'https://api.neurolabsolutions.org',
+      'https://neurolabs-web.neurolabs-tech-solutions.workers.dev': 'https://neurolabsolutions.org',
+      'https://neurolabs-saas-admin.pages.dev': 'https://admin.neurolabsolutions.org',
+      'https://cultura-inventario-api.neurolabs-tech-solutions.workers.dev': 'https://cultura-api.neurolabsolutions.org',
+      'https://cultura-inventario-web.pages.dev': 'https://cultura.neurolabsolutions.org',
+    };
+
+    function normalizeServiceUrl(u) {
+      const clean = String(u || '').trim().replace(/\/+$/, '');
+      return LEGACY_URL_MAP[clean.toLowerCase()] || clean;
+    }
+
+    function normalizeServiceList(list) {
+      let changed = false;
+      for (const svc of list || []) {
+        const nextW = normalizeServiceUrl(svc.workerUrl);
+        const nextF = normalizeServiceUrl(svc.webUrl);
+        if (nextW !== svc.workerUrl) { svc.workerUrl = nextW; changed = true; }
+        if (nextF !== svc.webUrl) { svc.webUrl = nextF; changed = true; }
+      }
+      return changed;
+    }
 
     const DEFAULT_SERVICES = [
       {
@@ -3151,7 +4382,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         category: 'ERP & Contabilidad',
         serviceType: 'SAAS',
         workerUrl: DEFAULT_WORKER,
-        webUrl: 'https://neurolabs-saas-admin.pages.dev',
+        webUrl: 'https://admin.neurolabsolutions.org',
         subApi: 'api',
         subWeb: 'admin',
         builtin: true,
@@ -3163,7 +4394,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         serviceType: 'WEB',
         siteId: 'neurolabs-web',
         workerUrl: DEFAULT_WORKER,
-        webUrl: 'https://neurolabs-web.neurolabs-tech-solutions.workers.dev',
+        webUrl: 'https://neurolabsolutions.org',
         subApi: 'web-analytics',
         subWeb: 'www',
         builtin: true,
@@ -3179,10 +4410,45 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         subWeb: 'puntajeperfecto',
         builtin: true,
       },
+      {
+        id: 'svc-cultura-sicp',
+        name: 'SICP Secretaría de Cultura',
+        category: 'Sector Público',
+        serviceType: 'SAAS',
+        workerUrl: 'https://cultura-api.neurolabsolutions.org',
+        webUrl: 'https://cultura.neurolabsolutions.org',
+        subApi: 'cultura-api',
+        subWeb: 'cultura',
+        builtin: true,
+      },
+      {
+        id: 'svc-sgdea-alcaldias',
+        name: 'NeuroLabs SGDEA Microservicios',
+        category: 'Gestión Documental · Ley 594',
+        serviceType: 'SAAS',
+        workerUrl: 'https://sgdea-api.neurolabsolutions.org',
+        webUrl: 'https://sgdea.neurolabsolutions.org',
+        subApi: 'sgdea-api',
+        subWeb: 'sgdea',
+        builtin: true,
+      },
+      {
+        id: 'svc-neurolabs-comercial',
+        name: 'Portal Dirección Comercial',
+        category: 'CRM & Ventas 2027',
+        serviceType: 'SAAS',
+        workerUrl: 'https://comercial.neurolabsolutions.org',
+        webUrl: 'https://comercial.neurolabsolutions.org',
+        subApi: 'api',
+        subWeb: 'comercial',
+        builtin: true,
+      },
     ];
 
     const VIEW_TITLES = {
       overview: 'Resumen',
+      ecosystem: 'Ecosistema y Mapa de Trabajo',
+      commercial: 'Área Comercial · Richard Acosta',
       systems: 'Sistemas',
       web_demand: 'Demanda Web',
       domains: 'Dominios',
@@ -3224,6 +4490,27 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       filter: 'ALL',
       lastSyncAt: null,
       pendingDeleteServiceId: null,
+      ecosystem: {
+        loaded: false,
+        activeTab: 'topology',
+        topoFilter: 'ALL',
+        selectedNodeId: 'node-pp-web',
+        roadmapProjectFilter: 'ALL',
+        roadmapPrioFilter: 'ALL',
+        roadmapMode: 'kanban',
+        config: { githubRepo: 'neurolabstechsolutions/neurolabs', zoneId: '0874463b4805d9f65edf1919b8f8c3a1', rootDomain: 'neurolabsolutions.org' },
+        integrations: { cloudflareConfigured: false, githubTokenConfigured: false, githubRepo: 'neurolabstechsolutions/neurolabs' },
+        items: [],
+        probes: {},
+        probeCheckedAt: null,
+        github: null,
+        cloudflare: null,
+        security: null,
+      },
+      commercial: {
+        loaded: false,
+        data: null,
+      },
     };
 
     const $ = (id) => document.getElementById(id);
@@ -3235,7 +4522,13 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     function ensureDefaultServices() {
       let added = false;
       for (const def of DEFAULT_SERVICES) {
-        if (!state.services.some((s) => s.id === def.id)) {
+        const defWorker = normalizeServiceUrl(def.workerUrl).toLowerCase();
+        const exists = state.services.some((s) => {
+          if (s.id === def.id) return true;
+          if (!isWebService(def) && !isWebService(s) && normalizeServiceUrl(s.workerUrl).toLowerCase() === defWorker) return true;
+          return false;
+        });
+        if (!exists) {
           state.services.push({ ...def });
           added = true;
         }
@@ -3261,6 +4554,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         state.services = DEFAULT_SERVICES.map((d) => ({ ...d }));
       }
       ensureDefaultServices();
+      if (normalizeServiceList(state.services)) {
+        saveCatalogToStorage();
+      }
 
       try {
         const dRaw = localStorage.getItem(DOMAIN_PLAN_KEY);
@@ -3478,15 +4774,48 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
 
     async function probeService(svc) {
       const isWeb = isWebService(svc);
-      const entry = { online: false, pingMs: null, saasCompatible: false, webOnly: isWeb, count: 0, error: '' };
+      const entry = { online: false, pingMs: null, saasCompatible: false, webOnly: isWeb, count: 0, info: '', error: '' };
+      let edgeHit = null;
+      const isHttpPortal =
+        svc.id === 'svc-sgdea-alcaldias' ||
+        svc.id === 'svc-neurolabs-comercial';
       try {
-        const h = isWeb && svc.webUrl ? await pingWebTarget(svc.webUrl) : await pingServer(svc.workerUrl);
+        const h = (isWeb || isHttpPortal) && svc.webUrl ? await pingWebTarget(svc.webUrl) : await pingServer(svc.workerUrl);
         entry.online = true;
         entry.pingMs = h.pingMs ?? null;
+        if (h?.database) entry.info = `BD: ${h.database}`;
       } catch (err) {
-        entry.error = err.message || 'Sin conexión';
-        state.serviceStatus[svc.id] = entry;
-        return entry;
+        const primary = getPrimaryService();
+        const targetUrl = (isWeb || isHttpPortal) && svc.webUrl
+          ? svc.webUrl.trim().replace(/\/+$/, '')
+          : `${svc.workerUrl.trim().replace(/\/+$/, '')}/health`;
+        let edgeOk = false;
+        if (primary && state.masterKey) {
+          try {
+            const edgeRes = await apiFetchForService(primary, '/admin/ecosystem/probe', {
+              method: 'POST',
+              body: JSON.stringify({ targets: [{ id: svc.id, url: targetUrl }] }),
+            });
+            edgeHit = edgeRes?.results?.[0] || null;
+            if (edgeHit?.online) {
+              entry.online = true;
+              entry.pingMs = edgeHit.pingMs ?? null;
+              entry.info = edgeHit.database
+                ? `Edge OK · BD: ${edgeHit.database}`
+                : 'Edge OK (CORS origen cliente)';
+              edgeOk = true;
+            } else if (edgeHit?.error) {
+              entry.error = `Edge: ${edgeHit.error}`;
+            }
+          } catch {
+            // Mantener diagnóstico del navegador si el edge no estuvo disponible
+          }
+        }
+        if (!edgeOk) {
+          if (!entry.error) entry.error = err.message || 'Sin conexión';
+          state.serviceStatus[svc.id] = entry;
+          return entry;
+        }
       }
 
       if (isWeb) {
@@ -3500,13 +4829,36 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         return entry;
       }
 
+      const isStandaloneApp =
+        svc.id === 'svc-puntaje-perfecto' ||
+        svc.id === 'svc-cultura-sicp' ||
+        svc.id === 'svc-sgdea-alcaldias' ||
+        svc.id === 'svc-neurolabs-comercial' ||
+        /puntajeperfecto|cultura|sgdea|comercial/i.test(`${svc.workerUrl || ''} ${svc.name || ''}`);
+
+      if (isStandaloneApp) {
+        entry.saasCompatible = false;
+        if (!entry.info) {
+          if (svc.id === 'svc-sgdea-alcaldias') entry.info = '9 Microservicios + Keycloak (Tunnel)';
+          else if (svc.id === 'svc-neurolabs-comercial') entry.info = 'CRM Comercial 24/7 (HTTP OK)';
+          else entry.info = 'App independiente (/health OK)';
+        }
+        state.telemetryByService[svc.id] = null;
+        state.serviceStatus[svc.id] = entry;
+        return entry;
+      }
+
       try {
         const t = await apiFetchForService(svc, '/admin/tenants', { method: 'GET' });
         entry.saasCompatible = true;
         entry.count = (t.empresas || []).length;
       } catch (err) {
         entry.saasCompatible = false;
-        entry.error = err.status === 404 ? 'Solo /health (sin /admin/tenants)' : err.message;
+        if (err.status === 404) {
+          entry.info = 'Solo /health (sin /admin/tenants)';
+        } else {
+          entry.error = err.status ? `Admin HTTP ${err.status}` : (err.message || 'Sin /admin/tenants');
+        }
       }
 
       if (entry.saasCompatible) {
@@ -3535,6 +4887,13 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       $('topbar-title').textContent = VIEW_TITLES[viewId];
       $('app-shell').classList.remove('drawer-open');
       if (viewId === 'docs') renderDocsView();
+      if (viewId === 'ecosystem') {
+        if (!state.ecosystem.loaded) loadEcosystemAll(false);
+        else renderEcosystemView();
+      }
+      if (viewId === 'commercial') {
+        loadCommercialAdminOverview(state.commercial.loaded);
+      }
     }
 
     document.querySelectorAll('.nav-item[data-view], .mbn-btn[data-view]').forEach((btn) => {
@@ -3791,7 +5150,8 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           if (svc.webUrl) addRow('Web', svc.webUrl, true);
           addRow('Subdominio', `${svc.subApi || 'api'}.${rootDom}`);
           if (st.saasCompatible) addRow('Clientes', `${st.count} activos`);
-          else if (st.error) addRow('Estado', st.error);
+          else if (st.error) addRow('Diagnóstico', st.error);
+          else if (st.info) addRow('Modo', st.info);
         }
 
         const foot = document.createElement('div');
@@ -4591,7 +5951,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           { label: 'Runtime / Flags', value: 'compatibility_date = 2025-02-01 · nodejs_compat', mono: true },
           { label: 'Dependencias clave', value: '@neondatabase/serverless ^0.10.4 · wrangler ^3.109.0', mono: true },
           { label: 'Seguridad Auth', value: 'PBKDF2-SHA256 (100000 iter) · JWT HS256 (7 días) + token_version' },
-          { label: 'Secretos Env', value: 'DATABASE_URL, AUTH_SECRET, MASTER_ADMIN_KEY, CLOUDFLARE_ACCOUNT_ID?, CLOUDFLARE_API_TOKEN?', mono: true },
+          { label: 'Secretos Env', value: 'DATABASE_URL, AUTH_SECRET, MASTER_ADMIN_KEY, CLOUDFLARE_ACCOUNT_ID?, CLOUDFLARE_API_TOKEN?, CLOUDFLARE_ZONE_ID?, GITHUB_TOKEN?, GITHUB_REPO?', mono: true },
         ],
         sections: [
           {
@@ -4605,13 +5965,14 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                 ['empresa_registros', 'schema_neon.sql', 'Registros por colección/ID (índice idx_empresa_registros_lookup, lotes de 150 vía UNNEST).'],
                 ['v_facturas / v_asientos_contables / v_movimientos_tesoreria', 'schema_neon.sql', 'Vistas SQL sobre registros sincronizados.'],
                 ['api_metricas_diarias', 'ensureSchemaUpgrades()', 'Conteo diario por categoría (classifyPath + recordRequestMetric en ctx.waitUntil).'],
-                ['cpanel_estado', 'ensureSchemaUpgrades()', 'Estado compartido multi-sistema de neurolabs-saas-admin.'],
+                ['cpanel_estado', 'ensureSchemaUpgrades()', 'Estado compartido multi-sistema de neurolabs-saas-admin y configuración del ecosistema.'],
+                ['ecosistema_items', 'ensureSchemaUpgrades()', 'Frentes de trabajo, subtareas, prioridades y estados del Mapa de Trabajo Tecnológico.'],
                 ['web_metricas_diarias / web_referrers_diarios', 'ensureSchemaUpgrades()', 'Vistas web, eventos CTA, rutas, países y fuentes de referencia.'],
               ],
             },
           },
           {
-            title: 'Inventario completo de 24 rutas HTTP',
+            title: 'Inventario completo de rutas HTTP',
             table: {
               headers: ['Auth', 'Ruta', 'Función real'],
               rows: [
@@ -4639,6 +6000,11 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                 ['X-Master-Key', 'POST /admin/domains/register', 'Solicita registro de dominio en Cloudflare Registrar.'],
                 ['X-Master-Key', 'GET /admin/cpanel-state', 'Lee catálogo de sistemas y configuración de dominios del cPanel.'],
                 ['X-Master-Key', 'POST /admin/cpanel-state', 'Guarda catálogo multi-sistema del cPanel en Neon.'],
+                ['X-Master-Key', 'GET /admin/ecosystem/overview', 'Frentes de trabajo del Mapa Tecnológico + estado de integraciones.'],
+                ['X-Master-Key', 'POST / DELETE /admin/ecosystem/items', 'CRUD de frentes de trabajo y subtareas en Neon (ecosistema_items).'],
+                ['X-Master-Key', 'GET /admin/ecosystem/cloudflare', 'Inventario en vivo de Workers, Pages, D1 y DNS de Cloudflare.'],
+                ['X-Master-Key', 'GET /admin/ecosystem/github', 'Commits, ramas, PRs, issues y Actions desde GitHub API.'],
+                ['X-Master-Key', 'POST /admin/ecosystem/probe', 'Sondeo edge de disponibilidad y latencia de endpoints en producción.'],
               ],
             },
           },
@@ -4716,11 +6082,12 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         ],
         sections: [
           {
-            title: 'Todas las vistas operativas reales (9 vistas)',
+            title: 'Todas las vistas operativas reales (10 vistas)',
             table: {
               headers: ['Vista (data-view)', 'Sección UI', 'Funciones exactas'],
               rows: [
                 ['overview', 'Resumen', 'KPIs de sistemas en línea, clientes activos, ediciones, alertas, registros y enlaces rápidos.'],
+                ['ecosystem', 'Mapa Tecnológico', 'Topología de 4 capas, Mapa de Trabajo Kanban/Tabla en Neon, GitHub Live, Cloudflare Live y sondeo edge.'],
                 ['systems', 'Sistemas', 'Directorio multi-sistema, alta/edición, Plantilla SICP Cultura y sincronización con cpanel_estado en Neon.'],
                 ['web_demand', 'Demanda Web', 'Métricas 7/30/90d vía GET /admin/web-analytics, gráfica SVG 14d, top páginas, países, referrers y CTAs.'],
                 ['domains', 'Dominios', 'Cloudflare Registrar (/admin/domains/*), planificador DNS raíz y marcas personalizadas por cliente.'],
@@ -5832,6 +7199,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
 
         state.services = mergedServices;
         const addedDefaults = ensureDefaultServices();
+        const migratedUrls = normalizeServiceList(state.services);
         if (remote.domainConfig?.rootDomain) {
           state.domainConfig = remote.domainConfig;
         }
@@ -5844,7 +7212,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         saveDomainToStorage();
         saveClientDomainsToStorage();
 
-        if (extrasLocales.length > 0 || extraClientDomains.length > 0 || addedDefaults) {
+        if (extrasLocales.length > 0 || extraClientDomains.length > 0 || addedDefaults || migratedUrls) {
           await syncCpanelStateToCloud();
         }
       } catch (err) {
@@ -5900,6 +7268,11 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       renderSupportSelector();
       renderInfraView();
       renderDocsView();
+      if (probeAll) {
+        loadEcosystemAll(false);
+      } else {
+        renderEcosystemView();
+      }
     }
 
     async function selectActiveService(serviceId, targetView = null) {
@@ -6160,7 +7533,8 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       if (btnLabel) btnLabel.textContent = 'Verificando acceso...';
 
       try {
-        const url = $('worker-url').value.trim().replace(/\/+$/, '');
+        const url = normalizeServiceUrl($('worker-url').value);
+        $('worker-url').value = url;
         const key = $('master-key').value.trim();
         state.masterKey = key;
 
@@ -6258,8 +7632,8 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     $('btn-preset-cultura').addEventListener('click', () => {
       $('svc-name').value = 'SICP Secretaría de Cultura';
       $('svc-category').value = 'Sector Público';
-      $('svc-worker-url').value = 'https://cultura-inventario-api.neurolabs-tech-solutions.workers.dev';
-      $('svc-web-url').value = 'https://cultura-inventario-web.pages.dev';
+      $('svc-worker-url').value = 'https://cultura-api.neurolabsolutions.org';
+      $('svc-web-url').value = 'https://cultura.neurolabsolutions.org';
       $('svc-sub-api').value = 'cultura-api';
       $('svc-sub-web').value = 'cultura';
     });
@@ -6664,6 +8038,2025 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       a.remove();
       URL.revokeObjectURL(url);
       showToast('ok', `Archivo ${doc.filename} descargado.`);
+    });
+
+    // =========================================================================
+    // ECOSISTEMA TECNOLÓGICO, TOPOLOGÍA, ROADMAP, GITHUB & CLOUDFLARE LIVE
+    // =========================================================================
+    const ECO_LAYERS = [
+      { id: 'EDGE_ORIGIN', title: '01 · Dominio, DNS & Git' },
+      { id: 'WORKERS_PAGES', title: '02 · Workers & Pages' },
+      { id: 'DATABASES', title: '03 · Bases de Datos' },
+      { id: 'CLIENTS_APPS', title: '04 · Clientes y Productos' },
+    ];
+
+    const ECO_NODES = [
+      {
+        id: 'node-dns-domain',
+        layer: 'EDGE_ORIGIN',
+        group: 'CORE',
+        projectKey: 'infra-cloudflare',
+        name: 'neurolabsolutions.org',
+        sub: 'Cloudflare Registrar + DNS (13 registros)',
+        url: 'https://neurolabsolutions.org',
+        probeId: 'edge-web',
+        docId: 'global',
+        connections: ['Workers Edge', 'Pages cPanel', 'Email Routing MX'],
+        tech: 'Zone 0874463b... · Proxied + SPF/DKIM',
+      },
+      {
+        id: 'node-github-repo',
+        layer: 'EDGE_ORIGIN',
+        group: 'CORE',
+        projectKey: 'infra-cloudflare',
+        name: 'GitHub Monorepo',
+        sub: 'neurolabstechsolutions/neurolabs',
+        url: 'https://github.com/neurolabstechsolutions/neurolabs',
+        probeId: null,
+        docId: 'global',
+        connections: ['src/ (ERP)', 'cloudflare-worker/', 'website/', 'saas-admin/', 'puntaje-perfecto/'],
+        tech: 'Rama principal: main · CI/CD Pages',
+      },
+      {
+        id: 'node-erp-cloud',
+        layer: 'WORKERS_PAGES',
+        group: 'CORE',
+        projectKey: 'svc-neurolabs-erp',
+        name: 'neurolabs-erp-cloud',
+        sub: 'api.neurolabsolutions.org',
+        url: 'https://api.neurolabsolutions.org',
+        probeId: 'edge-api',
+        docId: 'neurolabs-erp-cloud',
+        connections: ['Neon PostgreSQL', 'ERP Desktop', 'saas-admin', 'neurolabs-web'],
+        tech: 'Cloudflare Worker (TS) · 30+ rutas JWT/Master',
+      },
+      {
+        id: 'node-web-corp',
+        layer: 'WORKERS_PAGES',
+        group: 'CORE',
+        projectKey: 'svc-neurolabs-web',
+        name: 'neurolabs-web',
+        sub: 'neurolabsolutions.org',
+        url: 'https://neurolabsolutions.org',
+        probeId: 'edge-web',
+        docId: 'neurolabs-web',
+        connections: ['WebDemandTracker -> /public/web-hit'],
+        tech: 'Worker Static Assets (React + Vite SPA)',
+      },
+      {
+        id: 'node-saas-admin',
+        layer: 'WORKERS_PAGES',
+        group: 'CORE',
+        projectKey: 'infra-cloudflare',
+        name: 'neurolabs-saas-admin',
+        sub: 'admin.neurolabsolutions.org',
+        url: 'https://admin.neurolabsolutions.org',
+        probeId: 'edge-admin',
+        docId: 'neurolabs-saas-admin',
+        connections: ['neurolabs-erp-cloud (/admin/*)', 'Cloudflare API', 'GitHub API'],
+        tech: 'Cloudflare Pages (main) · X-Master-Key',
+      },
+      {
+        id: 'node-pp-api',
+        layer: 'WORKERS_PAGES',
+        group: 'PUNTAJE',
+        projectKey: 'svc-puntaje-perfecto',
+        name: 'puntajeperfecto-api',
+        sub: 'puntajeperfecto-api.neurolabsolutions.org',
+        url: 'https://puntajeperfecto-api.neurolabsolutions.org',
+        probeId: 'edge-pp-api',
+        docId: 'puntaje-perfecto',
+        connections: ['D1 puntajeperfecto-db', 'puntajeperfecto-web'],
+        tech: 'Cloudflare Worker · JWT + PBKDF2 + 18 tablas',
+      },
+      {
+        id: 'node-cultura-api',
+        layer: 'WORKERS_PAGES',
+        group: 'CULTURA',
+        projectKey: 'svc-cultura-sicp',
+        name: 'cultura-inventario-api',
+        sub: 'cultura-api.neurolabsolutions.org',
+        url: 'https://cultura-api.neurolabsolutions.org',
+        probeId: 'edge-cultura-api',
+        docId: 'cultura-inventario-api',
+        connections: ['Neon DB Cultura', 'cultura-inventario-web'],
+        tech: 'Cloudflare Worker · Repo externo Cultura',
+      },
+      {
+        id: 'node-neon-db',
+        layer: 'DATABASES',
+        group: 'CORE',
+        projectKey: 'svc-neurolabs-erp',
+        name: 'Neon PostgreSQL',
+        sub: 'Multi-tenant ERP + cPanel + Roadmap + Cultura',
+        url: '',
+        probeId: 'edge-api',
+        docId: 'neurolabs-erp-cloud',
+        connections: ['empresas', 'empresa_registros', 'cpanel_estado', 'ecosistema_items'],
+        tech: 'Serverless Postgres · UNNEST batches 150',
+      },
+      {
+        id: 'node-d1-pp',
+        layer: 'DATABASES',
+        group: 'PUNTAJE',
+        projectKey: 'svc-puntaje-perfecto',
+        name: 'D1 puntajeperfecto-db',
+        sub: 'ENAM · 5876fe17-e6a1-4647-a420-1c0ddfecf2be',
+        url: '',
+        probeId: 'edge-pp-api',
+        docId: 'puntaje-perfecto',
+        connections: ['18 tablas LMS', '25 dominios ICFES', 'schema_neon.sql listo'],
+        tech: 'Cloudflare D1 SQLite Edge',
+      },
+      {
+        id: 'node-erp-desktop',
+        layer: 'CLIENTS_APPS',
+        group: 'CORE',
+        projectKey: 'svc-neurolabs-erp',
+        name: 'ERP Contable v3.4.1',
+        sub: 'Electron Windows + Firma DIAN (.p12)',
+        url: '',
+        probeId: null,
+        docId: 'erp-desktop',
+        connections: ['31 módulos TabActiva', 'WS-Security DIAN', 'Sync Neon 24/7'],
+        tech: 'React + Vite + Electron Main Node.js',
+      },
+      {
+        id: 'node-pp-web',
+        layer: 'CLIENTS_APPS',
+        group: 'PUNTAJE',
+        projectKey: 'svc-puntaje-perfecto',
+        name: 'Cliente: Puntaje Perfecto',
+        sub: 'puntajeperfecto.neurolabsolutions.org',
+        url: 'https://puntajeperfecto.neurolabsolutions.org',
+        probeId: 'edge-pp-web',
+        docId: 'puntaje-perfecto',
+        connections: ['Aula PDF/DOCX protegida', 'Videoteca semanas', 'Simulacros ICFES'],
+        tech: 'Worker Static Assets (React + Tailwind)',
+      },
+      {
+        id: 'node-cultura-web',
+        layer: 'CLIENTS_APPS',
+        group: 'CULTURA',
+        projectKey: 'svc-cultura-sicp',
+        name: 'Cliente: SICP Cultura',
+        sub: 'cultura.neurolabsolutions.org',
+        url: 'https://cultura.neurolabsolutions.org',
+        probeId: 'edge-cultura-web',
+        docId: 'cultura-inventario-web',
+        connections: ['Control Patrimonial', 'Inventario Bienes Públicos'],
+        tech: 'Cloudflare Pages (Next.js App Router)',
+      },
+      {
+        id: 'node-comercial-portal',
+        layer: 'WORKERS_PAGES',
+        group: 'CORE',
+        projectKey: 'infra-cloudflare',
+        name: 'neurolabs-comercial',
+        sub: 'comercial.neurolabsolutions.org',
+        url: 'https://comercial.neurolabsolutions.org',
+        probeId: 'edge-comercial',
+        docId: 'global',
+        connections: ['api.neurolabsolutions.org (/commercial/*)', 'CRM + Tarifario 2027'],
+        tech: 'Cloudflare Worker Assets · JWT Comercial aislado',
+      },
+      {
+        id: 'node-sgdea-gateway',
+        layer: 'EDGE_ORIGIN',
+        group: 'SGDEA',
+        projectKey: 'svc-sgdea-alcaldias',
+        name: 'SGDEA Gateway (Kong + Keycloak)',
+        sub: 'sgdea-api.neurolabsolutions.org (vía Tunnel / K8s)',
+        url: '',
+        probeId: null,
+        docId: 'global',
+        connections: ['9 Microservicios Java 21 / Node', 'Keycloak 24 OIDC/RBAC'],
+        tech: 'Kong 3.x DB-less · OAuth2 · Rate Limiting',
+      },
+      {
+        id: 'node-sgdea-services',
+        layer: 'WORKERS_PAGES',
+        group: 'SGDEA',
+        projectKey: 'svc-sgdea-alcaldias',
+        name: 'SGDEA Core (9 Microservicios)',
+        sub: 'Repo · TRD · Expedientes · BPM · Búsqueda · Auditoría',
+        url: '',
+        probeId: null,
+        docId: 'global',
+        connections: ['Flowable BPMN 7', 'Apache Camel (SUIT/SECOP)', 'SHA-256 NTC 5029'],
+        tech: 'Java 21 + Spring Boot 3 + Node.js · Repo Neurolasb-SGDA',
+      },
+      {
+        id: 'node-sgdea-data',
+        layer: 'DATABASES',
+        group: 'SGDEA',
+        projectKey: 'svc-sgdea-alcaldias',
+        name: 'SGDEA Data (PG + MinIO + ES + MQ)',
+        sub: 'PostgreSQL Multi-DB + MinIO S3 + Elasticsearch + RabbitMQ',
+        url: '',
+        probeId: null,
+        docId: 'global',
+        connections: ['Buckets S3 SSE', 'Append-only Auditoría', 'Cola AMQP /sgdea'],
+        tech: 'Docker Compose / Kubernetes Kustomize',
+      },
+      {
+        id: 'node-sgdea-web',
+        layer: 'CLIENTS_APPS',
+        group: 'SGDEA',
+        projectKey: 'svc-sgdea-alcaldias',
+        name: 'Producto SaaS: web-sgdea (Alcaldías)',
+        sub: 'sgdea.neurolabsolutions.org (Objetivo SaaS Magdalena)',
+        url: '',
+        probeId: null,
+        docId: 'global',
+        connections: ['Ventanilla Única', 'TRD AGN Ley 594', 'Expedientes Digitales'],
+        tech: 'React 19 + Vite 8 + Tailwind v4 + Keycloak JS',
+      },
+    ];
+
+    const ECO_COLUMNS = [
+      { id: 'BACKLOG', label: 'Por hacer', dot: '' },
+      { id: 'EN_PROGRESO', label: 'En progreso', dot: 'info' },
+      { id: 'REVISION', label: 'En revisión', dot: 'warn' },
+      { id: 'PRODUCCION', label: 'En producción', dot: 'ok' },
+      { id: 'BLOQUEADO', label: 'Bloqueado', dot: 'bad' },
+    ];
+
+    const ECO_STATUS_LABELS = Object.fromEntries(ECO_COLUMNS.map((c) => [c.id, c.label]));
+
+    const ECO_PROJECT_LABELS = {
+      'svc-puntaje-perfecto': 'Puntaje Perfecto',
+      'svc-neurolabs-erp': 'ERP Contable',
+      'svc-cultura-sicp': 'SICP Cultura',
+      'svc-sgdea-alcaldias': 'SGDEA Alcaldías',
+      'svc-neurolabs-web': 'Web Corporativa',
+      'infra-cloudflare': 'Cloudflare & cPanel',
+    };
+
+    function switchEcoTab(tabId, moveFocus = false) {
+      state.ecosystem.activeTab = tabId;
+      const tabs = Array.from(document.querySelectorAll('.eco-tab[data-eco-tab]'));
+      for (const tab of tabs) {
+        const active = tab.dataset.ecoTab === tabId;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active) {
+          tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+          if (moveFocus) tab.focus();
+        }
+        const panel = $(`eco-panel-${tab.dataset.ecoTab}`);
+        if (panel) {
+          if (active) {
+            panel.removeAttribute('hidden');
+            panel.tabIndex = 0;
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+            panel.removeAttribute('tabindex');
+          }
+        }
+      }
+      renderEcosystemView();
+    }
+
+    document.querySelectorAll('.eco-tab[data-eco-tab]').forEach((tab, idx, allTabs) => {
+      tab.addEventListener('click', () => switchEcoTab(tab.dataset.ecoTab, false));
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % allTabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + allTabs.length) % allTabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = allTabs.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          switchEcoTab(allTabs[nextIdx].dataset.ecoTab, true);
+        }
+      });
+      const panel = $(`eco-panel-${tab.dataset.ecoTab}`);
+      if (panel) {
+        panel.addEventListener('beforematch', () => switchEcoTab(tab.dataset.ecoTab, false));
+      }
+    });
+
+    async function probeEcosystemEdge(silent = true) {
+      const primary = getPrimaryService();
+      if (!primary || !state.masterKey) return;
+      try {
+        const res = await apiFetchForService(primary, '/admin/ecosystem/probe', {
+          method: 'POST',
+          body: JSON.stringify({}),
+        });
+        const map = {};
+        for (const r of res.results || []) map[r.id] = r;
+        state.ecosystem.probes = map;
+        state.ecosystem.probeCheckedAt = res.checkedAt || new Date().toISOString();
+        if (!silent) {
+          const up = (res.results || []).filter((r) => r.online).length;
+          showToast('ok', `Sondeo edge completado: ${up}/${(res.results || []).length} endpoints en línea.`);
+        }
+      } catch (err) {
+        if (!silent) showToast('error', `Error probando red: ${err.message}`);
+      }
+      renderEcosystemView();
+    }
+
+    async function loadEcosystemCloudflare(silent = true) {
+      const primary = getPrimaryService();
+      if (!primary || !state.masterKey) return;
+      try {
+        const cf = await apiFetchForService(primary, '/admin/ecosystem/cloudflare', { method: 'GET' });
+        state.ecosystem.cloudflare = cf;
+        state.ecosystem.integrations.cloudflareConfigured = Boolean(cf?.configured);
+        if (!silent) showToast('ok', 'Inventario Cloudflare actualizado.');
+      } catch (err) {
+        state.ecosystem.cloudflare = { configured: false, errors: [err.message] };
+        if (!silent) showToast('error', err.message);
+      }
+      renderEcosystemView();
+    }
+
+    async function loadEcosystemGitHub(silent = true) {
+      const primary = getPrimaryService();
+      if (!primary || !state.masterKey) return;
+      try {
+        const repoParam = state.ecosystem.config?.githubRepo
+          ? `?repo=${encodeURIComponent(state.ecosystem.config.githubRepo)}`
+          : '';
+        const gh = await apiFetchForService(primary, `/admin/ecosystem/github${repoParam}`, { method: 'GET' });
+        state.ecosystem.github = gh;
+        if (typeof gh.tokenConfigured === 'boolean') {
+          state.ecosystem.integrations.githubTokenConfigured = gh.tokenConfigured;
+        }
+        if (!silent && gh.ok) showToast('ok', `GitHub sincronizado (${gh.repo}).`);
+      } catch (err) {
+        state.ecosystem.github = { ok: false, error: err.message, commits: [], branches: [], pulls: [], issues: [], workflows: [] };
+        if (!silent) showToast('error', err.message);
+      }
+      renderEcosystemView();
+    }
+
+    async function loadEcosystemAll(showFeedback = false) {
+      const primary = getPrimaryService();
+      if (!primary || !state.masterKey) return;
+      try {
+        const ov = await apiFetchForService(primary, '/admin/ecosystem/overview', { method: 'GET' });
+        state.ecosystem.items = Array.isArray(ov.items) ? ov.items : [];
+        if (ov.config) state.ecosystem.config = ov.config;
+        if (ov.integrations) state.ecosystem.integrations = ov.integrations;
+        state.ecosystem.loaded = true;
+        $('eco-gh-repo-input').value = state.ecosystem.config.githubRepo || 'neurolabstechsolutions/neurolabs';
+      } catch (err) {
+        console.warn('Error cargando ecosistema:', err?.message || err);
+        if (showFeedback) showToast('error', err.message);
+      }
+      renderEcosystemView();
+      await Promise.all([
+        probeEcosystemEdge(true),
+        loadEcosystemCloudflare(true),
+        loadEcosystemGitHub(true),
+        loadEcosystemSecurity(true),
+      ]);
+      if (showFeedback) showToast('ok', 'Ecosistema sincronizado con Neon, Cloudflare y GitHub.');
+    }
+
+    function getNodeHealth(node) {
+      if (node.probeId && state.ecosystem.probes[node.probeId]) {
+        const p = state.ecosystem.probes[node.probeId];
+        return {
+          dot: p.online ? 'ok' : 'bad',
+          label: p.online ? `UP · ${p.pingMs ?? '--'} ms` : (p.error || 'Sin enlace'),
+          detail: p,
+        };
+      }
+      if (node.id === 'node-github-repo') {
+        const gh = state.ecosystem.github;
+        if (!gh) return { dot: '', label: 'Pendiente GitHub', detail: null };
+        if (gh.ok) return { dot: 'ok', label: `${gh.commits?.length || 0} commits`, detail: null };
+        return { dot: 'warn', label: gh.needsToken ? 'Requiere GITHUB_TOKEN' : 'Error GitHub', detail: null };
+      }
+      if (node.id === 'node-erp-desktop') {
+        return { dot: 'info', label: 'Electron v3.4.1', detail: null };
+      }
+      return { dot: '', label: 'Sin sondeo', detail: null };
+    }
+
+    function renderEcoTopology() {
+      const grid = $('eco-layers-grid');
+      const insp = $('eco-node-inspector');
+      if (!grid || !insp) return;
+
+      const filter = state.ecosystem.topoFilter || 'ALL';
+      grid.textContent = '';
+
+      for (const layer of ECO_LAYERS) {
+        const col = document.createElement('div');
+        col.className = 'eco-layer-col';
+
+        const head = document.createElement('div');
+        head.className = 'eco-layer-head';
+        const layerNodes = ECO_NODES.filter((n) => n.layer === layer.id);
+        const hTitle = document.createElement('span');
+        hTitle.textContent = layer.title;
+        const hCnt = document.createElement('span');
+        hCnt.className = 'mono';
+        hCnt.textContent = String(layerNodes.length);
+        head.append(hTitle, hCnt);
+        col.appendChild(head);
+
+        for (const node of layerNodes) {
+          const health = getNodeHealth(node);
+          const linkedItems = state.ecosystem.items.filter((it) => it.proyectoId === node.projectKey);
+          const matchesFilter = filter === 'ALL' || node.group === filter;
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `eco-node-card${matchesFilter ? '' : ' dimmed'}`;
+          card.setAttribute('aria-pressed', String(state.ecosystem.selectedNodeId === node.id));
+          card.addEventListener('click', () => {
+            state.ecosystem.selectedNodeId = node.id;
+            renderEcoTopology();
+          });
+
+          const top = document.createElement('div');
+          top.className = 'eco-node-top';
+          const title = document.createElement('span');
+          title.className = 'eco-node-title';
+          title.textContent = node.name;
+          const dot = document.createElement('span');
+          dot.className = `dot ${health.dot}`.trim();
+          dot.title = health.label;
+          top.append(title, dot);
+
+          const sub = document.createElement('span');
+          sub.className = 'eco-node-host mono';
+          sub.textContent = node.sub;
+
+          const foot = document.createElement('div');
+          foot.className = 'eco-node-foot';
+          const stTxt = document.createElement('span');
+          stTxt.className = 'mono';
+          stTxt.textContent = health.label;
+          const taskCnt = document.createElement('span');
+          taskCnt.className = 'mono';
+          taskCnt.textContent = `${linkedItems.length} frente(s)`;
+          foot.append(stTxt, taskCnt);
+
+          card.append(top, sub, foot);
+          col.appendChild(card);
+        }
+        grid.appendChild(col);
+      }
+
+      // Inspector panel
+      const sel = ECO_NODES.find((n) => n.id === state.ecosystem.selectedNodeId) || ECO_NODES[0];
+      const selHealth = getNodeHealth(sel);
+      const selItems = state.ecosystem.items.filter((it) => it.proyectoId === sel.projectKey);
+      insp.textContent = '';
+
+      const iHead = document.createElement('div');
+      iHead.className = 'eco-insp-full';
+      iHead.style.display = 'flex';
+      iHead.style.alignItems = 'flex-start';
+      iHead.style.justifyContent = 'space-between';
+      iHead.style.gap = '10px';
+      iHead.style.flexWrap = 'wrap';
+
+      const iTitleWrap = document.createElement('div');
+      iTitleWrap.style.minInlineSize = '0';
+      iTitleWrap.style.flex = '1 1 240px';
+      const iEyebrow = document.createElement('div');
+      iEyebrow.className = 'nav-label';
+      iEyebrow.style.padding = '0';
+      iEyebrow.textContent = ECO_LAYERS.find((l) => l.id === sel.layer)?.title || 'Nodo';
+      const iTitle = document.createElement('h3');
+      iTitle.style.margin = '4px 0 2px';
+      iTitle.style.fontSize = '15px';
+      iTitle.style.overflowWrap = 'anywhere';
+      iTitle.textContent = sel.name;
+      const iSub = document.createElement('div');
+      iSub.className = 'mono';
+      iSub.style.fontSize = '11.5px';
+      iSub.style.color = 'var(--muted)';
+      iSub.style.overflowWrap = 'anywhere';
+      iSub.textContent = sel.sub;
+      iTitleWrap.append(iEyebrow, iTitle, iSub);
+
+      const iBadge = document.createElement('span');
+      iBadge.className = 'tag status-inline';
+      const bDot = document.createElement('span');
+      bDot.className = `dot ${selHealth.dot}`.trim();
+      const bTxt = document.createElement('span');
+      bTxt.className = 'mono';
+      bTxt.textContent = selHealth.label;
+      iBadge.append(bDot, bTxt);
+      iHead.append(iTitleWrap, iBadge);
+
+      const iLeftCol = document.createElement('div');
+      iLeftCol.style.display = 'grid';
+      iLeftCol.style.gap = '10px';
+      iLeftCol.style.alignContent = 'start';
+
+      const iTech = document.createElement('div');
+      iTech.className = 'docs-kv-item';
+      const tLbl = document.createElement('span');
+      tLbl.className = 'docs-kv-label';
+      tLbl.textContent = 'Arquitectura';
+      const tVal = document.createElement('span');
+      tVal.className = 'docs-kv-val mono';
+      tVal.textContent = sel.tech;
+      iTech.append(tLbl, tVal);
+
+      const iConn = document.createElement('div');
+      iConn.style.display = 'grid';
+      iConn.style.gap = '6px';
+      const cLbl = document.createElement('span');
+      cLbl.className = 'docs-kv-label';
+      cLbl.textContent = 'Conexiones y dependencias';
+      const cTags = document.createElement('div');
+      cTags.style.display = 'flex';
+      cTags.style.flexWrap = 'wrap';
+      cTags.style.gap = '6px';
+      for (const c of sel.connections) {
+        const tg = document.createElement('span');
+        tg.className = 'tag mono';
+        tg.textContent = c;
+        cTags.appendChild(tg);
+      }
+      iConn.append(cLbl, cTags);
+      iLeftCol.append(iTech, iConn);
+
+      const iWork = document.createElement('div');
+      iWork.style.display = 'grid';
+      iWork.style.gap = '6px';
+      iWork.style.alignContent = 'start';
+      const wLbl = document.createElement('span');
+      wLbl.className = 'docs-kv-label';
+      wLbl.textContent = `Frentes de trabajo vinculados (${selItems.length})`;
+      iWork.appendChild(wLbl);
+
+      if (selItems.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'field-hint';
+        empty.textContent = 'Sin frentes registrados para este nodo.';
+        iWork.appendChild(empty);
+      } else {
+        for (const it of selItems) {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'eco-insp-item-btn';
+          const sp1 = document.createElement('span');
+          sp1.textContent = it.titulo;
+          const sp2 = document.createElement('span');
+          sp2.className = 'mono';
+          sp2.textContent = `${it.progreso ?? 0}%`;
+          row.append(sp1, sp2);
+          row.addEventListener('click', () => openEcoItemDialog(it));
+          iWork.appendChild(row);
+        }
+      }
+
+      const iActions = document.createElement('div');
+      iActions.className = 'eco-insp-full';
+      iActions.style.display = 'flex';
+      iActions.style.flexWrap = 'wrap';
+      iActions.style.gap = '8px';
+      iActions.style.paddingBlockStart = '4px';
+
+      const btnNewForNode = document.createElement('button');
+      btnNewForNode.type = 'button';
+      btnNewForNode.className = 'btn btn-primary btn-xs';
+      btnNewForNode.textContent = '+ Crear frente aquí';
+      btnNewForNode.addEventListener('click', () => {
+        openEcoItemDialog(null, {
+          proyectoId: sel.projectKey,
+          cliente: ECO_PROJECT_LABELS[sel.projectKey] || sel.name,
+          urlProduccion: sel.url || '',
+        });
+      });
+      iActions.appendChild(btnNewForNode);
+
+      if (sel.url) {
+        const openLink = document.createElement('a');
+        openLink.className = 'btn btn-secondary btn-xs';
+        openLink.href = sel.url;
+        openLink.target = '_blank';
+        openLink.rel = 'noopener noreferrer';
+        openLink.textContent = 'Abrir URL';
+        iActions.appendChild(openLink);
+      }
+
+      if (sel.docId) {
+        const btnDoc = document.createElement('button');
+        btnDoc.type = 'button';
+        btnDoc.className = 'btn btn-ghost btn-xs';
+        btnDoc.textContent = 'Ver ficha técnica';
+        btnDoc.addEventListener('click', () => {
+          state.selectedDocProjectId = sel.docId;
+          switchView('docs');
+        });
+        iActions.appendChild(btnDoc);
+      }
+
+      insp.append(iHead, iLeftCol, iWork, iActions);
+    }
+
+    async function persistEcoItem(payload) {
+      const primary = getPrimaryService();
+      const res = await apiFetchForService(primary, '/admin/ecosystem/items', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+      const saved = res.item;
+      const idx = state.ecosystem.items.findIndex((i) => i.id === saved.id);
+      if (idx >= 0) state.ecosystem.items[idx] = saved;
+      else state.ecosystem.items.unshift(saved);
+      renderEcosystemView();
+      return saved;
+    }
+
+    async function toggleEcoSubtask(item, subtaskId) {
+      const nextSubs = (item.subtareas || []).map((s) =>
+        s.id === subtaskId ? { ...s, hecha: !s.hecha } : s
+      );
+      try {
+        await persistEcoItem({ ...item, subtareas: nextSubs });
+        showToast('ok', 'Avance guardado en Neon.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    }
+
+    function getFilteredRoadmapItems() {
+      const proj = state.ecosystem.roadmapProjectFilter || 'ALL';
+      const prio = state.ecosystem.roadmapPrioFilter || 'ALL';
+      return (state.ecosystem.items || []).filter((it) => {
+        if (proj !== 'ALL' && it.proyectoId !== proj) return false;
+        if (prio !== 'ALL' && it.prioridad !== prio) return false;
+        return true;
+      });
+    }
+
+    function renderEcoRoadmap() {
+      const board = $('eco-kanban-board');
+      const tableReg = $('eco-table-region');
+      const tbody = $('eco-roadmap-tbody');
+      if (!board || !tableReg || !tbody) return;
+
+      const items = getFilteredRoadmapItems();
+      const isTable = state.ecosystem.roadmapMode === 'table';
+      board.hidden = isTable;
+      tableReg.hidden = !isTable;
+
+      if (!isTable) {
+        board.textContent = '';
+        for (const colDef of ECO_COLUMNS) {
+          const colItems = items.filter((i) => (i.estado || 'BACKLOG') === colDef.id);
+          const colEl = document.createElement('div');
+          colEl.className = 'eco-col';
+
+          const cHead = document.createElement('div');
+          cHead.className = 'eco-col-head';
+          const cTitle = document.createElement('span');
+          cTitle.className = 'eco-col-title';
+          const cDot = document.createElement('span');
+          cDot.className = `dot ${colDef.dot}`.trim();
+          const cLabel = document.createElement('span');
+          cLabel.textContent = colDef.label;
+          cTitle.append(cDot, cLabel);
+
+          const cCount = document.createElement('span');
+          cCount.className = 'tag mono';
+          cCount.textContent = String(colItems.length);
+          cHead.append(cTitle, cCount);
+          colEl.appendChild(cHead);
+
+          if (colItems.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'field-hint';
+            empty.style.padding = '8px 2px';
+            empty.textContent = 'Sin frentes aquí.';
+            colEl.appendChild(empty);
+          }
+
+          for (const it of colItems) {
+            const card = document.createElement('article');
+            card.className = 'eco-work-card';
+
+            const meta = document.createElement('div');
+            meta.className = 'eco-work-meta';
+            const cli = document.createElement('span');
+            cli.className = 'tag';
+            cli.textContent = it.cliente || ECO_PROJECT_LABELS[it.proyectoId] || 'NeuroLabs';
+            const prio = document.createElement('span');
+            prio.className = `eco-prio ${it.prioridad || 'MEDIA'}`;
+            prio.textContent = it.prioridad || 'MEDIA';
+            meta.append(cli, prio);
+
+            const title = document.createElement('strong');
+            title.style.fontSize = '13px';
+            title.style.lineHeight = '1.35';
+            title.textContent = it.titulo;
+
+            const progWrap = document.createElement('div');
+            progWrap.style.display = 'grid';
+            progWrap.style.gap = '4px';
+            const progRow = document.createElement('div');
+            progRow.style.display = 'flex';
+            progRow.style.justifyContent = 'space-between';
+            progRow.style.fontSize = '11px';
+            progRow.style.color = 'var(--muted)';
+            const pLeft = document.createElement('span');
+            pLeft.textContent = it.area || 'Ingeniería';
+            const pRight = document.createElement('span');
+            pRight.className = 'mono';
+            pRight.textContent = `${Number(it.progreso || 0)}%`;
+            progRow.append(pLeft, pRight);
+
+            const bar = document.createElement('div');
+            bar.className = 'eco-progress-bar';
+            const fill = document.createElement('div');
+            fill.className = 'eco-progress-fill';
+            fill.style.inlineSize = `${Math.min(100, Math.max(0, Number(it.progreso || 0)))}%`;
+            bar.appendChild(fill);
+            progWrap.append(progRow, bar);
+
+            card.append(meta, title, progWrap);
+
+            if (Array.isArray(it.subtareas) && it.subtareas.length > 0) {
+              const subsEl = document.createElement('div');
+              subsEl.className = 'eco-subtasks';
+              for (const st of it.subtareas) {
+                const lbl = document.createElement('label');
+                lbl.className = `eco-subtask-row${st.hecha ? ' done' : ''}`;
+                const chk = document.createElement('input');
+                chk.type = 'checkbox';
+                chk.checked = Boolean(st.hecha);
+                chk.addEventListener('change', () => toggleEcoSubtask(it, st.id));
+                const txt = document.createElement('span');
+                txt.textContent = st.texto;
+                lbl.append(chk, txt);
+                subsEl.appendChild(lbl);
+              }
+              card.appendChild(subsEl);
+            }
+
+            const foot = document.createElement('div');
+            foot.className = 'eco-work-meta';
+            foot.style.paddingBlockStart = '4px';
+            const branch = document.createElement('span');
+            branch.className = 'mono';
+            branch.style.fontSize = '11px';
+            branch.style.color = 'var(--muted)';
+            branch.textContent = `${it.ramaGit || 'main'}${it.fechaObjetivo ? ` · ${it.fechaObjetivo}` : ''}`;
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'btn btn-ghost btn-xs';
+            editBtn.textContent = 'Editar';
+            editBtn.addEventListener('click', () => openEcoItemDialog(it));
+            foot.append(branch, editBtn);
+
+            card.appendChild(foot);
+            colEl.appendChild(card);
+          }
+
+          board.appendChild(colEl);
+        }
+      } else {
+        tbody.textContent = '';
+        if (items.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 6;
+          td.className = 'field-hint';
+          td.textContent = 'No hay frentes de trabajo que coincidan con el filtro.';
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+        for (const it of items) {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.textContent = it.titulo;
+
+          const tdCli = document.createElement('td');
+          tdCli.textContent = it.cliente || ECO_PROJECT_LABELS[it.proyectoId] || 'NeuroLabs';
+
+          const tdEst = document.createElement('td');
+          tdEst.textContent = `${ECO_STATUS_LABELS[it.estado] || it.estado} (${it.prioridad || 'MEDIA'})`;
+
+          const tdProg = document.createElement('td');
+          tdProg.className = 'mono';
+          const doneSubs = (it.subtareas || []).filter((s) => s.hecha).length;
+          const totSubs = (it.subtareas || []).length;
+          tdProg.textContent = totSubs > 0 ? `${it.progreso}% (${doneSubs}/${totSubs})` : `${it.progreso}%`;
+
+          const tdMeta = document.createElement('td');
+          tdMeta.className = 'mono';
+          tdMeta.textContent = `${it.ramaGit || 'main'}${it.fechaObjetivo ? ` · ${it.fechaObjetivo}` : ''}`;
+
+          const tdAct = document.createElement('td');
+          const btnEdit = document.createElement('button');
+          btnEdit.type = 'button';
+          btnEdit.className = 'btn btn-secondary btn-xs';
+          btnEdit.textContent = 'Editar';
+          btnEdit.addEventListener('click', () => openEcoItemDialog(it));
+          tdAct.appendChild(btnEdit);
+
+          tr.append(th, tdCli, tdEst, tdProg, tdMeta, tdAct);
+          tbody.appendChild(tr);
+        }
+      }
+    }
+
+    function renderEcoGitHub() {
+      const notice = $('eco-gh-notice');
+      const container = $('eco-gh-content');
+      if (!notice || !container) return;
+
+      const gh = state.ecosystem.github;
+      container.textContent = '';
+
+      if (!gh) {
+        notice.hidden = true;
+        const p = document.createElement('div');
+        p.className = 'field-hint';
+        p.textContent = 'Cargando actividad de GitHub...';
+        container.appendChild(p);
+        return;
+      }
+
+      if (!gh.ok) {
+        notice.hidden = false;
+        notice.textContent = '';
+        const msg = document.createElement('div');
+        msg.innerHTML = '';
+        const t1 = document.createElement('strong');
+        t1.textContent = `No se pudo leer ${gh.repo} desde GitHub (${gh.error || '404/403'}). `;
+        const t2 = document.createElement('span');
+        t2.textContent = 'Si el repositorio es privado, configura el secret en el Worker con: ';
+        const code = document.createElement('code');
+        code.textContent = 'npx wrangler secret put GITHUB_TOKEN --config cloudflare-worker/wrangler.toml';
+        msg.append(t1, t2, code);
+        notice.appendChild(msg);
+        return;
+      }
+
+      notice.hidden = true;
+
+      // Repo summary & branches
+      const topSplit = document.createElement('div');
+      topSplit.className = 'split-2';
+
+      const repoPanel = document.createElement('div');
+      repoPanel.className = 'eco-list-card';
+      const rHead = document.createElement('div');
+      rHead.className = 'panel-head';
+      const rH2 = document.createElement('h2');
+      rH2.textContent = `Repositorio: ${gh.repoInfo?.fullName || gh.repo}`;
+      const rLink = document.createElement('a');
+      rLink.className = 'btn btn-ghost btn-xs';
+      rLink.href = gh.repoInfo?.htmlUrl || `https://github.com/${gh.repo}`;
+      rLink.target = '_blank';
+      rLink.rel = 'noopener noreferrer';
+      rLink.textContent = 'Abrir en GitHub';
+      rHead.append(rH2, rLink);
+      const rBody = document.createElement('div');
+      rBody.className = 'panel-body';
+      rBody.style.display = 'grid';
+      rBody.style.gap = '10px';
+      const kv = document.createElement('div');
+      kv.className = 'docs-kv-grid';
+      const metaEntries = [
+        ['Visibilidad', gh.repoInfo?.private ? 'Privado (GITHUB_TOKEN activo)' : 'Público'],
+        ['Rama principal', gh.repoInfo?.defaultBranch || 'main'],
+        ['Lenguaje', gh.repoInfo?.language || 'TypeScript'],
+        ['Rate Limit restante', gh.rateLimitRemaining ?? '--'],
+      ];
+      for (const [k, v] of metaEntries) {
+        const box = document.createElement('div');
+        box.className = 'docs-kv-item';
+        const l = document.createElement('span');
+        l.className = 'docs-kv-label';
+        l.textContent = k;
+        const val = document.createElement('span');
+        val.className = 'docs-kv-val mono';
+        val.textContent = String(v);
+        box.append(l, val);
+        kv.appendChild(box);
+      }
+      rBody.appendChild(kv);
+
+      const brWrap = document.createElement('div');
+      brWrap.style.display = 'flex';
+      brWrap.style.flexWrap = 'wrap';
+      brWrap.style.gap = '6px';
+      for (const b of gh.branches || []) {
+        const tg = document.createElement('span');
+        tg.className = 'tag mono';
+        tg.textContent = `${b.name} (${b.sha})`;
+        brWrap.appendChild(tg);
+      }
+      rBody.appendChild(brWrap);
+      repoPanel.append(rHead, rBody);
+
+      // Workflows / PRs / Issues
+      const wfPanel = document.createElement('div');
+      wfPanel.className = 'eco-list-card';
+      const wHead = document.createElement('div');
+      wHead.className = 'panel-head';
+      const wH2 = document.createElement('h2');
+      wH2.textContent = `PRs (${(gh.pulls || []).length}) · Issues (${(gh.issues || []).length}) · Actions (${(gh.workflows || []).length})`;
+      wHead.appendChild(wH2);
+      const wList = document.createElement('div');
+      wList.className = 'list-rows';
+
+      const combined = [
+        ...(gh.pulls || []).map((p) => ({ kind: 'PR', title: `#${p.number} ${p.title}`, meta: p.user, url: p.htmlUrl, dot: 'info' })),
+        ...(gh.issues || []).slice(0, 5).map((i) => ({ kind: 'Issue', title: `#${i.number} ${i.title}`, meta: (i.labels || []).join(', ') || 'abierto', url: i.htmlUrl, dot: 'warn' })),
+        ...(gh.workflows || []).slice(0, 4).map((w) => ({
+          kind: 'CI',
+          title: w.name,
+          meta: `${w.branch} · ${w.conclusion || w.status}`,
+          url: w.htmlUrl,
+          dot: w.conclusion === 'success' ? 'ok' : w.conclusion === 'failure' ? 'bad' : 'info',
+        })),
+      ];
+      if (combined.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'panel-body field-hint';
+        empty.textContent = 'Sin PRs, issues abiertos ni ejecuciones de Actions recientes.';
+        wList.appendChild(empty);
+      } else {
+        for (const item of combined.slice(0, 8)) {
+          const row = document.createElement('div');
+          row.className = 'list-row';
+          const main = document.createElement('div');
+          main.className = 'list-row-main';
+          const st = document.createElement('strong');
+          st.textContent = `[${item.kind}] ${item.title}`;
+          const sp = document.createElement('span');
+          sp.className = 'mono';
+          sp.textContent = item.meta;
+          main.append(st, sp);
+          const right = document.createElement('div');
+          right.style.display = 'flex';
+          right.style.alignItems = 'center';
+          right.style.gap = '8px';
+          const d = document.createElement('span');
+          d.className = `dot ${item.dot}`;
+          const a = document.createElement('a');
+          a.className = 'btn btn-ghost btn-xs';
+          a.href = item.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = 'Ver';
+          right.append(d, a);
+          row.append(main, right);
+          wList.appendChild(row);
+        }
+      }
+      wfPanel.append(wHead, wList);
+      topSplit.append(repoPanel, wfPanel);
+      container.appendChild(topSplit);
+
+      // Commits table
+      const cPanel = document.createElement('div');
+      cPanel.className = 'eco-list-card';
+      const cHead = document.createElement('div');
+      cHead.className = 'panel-head';
+      const cH2 = document.createElement('h2');
+      cH2.textContent = `Últimos ${(gh.commits || []).length} commits en ${gh.repo}`;
+      cHead.appendChild(cH2);
+      const cWrap = document.createElement('div');
+      cWrap.className = 'table-wrapper';
+      cWrap.tabIndex = 0;
+      cWrap.setAttribute('role', 'region');
+      cWrap.setAttribute('aria-label', 'Últimos commits de GitHub');
+      const tbl = document.createElement('table');
+      tbl.className = 'eco-commits-table';
+      tbl.innerHTML = '<thead><tr><th>Commit</th><th>Mensaje</th><th>Autor</th><th>Fecha</th></tr></thead>';
+      const tb = document.createElement('tbody');
+      for (const c of gh.commits || []) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.className = 'mono';
+        const link = document.createElement('a');
+        link.href = c.htmlUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = c.sha;
+        th.appendChild(link);
+        const tdMsg = document.createElement('td');
+        tdMsg.textContent = c.message;
+        const tdAut = document.createElement('td');
+        tdAut.textContent = c.author;
+        const tdDt = document.createElement('td');
+        tdDt.className = 'mono';
+        tdDt.textContent = c.date ? formatRelativeDate(c.date) : '--';
+        tr.append(th, tdMsg, tdAut, tdDt);
+        tb.appendChild(tr);
+      }
+      tbl.appendChild(tb);
+      cWrap.appendChild(tbl);
+      cPanel.append(cHead, cWrap);
+      container.appendChild(cPanel);
+    }
+
+    function renderEcoCloudflare() {
+      const notice = $('eco-cf-notice');
+      const container = $('eco-cf-content');
+      if (!notice || !container) return;
+
+      const cf = state.ecosystem.cloudflare;
+      container.textContent = '';
+
+      if (!cf) {
+        notice.hidden = true;
+        const p = document.createElement('div');
+        p.className = 'field-hint';
+        p.textContent = 'Cargando inventario de Cloudflare...';
+        container.appendChild(p);
+        return;
+      }
+
+      if (!cf.configured) {
+        notice.hidden = false;
+        notice.textContent = '';
+        const box = document.createElement('div');
+        const title = document.createElement('strong');
+        title.textContent = 'Faltan los secrets CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN en neurolabs-erp-cloud. ';
+        const desc = document.createElement('span');
+        desc.textContent = 'Configúralos con permisos Workers Scripts:Read, Pages:Read, D1:Read, DNS:Read y Registrar:Edit usando: ';
+        const cmd = document.createElement('code');
+        cmd.textContent = 'npx wrangler secret put CLOUDFLARE_ACCOUNT_ID && npx wrangler secret put CLOUDFLARE_API_TOKEN';
+        box.append(title, desc, cmd);
+        notice.appendChild(box);
+        return;
+      }
+
+      if (Array.isArray(cf.errors) && cf.errors.length > 0) {
+        notice.hidden = false;
+        notice.textContent = cf.errors.join(' · ');
+      } else {
+        notice.hidden = true;
+      }
+
+      const split = document.createElement('div');
+      split.className = 'split-2';
+
+      // Workers + D1
+      const wCard = document.createElement('div');
+      wCard.className = 'eco-list-card';
+      const wHead = document.createElement('div');
+      wHead.className = 'panel-head';
+      const wH2 = document.createElement('h2');
+      wH2.textContent = `Workers (${(cf.workers || []).length}) & D1 (${(cf.d1 || []).length})`;
+      wHead.appendChild(wH2);
+      const wList = document.createElement('div');
+      wList.className = 'list-rows';
+      for (const w of cf.workers || []) {
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        const main = document.createElement('div');
+        main.className = 'list-row-main';
+        const s = document.createElement('strong');
+        s.className = 'mono';
+        s.textContent = w.id;
+        const sp = document.createElement('span');
+        sp.className = 'mono';
+        sp.textContent = `Actualizado ${w.modifiedOn ? formatRelativeDate(w.modifiedOn) : '--'}`;
+        main.append(s, sp);
+        const tg = document.createElement('span');
+        tg.className = 'tag mono';
+        tg.textContent = 'Worker';
+        row.append(main, tg);
+        wList.appendChild(row);
+      }
+      for (const db of cf.d1 || []) {
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        const main = document.createElement('div');
+        main.className = 'list-row-main';
+        const s = document.createElement('strong');
+        s.className = 'mono';
+        s.textContent = db.name;
+        const sp = document.createElement('span');
+        sp.className = 'mono';
+        sp.textContent = `${db.uuid} · ${formatBytes(db.fileSize)}`;
+        main.append(s, sp);
+        const tg = document.createElement('span');
+        tg.className = 'tag mono';
+        tg.textContent = 'D1';
+        row.append(main, tg);
+        wList.appendChild(row);
+      }
+      wCard.append(wHead, wList);
+
+      // Pages
+      const pCard = document.createElement('div');
+      pCard.className = 'eco-list-card';
+      const pHead = document.createElement('div');
+      pHead.className = 'panel-head';
+      const pH2 = document.createElement('h2');
+      pH2.textContent = `Cloudflare Pages (${(cf.pages || []).length})`;
+      pHead.appendChild(pH2);
+      const pList = document.createElement('div');
+      pList.className = 'list-rows';
+      for (const p of cf.pages || []) {
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        const main = document.createElement('div');
+        main.className = 'list-row-main';
+        const s = document.createElement('strong');
+        s.className = 'mono';
+        s.textContent = p.name;
+        const sp = document.createElement('span');
+        sp.className = 'mono';
+        sp.textContent = (p.domains || []).join(' · ') || p.subdomain;
+        main.append(s, sp);
+        const tg = document.createElement('span');
+        tg.className = 'tag mono';
+        tg.textContent = p.productionBranch || 'main';
+        row.append(main, tg);
+        pList.appendChild(row);
+      }
+      pCard.append(pHead, pList);
+      split.append(wCard, pCard);
+      container.appendChild(split);
+
+      // DNS Records
+      const dCard = document.createElement('div');
+      dCard.className = 'eco-list-card';
+      const dHead = document.createElement('div');
+      dHead.className = 'panel-head';
+      const dH2 = document.createElement('h2');
+      dH2.textContent = `Registros DNS de neurolabsolutions.org (${(cf.dnsRecords || []).length})`;
+      dHead.appendChild(dH2);
+      const dWrap = document.createElement('div');
+      dWrap.className = 'table-wrapper';
+      dWrap.tabIndex = 0;
+      dWrap.setAttribute('role', 'region');
+      dWrap.setAttribute('aria-label', 'Registros DNS en Cloudflare');
+      const dtbl = document.createElement('table');
+      dtbl.className = 'eco-dns-table';
+      dtbl.innerHTML = '<thead><tr><th>Tipo</th><th>Nombre</th><th>Destino</th><th>Proxy</th></tr></thead>';
+      const dtb = document.createElement('tbody');
+      for (const rec of cf.dnsRecords || []) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.className = 'mono';
+        th.textContent = rec.type;
+        const tdN = document.createElement('td');
+        tdN.className = 'mono';
+        tdN.textContent = rec.name;
+        const tdC = document.createElement('td');
+        tdC.className = 'mono';
+        tdC.textContent = rec.content.length > 64 ? `${rec.content.slice(0, 61)}...` : rec.content;
+        const tdP = document.createElement('td');
+        tdP.textContent = rec.proxied ? 'Proxied' : 'DNS only';
+        tr.append(th, tdN, tdC, tdP);
+        dtb.appendChild(tr);
+      }
+      dtbl.appendChild(dtb);
+      dWrap.appendChild(dtbl);
+      dCard.append(dHead, dWrap);
+      container.appendChild(dCard);
+    }
+
+    function renderEcosystemView() {
+      const items = state.ecosystem.items || [];
+      const activeItems = items.filter((i) => i.estado !== 'PRODUCCION').length;
+      const avgProg = items.length > 0
+        ? Math.round(items.reduce((s, i) => s + Number(i.progreso || 0), 0) / items.length)
+        : 0;
+
+      $('nav-ecosystem-count').textContent = String(items.length);
+      $('eco-count-nodes').textContent = String(ECO_NODES.length);
+      $('eco-count-roadmap').textContent = String(items.length);
+      $('eco-kpi-items').textContent = String(items.length);
+      $('eco-kpi-items-sub').textContent = `${activeItems} en curso · ${avgProg}% avance global`;
+
+      const probes = Object.values(state.ecosystem.probes || {});
+      if (probes.length > 0) {
+        const up = probes.filter((p) => p.online).length;
+        $('eco-kpi-online').textContent = `${up}/${probes.length}`;
+        $('eco-kpi-online-sub').textContent = state.ecosystem.probeCheckedAt
+          ? `Edge ${formatRelativeDate(state.ecosystem.probeCheckedAt)}`
+          : 'Comprobado desde Edge';
+        $('eco-dot-edge').className = `dot ${up === probes.length ? 'ok' : up > 0 ? 'warn' : 'bad'}`;
+        $('eco-badge-edge').textContent = `Edge: ${up}/${probes.length} UP`;
+      }
+
+      const cf = state.ecosystem.cloudflare;
+      if (cf?.configured) {
+        $('eco-dot-cf').className = 'dot ok';
+        $('eco-badge-cf').textContent = 'Cloudflare API: conectada';
+        $('eco-kpi-cf').textContent = `${cf.workers?.length || 0}W · ${cf.pages?.length || 0}P · ${cf.d1?.length || 0}D1`;
+        $('eco-kpi-cf-sub').textContent = `${cf.dnsRecords?.length || 0} registros DNS activos`;
+        $('eco-count-cf').textContent = String((cf.workers?.length || 0) + (cf.pages?.length || 0) + (cf.d1?.length || 0));
+      } else {
+        $('eco-dot-cf').className = 'dot warn';
+        $('eco-badge-cf').textContent = 'Cloudflare API: falta secret';
+        $('eco-count-cf').textContent = 'Setup';
+      }
+
+      const gh = state.ecosystem.github;
+      if (gh?.ok) {
+        $('eco-dot-gh').className = 'dot ok';
+        $('eco-badge-gh').textContent = `GitHub: ${gh.repo}`;
+        $('eco-kpi-gh').textContent = `${gh.commits?.length || 0} commits`;
+        $('eco-kpi-gh-sub').textContent = `${gh.branches?.length || 0} ramas · ${(gh.pulls || []).length} PRs`;
+        $('eco-count-commits').textContent = String(gh.commits?.length || 0);
+      } else if (gh) {
+        $('eco-dot-gh').className = 'dot warn';
+        $('eco-badge-gh').textContent = gh.needsToken ? 'GitHub: falta GITHUB_TOKEN' : 'GitHub: sin enlace';
+        $('eco-kpi-gh').textContent = '--';
+        $('eco-count-commits').textContent = '0';
+      }
+
+      renderEcoTopology();
+      renderEcoRoadmap();
+      renderEcoGitHub();
+      renderEcoCloudflare();
+      renderEcoSecurity();
+    }
+
+    // =========================================================================
+    // SEGURIDAD 24/7, VULNERABILIDADES Y CANALES DE NOTIFICACIÓN
+    // =========================================================================
+    async function loadEcosystemSecurity(silent = true) {
+      const primary = getPrimaryService();
+      if (!primary || !state.masterKey) return;
+      try {
+        const sec = await apiFetchForService(primary, '/admin/security/overview', { method: 'GET' });
+        state.ecosystem.security = sec;
+        if (!silent) showToast('ok', 'Centro de seguridad actualizado.');
+      } catch (err) {
+        if (!silent) showToast('error', err.message);
+      }
+      renderEcosystemView();
+    }
+
+    function renderEcoSecurity() {
+      const sec = state.ecosystem.security;
+      const auditTbody = $('sec-audit-tbody');
+      const alertsList = $('sec-alerts-list');
+      const eventsTbody = $('sec-events-tbody');
+      if (!auditTbody || !alertsList || !eventsTbody) return;
+
+      if (!sec) {
+        $('eco-count-alerts').textContent = '0';
+        return;
+      }
+
+      const checks = sec.latestChecks || [];
+      const uptimeRows = sec.uptime24h || [];
+      const uptimeById = Object.fromEntries(uptimeRows.map((u) => [u.servicio_id, u]));
+      const alertas = sec.alertas || [];
+      const openAlerts = alertas.filter((a) => a.estado === 'ABIERTA');
+      const eventos = sec.eventos || [];
+      const bloqueadas = sec.bloqueadas || [];
+
+      $('eco-count-alerts').textContent = String(openAlerts.length);
+      $('sec-kpi-alerts').textContent = String(openAlerts.length);
+      $('sec-alerts-pill').textContent = `${openAlerts.length} abiertas`;
+      $('sec-kpi-alerts-sub').textContent = openAlerts.length > 0
+        ? `Máx: ${openAlerts[0].severidad}`
+        : 'Sin incidentes activos';
+
+      const avgScore = checks.length > 0
+        ? Math.round(checks.reduce((s, c) => s + Number(c.security_score || 0), 0) / checks.length)
+        : 0;
+      $('sec-kpi-score').textContent = checks.length > 0 ? `${avgScore}/100` : '--/100';
+      $('sec-kpi-score-sub').textContent = checks.length > 0
+        ? `${checks.length} dominios auditados`
+        : 'Ejecuta el primer escaneo';
+
+      const totalChecks24 = uptimeRows.reduce((s, u) => s + Number(u.total || 0), 0);
+      const okChecks24 = uptimeRows.reduce((s, u) => s + Number(u.exitosos || 0), 0);
+      const avgUptime = totalChecks24 > 0 ? ((okChecks24 / totalChecks24) * 100).toFixed(1) : '--';
+      $('sec-kpi-uptime').textContent = `${avgUptime}%`;
+      $('sec-kpi-uptime-sub').textContent = totalChecks24 > 0
+        ? `${okChecks24}/${totalChecks24} sondeos OK (24h)`
+        : 'Cron automático cada 5 min';
+
+      $('sec-kpi-blocked').textContent = String(bloqueadas.length);
+      $('sec-blocked-pill').textContent = `${bloqueadas.length} bloqueadas`;
+      $('sec-kpi-blocked-sub').textContent = `${eventos.length} evento(s) registrados`;
+
+      if (checks[0]?.verificado_en) {
+        const dt = new Date(checks[0].verificado_en);
+        const exactTime = Number.isNaN(dt.getTime()) ? '' : ` (${dt.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit' })})`;
+        $('sec-last-scan-label').textContent = `Último: ${formatRelativeDate(checks[0].verificado_en)}${exactTime}`;
+      }
+
+      // Channels summary
+      const ch = sec.channels || {};
+      $('sec-ch-enabled').checked = ch.enabled !== false;
+      $('sec-ch-severity').value = ch.minSeverity || 'HIGH';
+      if (!$('sec-ch-tg-chat').value && ch.telegramChatId) {
+        $('sec-ch-tg-chat').value = ch.telegramChatId;
+      }
+      const chParts = [];
+      if (ch.hasTelegram) chParts.push('Telegram');
+      if (ch.hasWebhook) chParts.push('Webhook');
+      $('sec-channels-status-pill').textContent = chParts.length > 0
+        ? `Activos: ${chParts.join(' + ')}`
+        : 'Sin canal configurado';
+
+      // Audit table
+      auditTbody.textContent = '';
+      if (checks.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 4;
+        td.className = 'field-hint';
+        td.textContent = 'Aún no hay escaneos guardados. Haz clic en "Ejecutar escaneo ahora" para auditar todos los dominios.';
+        tr.appendChild(td);
+        auditTbody.appendChild(tr);
+      } else {
+        for (const c of checks) {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          const strong = document.createElement('div');
+          strong.className = 'company-name';
+          strong.textContent = c.servicio_id;
+          const urlDiv = document.createElement('div');
+          urlDiv.className = 'mono';
+          urlDiv.style.fontSize = '11px';
+          urlDiv.style.color = 'var(--muted)';
+          urlDiv.textContent = c.url;
+          th.append(strong, urlDiv);
+
+          const up = uptimeById[c.servicio_id];
+          const upPct = up && up.total > 0 ? `${((up.exitosos / up.total) * 100).toFixed(1)}%` : '--';
+          const tdStatus = document.createElement('td');
+          tdStatus.className = 'mono';
+          tdStatus.textContent = c.online
+            ? `UP (${c.status_code}) · ${c.ping_ms ?? '--'} ms · 24h: ${upPct}`
+            : `CAÍDO (${c.status_code || 'ERR'}) · 24h: ${upPct}`;
+
+          const tdScore = document.createElement('td');
+          const sPill = document.createElement('span');
+          const sc = Number(c.security_score || 0);
+          sPill.className = `sev-pill ${sc >= 85 ? 'INFO' : sc >= 65 ? 'MEDIUM' : 'CRITICAL'}`;
+          sPill.textContent = `${sc}/100`;
+          tdScore.appendChild(sPill);
+
+          const tdFind = document.createElement('td');
+          const findings = Array.isArray(c.hallazgos) ? c.hallazgos : [];
+          tdFind.textContent = findings.length > 0 ? findings.join(' · ') : 'Cabeceras base OK y sin archivos expuestos';
+
+          tr.append(th, tdStatus, tdScore, tdFind);
+          auditTbody.appendChild(tr);
+        }
+      }
+
+      // Alerts list
+      alertsList.textContent = '';
+      if (alertas.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'panel-body field-hint';
+        empty.textContent = 'Sin alertas registradas. El sistema está saludable.';
+        alertsList.appendChild(empty);
+      } else {
+        for (const al of alertas.slice(0, 15)) {
+          const row = document.createElement('div');
+          row.className = 'list-row';
+          const main = document.createElement('div');
+          main.className = 'list-row-main';
+
+          const top = document.createElement('div');
+          top.style.display = 'flex';
+          top.style.alignItems = 'center';
+          top.style.gap = '6px';
+          top.style.flexWrap = 'wrap';
+          const sev = document.createElement('span');
+          sev.className = `sev-pill ${al.severidad || 'HIGH'}`;
+          sev.textContent = al.severidad || 'HIGH';
+          const title = document.createElement('strong');
+          title.textContent = al.titulo;
+          top.append(sev, title);
+
+          const det = document.createElement('span');
+          det.textContent = `${al.detalle} (${al.estado} · ${formatRelativeDate(al.creado_en)})`;
+          main.append(top, det);
+
+          row.appendChild(main);
+          if (al.estado === 'ABIERTA') {
+            const btnRes = document.createElement('button');
+            btnRes.type = 'button';
+            btnRes.className = 'btn btn-secondary btn-xs';
+            btnRes.textContent = 'Resolver';
+            btnRes.addEventListener('click', async () => {
+              await apiFetchForService(getPrimaryService(), '/admin/security/alerts/resolve', {
+                method: 'POST',
+                body: JSON.stringify({ id: al.id }),
+              });
+              await loadEcosystemSecurity(true);
+              showToast('ok', 'Alerta marcada como resuelta.');
+            });
+            row.appendChild(btnRes);
+          }
+          alertsList.appendChild(row);
+        }
+      }
+
+      // Security events table
+      eventsTbody.textContent = '';
+      if (eventos.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 4;
+        td.className = 'field-hint';
+        td.textContent = 'Sin intentos sospechosos ni bloqueos recientes.';
+        tr.appendChild(td);
+        eventsTbody.appendChild(tr);
+      } else {
+        const blockedIps = new Set(bloqueadas.map((b) => b.ip));
+        for (const ev of eventos.slice(0, 20)) {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.className = 'mono';
+          th.textContent = ev.ip;
+
+          const tdMeta = document.createElement('td');
+          tdMeta.className = 'mono';
+          tdMeta.textContent = `${ev.pais} · ${ev.ruta}`;
+
+          const tdTip = document.createElement('td');
+          tdTip.textContent = `${ev.tipo} · ${ev.detalle} (${formatRelativeDate(ev.creado_en)})`;
+
+          const tdAct = document.createElement('td');
+          if (ev.ip && ev.ip !== 'unknown') {
+            const isBlk = blockedIps.has(ev.ip);
+            const btnIp = document.createElement('button');
+            btnIp.type = 'button';
+            btnIp.className = isBlk ? 'btn btn-secondary btn-xs' : 'btn btn-danger btn-xs';
+            btnIp.textContent = isBlk ? 'Desbloquear' : 'Bloquear';
+            btnIp.addEventListener('click', async () => {
+              await apiFetchForService(getPrimaryService(), '/admin/security/block', {
+                method: 'POST',
+                body: JSON.stringify({ ip: ev.ip, action: isBlk ? 'UNBLOCK' : 'BLOCK', minutes: 1440 }),
+              });
+              await loadEcosystemSecurity(true);
+              showToast('ok', isBlk ? `IP ${ev.ip} desbloqueada.` : `IP ${ev.ip} bloqueada 24h.`);
+            });
+            tdAct.appendChild(btnIp);
+          }
+          tr.append(th, tdMeta, tdTip, tdAct);
+          eventsTbody.appendChild(tr);
+        }
+      }
+    }
+
+    function appendScanLog(tag, msg, level = 'info') {
+      const log = $('sec-scan-log');
+      if (!log) return;
+      const line = document.createElement('div');
+      line.className = 'sec-log-line';
+
+      const ts = document.createElement('span');
+      ts.className = 'sec-log-ts';
+      const now = new Date();
+      ts.textContent = now.toLocaleTimeString('es-CO', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      const tg = document.createElement('span');
+      tg.className = `sec-log-tag ${level}`;
+      tg.textContent = `[${tag}]`;
+
+      const txt = document.createElement('span');
+      txt.className = 'sec-log-msg';
+      txt.textContent = msg;
+
+      line.append(ts, tg, txt);
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function setPipelineStage(id, stateName, text) {
+      const el = $(id);
+      const val = $(`${id}-v`);
+      if (!el || !val) return;
+      el.className = `sec-stage${stateName ? ` ${stateName}` : ''}`;
+      val.textContent = text;
+    }
+
+    $('btn-sec-hide-console').addEventListener('click', () => {
+      $('sec-live-console').hidden = true;
+    });
+
+    $('btn-sec-scan').addEventListener('click', async () => {
+      const btn = $('btn-sec-scan');
+      btn.disabled = true;
+      btn.textContent = 'Escaneando en vivo...';
+
+      const consoleEl = $('sec-live-console');
+      const logEl = $('sec-scan-log');
+      const barEl = $('sec-scan-bar');
+      const pctEl = $('sec-scan-pct');
+      const dotEl = $('sec-pulse-dot');
+      const pillEl = $('sec-scan-target-pill');
+
+      consoleEl.hidden = false;
+      logEl.textContent = '';
+      barEl.style.inlineSize = '4%';
+      pctEl.textContent = '0%';
+      dotEl.className = 'sec-pulse-dot running';
+      pillEl.textContent = 'Conectando con Edge...';
+
+      setPipelineStage('sec-stg-edge', 'active', 'Conectando...');
+      setPipelineStage('sec-stg-auth', '', 'En espera');
+      setPipelineStage('sec-stg-hdr', '', 'En espera');
+      setPipelineStage('sec-stg-vuln', '', 'En espera');
+
+      try {
+        const primary = getPrimaryService();
+        appendScanLog('BRIDGE', `Estableciendo túnel TLS hacia ${primary.workerUrl} (X-Master-Key)...`, 'info');
+
+        let targets = state.ecosystem.security?.targets;
+        if (!Array.isArray(targets) || targets.length === 0) {
+          const ov = await apiFetchForService(primary, '/admin/security/overview', { method: 'GET' });
+          state.ecosystem.security = ov;
+          targets = ov?.targets || [];
+        }
+
+        if (!targets || targets.length === 0) {
+          appendScanLog('SCAN', 'Ejecutando barrido paralelo en el Worker...', 'info');
+          await apiFetchForService(primary, '/admin/security/scan', { method: 'POST', body: '{}' });
+        } else {
+          appendScanLog('EDGE', `Inventario activo: ${targets.length} objetivos detectados (incluye Servicios Neon).`, 'ok');
+          setPipelineStage('sec-stg-edge', 'done', `${targets.length} objetivos`);
+
+          let okCount = 0;
+          let scoreSum = 0;
+
+          for (let i = 0; i < targets.length; i++) {
+            const t = targets[i];
+            const pct = Math.round(((i) / (targets.length + 1)) * 100);
+            barEl.style.inlineSize = `${Math.max(8, pct)}%`;
+            pctEl.textContent = `${pct}%`;
+            pillEl.textContent = `(${i + 1}/${targets.length}) ${t.nombre}`;
+
+            setPipelineStage('sec-stg-edge', 'active', t.id);
+            setPipelineStage('sec-stg-auth', 'active', 'Handshake...');
+            setPipelineStage('sec-stg-hdr', '', 'Pendiente');
+            setPipelineStage('sec-stg-vuln', '', t.isWebRoot ? 'Pendiente' : 'No aplica');
+            appendScanLog('CONNECT', `[${i + 1}/${targets.length}] ${t.nombre} -> ${t.url}`, 'info');
+
+            const res = await apiFetchForService(primary, '/admin/security/scan', {
+              method: 'POST',
+              body: JSON.stringify({ targetId: t.id }),
+            });
+            const r = res?.result;
+            if (!r) continue;
+
+            if (r.online) okCount++;
+            scoreSum += Number(r.securityScore || 0);
+
+            setPipelineStage('sec-stg-edge', r.online ? 'done' : 'fail', `HTTP ${r.status || 'ERR'} (${r.pingMs ?? '--'} ms)`);
+
+            const trace = Array.isArray(r.trace) ? r.trace : [];
+            for (const step of trace) {
+              if (step.step === 'INIT') continue;
+              const lvl = step.status === 'fail' ? 'fail' : step.status === 'warn' ? 'warn' : 'ok';
+              appendScanLog(step.step, `  ├─ ${step.detail} (+${step.ms} ms)`, lvl);
+
+              if (step.step === 'ZERO_TRUST' || step.step === 'PAYLOAD' || step.step === 'NEON_DB') {
+                setPipelineStage('sec-stg-auth', step.status === 'fail' ? 'fail' : 'done', step.step);
+              } else if (step.step === 'HEADERS') {
+                setPipelineStage('sec-stg-hdr', step.status === 'ok' ? 'done' : 'warn', `${r.securityScore}/100`);
+              } else if (step.step === 'VULN_PROBE') {
+                setPipelineStage('sec-stg-vuln', step.status === 'ok' ? 'done' : 'fail', step.status === 'ok' ? 'Limpio' : 'Alerta');
+              }
+            }
+
+            if (r.hallazgos?.some((h) => h.includes('Zero Trust'))) {
+              setPipelineStage('sec-stg-hdr', 'done', 'Access Edge');
+              setPipelineStage('sec-stg-vuln', 'done', 'Protegido OTP');
+            }
+
+            appendScanLog(
+              'RESULT',
+              `  └─ ${r.nombre}: ${r.online ? 'EN LÍNEA' : 'CAÍDO'} · Score ${r.securityScore}/100${r.hallazgos?.length ? ` · ${r.hallazgos.join(' | ')}` : ' · Sin vulnerabilidades'}`,
+              r.online && r.securityScore >= 85 ? 'ok' : r.online ? 'warn' : 'fail'
+            );
+          }
+
+          appendScanLog('NEON', 'Auditando vencimientos de licencias activas y consolidando histórico...', 'info');
+          const fin = await apiFetchForService(primary, '/admin/security/scan', {
+            method: 'POST',
+            body: JSON.stringify({ finalizeOnly: true }),
+          });
+          const avg = targets.length > 0 ? Math.round(scoreSum / targets.length) : 0;
+          appendScanLog(
+            'DONE',
+            `Escaneo finalizado: ${okCount}/${targets.length} nodos activos · Score promedio ${avg}/100 · Licencias por vencer: ${fin?.expiringCount ?? 0}`,
+            okCount === targets.length ? 'ok' : 'warn'
+          );
+        }
+
+        barEl.style.inlineSize = '100%';
+        pctEl.textContent = '100%';
+        dotEl.className = 'sec-pulse-dot';
+        pillEl.textContent = 'Auditoría completada';
+        await loadEcosystemSecurity(true);
+        showToast('ok', 'Escaneo en vivo completado y guardado en Neon.');
+      } catch (err) {
+        dotEl.className = 'sec-pulse-dot';
+        pillEl.textContent = 'Error de escaneo';
+        appendScanLog('ERROR', err.message || 'Fallo en escaneo', 'fail');
+        showToast('error', err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Ejecutar escaneo ahora';
+      }
+    });
+
+    $('btn-sec-test-alert').addEventListener('click', async () => {
+      try {
+        const res = await apiFetchForService(getPrimaryService(), '/admin/security/test-alert', { method: 'POST', body: '{}' });
+        const summary = (res.results || []).map((r) => `${r.channel}: ${r.ok ? 'OK' : r.error}`).join(' · ');
+        showToast(res.ok ? 'ok' : 'error', summary || 'Sin canales activos.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('btn-sec-resolve-all').addEventListener('click', async () => {
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/security/alerts/resolve', {
+          method: 'POST',
+          body: JSON.stringify({ all: true }),
+        });
+        await loadEcosystemSecurity(true);
+        showToast('ok', 'Todas las alertas abiertas fueron marcadas como resueltas.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('sec-manual-block-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ip = $('sec-block-ip').value.trim();
+      if (!ip) return;
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/security/block', {
+          method: 'POST',
+          body: JSON.stringify({ ip, action: 'BLOCK', minutes: 1440, motivo: 'Bloqueo preventivo manual desde cPanel' }),
+        });
+        $('sec-manual-block-form').reset();
+        await loadEcosystemSecurity(true);
+        showToast('ok', `IP ${ip} bloqueada por 24 horas.`);
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('sec-channels-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/security/channels', {
+          method: 'POST',
+          body: JSON.stringify({
+            enabled: $('sec-ch-enabled').checked,
+            minSeverity: $('sec-ch-severity').value,
+            telegramBotToken: $('sec-ch-tg-token').value.trim(),
+            telegramChatId: $('sec-ch-tg-chat').value.trim(),
+            webhookUrl: $('sec-ch-webhook').value.trim(),
+          }),
+        });
+        $('sec-ch-tg-token').value = '';
+        $('sec-ch-webhook').value = '';
+        await loadEcosystemSecurity(true);
+        showToast('ok', 'Canales de notificación guardados en Neon.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    // Modal de Frentes de Trabajo (Create / Edit / Subtasks / Delete)
+    function appendSubtaskEditorRow(sub = { id: `st-${Date.now()}`, texto: '', hecha: false }) {
+      const wrap = $('eco-subtasks-editor');
+      const row = document.createElement('div');
+      row.className = 'eco-subtask-edit-row';
+      row.dataset.subId = sub.id || `st-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`;
+
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = Boolean(sub.hecha);
+      chk.setAttribute('aria-label', 'Subtarea completada');
+
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.placeholder = 'Descripción de subtarea...';
+      inp.value = sub.texto || '';
+
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'btn btn-ghost btn-xs';
+      rm.textContent = 'Quitar';
+      rm.addEventListener('click', () => row.remove());
+
+      row.append(chk, inp, rm);
+      wrap.appendChild(row);
+    }
+
+    function openEcoItemDialog(item = null, defaults = null) {
+      $('eco-item-form').reset();
+      $('eco-subtasks-editor').textContent = '';
+
+      if (item) {
+        $('eco-modal-title').textContent = 'Editar frente de trabajo';
+        $('eco-item-id').value = item.id;
+        $('eco-item-titulo').value = item.titulo || '';
+        $('eco-item-proyecto').value = item.proyectoId || 'infra-cloudflare';
+        $('eco-item-cliente').value = item.cliente || '';
+        $('eco-item-estado').value = item.estado || 'BACKLOG';
+        $('eco-item-prioridad').value = item.prioridad || 'MEDIA';
+        $('eco-item-area').value = item.area || '';
+        $('eco-item-responsable').value = item.responsable || '';
+        $('eco-item-rama').value = item.ramaGit || 'main';
+        $('eco-item-fecha').value = item.fechaObjetivo || '';
+        $('eco-item-url').value = item.urlProduccion || '';
+        $('eco-item-progreso').value = String(item.progreso ?? 0);
+        $('eco-item-notas').value = item.notas || '';
+        $('btn-eco-delete-item').hidden = false;
+        for (const st of item.subtareas || []) appendSubtaskEditorRow(st);
+      } else {
+        $('eco-modal-title').textContent = 'Nuevo frente de trabajo';
+        $('eco-item-id').value = '';
+        $('eco-item-proyecto').value = defaults?.proyectoId || 'svc-puntaje-perfecto';
+        $('eco-item-cliente').value = defaults?.cliente || 'Puntaje Perfecto (ICFES)';
+        $('eco-item-estado').value = 'EN_PROGRESO';
+        $('eco-item-prioridad').value = 'ALTA';
+        $('eco-item-area').value = 'Desarrollo & Cloud';
+        $('eco-item-responsable').value = 'Equipo NeuroLabs';
+        $('eco-item-rama').value = 'main';
+        $('eco-item-url').value = defaults?.urlProduccion || '';
+        $('eco-item-progreso').value = '0';
+        $('btn-eco-delete-item').hidden = true;
+      }
+      openDialog('modal-eco-item');
+    }
+
+    $('btn-eco-add-subtask').addEventListener('click', () => appendSubtaskEditorRow());
+    $('btn-eco-new-item').addEventListener('click', () => openEcoItemDialog(null));
+    $('btn-eco-probe').addEventListener('click', () => probeEcosystemEdge(false));
+    $('btn-eco-sync-live').addEventListener('click', () => loadEcosystemAll(true));
+    $('btn-eco-gh-refresh').addEventListener('click', () => loadEcosystemGitHub(false));
+    $('btn-eco-cf-refresh').addEventListener('click', () => loadEcosystemCloudflare(false));
+
+    document.querySelectorAll('.eco-topo-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.ecosystem.topoFilter = btn.dataset.topoFilter;
+        document.querySelectorAll('.eco-topo-filter').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderEcoTopology();
+      });
+    });
+
+    document.querySelectorAll('.eco-roadmap-mode').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.ecosystem.roadmapMode = btn.dataset.rmMode;
+        document.querySelectorAll('.eco-roadmap-mode').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderEcoRoadmap();
+      });
+    });
+
+    $('eco-roadmap-project-filter').addEventListener('change', (e) => {
+      state.ecosystem.roadmapProjectFilter = e.target.value;
+      renderEcoRoadmap();
+    });
+
+    $('eco-roadmap-prio-filter').addEventListener('change', (e) => {
+      state.ecosystem.roadmapPrioFilter = e.target.value;
+      renderEcoRoadmap();
+    });
+
+    $('eco-gh-repo-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const repo = $('eco-gh-repo-input').value.trim();
+      if (!/^[a-zA-Z0-9._-]+\/[a-zA-Z0-9._-]+$/.test(repo)) {
+        showToast('error', 'Formato inválido. Usa owner/repo (ej. neurolabstechsolutions/neurolabs).');
+        return;
+      }
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/ecosystem/config', {
+          method: 'POST',
+          body: JSON.stringify({ githubRepo: repo }),
+        });
+        state.ecosystem.config.githubRepo = repo;
+        await loadEcosystemGitHub(false);
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('eco-item-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = $('eco-item-id').value.trim() || `eco-${Date.now()}`;
+      const subtareas = Array.from(document.querySelectorAll('#eco-subtasks-editor .eco-subtask-edit-row')).map((row) => ({
+        id: row.dataset.subId,
+        texto: row.querySelector('input[type="text"]').value.trim(),
+        hecha: row.querySelector('input[type="checkbox"]').checked,
+      })).filter((s) => s.texto.length > 0);
+
+      const payload = {
+        id,
+        titulo: $('eco-item-titulo').value.trim(),
+        proyectoId: $('eco-item-proyecto').value,
+        cliente: $('eco-item-cliente').value.trim(),
+        estado: $('eco-item-estado').value,
+        prioridad: $('eco-item-prioridad').value,
+        area: $('eco-item-area').value.trim(),
+        responsable: $('eco-item-responsable').value.trim(),
+        ramaGit: $('eco-item-rama').value.trim() || 'main',
+        fechaObjetivo: $('eco-item-fecha').value,
+        urlProduccion: $('eco-item-url').value.trim(),
+        progreso: Number($('eco-item-progreso').value || 0),
+        notas: $('eco-item-notas').value.trim(),
+        subtareas,
+      };
+      try {
+        await persistEcoItem(payload);
+        closeDialog('modal-eco-item');
+        showToast('ok', `Frente "${payload.titulo}" guardado en Neon.`);
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('btn-eco-delete-item').addEventListener('click', async () => {
+      const id = $('eco-item-id').value.trim();
+      if (!id) return;
+      try {
+        await apiFetchForService(getPrimaryService(), `/admin/ecosystem/items?id=${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+        });
+        state.ecosystem.items = state.ecosystem.items.filter((i) => i.id !== id);
+        closeDialog('modal-eco-item');
+        renderEcosystemView();
+        showToast('ok', 'Frente eliminado del mapa de trabajo.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    // Área Comercial (Supervisión y Control de Acceso de Richard)
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatCopAdmin(n) {
+      return '$' + Math.round(Number(n || 0)).toLocaleString('es-CO');
+    }
+
+    async function loadCommercialAdminOverview(silent = false) {
+      try {
+        const res = await apiFetchForService(getPrimaryService(), '/admin/commercial/overview', { method: 'GET' });
+        state.commercial.loaded = true;
+        state.commercial.data = res;
+        renderCommercialAdminView();
+        if (!silent) showToast('ok', 'Datos del Área Comercial sincronizados.');
+      } catch (err) {
+        showToast('error', err.message || 'Error cargando Área Comercial');
+      }
+    }
+
+    function renderCommercialAdminView() {
+      const data = state.commercial.data;
+      if (!data) return;
+      const k = data.kpis || {};
+      const richard = (data.accessList || [])[0] || {
+        id: 'richard-acosta',
+        activo: true,
+        tieneClave: false,
+        ultimoAccesoEn: null,
+      };
+      const opps = data.oportunidades || [];
+      const projs = data.proyectos || [];
+      const cfg = data.config || {};
+
+      $('nav-commercial-count').textContent = String(opps.length);
+      $('comm-kpi-setup').textContent = formatCopAdmin(k.pipelineSetupCop || 0);
+      $('comm-kpi-open-sub').textContent = `${k.abiertas || 0} negociaciones activas`;
+      $('comm-kpi-mrr').textContent = `${formatCopAdmin(k.pipelineMrrCop || 0)}/m`;
+      $('comm-kpi-weighted-sub').textContent = `Ponderado: ${formatCopAdmin(k.pipelinePonderadoCop || 0)}`;
+      $('comm-kpi-won').textContent = formatCopAdmin((k.setupCerradoCop || 0) + (k.mrrCerradoCop || 0));
+      $('comm-kpi-won-sub').textContent = `${k.ganadas || 0} contratos ganados`;
+      $('comm-kpi-projs').textContent = String(projs.length);
+      $('comm-kpi-follow-sub').textContent = `${k.seguimientosPendientes || 0} seguimientos hoy/vencidos`;
+
+      $('comm-access-badges').innerHTML = `
+        <span class="badge ${richard.activo ? 'badge-ok' : 'badge-danger'}">${richard.activo ? 'Acceso Activo' : 'Acceso Suspendido'}</span>
+        <span class="badge ${richard.tieneClave ? 'badge-ok' : 'badge-warn'}">${richard.tieneClave ? 'Clave configurada' : 'Pendiente asignar clave'}</span>
+        <span class="mono" style="font-size:11.5px; color:var(--muted);">Último ingreso: ${richard.ultimoAccesoEn ? escapeHtml(formatRelativeDate(richard.ultimoAccesoEn)) : 'Nunca'}</span>
+      `;
+
+      $('comm-cfg-mrr').value = String(cfg.metaMrrQ1Cop || 4500000);
+      $('comm-cfg-setup').value = String(cfg.metaSetupQ1Cop || 12000000);
+      $('comm-cfg-contracts').value = String(cfg.metaContratosQ1 || 8);
+      $('comm-cfg-notes').value = String(cfg.notasDireccion || '');
+
+      $('comm-admin-opps').innerHTML = opps.length === 0
+        ? `<p style="color:var(--muted); font-size:13px;">Richard aún no ha registrado prospectos en <span class="mono">comercial.neurolabsolutions.org</span>.</p>`
+        : `<div style="display:grid; gap:8px;">${opps.slice(0, 12).map((o) => `
+            <div style="display:flex; justify-content:space-between; gap:10px; padding:10px; border:1px solid var(--border); border-radius:8px; background:var(--surface-subtle);">
+              <div>
+                <strong style="font-size:13px;">${escapeHtml(o.empresa)}</strong>
+                <div style="font-size:12px; color:var(--muted);">${escapeHtml(o.producto)} · ${escapeHtml(o.contacto || 'Sin contacto')} · Seg: ${escapeHtml(o.fechaSeguimiento || '—')}</div>
+              </div>
+              <div style="text-align:right;" class="mono">
+                <span class="badge">${escapeHtml(o.etapa)}</span>
+                <div style="font-size:11.5px; margin-block-start:4px;">${formatCopAdmin(o.valorSetupCop)} + ${formatCopAdmin(o.valorMensualCop)}/m</div>
+              </div>
+            </div>`).join('')}</div>`;
+
+      $('comm-admin-projs').innerHTML = projs.length === 0
+        ? `<p style="color:var(--muted); font-size:13px;">Sin proyectos comerciales registrados.</p>`
+        : `<div style="display:grid; gap:8px;">${projs.map((p) => `
+            <div style="padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface-subtle);">
+              <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                <strong style="font-size:13px;">${escapeHtml(p.titulo)}</strong>
+                <span class="badge mono">${Number(p.progreso || 0)}%</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted); margin-block-start:3px;">${escapeHtml(p.estado)} · Meta: ${formatCopAdmin(p.metaIngresosCop)} · Entrega: ${escapeHtml(p.fechaObjetivo || '—')}</div>
+            </div>`).join('')}</div>`;
+    }
+
+    $('btn-comm-refresh').addEventListener('click', () => loadCommercialAdminOverview(false));
+    $('btn-comm-gen-pass').addEventListener('click', () => {
+      $('comm-new-pass').value = randomPassword(12);
+    });
+
+    $('comm-access-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pass = $('comm-new-pass').value.trim();
+      if (pass.length < 6) {
+        showToast('error', 'Ingresa o genera una clave de al menos 6 caracteres.');
+        return;
+      }
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/commercial/access', {
+          method: 'POST',
+          body: JSON.stringify({ id: 'richard-acosta', newPassword: pass, activo: true }),
+        });
+        await loadCommercialAdminOverview(true);
+        showToast('ok', 'Clave de Richard guardada y acceso activado.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('btn-comm-toggle-active').addEventListener('click', async () => {
+      const current = (state.commercial.data?.accessList || [])[0];
+      const nextActive = current ? !current.activo : false;
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/commercial/access', {
+          method: 'POST',
+          body: JSON.stringify({ id: 'richard-acosta', activo: nextActive }),
+        });
+        await loadCommercialAdminOverview(true);
+        showToast('ok', nextActive ? 'Acceso comercial reactivado.' : 'Acceso comercial suspendido.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('btn-comm-revoke').addEventListener('click', async () => {
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/commercial/access', {
+          method: 'POST',
+          body: JSON.stringify({ id: 'richard-acosta', revokeSessions: true }),
+        });
+        await loadCommercialAdminOverview(true);
+        showToast('ok', 'Sesiones activas de Richard cerradas.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('comm-config-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/commercial/config', {
+          method: 'POST',
+          body: JSON.stringify({
+            metaMrrQ1Cop: Number($('comm-cfg-mrr').value || 0),
+            metaSetupQ1Cop: Number($('comm-cfg-setup').value || 0),
+            metaContratosQ1: Number($('comm-cfg-contracts').value || 1),
+            notasDireccion: $('comm-cfg-notes').value.trim(),
+          }),
+        });
+        await loadCommercialAdminOverview(true);
+        showToast('ok', 'Metas 2027 actualizadas para el portal de Richard.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
     });
 
     // Boot

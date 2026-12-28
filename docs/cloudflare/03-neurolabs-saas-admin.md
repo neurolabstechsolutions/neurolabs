@@ -22,6 +22,7 @@ Es la consola ejecutiva privada de operaciones de **NEUROLABS TECH SOLUTIONS S.A
 | Vista (`data-view`) | Título en UI | Funciones implementadas |
 | :--- | :--- | :--- |
 | `overview` | Resumen | Estado general del sistema activo, métricas rápidas de tenants, licencias, telemetría y demanda web. |
+| `ecosystem` | Mapa Tecnológico | Topología interactiva de 4 capas, Mapa de Trabajo & Roadmap (Kanban/Tabla con subtareas en Neon), actividad GitHub en vivo, inventario Cloudflare (Workers/Pages/D1/DNS) y sondeo edge de endpoints. |
 | `systems` | Sistemas | Directorio multi-sistema (`DEFAULT_SERVICES` + presets como **Plantilla SICP Cultura**), registro/edición de servicios y sincronización bidireccional contra Neon (`GET/POST /admin/cpanel-state`). |
 | `web_demand` | Demanda web | Analítica web alimentada por `GET /admin/web-analytics` (ventanas 7d/30d/90d): KPIs, gráfica SVG de 14 días, top páginas, países, referrers y tabla de CTAs. |
 | `domains` | Dominios | Integración con `/admin/domains/*` (Cloudflare Registrar: status, búsqueda, check y registro), planificador DNS raíz y marcas personalizadas por cliente. |

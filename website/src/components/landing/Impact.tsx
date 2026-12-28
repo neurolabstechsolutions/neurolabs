@@ -1,5 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
-import { getWhatsAppUrl } from "@/lib/brand";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { BRAND, getMailtoUrl, getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
 
 const SECTORS = [
   {
@@ -45,7 +45,7 @@ export const Impact = () => {
         </div>
 
         {/* Calm Warm Charcoal Closing Banner */}
-        <div className="rounded-2xl bg-[#191816] text-[#FAF8F4] p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="rounded-2xl bg-[#191816] text-[#FAF8F4] p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="max-w-xl">
             <h3 className="font-serif text-2xl sm:text-4xl font-normal text-[#FAF8F4] leading-snug mb-3">
               Hablemos sobre lo que necesita tu empresa hoy.
@@ -54,19 +54,31 @@ export const Impact = () => {
               Agenda una conversación breve sin compromiso. Revisamos tu caso y te mostramos el sistema funcionando en vivo.
             </p>
           </div>
-          <div className="flex flex-col gap-2 w-full sm:w-auto">
-            <a
-              id="impact-cta-whatsapp"
-              href={getWhatsAppUrl("Hola NeuroLabs, quiero conversar sobre una demo gratuita")}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="cta:whatsapp"
-              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#FAF8F4] text-[#191816] font-semibold rounded-lg hover:bg-[#E6E1D6] transition-colors text-sm whitespace-nowrap"
-            >
-              <span>Escribir por WhatsApp</span>
-              <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-            <p className="text-xs text-[#A8A298] text-center">
+          <div className="flex flex-col gap-2.5 w-full lg:w-auto">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a
+                id="impact-cta-whatsapp"
+                href={getWhatsAppUrl("Hola NeuroLabs, quiero conversar sobre una demo gratuita")}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="cta:whatsapp"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#FAF8F4] text-[#191816] font-semibold rounded-lg hover:bg-[#E6E1D6] transition-colors text-sm whitespace-nowrap"
+              >
+                <span>Escribir por WhatsApp</span>
+                <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+              <a
+                id="impact-cta-email"
+                href={getMailtoUrl(BRAND.emails.sales, "Solicitud de Demo / Cotización — NeuroLabs Tech")}
+                data-track="cta:email_ventas"
+                onClick={() => trackLandingEvent("cta_impact_email_sales", "contacto", "ventas")}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-white/25 text-[#FAF8F4] font-semibold rounded-lg hover:bg-white/10 transition-colors text-sm whitespace-nowrap"
+              >
+                <Mail aria-hidden="true" className="w-4 h-4 text-[#E09278]" />
+                <span>Cotizar por correo</span>
+              </a>
+            </div>
+            <p className="text-xs text-[#A8A298] sm:text-right">
               Atención directa · Respuesta en menos de 24 h
             </p>
           </div>
