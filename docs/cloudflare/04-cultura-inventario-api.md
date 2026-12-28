@@ -41,9 +41,8 @@ En `saas-admin/index.html` existe el botón preset **"Plantilla SICP Cultura"** 
 - **Web URL:** `https://cultura-inventario-web.pages.dev`
 - **Subdominio API / Web:** `cultura-api` / `cultura`
 
-### Comportamiento Diferencial Importante
-- El cPanel consulta `GET /health` para mostrar disponibilidad en vivo (`UP`) dentro de la vista **Sistemas** e **Infraestructura**.
-- A diferencia de `neurolabs-erp-cloud`, este Worker **no** implementa los endpoints administrativos multi-tenant propios del ERP (`/admin/tenants`, `/admin/telemetry`, `/admin/web-analytics`, `/admin/domains/*`), por lo que la administración avanzada de tenants y telemetría en `saas-admin` permanece orientada a `neurolabs-erp-cloud` salvo que esos endpoints se implementen en el repositorio de Cultura.
+### Comportamiento de Integración Multi-Tenant
+- El cPanel consulta `GET /health` para disponibilidad en vivo (`UP`) y también consume las rutas multi-tenant protegidas con `X-Master-Key` implementadas en `C:\Users\jafet\Pictures\Cultura\cloudflare-worker\src\routes\tenants.ts` y `auth.ts` (`/admin/tenants`, `/admin/tenants/users`, `/admin/tenants/users/toggle`, `/admin/tenants/status`, `/admin/tenants/reset-password`, `/admin/tenants/backup` y `/auth/bootstrap-tenant`), permitiendo gestionar entidades y usuarios (`SUPER_ADMIN`, `ALMACENISTA`, `AUDITOR`, `CUENTADANTE`) directamente desde `admin.neurolabsolutions.org`.
 
 ---
 

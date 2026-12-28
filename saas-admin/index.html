@@ -4642,12 +4642,45 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       if (!svc) return false;
       return (
         svc.id === 'svc-puntaje-perfecto' ||
-        svc.id === 'svc-cultura-sicp' ||
         svc.id === 'svc-sgdea-alcaldias' ||
         svc.id === 'svc-neurolabs-comercial' ||
         svc.id === 'svc-ibl-connect' ||
-        /puntajeperfecto|cultura|sgdea|comercial|ibl/i.test(`${svc.workerUrl || ''} ${svc.name || ''}`)
+        /puntajeperfecto|sgdea|comercial|ibl/i.test(`${svc.workerUrl || ''} ${svc.name || ''}`)
       );
+    }
+
+    function isCulturaService(svc) {
+      return Boolean(svc && (svc.id === 'svc-cultura-sicp' || /cultura/i.test(`${svc.workerUrl || ''} ${svc.name || ''}`)));
+    }
+
+    function syncTenantRoleSelects() {
+      const svc = getActiveService();
+      const isCultura = isCulturaService(svc);
+      const roles = isCultura
+        ? [
+            { value: 'SUPER_ADMIN', label: 'SUPER_ADMIN (Admin Principal)' },
+            { value: 'ALMACENISTA', label: 'ALMACENISTA (Patrimonio)' },
+            { value: 'AUDITOR', label: 'AUDITOR (Auditoría)' },
+            { value: 'CUENTADANTE', label: 'CUENTADANTE (Responsable)' },
+          ]
+        : [
+            { value: 'ADMIN', label: 'ADMIN' },
+            { value: 'CONTADOR', label: 'CONTADOR' },
+            { value: 'AUXILIAR', label: 'AUXILIAR' },
+          ];
+      const defaultVal = isCultura ? 'CUENTADANTE' : 'CONTADOR';
+      for (const id of ['usr-rol', 'sup-usr-rol']) {
+        const sel = $(id);
+        if (!sel) continue;
+        sel.textContent = '';
+        for (const r of roles) {
+          const opt = document.createElement('option');
+          opt.value = r.value;
+          opt.textContent = r.label;
+          sel.appendChild(opt);
+        }
+        sel.value = defaultVal;
+      }
     }
 
     function getPreferredViewForService(svc) {
@@ -5819,6 +5852,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     }
 
     function renderSupportSelector() {
+      syncTenantRoleSelects();
       const sel = $('support-tenant-select');
       const current = sel.value;
       sel.textContent = '';
@@ -7805,7 +7839,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       $('usr-company-label').textContent = `${emp.razon_social} · NIT ${emp.nit}`;
       $('add-user-form').reset();
       $('usr-nit').value = emp.nit;
-      $('usr-rol').value = 'CONTADOR';
+      syncTenantRoleSelects();
       try {
         const data = await apiFetch(`/admin/tenants/users?empresaIdOrNit=${encodeURIComponent(emp.nit)}`, { method: 'GET' });
         renderUsersInto($('users-list'), $('usr-quota-pill'), data, () => openUsersDialog(emp));
