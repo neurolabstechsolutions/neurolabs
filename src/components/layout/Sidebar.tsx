@@ -356,10 +356,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {compacta ? (
         <div
           className="px-2 py-2.5 border-t border-[#E6E3DC] bg-[#F6F5F1] text-center shrink-0"
-          title={`DIAN: ${dianConfig.usarSimuladorDian ? 'Pruebas' : dianConfig.ambiente === '1' ? 'Producción' : 'Habilitación'} • v3.4.1`}
+          title={`DIAN: ${dianConfig.usarSimuladorDian ? 'Pruebas' : dianConfig.ambiente === '1' ? 'Producción' : 'Habilitación'} • v3.5.0`}
         >
           <span className={`inline-block w-2 h-2 rounded-full ${dianConfig.usarSimuladorDian ? 'bg-amber-500' : 'bg-[#0F5132]'}`} aria-hidden="true" />
-          <div className="text-[9px] font-mono font-bold text-[#0F5132] mt-0.5">v3.4</div>
+          <div className="text-[9px] font-mono font-bold text-[#0F5132] mt-0.5">v3.5</div>
         </div>
       ) : (
         <div className="px-3.5 py-3 border-t border-[#E6E3DC] bg-[#F6F5F1] text-xs shrink-0">
@@ -380,7 +380,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className="text-slate-900 font-bold"># {dianConfig.consecutivoActual}</span>
           </div>
           <div className="mt-2 pt-1.5 border-t border-[#E6E3DC] text-[9.5px] font-mono text-[#0F5132] text-center font-bold">
-            NeuroLabs ERP • {esAlcaldia ? 'Sector Público' : 'Edición Ejecutiva'} v3.4.1
+            NeuroLabs ERP • {esAlcaldia ? 'Sector Público' : 'Edición Ejecutiva'} v3.5.0
           </div>
         </div>
       )}
