@@ -3440,6 +3440,13 @@
                 </span>
                 <span id="nav-commercial-count" class="nav-count mono">0</span>
               </button>
+              <button type="button" class="nav-item" data-view="marketing">
+                <span class="nav-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                  <span>Área de Marketing</span>
+                </span>
+                <span id="nav-marketing-count" class="nav-count mono">0</span>
+              </button>
               <button type="button" class="nav-item" data-view="systems">
                 <span class="nav-item-main">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
@@ -4395,6 +4402,8 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                       <option value="svc-neurolabs-erp">NeuroLabs ERP Contable</option>
                       <option value="svc-cultura-sicp">SICP Secretaría de Cultura</option>
                       <option value="svc-sgdea-alcaldias">SGDEA Microservicios · Alcaldías</option>
+              <option value="svc-neurodoc-tools">NeuroDoc — Herramientas PDF</option>
+                      <option value="svc-neurodoc-tools">NeuroDoc — Herramientas PDF</option>
                       <option value="svc-neurolabs-web">Web Corporativa (neurolabsolutions.org)</option>
                       <option value="infra-cloudflare">Infraestructura Cloudflare &amp; cPanel</option>
                     </select>
@@ -4778,6 +4787,121 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             </div>
           </div>
         </section>
+
+        <!-- ===== ÁREA DE MARKETING (JAFET · PORTAL INDEPENDIENTE GROWTH) ===== -->
+        <section id="view-marketing" aria-label="Supervisión del Área de Marketing" hidden>
+          <div class="panel" style="margin-block-end:16px;">
+            <div class="panel-head">
+              <div>
+                <h2>Área de Marketing — Director de Marketing &amp; Growth</h2>
+                <p>Subdominio independiente <a href="https://marketing.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" class="mono">marketing.neurolabsolutions.org</a> conectado con SEO, NeuroDoc, UTM y Leads.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="https://marketing.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Abrir Portal Marketing ↗</a>
+                <button type="button" id="btn-mkt-refresh" class="btn btn-primary btn-sm">Actualizar Marketing</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface-subtle); margin-block-end:14px;">
+                <div>
+                  <strong style="font-size:13.5px;">Jafet · Director de Marketing &amp; Growth</strong>
+                  <div class="mono" style="font-size:12px; color:var(--muted);">Usuario: jafet · Correo: marketing@neurolabsolutions.org</div>
+                </div>
+                <div id="mkt-access-badges" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"></div>
+              </div>
+
+              <form id="mkt-access-form" style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+                <div class="field" style="flex:1; min-inline-size:220px;">
+                  <label for="mkt-new-pass">Asignar o cambiar clave de Marketing (mín. 6 caracteres)</label>
+                  <input id="mkt-new-pass" type="text" placeholder="Escribe o genera una clave segura para Marketing" autocomplete="off" />
+                </div>
+                <button type="button" id="btn-mkt-gen-pass" class="btn btn-secondary btn-sm">Generar clave</button>
+                <button type="submit" class="btn btn-primary btn-sm">Guardar Clave y Activar</button>
+                <button type="button" id="btn-mkt-toggle-active" class="btn btn-secondary btn-sm">Suspender / Reactivar</button>
+                <button type="button" id="btn-mkt-revoke" class="btn btn-danger-ghost btn-sm">Cerrar Sesiones</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-block-end:16px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Visitas 30 días</div>
+              <div id="mkt-kpi-visits" class="kpi-value mono">0</div>
+              <div id="mkt-kpi-conv" class="kpi-sub">0 CTAs registrados</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Leads Captados</div>
+              <div id="mkt-kpi-leads" class="kpi-value mono">0</div>
+              <div id="mkt-kpi-leads-new" class="kpi-sub">0 nuevos</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pasados a Comercial</div>
+              <div id="mkt-kpi-escalated" class="kpi-value mono">0</div>
+              <div id="mkt-kpi-rate" class="kpi-sub">Conversión: 0%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Campañas Activas</div>
+              <div id="mkt-kpi-camps" class="kpi-value mono">0</div>
+              <div id="mkt-kpi-budget" class="kpi-sub">Pauta: $0 COP</div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; margin-block-end:16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Leads Recientes (Web / Campañas)</h2>
+                  <p>Capturados desde <span class="mono">neurolabsolutions.org</span> y <span class="mono">marketing.neurolabsolutions.org</span></p>
+                </div>
+              </div>
+              <div class="panel-body" id="mkt-admin-leads"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Campañas UTM Activas</h2>
+                  <p>Canales configurados por Dirección de Marketing</p>
+                </div>
+              </div>
+              <div class="panel-body" id="mkt-admin-camps"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Metas Mensuales de Marketing &amp; Growth</h2>
+                <p>Objetivos visibles dentro del Centro de Mando de Marketing</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <form id="mkt-admin-config-form" style="display:grid; gap:12px;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+                  <div class="field">
+                    <label for="mkt-cfg-visits">Meta Visitas / Mes</label>
+                    <input id="mkt-cfg-visits" type="number" min="100" />
+                  </div>
+                  <div class="field">
+                    <label for="mkt-cfg-leads">Meta Leads / Mes</label>
+                    <input id="mkt-cfg-leads" type="number" min="1" />
+                  </div>
+                  <div class="field">
+                    <label for="mkt-cfg-budget">Presupuesto Pauta (COP)</label>
+                    <input id="mkt-cfg-budget" type="number" min="0" step="50000" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="mkt-cfg-notes">Directriz estratégica de Marketing</label>
+                  <input id="mkt-cfg-notes" type="text" />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary btn-sm">Guardar Metas de Marketing</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -5147,6 +5271,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
               <option value="svc-neurolabs-erp">NeuroLabs ERP Contable</option>
               <option value="svc-cultura-sicp">SICP Secretaría de Cultura</option>
               <option value="svc-sgdea-alcaldias">SGDEA Microservicios · Alcaldías</option>
+              <option value="svc-neurodoc-tools">NeuroDoc — Herramientas PDF</option>
               <option value="svc-neurolabs-web">Web Corporativa (neurolabsolutions.org)</option>
               <option value="infra-cloudflare">Infraestructura Cloudflare &amp; cPanel</option>
             </select>
@@ -5333,6 +5458,17 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         builtin: true,
       },
       {
+        id: 'svc-neurolabs-marketing',
+        name: 'Portal Dirección de Marketing',
+        category: 'Growth, SEO & Captación',
+        serviceType: 'SAAS',
+        workerUrl: 'https://marketing.neurolabsolutions.org',
+        webUrl: 'https://marketing.neurolabsolutions.org',
+        subApi: 'api',
+        subWeb: 'marketing',
+        builtin: true,
+      },
+      {
         id: 'svc-ibl-connect',
         name: 'IBL Connect (Instituto Bíblico)',
         category: 'Educación & LMS SaaS',
@@ -5343,12 +5479,24 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         subWeb: 'ibl',
         builtin: true,
       },
+      {
+        id: 'svc-neurodoc-tools',
+        name: 'NeuroDoc — Herramientas PDF',
+        category: 'Utilidades & Productividad Web',
+        serviceType: 'SAAS',
+        workerUrl: 'https://tools.neurolabsolutions.org',
+        webUrl: 'https://tools.neurolabsolutions.org',
+        subApi: '',
+        subWeb: 'tools',
+        builtin: true,
+      },
     ];
 
     const VIEW_TITLES = {
       overview: 'Resumen',
       ecosystem: 'Ecosistema y Mapa de Trabajo',
       commercial: 'Área Comercial · Richard Acosta',
+      marketing: 'Área de Marketing · Growth & SEO',
       systems: 'Sistemas',
       web_demand: 'Demanda Web',
       domains: 'Dominios',
@@ -5411,6 +5559,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         loaded: false,
         data: null,
       },
+      marketing: {
+        loaded: false,
+        data: null,
+      },
     };
 
     const $ = (id) => document.getElementById(id);
@@ -5425,8 +5577,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         svc.id === 'svc-puntaje-perfecto' ||
         svc.id === 'svc-sgdea-alcaldias' ||
         svc.id === 'svc-neurolabs-comercial' ||
+        svc.id === 'svc-neurolabs-marketing' ||
         svc.id === 'svc-ibl-connect' ||
-        /puntajeperfecto|sgdea|comercial|ibl/i.test(`${svc.workerUrl || ''} ${svc.name || ''}`)
+        svc.id === 'svc-neurodoc-tools' ||
+        /puntajeperfecto|sgdea|comercial|marketing|ibl|tools/i.test(`${svc.workerUrl || ''} ${svc.name || ''}`)
       );
     }
 
@@ -5798,6 +5952,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           if (svc.id === 'svc-sgdea-alcaldias') entry.info = '9 Microservicios + Keycloak (Tunnel)';
           else if (svc.id === 'svc-neurolabs-comercial') entry.info = 'CRM Comercial 24/7 (HTTP OK)';
           else if (svc.id === 'svc-ibl-connect') entry.info = 'LMS + ERP IBL · Neon (/health OK)';
+          else if (svc.id === 'svc-neurodoc-tools') entry.info = 'Portal PDF Web 24/7 (HTTP OK)';
           else entry.info = 'App independiente (/health OK)';
         }
         state.telemetryByService[svc.id] = null;
@@ -5850,6 +6005,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       }
       if (viewId === 'commercial') {
         loadCommercialAdminOverview(state.commercial.loaded);
+      }
+      if (viewId === 'marketing') {
+        loadMarketingAdminOverview(state.marketing.loaded);
       }
       if (viewId === 'support') {
         if (state.activeServiceId === 'svc-ibl-connect') {
@@ -9544,6 +9702,19 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         tech: 'Cloudflare Worker Assets · JWT Comercial aislado',
       },
       {
+        id: 'node-marketing-portal',
+        layer: 'WORKERS_PAGES',
+        group: 'CORE',
+        projectKey: 'infra-cloudflare',
+        name: 'neurolabs-marketing',
+        sub: 'marketing.neurolabsolutions.org',
+        url: 'https://marketing.neurolabsolutions.org',
+        probeId: 'edge-marketing',
+        docId: 'global',
+        connections: ['api.neurolabsolutions.org (/marketing/*)', 'UTM + Leads + SEO IndexNow'],
+        tech: 'Cloudflare Worker Assets · JWT Marketing aislado',
+      },
+      {
         id: 'node-sgdea-gateway',
         layer: 'EDGE_ORIGIN',
         group: 'SGDEA',
@@ -9634,6 +9805,19 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         connections: ['Aula Virtual LMS', 'Secretaría y Matrículas', 'Portal Tutores y Finanzas'],
         tech: 'React 19 + TanStack Router + Shadcn UI',
       },
+      {
+        id: 'node-tools-web',
+        layer: 'CLIENTS_APPS',
+        group: 'CORE',
+        projectKey: 'svc-neurodoc-tools',
+        name: 'NeuroDoc: Herramientas PDF Gratis',
+        sub: 'tools.neurolabsolutions.org',
+        url: 'https://tools.neurolabsolutions.org',
+        probeId: 'edge-tools',
+        docId: 'global',
+        connections: ['Compresor y Conversor PDF', 'Generador Cuentas de Cobro', 'SEO Orgánico Google'],
+        tech: 'Worker Static Assets · Client-side PDF Processing',
+      },
     ];
 
     const ECO_COLUMNS = [
@@ -9649,6 +9833,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
     const ECO_PROJECT_LABELS = {
       'svc-puntaje-perfecto': 'Puntaje Perfecto',
       'svc-ibl-connect': 'IBL Connect',
+      'svc-neurodoc-tools': 'NeuroDoc PDF',
       'svc-neurolabs-erp': 'ERP Contable',
       'svc-cultura-sicp': 'SICP Cultura',
       'svc-sgdea-alcaldias': 'SGDEA Alcaldías',
@@ -11417,6 +11602,151 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         });
         await loadCommercialAdminOverview(true);
         showToast('ok', 'Metas 2027 actualizadas para el portal de Richard.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    // Área de Marketing (Supervisión y Control de Acceso de Jafet / Growth)
+    async function loadMarketingAdminOverview(silent = false) {
+      try {
+        const res = await apiFetchForService(getPrimaryService(), '/admin/marketing/overview', { method: 'GET' });
+        state.marketing.loaded = true;
+        state.marketing.data = res;
+        renderMarketingAdminView();
+        if (!silent) showToast('ok', 'Datos del Área de Marketing sincronizados.');
+      } catch (err) {
+        showToast('error', err.message || 'Error cargando Área de Marketing');
+      }
+    }
+
+    function renderMarketingAdminView() {
+      const data = state.marketing.data;
+      if (!data) return;
+      const k = data.kpis || {};
+      const mktUser = (data.accessList || [])[0] || {
+        id: 'jafet-marketing',
+        activo: true,
+        tieneClave: false,
+        ultimoAccesoEn: null,
+      };
+      const leads = data.leads || [];
+      const camps = data.campaigns || [];
+      const cfg = data.config || {};
+
+      $('nav-marketing-count').textContent = String(leads.length);
+      $('mkt-kpi-visits').textContent = Number(k.visitas30d || 0).toLocaleString('es-CO');
+      $('mkt-kpi-conv').textContent = `${k.ctas30d || 0} CTAs registrados`;
+      $('mkt-kpi-leads').textContent = String(k.leadsTotal || 0);
+      $('mkt-kpi-leads-new').textContent = `${k.leadsNuevos || 0} nuevos por contactar`;
+      $('mkt-kpi-escalated').textContent = String(k.leadsEnviadosComercial || 0);
+      $('mkt-kpi-rate').textContent = `Conversión: ${k.tasaConversionPct || 0}%`;
+      $('mkt-kpi-camps').textContent = String(k.campanasActivas || 0);
+      $('mkt-kpi-budget').textContent = `Pauta: ${formatCopAdmin(cfg.presupuestoPautaCop || 0)}`;
+
+      $('mkt-access-badges').innerHTML = `
+        <span class="badge ${mktUser.activo ? 'badge-ok' : 'badge-danger'}">${mktUser.activo ? 'Acceso Activo' : 'Acceso Suspendido'}</span>
+        <span class="badge ${mktUser.tieneClave ? 'badge-ok' : 'badge-warn'}">${mktUser.tieneClave ? 'Clave configurada' : 'Pendiente asignar clave'}</span>
+        <span class="mono" style="font-size:11.5px; color:var(--muted);">Último ingreso: ${mktUser.ultimoAccesoEn ? escapeHtml(formatRelativeDate(mktUser.ultimoAccesoEn)) : 'Nunca'}</span>
+      `;
+
+      $('mkt-cfg-visits').value = String(cfg.metaVisitasMes || 15000);
+      $('mkt-cfg-leads').value = String(cfg.metaLeadsMes || 45);
+      $('mkt-cfg-budget').value = String(cfg.presupuestoPautaCop || 1200000);
+      $('mkt-cfg-notes').value = String(cfg.notasDireccion || '');
+
+      $('mkt-admin-leads').innerHTML = leads.length === 0
+        ? `<p style="color:var(--muted); font-size:13px;">Aún no hay leads capturados en <span class="mono">neurolabsolutions.org</span> o <span class="mono">marketing.neurolabsolutions.org</span>.</p>`
+        : `<div style="display:grid; gap:8px;">${leads.slice(0, 12).map((l) => `
+            <div style="display:flex; justify-content:space-between; gap:10px; padding:10px; border:1px solid var(--border); border-radius:8px; background:var(--surface-subtle);">
+              <div>
+                <strong style="font-size:13px;">${escapeHtml(l.nombre)}</strong>
+                <div style="font-size:12px; color:var(--muted);">${escapeHtml(l.empresa || 'Particular')} · ${escapeHtml(l.servicio)} · ${escapeHtml(l.canal)}</div>
+              </div>
+              <div style="text-align:right;" class="mono">
+                <span class="badge">${escapeHtml(l.estado)}</span>
+                <div style="font-size:11.5px; margin-block-start:4px;">${escapeHtml(l.telefono || l.correo || '—')}</div>
+              </div>
+            </div>`).join('')}</div>`;
+
+      $('mkt-admin-camps').innerHTML = camps.length === 0
+        ? `<p style="color:var(--muted); font-size:13px;">Sin campañas registradas.</p>`
+        : `<div style="display:grid; gap:8px;">${camps.map((c) => `
+            <div style="padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface-subtle);">
+              <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                <strong style="font-size:13px;">${escapeHtml(c.nombre)}</strong>
+                <span class="badge">${escapeHtml(c.estado)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted); margin-block-start:3px;">${escapeHtml(c.canal)} · ${formatCopAdmin(c.presupuestoCop)} · Meta: ${Number(c.metaLeads || 0)} leads</div>
+            </div>`).join('')}</div>`;
+    }
+
+    $('btn-mkt-refresh').addEventListener('click', () => loadMarketingAdminOverview(false));
+    $('btn-mkt-gen-pass').addEventListener('click', () => {
+      $('mkt-new-pass').value = randomPassword(12);
+    });
+
+    $('mkt-access-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pass = $('mkt-new-pass').value.trim();
+      if (pass.length < 6) {
+        showToast('error', 'Ingresa o genera una clave de al menos 6 caracteres.');
+        return;
+      }
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/marketing/access', {
+          method: 'POST',
+          body: JSON.stringify({ id: 'jafet-marketing', newPassword: pass, activo: true }),
+        });
+        await loadMarketingAdminOverview(true);
+        showToast('ok', 'Clave de Marketing guardada y acceso activado.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('btn-mkt-toggle-active').addEventListener('click', async () => {
+      const current = (state.marketing.data?.accessList || [])[0];
+      const nextActive = current ? !current.activo : false;
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/marketing/access', {
+          method: 'POST',
+          body: JSON.stringify({ id: 'jafet-marketing', activo: nextActive }),
+        });
+        await loadMarketingAdminOverview(true);
+        showToast('ok', nextActive ? 'Acceso de Marketing reactivado.' : 'Acceso de Marketing suspendido.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('btn-mkt-revoke').addEventListener('click', async () => {
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/marketing/access', {
+          method: 'POST',
+          body: JSON.stringify({ id: 'jafet-marketing', revokeSessions: true }),
+        });
+        await loadMarketingAdminOverview(true);
+        showToast('ok', 'Sesiones activas de Marketing cerradas.');
+      } catch (err) {
+        showToast('error', err.message);
+      }
+    });
+
+    $('mkt-admin-config-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await apiFetchForService(getPrimaryService(), '/admin/marketing/config', {
+          method: 'POST',
+          body: JSON.stringify({
+            metaVisitasMes: Number($('mkt-cfg-visits').value || 15000),
+            metaLeadsMes: Number($('mkt-cfg-leads').value || 45),
+            presupuestoPautaCop: Number($('mkt-cfg-budget').value || 0),
+            notasDireccion: $('mkt-cfg-notes').value.trim(),
+          }),
+        });
+        await loadMarketingAdminOverview(true);
+        showToast('ok', 'Metas de Marketing actualizadas.');
       } catch (err) {
         showToast('error', err.message);
       }

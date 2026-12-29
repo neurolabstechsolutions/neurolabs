@@ -1,4 +1,10 @@
 import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
+import {
+  handleAdminMarketingRoutes,
+  handleMarketingRoutes,
+  handlePublicMarketingLead,
+  type MarketingDeps,
+} from './marketing';
 
 export interface Env {
   DATABASE_URL: string;
@@ -22,7 +28,7 @@ interface JwtPayload {
   rol: string;
   tokenVersion: number;
   exp: number;
-  scope?: 'TENANT' | 'COMMERCIAL';
+  scope?: 'TENANT' | 'COMMERCIAL' | 'MARKETING';
 }
 
 let schemaUpgraded = false;
@@ -163,6 +169,7 @@ function classifyPath(path: string): string {
   if (path.startsWith('/auth')) return 'auth';
   if (path.startsWith('/sync')) return 'sync';
   if (path.startsWith('/commercial')) return 'commercial';
+  if (path.startsWith('/marketing')) return 'marketing';
   if (path.startsWith('/admin')) return 'admin';
   return 'otros';
 }
@@ -602,6 +609,27 @@ function buildDefaultEcosystemItems(): EcosystemWorkItem[] {
       creadoEn: now,
       actualizadoEn: now,
     },
+    {
+      id: 'eco-neurodoc-tools',
+      titulo: 'NeuroDoc Tools · Herramientas PDF y Generadores Gratis (tools)',
+      proyectoId: 'svc-neurodoc-tools',
+      cliente: 'NeuroLabs (Público / Captación Orgánica)',
+      area: 'Producto Web',
+      estado: 'PRODUCCION',
+      prioridad: 'MEDIA',
+      progreso: 100,
+      responsable: 'Equipo NeuroLabs',
+      fechaObjetivo: '2026-12-30',
+      ramaGit: 'main',
+      urlProduccion: 'https://tools.neurolabsolutions.org',
+      notas: 'Suite pública gratuita de herramientas PDF en navegador (comprimir, firmar, convertir, cuentas de cobro) indexada en Google y protegida con CSP/HSTS/X-Frame-Options.',
+      subtareas: [
+        { id: 'st-tls-1', texto: 'Publicación en tools.neurolabsolutions.org con cabeceras HTTP completas', hecha: true },
+        { id: 'st-tls-2', texto: 'Indexación verificada en Google Search y monitoreo 24/7 activo', hecha: true },
+      ],
+      creadoEn: now,
+      actualizadoEn: now,
+    },
   ];
 }
 
@@ -1002,7 +1030,10 @@ const DEFAULT_MONITOR_TARGETS = [
   { id: 'edge-cultura-api', nombre: 'SICP Cultura API', url: 'https://cultura-api.neurolabsolutions.org/health', isWebRoot: false },
   { id: 'edge-cultura-web', nombre: 'SICP Cultura Web', url: 'https://cultura.neurolabsolutions.org', isWebRoot: true },
   { id: 'edge-comercial', nombre: 'NeuroLabs Portal Comercial', url: 'https://comercial.neurolabsolutions.org', isWebRoot: true },
-  { id: 'edge-ibl-connect', nombre: 'IBL Connect (LMS + ERP)', url: 'https://ibl.neurolabsolutions.org', isWebRoot: true },
+  { id: 'edge-marketing', nombre: 'NeuroLabs Portal Marketing', url: 'https://marketing.neurolabsolutions.org', isWebRoot: true },
+  { id: 'edge-tools', nombre: 'NeuroDoc Herramientas PDF', url: 'https://tools.neurolabsolutions.org', isWebRoot: true },
+  { id: 'edge-ibl-connect', nombre: 'IBL Connect Web (LMS + ERP)', url: 'https://ibl.neurolabsolutions.org', isWebRoot: true },
+  { id: 'edge-ibl-health', nombre: 'IBL Connect API (/health)', url: 'https://ibl.neurolabsolutions.org/health', isWebRoot: false },
 ];
 
 function getClientIp(request: Request): string {
@@ -2370,7 +2401,17 @@ async function handleRoute(
     }
 
     const raw = await request.text().catch(() => '');
-    let body: { siteId?: string; path?: string; ruta?: string; event?: string; evento?: string; referrer?: string } = {};
+    let body: {
+      siteId?: string;
+      path?: string;
+      ruta?: string;
+      event?: string;
+      evento?: string;
+      referrer?: string;
+      utmSource?: string;
+      utmMedium?: string;
+      utmCampaign?: string;
+    } = {};
     try {
       body = raw ? (JSON.parse(raw) as typeof body) : {};
     } catch {
@@ -2396,7 +2437,11 @@ async function handleRoute(
     const pais = String(cfCountry || 'XX').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2) || 'XX';
 
     let origen = 'directo';
-    if (body.referrer && typeof body.referrer === 'string') {
+    const utmSrc = String(body.utmSource || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+    const utmCamp = String(body.utmCampaign || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 38);
+    if (utmSrc) {
+      origen = utmCamp ? `utm:${utmSrc}/${utmCamp}` : `utm:${utmSrc}`;
+    } else if (body.referrer && typeof body.referrer === 'string') {
       try {
         const refHost = new URL(body.referrer).hostname.toLowerCase().replace(/^www\./, '');
         if (
@@ -2432,6 +2477,61 @@ async function handleRoute(
     }
 
     return jsonResponse({ ok: true });
+  }
+
+  // 1c. Captación Pública de Leads de Marketing (neurolabsolutions.org / NeuroDoc)
+  if (request.method === 'POST' && path === '/public/marketing-lead') {
+    const sql = neon(env.DATABASE_URL);
+    await ensureSchemaUpgrades(sql);
+    const deps: MarketingDeps = {
+      jsonResponse,
+      hashPassword,
+      verifyPassword,
+      signJwt,
+      verifyJwt,
+      isIpCurrentlyBlocked,
+      recordSecurityEventAndDefend,
+      extractDeleteId,
+    };
+    return await handlePublicMarketingLead(request, sql, clientCountry, deps);
+  }
+
+  // 1d. Portal Independiente de Dirección de Marketing (marketing.neurolabsolutions.org)
+  if (path.startsWith('/marketing/')) {
+    const sql = neon(env.DATABASE_URL);
+    await ensureSchemaUpgrades(sql);
+    const deps: MarketingDeps = {
+      jsonResponse,
+      hashPassword,
+      verifyPassword,
+      signJwt,
+      verifyJwt,
+      isIpCurrentlyBlocked,
+      recordSecurityEventAndDefend,
+      extractDeleteId,
+    };
+    const mktRes = await handleMarketingRoutes(request, env, url, path, sql, clientIp, clientCountry, deps);
+    if (mktRes) return mktRes;
+  }
+
+  // 1e. Supervisión CEO de Marketing desde cPanel (X-Master-Key)
+  if (path.startsWith('/admin/marketing/')) {
+    const masterErr = requireMasterKey(request, env);
+    if (masterErr) return masterErr;
+    const sql = neon(env.DATABASE_URL);
+    await ensureSchemaUpgrades(sql);
+    const deps: MarketingDeps = {
+      jsonResponse,
+      hashPassword,
+      verifyPassword,
+      signJwt,
+      verifyJwt,
+      isIpCurrentlyBlocked,
+      recordSecurityEventAndDefend,
+      extractDeleteId,
+    };
+    const adminMktRes = await handleAdminMarketingRoutes(request, sql, path, deps);
+    if (adminMktRes) return adminMktRes;
   }
 
       // 2. Onboarding / Alta de Nueva Empresa Cliente (Solo con MASTER_ADMIN_KEY)
@@ -3120,7 +3220,7 @@ async function handleRoute(
             INSERT INTO cpanel_estado (id, datos, actualizado_en)
             VALUES (
               'ecosystem_config',
-              ${JSON.stringify({ ...cfg, githubRepo, zoneId, seededOnce: true, sgdeaAdded: true, iblAdded: true })}::jsonb,
+              ${JSON.stringify({ ...cfg, githubRepo, zoneId, seededOnce: true, sgdeaAdded: true, iblAdded: true, toolsAdded: true })}::jsonb,
               NOW()
             )
             ON CONFLICT (id) DO UPDATE SET
@@ -3133,7 +3233,7 @@ async function handleRoute(
             FROM ecosistema_items
             ORDER BY actualizado_en DESC
           `;
-        } else if (!cfg.sgdeaAdded || !cfg.iblAdded) {
+        } else if (!cfg.sgdeaAdded || !cfg.iblAdded || !cfg.toolsAdded) {
           const defaults = buildDefaultEcosystemItems();
           if (!cfg.sgdeaAdded) {
             const sgdeaEco = defaults.find((i) => i.id === 'eco-sgdea-saas-alcaldias');
@@ -3155,11 +3255,21 @@ async function handleRoute(
               `;
             }
           }
+          if (!cfg.toolsAdded) {
+            const toolsEco = defaults.find((i) => i.id === 'eco-neurodoc-tools');
+            if (toolsEco) {
+              await sql`
+                INSERT INTO ecosistema_items (id, datos, actualizado_en)
+                VALUES (${toolsEco.id}, ${JSON.stringify(toolsEco)}::jsonb, NOW())
+                ON CONFLICT (id) DO NOTHING
+              `;
+            }
+          }
           await sql`
             INSERT INTO cpanel_estado (id, datos, actualizado_en)
             VALUES (
               'ecosystem_config',
-              ${JSON.stringify({ ...cfg, githubRepo, zoneId, seededOnce: true, sgdeaAdded: true, iblAdded: true })}::jsonb,
+              ${JSON.stringify({ ...cfg, githubRepo, zoneId, seededOnce: true, sgdeaAdded: true, iblAdded: true, toolsAdded: true })}::jsonb,
               NOW()
             )
             ON CONFLICT (id) DO UPDATE SET
@@ -3347,7 +3457,10 @@ async function handleRoute(
               { id: 'edge-cultura-api', url: 'https://cultura-api.neurolabsolutions.org/health' },
               { id: 'edge-cultura-web', url: 'https://cultura.neurolabsolutions.org' },
               { id: 'edge-comercial', url: 'https://comercial.neurolabsolutions.org' },
-              { id: 'edge-ibl-connect', url: 'https://ibl.neurolabsolutions.org/health' },
+              { id: 'edge-marketing', url: 'https://marketing.neurolabsolutions.org' },
+              { id: 'edge-tools', url: 'https://tools.neurolabsolutions.org' },
+              { id: 'edge-ibl-connect', url: 'https://ibl.neurolabsolutions.org' },
+              { id: 'edge-ibl-health', url: 'https://ibl.neurolabsolutions.org/health' },
             ];
         const results = await Promise.all(targets.map((t) => probeEndpointFromEdge(t, env)));
         return jsonResponse({
