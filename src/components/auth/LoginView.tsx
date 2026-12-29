@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { Usuario, RolUsuario } from '../../types';
 import { useAppStore } from '../../db/store';
-import { DEFAULT_NEON_WORKER_URL } from '../../services/cloud/neonWorkerClient';
+import { DEFAULT_NEON_WORKER_URL, migrateLegacyWorkerUrl } from '../../services/cloud/neonWorkerClient';
 import { LOGO_NEUROLABS_BASE64 } from '../../assets/logoBase64';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
@@ -68,7 +68,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
     setCargando(true);
     try {
       if (modoAcceso === 'CLOUD') {
-        const workerUrl = state.cloudNeonConfig?.workerUrl || DEFAULT_NEON_WORKER_URL;
+        const workerUrl = migrateLegacyWorkerUrl(state.cloudNeonConfig?.workerUrl || DEFAULT_NEON_WORKER_URL);
         const res = await iniciarSesionCloudNeon({
           workerUrl,
           empresaIdOrNit: nitClean,
@@ -116,7 +116,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
       {/* =========================================================================
           COLUMNA IZQUIERDA: PORTAL DE ACCESO CORPORATIVO (45% ancho en desktop)
           ========================================================================= */}
-      <div className="lg:col-span-5 xl:col-span-5 min-h-screen bg-white flex flex-col justify-between p-6 sm:p-10 lg:p-14 border-r border-slate-200">
+      <div className="lg:col-span-5 xl:col-span-5 min-w-0 min-h-screen bg-white flex flex-col justify-between p-6 sm:p-10 lg:p-14 border-r border-slate-200">
         {/* Cabecera Institucional */}
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-lg bg-white border border-slate-200 p-1 shadow-2xs flex items-center justify-center shrink-0">
@@ -178,10 +178,14 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
           {error && (
             <div 
               role="alert" 
-              className="mb-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2.5"
+              className="mb-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2.5 max-h-40 overflow-y-auto overflow-x-hidden min-w-0"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-700" />
-              <span className="leading-snug">{error}</span>
+              <span className="leading-snug break-words min-w-0">
+                {/<[a-z][\s\S]*>/i.test(error)
+                  ? 'No se pudo procesar la respuesta del servidor en la nube. Verifica tu conexión e inténtalo de nuevo.'
+                  : error}
+              </span>
             </div>
           )}
 

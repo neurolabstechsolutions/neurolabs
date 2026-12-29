@@ -1,6 +1,7 @@
 import { AppState, CloudNeonConfig } from '../../types';
 
-export const DEFAULT_NEON_WORKER_URL = 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev';
+export const DEFAULT_NEON_WORKER_URL = 'https://api.neurolabsolutions.org';
+export const LEGACY_NEON_WORKER_URL = 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev';
 export const ERP_APP_VERSION = 'v3.4.1';
 
 export interface NeonHealthResponse {
@@ -127,8 +128,16 @@ const TRANSACTIONAL_COLLECTIONS = [
   'auditoriaLogs',
 ];
 
+export function migrateLegacyWorkerUrl(url?: string): string {
+  const clean = (url || '').trim().replace(/\/+$/, '');
+  if (!clean || clean.toLowerCase() === LEGACY_NEON_WORKER_URL) {
+    return DEFAULT_NEON_WORKER_URL;
+  }
+  return clean;
+}
+
 function normalizeWorkerUrl(url: string): string {
-  return (url || '').trim().replace(/\/+$/, '');
+  return migrateLegacyWorkerUrl(url);
 }
 
 async function parseJsonSafe<T>(res: Response): Promise<T> {
@@ -136,7 +145,14 @@ async function parseJsonSafe<T>(res: Response): Promise<T> {
   try {
     return JSON.parse(text) as T;
   } catch {
-    throw new Error(text || `Error HTTP ${res.status}`);
+    const trimmed = text.trim();
+    const looksHtml = /^<!doctype/i.test(trimmed) || /^<(html|head|body|svg|style)/i.test(trimmed);
+    if (looksHtml) {
+      throw new Error(
+        `El servidor en la nube devolvió HTML en lugar de JSON (HTTP ${res.status}). Verifica tu conexión o el dominio api.neurolabsolutions.org.`
+      );
+    }
+    throw new Error(trimmed.slice(0, 260) || `Error HTTP ${res.status}`);
   }
 }
 

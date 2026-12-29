@@ -262,7 +262,17 @@ function cargarEstadoInicial(): AppState {
           activosFijos: activosLimpios,
           supabaseConfig: supabaseConfigFinal,
           cloudProvider: parsed.cloudProvider || (parsed.cloudNeonConfig?.conectado ? 'NEON_WORKER' : 'SUPABASE'),
-          cloudNeonConfig: parsed.cloudNeonConfig,
+          cloudNeonConfig: parsed.cloudNeonConfig
+            ? {
+                ...parsed.cloudNeonConfig,
+                workerUrl:
+                  !parsed.cloudNeonConfig.workerUrl ||
+                  parsed.cloudNeonConfig.workerUrl.trim().replace(/\/+$/, '').toLowerCase() ===
+                    'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev'
+                    ? 'https://api.neurolabsolutions.org'
+                    : parsed.cloudNeonConfig.workerUrl.trim().replace(/\/+$/, ''),
+              }
+            : undefined,
         };
       }
     }
