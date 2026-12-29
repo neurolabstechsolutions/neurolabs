@@ -74,11 +74,11 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-xs text-slate-900">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-xs text-slate-900">
         {/* Cabecera */}
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div className="p-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] text-slate-800 flex items-center justify-center font-bold">
               <FileText className="w-5 h-5 text-slate-800" />
             </div>
             <div>
@@ -92,7 +92,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
                     Aceptada DIAN
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-[#FAF9F6] text-slate-700 border border-[#E6E3DC]">
                     {factura.estadoDian}
                   </span>
                 )}
@@ -106,14 +106,14 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={descargarPdf}
-              className="px-3.5 py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
+              className="px-3.5 py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold flex items-center gap-1.5 transition"
             >
               <Download className="w-3.5 h-3.5" />
               <span>PDF Oficial</span>
             </button>
             <button
               onClick={onClose}
-              className="p-1 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-200 transition"
+              className="p-1 rounded-[4px] text-slate-400 hover:text-slate-900 hover:bg-slate-200 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -121,36 +121,36 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
         </div>
 
         {/* Pestañas de Navegación */}
-        <div className="flex border-b border-slate-200 bg-slate-50 px-4 text-xs font-bold">
+        <div className="flex border-b border-[#E6E3DC] bg-[#FAF9F6] px-4 text-xs font-bold">
           <button
             onClick={() => setTabActiva('resumen')}
-            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition ${
-              tabActiva === 'resumen'
-                ? 'border-slate-900 text-slate-900'
-                : 'border-transparent text-slate-500 hover:text-slate-900'
-            }`}
+            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition${
+ tabActiva === 'resumen'
+ ? 'border-slate-900 text-slate-900'
+ : 'border-transparent text-slate-500 hover:text-slate-900'
+ }`}
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Resumen & QR DIAN</span>
           </button>
           <button
             onClick={() => setTabActiva('xml')}
-            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition ${
-              tabActiva === 'xml'
-                ? 'border-slate-900 text-slate-900'
-                : 'border-transparent text-slate-500 hover:text-slate-900'
-            }`}
+            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition${
+ tabActiva === 'xml'
+ ? 'border-slate-900 text-slate-900'
+ : 'border-transparent text-slate-500 hover:text-slate-900'
+ }`}
           >
             <Code2 className="w-3.5 h-3.5" />
             <span>XML UBL 2.1 Firmado</span>
           </button>
           <button
             onClick={() => setTabActiva('asiento')}
-            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition ${
-              tabActiva === 'asiento'
-                ? 'border-slate-900 text-slate-900'
-                : 'border-transparent text-slate-500 hover:text-slate-900'
-            }`}
+            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition${
+ tabActiva === 'asiento'
+ ? 'border-slate-900 text-slate-900'
+ : 'border-transparent text-slate-500 hover:text-slate-900'
+ }`}
           >
             <Layers className="w-3.5 h-3.5" />
             <span>Asiento Contable PUC</span>
@@ -162,9 +162,9 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
           {tabActiva === 'resumen' && (
             <div className="space-y-5">
               {/* Bloque CUFE y QR */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row items-center gap-4">
+              <div className="p-4 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] flex flex-col md:flex-row items-center gap-4">
                 {qrBase64 && (
-                  <div className="p-2 bg-white rounded-lg shadow-sm border border-slate-200 shrink-0">
+                  <div className="p-2 bg-white rounded-[4px] border border-[#E6E3DC] shrink-0">
                     <img src={qrBase64} alt="QR DIAN" className="w-24 h-24" />
                   </div>
                 )}
@@ -182,7 +182,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
                       <span>{copiadoCufe ? 'Copiado' : 'Copiar CUFE'}</span>
                     </button>
                   </div>
-                  <div className="p-2 rounded bg-white border border-slate-200 text-[11px] font-mono text-slate-800 break-all select-all">
+                  <div className="p-2 rounded bg-white border border-[#E6E3DC] text-[11px] font-mono text-slate-800 break-all select-all">
                     {factura.cufe || 'CUFE no generado'}
                   </div>
                   <p className="text-[10px] text-slate-500">
@@ -193,7 +193,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
 
               {/* Datos de Emisor y Adquiriente */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <div className="p-3.5 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] text-xs">
                   <h4 className="font-bold text-slate-900 uppercase mb-2">Emisor</h4>
                   <div className="space-y-1 text-slate-600">
                     <p className="text-slate-900 font-bold">{empresa.razonSocial}</p>
@@ -203,7 +203,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <div className="p-3.5 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] text-xs">
                   <h4 className="font-bold text-slate-900 uppercase mb-2">Adquiriente / Cliente</h4>
                   <div className="space-y-1 text-slate-600">
                     <p className="text-slate-900 font-bold">{factura.cliente.razonSocial}</p>
@@ -215,9 +215,9 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
               </div>
 
               {/* Tabla de Productos */}
-              <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+              <div className="border border-[#E6E3DC] rounded-[5px] overflow-hidden bg-white">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50 text-slate-700 text-[10px] font-bold uppercase border-b border-slate-200">
+                  <thead className="bg-[#FAF9F6] text-slate-700 text-[10px] font-bold uppercase border-b border-[#E6E3DC]">
                     <tr>
                       <th className="py-2 px-3">Código</th>
                       <th className="py-2 px-3">Descripción</th>
@@ -227,7 +227,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
                       <th className="py-2 px-3 text-right">Total</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#EFECE6]">
                     {factura.detalles.map((d) => (
                       <tr key={d.id}>
                         <td className="py-2.5 px-3 font-mono text-slate-500">{d.codigo}</td>
@@ -248,7 +248,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
 
               {/* Totales */}
               <div className="flex justify-end">
-                <div className="w-72 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+                <div className="w-72 p-3.5 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] space-y-1.5 text-xs">
                   <div className="flex justify-between text-slate-600">
                     <span>Subtotal:</span>
                     <span className="font-mono text-slate-900 font-bold">${factura.subtotal.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
@@ -269,7 +269,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
                       <span className="font-mono text-slate-900">-${factura.reteIcaValor.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
                     </div>
                   )}
-                  <div className="pt-2 border-t border-slate-200 flex justify-between font-extrabold text-slate-900 text-sm">
+                  <div className="pt-2 border-t border-[#E6E3DC] flex justify-between font-extrabold text-slate-900 text-sm">
                     <span>Total Factura:</span>
                     <span className="font-mono">${factura.totalPagar.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
                   </div>
@@ -294,7 +294,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
                   <span>Copiar XML</span>
                 </button>
               </div>
-              <pre className="p-4 rounded-xl bg-slate-900 text-slate-100 border border-slate-800 text-[11px] font-mono overflow-x-auto max-h-[500px]">
+              <pre className="p-4 rounded-[5px] bg-slate-900 text-slate-100 border border-slate-800 text-[11px] font-mono overflow-x-auto max-h-[500px]">
                 {factura.xmlFirmado || factura.xmlUbl || 'No hay XML disponible'}
               </pre>
             </div>
@@ -304,7 +304,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
             <div className="space-y-4">
               {asientoContable ? (
                 <>
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                  <div className="p-3 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] flex items-center justify-between text-xs">
                     <div>
                       <span className="font-bold text-slate-900">Comprobante No. {asientoContable.numero}</span>
                       <span className="text-slate-500 ml-2">({asientoContable.tipoComprobante}) - {asientoContable.concepto}</span>
@@ -314,9 +314,9 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
                     </span>
                   </div>
 
-                  <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                  <div className="border border-[#E6E3DC] rounded-[5px] overflow-hidden bg-white">
                     <table className="w-full text-xs text-left">
-                      <thead className="bg-slate-50 text-slate-700 text-[10px] font-bold uppercase border-b border-slate-200">
+                      <thead className="bg-[#FAF9F6] text-slate-700 text-[10px] font-bold uppercase border-b border-[#E6E3DC]">
                         <tr>
                           <th className="py-2.5 px-3">Cuenta PUC</th>
                           <th className="py-2.5 px-3">Nombre de Cuenta</th>
@@ -325,7 +325,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
                           <th className="py-2.5 px-3 text-right">Crédito</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[#EFECE6]">
                         {asientoContable.lineas.map((l) => (
                           <tr key={l.id}>
                             <td className="py-2 px-3 font-mono font-bold text-slate-900">{l.cuentaCodigo}</td>
@@ -340,7 +340,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
                           </tr>
                         ))}
                       </tbody>
-                      <tfoot className="bg-slate-50 font-bold border-t border-slate-200 text-xs">
+                      <tfoot className="bg-[#FAF9F6] font-bold border-t border-[#E6E3DC] text-xs">
                         <tr>
                           <td colSpan={3} className="py-2.5 px-3 text-right text-slate-700">SUMAS IGUALES:</td>
                           <td className="py-2.5 px-3 text-right font-mono text-slate-900">

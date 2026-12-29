@@ -72,6 +72,16 @@ export const PUBLIC_SEO_ROUTES: SeoRouteMeta[] = [
     changefreq: "weekly",
   },
   {
+    path: "/marketing-digital",
+    title: "Marketing Digital, SEO, Branding y Pauta en Colombia | NeuroLabs Growth",
+    description:
+      "Agencia y sistema de crecimiento digital en Colombia: posicionamiento en Google y Bing, marca visual de alta confianza, embudos por WhatsApp y pauta medible.",
+    keywords:
+      "marketing digital colombia, posicionamiento seo google colombia, agencia marketing barranquilla magdalena, embudos ventas whatsapp ia, pauta meta ads google ads colombia",
+    priority: "0.9",
+    changefreq: "weekly",
+  },
+  {
     path: "/nosotros",
     title: "Nosotros | NeuroLabs Tech Solutions S.A.S. — Visión y Equipo Directivo",
     description:

@@ -371,7 +371,13 @@ export const App: React.FC = () => {
   const avisoRemoto = state.cloudNeonConfig?.avisoMensaje;
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#F3F6FA] text-slate-900 font-sans">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#F6F5F1] text-slate-900 font-sans">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:bg-[#0F5132] focus:text-white focus:text-xs focus:font-bold focus:rounded-[4px]"
+      >
+        Saltar al contenido principal
+      </a>
       {/* Barra Lateral Izquierda (Escritorio + Drawer Móvil) */}
       <Sidebar 
         tabActiva={tabActiva} 
@@ -396,7 +402,7 @@ export const App: React.FC = () => {
 
         {/* Banner de Comunicado Remoto o Próximo Vencimiento SaaS */}
         {!avisoDescartado && (avisoRemoto || mostrarAvisoVencimiento) && (
-          <div className={`px-4 py-2.5 text-xs border-b flex items-center justify-between gap-3 ${
+          <div className={`px-4 py-2 text-xs border-b flex items-center justify-between gap-3 ${
             state.cloudNeonConfig?.avisoTipo === 'CRITICAL'
               ? 'bg-red-50 border-red-200 text-red-900'
               : state.cloudNeonConfig?.avisoTipo === 'WARNING' || mostrarAvisoVencimiento
@@ -405,9 +411,9 @@ export const App: React.FC = () => {
           }`}>
             <div className="flex items-center gap-2 font-semibold">
               {state.cloudNeonConfig?.avisoTipo === 'INFO' && !mostrarAvisoVencimiento ? (
-                <Info className="w-4 h-4 shrink-0" />
+                <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
               ) : (
-                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
               )}
               <span>
                 {avisoRemoto
@@ -418,27 +424,27 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={() => setAvisoDescartado(true)}
-              className="p-1 rounded hover:bg-black/5 shrink-0"
+              className="p-1 rounded-[4px] hover:bg-black/5 shrink-0"
               aria-label="Ocultar aviso"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         )}
 
         {/* Vista Activa (Protegida por RBAC según rol) */}
-        <main className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5 lg:p-6 w-full">
+        <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-4 lg:p-5 w-full focus:outline-none">
           {!permisoTab.permitido ? (
-            <div className="max-w-lg mx-auto mt-12 bg-white border border-[#E6E3DC] rounded-2xl p-8 text-center space-y-4 shadow-sm">
-              <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
-                <ShieldAlert className="w-6 h-6" />
+            <div className="max-w-lg mx-auto mt-10 bg-white border border-[#E6E3DC] rounded-[5px] p-6 text-center space-y-4">
+              <div className="w-10 h-10 rounded-[4px] bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto">
+                <ShieldAlert className="w-5 h-5" aria-hidden="true" />
               </div>
-              <h3 className="text-base font-bold text-slate-900">Módulo Restringido por Perfil ({usuarioActual.rol})</h3>
+              <h3 className="text-sm font-bold text-slate-900">Módulo Restringido por Perfil ({usuarioActual.rol})</h3>
               <p className="text-xs text-slate-600 leading-relaxed">{permisoTab.motivo}</p>
               <button
                 type="button"
                 onClick={() => cambiarTab('dashboard')}
-                className="px-4 py-2 bg-[#0F5132] text-white text-xs font-bold rounded-lg hover:bg-[#0c4128]"
+                className="px-4 py-2 bg-[#0F5132] text-white text-xs font-bold rounded-[5px] hover:bg-[#0B3D26]"
               >
                 Volver al Resumen Gerencial
               </button>

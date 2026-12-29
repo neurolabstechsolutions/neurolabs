@@ -191,12 +191,12 @@ export const PayrollView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Encabezado Principal */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-[5px] border border-[#E6E3DC]">
         <div>
           <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Users2 className="w-5 h-5 text-slate-900" />
+            <Users2 className="w-5 h-5 text-[#0F5132]" />
             Talento Humano & Tarifas por Proyecto
           </h3>
           <p className="text-xs text-slate-500 mt-1">
@@ -207,14 +207,14 @@ export const PayrollView: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={handleAbrirNuevoEmpleado}
-            className="flex items-center gap-2 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-lg transition"
+            className="flex items-center gap-2 px-3.5 py-2 bg-[#FAF9F6] hover:bg-[#EFECE6] border border-[#D3CEC3] text-slate-800 text-xs font-bold rounded-[4px] transition-colors"
           >
             <PlusCircle className="w-4 h-4 text-slate-700" />
             <span>Nuevo Colaborador</span>
           </button>
           <button
             onClick={() => handleAbrirLiquidar()}
-            className="flex items-center gap-2 px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg shadow-sm transition"
+            className="flex items-center gap-2 px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-[4px] transition-colors"
           >
             <Calculator className="w-4 h-4" />
             <span>Liquidar Pago o Tarifa</span>
@@ -223,8 +223,8 @@ export const PayrollView: React.FC = () => {
       </div>
 
       {/* Banner Informativo de Modalidad NeuroLabs */}
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-        <Sparkles className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+      <div className="p-4 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] flex items-start gap-3">
+        <Sparkles className="w-5 h-5 text-[#0F5132] shrink-0 mt-0.5" />
         <div className="text-xs text-slate-700 leading-relaxed">
           <strong className="text-slate-900 font-bold block mb-0.5">
             Estructura Organizacional NeuroLabs: Tarifas por Proyecto
@@ -234,25 +234,25 @@ export const PayrollView: React.FC = () => {
       </div>
 
       {/* Pestañas de Navegación */}
-      <div className="flex gap-2 border-b border-slate-200">
+      <div className="flex gap-2 border-b border-[#E6E3DC]">
         <button
           onClick={() => setSubtab('empleados')}
-          className={`pb-3 px-4 text-xs font-bold transition border-b-2 flex items-center gap-2 ${
-            subtab === 'empleados'
-              ? 'border-slate-900 text-slate-900'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
-          }`}
+          className={`pb-3 px-4 text-xs font-bold transition-colors border-b-2 flex items-center gap-2${
+ subtab === 'empleados'
+ ? 'border-[#0F5132] text-[#0F5132]'
+ : 'border-transparent text-slate-500 hover:text-slate-800'
+ }`}
         >
           <Briefcase className="w-4 h-4" />
           <span>Directorio de Colaboradores & CEO ({state.empleados.length})</span>
         </button>
         <button
           onClick={() => setSubtab('liquidaciones')}
-          className={`pb-3 px-4 text-xs font-bold transition border-b-2 flex items-center gap-2 ${
-            subtab === 'liquidaciones'
-              ? 'border-slate-900 text-slate-900'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
-          }`}
+          className={`pb-3 px-4 text-xs font-bold transition-colors border-b-2 flex items-center gap-2${
+ subtab === 'liquidaciones'
+ ? 'border-[#0F5132] text-[#0F5132]'
+ : 'border-transparent text-slate-500 hover:text-slate-800'
+ }`}
         >
           <Calculator className="w-4 h-4" />
           <span>Historial de Pagos & Liquidaciones ({state.nominas.length})</span>
@@ -261,27 +261,27 @@ export const PayrollView: React.FC = () => {
 
       {/* Contenido: 1. Directorio de Colaboradores */}
       {subtab === 'empleados' && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-            <h4 className="font-bold text-slate-800 text-xs">Equipo de Trabajo & Tarifas Asignables</h4>
+        <div className="bg-white rounded-[5px] border border-[#E6E3DC] overflow-hidden">
+          <div className="p-4 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
+            <h4 className="font-bold text-slate-900 text-xs">Equipo de Trabajo & Tarifas Asignables</h4>
             <span className="text-[11px] text-slate-500 font-medium">Haz clic en <strong>Editar</strong> para ajustar tarifas o datos bancarios</span>
           </div>
 
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
-                <th className="py-3 px-4">C.C. / Documento</th>
-                <th className="py-3 px-4">Colaborador</th>
-                <th className="py-3 px-4">Cargo en NeuroLabs</th>
-                <th className="py-3 px-4">Modalidad</th>
-                <th className="py-3 px-4 text-right">Tarifa / Salario Base</th>
-                <th className="py-3 px-4">Banco & Cuenta</th>
-                <th className="py-3 px-4 text-center">Acciones</th>
+              <tr className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-slate-500 uppercase text-[10px] tracking-wider font-bold">
+                <th className="py-2.5 px-4">C.C. / Documento</th>
+                <th className="py-2.5 px-4">Colaborador</th>
+                <th className="py-2.5 px-4">Cargo en NeuroLabs</th>
+                <th className="py-2.5 px-4">Modalidad</th>
+                <th className="py-2.5 px-4 text-right">Tarifa / Salario Base</th>
+                <th className="py-2.5 px-4">Banco & Cuenta</th>
+                <th className="py-2.5 px-4 text-center">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE6]">
               {state.empleados.map((emp) => (
-                <tr key={emp.id} className="hover:bg-slate-50 transition">
+                <tr key={emp.id} className="hover:bg-[#FAF9F6] transition-colors">
                   <td className="py-3 px-4 font-mono font-bold text-slate-900">{emp.numeroDocumento}</td>
                   <td className="py-3 px-4 font-semibold text-slate-900">
                     <div className="flex items-center gap-1.5">
@@ -296,7 +296,7 @@ export const PayrollView: React.FC = () => {
                   </td>
                   <td className="py-3 px-4 text-slate-700 font-medium">{emp.cargo}</td>
                   <td className="py-3 px-4 text-slate-600">
-                    <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[10.5px] font-semibold">
+                    <span className="px-2 py-0.5 bg-[#FAF9F6] text-slate-700 rounded text-[10.5px] font-semibold">
                       {emp.tipoContrato === 'HONORARIOS' ? 'Tarifa por Proyecto' : (emp.tipoContrato || 'Tarifa por Proyecto')}
                     </span>
                   </td>
@@ -313,7 +313,7 @@ export const PayrollView: React.FC = () => {
                       <button
                         onClick={() => handleEditarEmpleado(emp)}
                         title="Editar colaborador y tarifa"
-                        className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded text-[11px] font-bold transition flex items-center gap-1"
+                        className="px-2.5 py-1 bg-[#FAF9F6] hover:bg-slate-200 text-slate-800 rounded text-[11px] font-bold transition flex items-center gap-1"
                       >
                         <Edit2 className="w-3 h-3 text-slate-600" />
                         <span>Editar</span>
@@ -345,10 +345,10 @@ export const PayrollView: React.FC = () => {
 
       {/* Contenido: 2. Liquidaciones & Pagos */}
       {subtab === 'liquidaciones' && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-[5px] border border-[#E6E3DC] overflow-hidden">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+              <tr className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-slate-600 font-bold">
                 <th className="py-3 px-4">Período / Fecha</th>
                 <th className="py-3 px-4">Colaborador</th>
                 <th className="py-3 px-4">Concepto / Proyecto</th>
@@ -359,7 +359,7 @@ export const PayrollView: React.FC = () => {
                 <th className="py-3 px-4 text-center">Comprobante</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE6]">
               {state.nominas.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-14 text-center text-slate-400">
@@ -372,7 +372,7 @@ export const PayrollView: React.FC = () => {
                 </tr>
               ) : (
                 state.nominas.map((nom) => (
-                  <tr key={nom.id} className="hover:bg-slate-50 transition">
+                  <tr key={nom.id} className="hover:bg-[#FAF9F6] transition">
                     <td className="py-3 px-4 font-mono font-bold text-slate-900">
                       {meses[nom.periodoMes - 1]} / {nom.periodoAnio}
                     </td>
@@ -391,7 +391,7 @@ export const PayrollView: React.FC = () => {
                       $ {nom.netoPagar.toLocaleString('es-CO')}
                     </td>
                     <td className="py-3 px-4 text-center">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                         <CheckCircle2 className="w-3 h-3" />
                         ACEPTADA DIAN
                       </span>
@@ -401,14 +401,14 @@ export const PayrollView: React.FC = () => {
                         <button
                           onClick={() => handleDescargarPdfNomina(nom)}
                           title="Descargar Comprobante / Desprendible (PDF)"
-                          className="p-1.5 hover:bg-slate-100 text-slate-700 rounded transition"
+                          className="p-1.5 hover:bg-[#EFECE6] text-slate-700 rounded transition"
                         >
                           <Download className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDescargarXmlNomina(nom)}
                           title="Descargar XML DIAN"
-                          className="p-1.5 hover:bg-slate-100 text-slate-700 rounded transition"
+                          className="p-1.5 hover:bg-[#EFECE6] text-slate-700 rounded transition"
                         >
                           <FileCode className="w-4 h-4" />
                         </button>
@@ -425,8 +425,8 @@ export const PayrollView: React.FC = () => {
       {/* Modal Crear / Editar Colaborador */}
       {modalEmpleado && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between p-4 px-6 border-b border-slate-200 bg-slate-50">
+          <div className="bg-white rounded-[5px] border border-[#E6E3DC] shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between p-4 px-6 border-b border-[#E6E3DC] bg-[#FAF9F6]">
               <h4 className="font-bold text-slate-900 flex items-center gap-2 text-sm">
                 <Briefcase className="w-4 h-4 text-slate-900" />
                 <span>{empleadoEditandoId ? 'Editar Colaborador / Tarifa' : 'Registrar Nuevo Colaborador'}</span>
@@ -443,7 +443,7 @@ export const PayrollView: React.FC = () => {
                   type="text"
                   value={numeroDocumento}
                   onChange={(e) => setNumeroDocumento(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono"
                   required
                 />
               </div>
@@ -455,7 +455,7 @@ export const PayrollView: React.FC = () => {
                     type="text"
                     value={nombres}
                     onChange={(e) => setNombres(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                     required
                   />
                 </div>
@@ -465,7 +465,7 @@ export const PayrollView: React.FC = () => {
                     type="text"
                     value={apellidos}
                     onChange={(e) => setApellidos(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                     required
                   />
                 </div>
@@ -478,7 +478,7 @@ export const PayrollView: React.FC = () => {
                   value={cargo}
                   onChange={(e) => setCargo(e.target.value)}
                   placeholder="Ej: CEO & Representante Legal / Desarrollador Backend"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                   required
                 />
               </div>
@@ -488,7 +488,7 @@ export const PayrollView: React.FC = () => {
                 <select
                   value={tipoContrato}
                   onChange={(e) => setTipoContrato(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-semibold"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-semibold"
                 >
                   <option value="HONORARIOS">Tarifa por Proyecto / Honorarios (Sin nómina fija)</option>
                   <option value="PRESTACION_SERVICIOS">Prestación de Servicios (Cuenta de Cobro)</option>
@@ -507,7 +507,7 @@ export const PayrollView: React.FC = () => {
                   value={salarioBaseMensual}
                   onChange={(e) => setSalarioBaseMensual(Number(e.target.value))}
                   placeholder="0 (Se liquida según proyecto)"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono font-bold"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-bold"
                 />
               </div>
 
@@ -519,7 +519,7 @@ export const PayrollView: React.FC = () => {
                     value={banco}
                     onChange={(e) => setBanco(e.target.value)}
                     placeholder="Bancolombia"
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                   />
                 </div>
                 <div>
@@ -529,22 +529,22 @@ export const PayrollView: React.FC = () => {
                     value={cuentaBancaria}
                     onChange={(e) => setCuentaBancaria(e.target.value)}
                     placeholder="Ej: 10800023412"
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-200">
+              <div className="flex justify-end gap-3 pt-3 border-t border-[#E6E3DC]">
                 <button
                   type="button"
                   onClick={() => setModalEmpleado(false)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition"
+                  className="px-4 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 font-bold rounded-[4px] transition"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] transition"
                 >
                   {empleadoEditandoId ? 'Guardar Cambios' : 'Registrar Colaborador'}
                 </button>
@@ -557,8 +557,8 @@ export const PayrollView: React.FC = () => {
       {/* Modal Liquidar Tarifa por Proyecto o Nómina */}
       {modalLiquidar && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between p-4 px-6 border-b border-slate-200 bg-slate-50">
+          <div className="bg-white rounded-[5px] border border-[#E6E3DC] shadow-2xl max-w-xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between p-4 px-6 border-b border-[#E6E3DC] bg-[#FAF9F6]">
               <div>
                 <h4 className="font-extrabold text-slate-900 text-sm flex items-center gap-2">
                   <Calculator className="w-4 h-4 text-slate-900" />
@@ -573,15 +573,15 @@ export const PayrollView: React.FC = () => {
 
             <form onSubmit={handleLiquidarNomina} className="p-6 space-y-4 text-xs max-h-[80vh] overflow-y-auto">
               {/* Selector de Modalidad */}
-              <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl border border-slate-200">
+              <div className="grid grid-cols-2 gap-2 p-1 bg-[#FAF9F6] rounded-[5px] border border-[#E6E3DC]">
                 <button
                   type="button"
                   onClick={() => setModalidadPago('PROYECTO')}
-                  className={`py-2 px-3 rounded-lg font-bold transition flex items-center justify-center gap-1.5 ${
-                    modalidadPago === 'PROYECTO'
-                      ? 'bg-[#0F5132] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  className={`py-2 px-3 rounded-[4px] font-bold transition flex items-center justify-center gap-1.5${
+ modalidadPago === 'PROYECTO'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900'
+ }`}
                 >
                   <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Tarifa por Proyecto (Innovador)</span>
@@ -589,11 +589,11 @@ export const PayrollView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setModalidadPago('NOMINA_FIJA')}
-                  className={`py-2 px-3 rounded-lg font-bold transition flex items-center justify-center gap-1.5 ${
-                    modalidadPago === 'NOMINA_FIJA'
-                      ? 'bg-[#0F5132] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  className={`py-2 px-3 rounded-[4px] font-bold transition flex items-center justify-center gap-1.5${
+ modalidadPago === 'NOMINA_FIJA'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900'
+ }`}
                 >
                   <Briefcase className="w-3.5 h-3.5 text-slate-400" />
                   <span>Nómina Laboral Fija</span>
@@ -607,7 +607,7 @@ export const PayrollView: React.FC = () => {
                 <select
                   value={empleadoSeleccionadoId}
                   onChange={(e) => setEmpleadoSeleccionadoId(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-semibold focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-semibold focus:outline-none focus:border-slate-800"
                   required
                 >
                   <option value="">-- Selecciona colaborador --</option>
@@ -621,7 +621,7 @@ export const PayrollView: React.FC = () => {
 
               {/* Si es por Proyecto */}
               {modalidadPago === 'PROYECTO' ? (
-                <div className="space-y-3 p-4 bg-emerald-50/50 border border-emerald-200 rounded-xl">
+                <div className="space-y-3 p-4 bg-emerald-50/50 border border-emerald-200 rounded-[5px]">
                   <div>
                     <label className="block font-bold text-slate-800 mb-1">Nombre del Proyecto / Hito *</label>
                     <input
@@ -629,7 +629,7 @@ export const PayrollView: React.FC = () => {
                       value={nombreProyecto}
                       onChange={(e) => setNombreProyecto(e.target.value)}
                       placeholder="Ej: Desarrollo Módulo Contable / Consultoría Cloud"
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                      className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                       required
                     />
                   </div>
@@ -642,12 +642,12 @@ export const PayrollView: React.FC = () => {
                       value={tarifaProyecto || ''}
                       onChange={(e) => setTarifaProyecto(Number(e.target.value))}
                       placeholder="Monto en COP de la tarifa"
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono font-bold text-base"
+                      className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-bold text-base"
                       required
                     />
                   </div>
 
-                  <div className="p-3 bg-white rounded-lg border border-emerald-200 flex justify-between items-center font-mono">
+                  <div className="p-3 bg-white rounded-[4px] border border-emerald-200 flex justify-between items-center font-mono">
                     <span className="font-sans font-bold text-slate-700">Neto a Transferir:</span>
                     <span className="text-lg font-bold text-emerald-700">${Number(tarifaProyecto || 0).toLocaleString('es-CO')} COP</span>
                   </div>
@@ -661,7 +661,7 @@ export const PayrollView: React.FC = () => {
                       <select
                         value={periodoMes}
                         onChange={(e) => setPeriodoMes(Number(e.target.value))}
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-bold"
+                        className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-bold"
                       >
                         {meses.map((m, idx) => (
                           <option key={idx + 1} value={idx + 1}>{m}</option>
@@ -674,7 +674,7 @@ export const PayrollView: React.FC = () => {
                         type="number"
                         value={periodoAnio}
                         onChange={(e) => setPeriodoAnio(Number(e.target.value))}
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono font-bold"
+                        className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-bold"
                         required
                       />
                     </div>
@@ -687,24 +687,24 @@ export const PayrollView: React.FC = () => {
                       max={30}
                       value={diasTrabajados}
                       onChange={(e) => setDiasTrabajados(Number(e.target.value))}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono font-bold"
+                      className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-bold"
                       required
                     />
                   </div>
                 </div>
               )}
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-200">
+              <div className="flex justify-end gap-3 pt-3 border-t border-[#E6E3DC]">
                 <button
                   type="button"
                   onClick={() => setModalLiquidar(false)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition"
+                  className="px-4 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 font-bold rounded-[4px] transition"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] transition"
                 >
                   Confirmar Liquidación & Transmitir CUNE
                 </button>

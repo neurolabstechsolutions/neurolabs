@@ -91,8 +91,8 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-xs text-slate-900">
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-lg max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-xs text-slate-900">
+        <div className="p-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
           <div className="flex items-center gap-2">
             <Receipt className="w-5 h-5 text-slate-800" />
             <div>
@@ -102,7 +102,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
               <p className="text-[10px] text-slate-500">Cuenta 110510 • Con alerta automática para Documento Soporte DIAN</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-200 transition">
+          <button onClick={onClose} className="p-1.5 rounded-[4px] text-slate-400 hover:text-slate-900 hover:bg-slate-200 transition">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -115,7 +115,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
                 type="date"
                 value={fecha}
                 onChange={(e) => setFecha(e.target.value)}
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs"
                 required
               />
             </div>
@@ -124,7 +124,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
               <select
                 value={cuentaGastoPuc}
                 onChange={(e) => setCuentaGastoPuc(e.target.value)}
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs font-mono"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs font-mono"
               >
                 <option value="511030">511030 - Honorarios Contador (Firma y Tarjeta Profesional)</option>
                 <option value="511025">511025 - Asesoría Jurídica / Honorarios Legales</option>
@@ -145,7 +145,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
           </div>
 
           {cuentaGastoPuc.startsWith('5110') && (
-            <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-xl">
+            <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-[5px]">
               <label className="block font-bold text-amber-950 mb-1">
                 Tarjeta Profesional (T.P.) del Contador / Profesional
               </label>
@@ -154,7 +154,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
                 value={tarjetaProfesional}
                 onChange={(e) => setTarjetaProfesional(e.target.value)}
                 placeholder="Ej: T.P. 129840-T (Se incluye en planilla y Documento Soporte)"
-                className="w-full px-2.5 py-2 bg-white border border-amber-300 rounded-lg text-slate-900 font-mono text-xs"
+                className="w-full px-2.5 py-2 bg-white border border-amber-300 rounded-[4px] text-slate-900 font-mono text-xs"
               />
             </div>
           )}
@@ -165,7 +165,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
               <select
                 value={terceroId}
                 onChange={(e) => handleSeleccionTercero(e.target.value)}
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs"
               >
                 <option value="">-- Ingresar beneficiario manualmente --</option>
                 {terceros.map(t => (
@@ -185,7 +185,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
                 value={proveedor}
                 onChange={(e) => setProveedor(e.target.value)}
                 placeholder="Ej: Taxi Urbano, Papelería..."
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs"
                 required
               />
             </div>
@@ -196,19 +196,19 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
                 value={proveedorDocumento}
                 onChange={(e) => setProveedorDocumento(e.target.value)}
                 placeholder="Necesario para Doc. Soporte DIAN"
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs"
               />
             </div>
           </div>
 
           {/* Clasificación Tributaria del Proveedor */}
-          <div className={`p-3 rounded-xl border space-y-2 ${esNoObligadoFacturar ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200'}`}>
+          <div className={`p-3 rounded-[5px] border space-y-2${esNoObligadoFacturar ? 'bg-amber-50 border-amber-200' : 'bg-[#FAF9F6] border-[#E6E3DC]'}`}>
             <label className="flex items-start gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={esNoObligadoFacturar}
                 onChange={(e) => setEsNoObligadoFacturar(e.target.checked)}
-                className="mt-0.5 rounded border-slate-300"
+                className="mt-0.5 rounded border-[#D3CEC3]"
               />
               <div>
                 <span className="font-bold text-slate-900">
@@ -233,7 +233,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
               value={concepto}
               onChange={(e) => setConcepto(e.target.value)}
               placeholder="Ej: Transporte radicación documentos, compra tintas o café oficina..."
-              className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs"
+              className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs"
               required
             />
           </div>
@@ -245,14 +245,14 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
               value={valor || ''}
               onChange={(e) => setValor(Number(e.target.value))}
               placeholder="0.00"
-              className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-sm font-bold"
+              className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-sm font-bold"
               required
               min="1"
             />
           </div>
 
           {/* Subida de Foto / Tirilla / Recibo */}
-          <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+          <div className="p-3.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] space-y-2">
             <div className="flex items-center justify-between">
               <label className="font-bold text-slate-800 text-[11px] flex items-center gap-1.5">
                 <Paperclip className="w-3.5 h-3.5 text-slate-700" />
@@ -273,7 +273,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
             </div>
 
             {soporteUrl ? (
-              <div className="p-2.5 bg-white border border-emerald-200 rounded-lg flex items-center justify-between">
+              <div className="p-2.5 bg-white border border-emerald-200 rounded-[4px] flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <div>
@@ -282,11 +282,11 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
                   </div>
                 </div>
                 {soporteUrl.startsWith('data:image') && (
-                  <img src={soporteUrl} alt="Recibo" className="w-10 h-10 object-cover rounded border border-slate-200" />
+                  <img src={soporteUrl} alt="Recibo" className="w-10 h-10 object-cover rounded border border-[#E6E3DC]" />
                 )}
               </div>
             ) : (
-              <label className="flex flex-col items-center justify-center p-4 border-2 border-dashed border-slate-300 rounded-lg hover:border-slate-900 cursor-pointer bg-white transition group">
+              <label className="flex flex-col items-center justify-center p-4 border-2 border-dashed border-[#D3CEC3] rounded-[4px] hover:border-slate-900 cursor-pointer bg-white transition group">
                 <Upload className="w-5 h-5 text-slate-400 group-hover:text-slate-900 transition mb-1" />
                 <span className="text-[11px] font-bold text-slate-700">Subir Foto de Tirilla o Recibo</span>
                 <span className="text-[10px] text-slate-400">JPG, PNG, PDF</span>
@@ -300,17 +300,17 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E6E3DC]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold transition"
+              className="px-4 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 rounded-[4px] font-semibold transition"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-lg font-bold text-white shadow-sm transition bg-[#0F5132] hover:bg-[#0B3D26]"
+              className="px-5 py-2 rounded-[4px] font-bold text-white transition bg-[#0F5132] hover:bg-[#0B3D26]"
             >
               Guardar Vale de Caja Menor
             </button>

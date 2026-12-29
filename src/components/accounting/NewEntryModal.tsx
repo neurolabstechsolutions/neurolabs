@@ -124,26 +124,26 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-xs text-slate-900">
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-xs text-slate-900">
+        <div className="p-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
           <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
             <Layers className="w-5 h-5 text-slate-800" />
             Nuevo Comprobante / Asiento Contable Manual
           </h3>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-slate-900 transition">
+          <button onClick={onClose} className="p-1 rounded-[4px] text-slate-400 hover:text-slate-900 transition">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-[#FAF9F6] rounded-[5px] border border-[#E6E3DC]">
             <div>
               <label className="block font-bold text-slate-700 mb-1">Fecha de Registro *</label>
               <input
                 type="date"
                 value={fecha}
                 onChange={(e) => setFecha(e.target.value)}
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                 required
               />
             </div>
@@ -152,7 +152,7 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
               <select
                 value={tipoComprobante}
                 onChange={(e) => setTipoComprobante(e.target.value as any)}
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               >
                 <option value="AJU">Ajuste Contable / Diario</option>
                 <option value="ING">Comprobante de Ingreso</option>
@@ -168,7 +168,7 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
                 value={concepto}
                 onChange={(e) => setConcepto(e.target.value)}
                 placeholder="Ej: Registro apertura de cuentas..."
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                 required
               />
             </div>
@@ -182,16 +182,16 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
               <button
                 type="button"
                 onClick={agregarLinea}
-                className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 rounded-lg font-bold flex items-center gap-1 transition"
+                className="px-2.5 py-1 bg-[#FAF9F6] hover:bg-slate-200 text-slate-900 border border-[#D3CEC3] rounded-[4px] font-bold flex items-center gap-1 transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Agregar Línea</span>
               </button>
             </div>
 
-            <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+            <div className="border border-[#E6E3DC] rounded-[5px] overflow-hidden bg-white">
               <table className="w-full text-left">
-                <thead className="bg-slate-50 text-slate-700 text-[10px] font-bold uppercase border-b border-slate-200">
+                <thead className="bg-[#FAF9F6] text-slate-700 text-[10px] font-bold uppercase border-b border-[#E6E3DC]">
                   <tr>
                     <th className="py-2 px-3">Cuenta PUC</th>
                     <th className="py-2 px-3">Detalle / Tercero</th>
@@ -200,14 +200,14 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
                     <th className="py-2 px-3 w-8"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EFECE6]">
                   {lineas.map((l, idx) => (
                     <tr key={l.id}>
                       <td className="p-2">
                         <select
                           value={l.cuentaCodigo}
                           onChange={(e) => handleSeleccionarCuenta(idx, e.target.value)}
-                          className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-slate-900"
+                          className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded text-slate-900"
                         >
                           {cuentasMovimiento.map(c => (
                             <option key={c.codigo} value={c.codigo}>
@@ -226,7 +226,7 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
                             setLineas(n);
                           }}
                           placeholder="Glosa o detalle..."
-                          className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-slate-900"
+                          className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded text-slate-900"
                         />
                       </td>
                       <td className="p-2">
@@ -235,7 +235,7 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
                           value={l.debito || ''}
                           onChange={(e) => handleCambiarMonto(idx, 'debito', Number(e.target.value))}
                           placeholder="0.00"
-                          className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-right font-mono text-slate-900 font-bold"
+                          className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded text-right font-mono text-slate-900 font-bold"
                         />
                       </td>
                       <td className="p-2">
@@ -244,7 +244,7 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
                           value={l.credito || ''}
                           onChange={(e) => handleCambiarMonto(idx, 'credito', Number(e.target.value))}
                           placeholder="0.00"
-                          className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-right font-mono text-slate-900 font-bold"
+                          className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded text-right font-mono text-slate-900 font-bold"
                         />
                       </td>
                       <td className="p-2 text-center">
@@ -259,7 +259,7 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
                     </tr>
                   ))}
                 </tbody>
-                <tfoot className="bg-slate-50 font-bold border-t border-slate-200">
+                <tfoot className="bg-[#FAF9F6] font-bold border-t border-[#E6E3DC]">
                   <tr>
                     <td colSpan={2} className="py-2.5 px-3 text-right text-slate-700">SUMAS IGUALES:</td>
                     <td className="py-2.5 px-3 text-right font-mono text-slate-900">
@@ -275,7 +275,7 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <div className="flex items-center justify-between p-3 rounded-[5px] border border-[#E6E3DC] bg-[#FAF9F6]">
             {estaBalanceado ? (
               <div className="flex items-center gap-2 text-slate-900 font-bold">
                 <CheckCircle2 className="w-4 h-4 text-slate-900" />
@@ -289,22 +289,22 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E6E3DC]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold transition"
+              className="px-4 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 rounded-[4px] font-semibold transition"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={!estaBalanceado}
-              className={`px-5 py-2 rounded-lg font-bold shadow-sm transition ${
-                estaBalanceado
-                  ? 'bg-[#0F5132] hover:bg-[#0B3D26] text-white cursor-pointer'
-                  : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-              }`}
+              className={`px-5 py-2 rounded-[4px] font-bold transition${
+ estaBalanceado
+ ? 'bg-[#0F5132] hover:bg-[#0B3D26] text-white cursor-pointer'
+ : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+ }`}
             >
               Guardar Asiento Contable
             </button>

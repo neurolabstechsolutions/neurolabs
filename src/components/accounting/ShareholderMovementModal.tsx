@@ -119,11 +119,11 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8">
+      <div className="bg-white rounded-[5px] max-w-2xl w-full border border-[#E6E3DC] shadow-2xl overflow-hidden my-8">
         {/* Cabecera */}
         <div className="bg-slate-900 text-white p-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/20">
+            <div className="w-10 h-10 rounded-[5px] bg-white/10 flex items-center justify-center border border-white/20">
               <PlusCircle className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
@@ -137,7 +137,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
           </div>
           <button
             onClick={onCerrar}
-            className="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition"
+            className="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-[4px] transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -146,7 +146,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
         {/* Formulario */}
         <form onSubmit={handleSubmit} className="p-6 space-y-5 text-xs text-slate-800">
           {error && (
-            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 flex items-center gap-2">
+            <div className="p-3 bg-rose-50 border border-rose-200 rounded-[5px] text-rose-800 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
               <span>{error}</span>
             </div>
@@ -159,11 +159,11 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
               <button
                 type="button"
                 onClick={() => handleTipoChange('SUSCRIPCION_NUEVA')}
-                className={`p-3 rounded-xl border text-left font-semibold transition ${
-                  tipo === 'SUSCRIPCION_NUEVA'
-                    ? 'border-slate-900 bg-slate-50 text-slate-900 shadow-xs'
-                    : 'border-slate-200 hover:bg-slate-50 text-slate-600'
-                }`}
+                className={`p-3 rounded-[5px] border text-left font-semibold transition${
+ tipo === 'SUSCRIPCION_NUEVA'
+ ? 'border-slate-900 bg-[#FAF9F6] text-slate-900'
+ : 'border-[#E6E3DC] hover:bg-[#FAF9F6] text-slate-600'
+ }`}
               >
                 <div className="font-extrabold text-xs">Socio Actual Compra Más Acciones</div>
                 <div className="text-[11px] text-slate-500 font-normal mt-0.5">
@@ -174,11 +174,11 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
               <button
                 type="button"
                 onClick={() => handleTipoChange('NUEVO_ACCIONISTA')}
-                className={`p-3 rounded-xl border text-left font-semibold transition ${
-                  tipo === 'NUEVO_ACCIONISTA'
-                    ? 'border-slate-900 bg-slate-50 text-slate-900 shadow-xs'
-                    : 'border-slate-200 hover:bg-slate-50 text-slate-600'
-                }`}
+                className={`p-3 rounded-[5px] border text-left font-semibold transition${
+ tipo === 'NUEVO_ACCIONISTA'
+ ? 'border-slate-900 bg-[#FAF9F6] text-slate-900'
+ : 'border-[#E6E3DC] hover:bg-[#FAF9F6] text-slate-600'
+ }`}
               >
                 <div className="font-extrabold text-xs flex items-center gap-1.5">
                   <UserPlus className="w-3.5 h-3.5 text-emerald-600" />
@@ -198,7 +198,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
               <select
                 value={socioSeleccionadoId}
                 onChange={e => setSocioSeleccionadoId(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[5px] font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900"
               >
                 {accionistas.map(a => (
                   <option key={a.id} value={a.id}>
@@ -208,7 +208,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
               </select>
             </div>
           ) : (
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div className="p-4 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] space-y-3">
               <div className="font-bold text-slate-900 flex items-center gap-1.5">
                 <Building2 className="w-4 h-4 text-slate-700" />
                 <span>Ficha del Nuevo Accionista</span>
@@ -222,7 +222,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                     value={nuevoNombre}
                     onChange={e => setNuevoNombre(e.target.value)}
                     placeholder="Ej: Inversiones Caribe S.A.S. o Juan Pérez"
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-medium"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-medium"
                   />
                 </div>
                 <div className="space-y-1">
@@ -233,7 +233,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                     value={nuevoNumDoc}
                     onChange={e => setNuevoNumDoc(e.target.value)}
                     placeholder="Ej: 1.082.900.123 o 901.888.777-1"
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono font-bold"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-bold"
                   />
                 </div>
                 <div className="space-y-1">
@@ -243,7 +243,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                     value={nuevoDomicilio}
                     onChange={e => setNuevoDomicilio(e.target.value)}
                     placeholder="Ej: Barranquilla (Atlántico) o Sitionuevo"
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                   />
                 </div>
                 <div className="space-y-1">
@@ -253,7 +253,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                     value={nuevoCargo}
                     onChange={e => setNuevoCargo(e.target.value)}
                     placeholder="Ej: Accionista Inversionista"
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                   />
                 </div>
               </div>
@@ -271,7 +271,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                 required
                 value={cantidadAcciones}
                 onChange={e => handleCantidadChange(parseInt(e.target.value) || 0)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold text-slate-900 text-sm"
+                className="w-full px-3 py-2 border border-[#D3CEC3] rounded-[5px] font-mono font-bold text-slate-900 text-sm"
               />
               <span className="text-[10px] text-slate-400">Acciones ordinarias a emitir</span>
             </div>
@@ -289,14 +289,14 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                   setValorNominal(vn);
                   setValorPagado(cantidadAcciones * vn);
                 }}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold text-slate-900 text-sm"
+                className="w-full px-3 py-2 border border-[#D3CEC3] rounded-[5px] font-mono font-bold text-slate-900 text-sm"
               />
               <span className="text-[10px] text-slate-400">Normalmente $1.000 COP</span>
             </div>
 
             <div className="space-y-1">
               <label className="font-bold text-slate-700">Monto Total Inversión</label>
-              <div className="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl font-mono font-extrabold text-slate-900 text-sm flex items-center justify-between">
+              <div className="w-full px-3 py-2 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] font-mono font-extrabold text-slate-900 text-sm flex items-center justify-between">
                 <span>${valorTotalMovimiento.toLocaleString('es-CO')}</span>
                 <span className="text-[10px] text-slate-500 font-sans">COP</span>
               </div>
@@ -305,7 +305,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
           </div>
 
           {/* Modalidad de Pago y Cuentas Contables */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div className="p-4 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
                 <label className="font-bold text-slate-700">Monto Pagado en Efectivo / Banco</label>
@@ -317,7 +317,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                   required
                   value={valorPagado}
                   onChange={e => setValorPagado(parseInt(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono font-bold text-emerald-700 text-sm"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[5px] font-mono font-bold text-emerald-700 text-sm"
                 />
                 <span className="text-[10px] text-slate-500">
                   {saldoPendiente === 0 
@@ -331,7 +331,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                 <select
                   value={cuentaDestino}
                   onChange={e => setCuentaDestino(e.target.value as any)}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[5px] font-bold text-slate-900"
                 >
                   <option value="111005">111005 • Bancos Nacionales (Transferencia)</option>
                   <option value="110505">110505 • Caja General (Efectivo)</option>
@@ -341,7 +341,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
             </div>
 
             {/* Resumen del Asiento Automático */}
-            <div className="p-3 bg-white border border-slate-200 rounded-lg font-mono text-[11px] space-y-1">
+            <div className="p-3 bg-white border border-[#E6E3DC] rounded-[4px] font-mono text-[11px] space-y-1">
               <div className="font-bold text-slate-700 font-sans text-xs flex items-center gap-1.5">
                 <FileCheck className="w-3.5 h-3.5 text-slate-700" />
                 <span>Asiento Contable Automático a Generar:</span>
@@ -356,7 +356,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                   <span className="font-bold">${saldoPendiente.toLocaleString('es-CO')}</span>
                 </div>
               )}
-              <div className="text-slate-600 flex justify-between border-t border-slate-100 pt-1">
+              <div className="text-slate-600 flex justify-between border-t border-[#EFECE6] pt-1">
                 <span>Cr 310505 (Capital Autorizado, Suscrito y Pagado)</span>
                 <span className="font-bold text-slate-900">${valorTotalMovimiento.toLocaleString('es-CO')}</span>
               </div>
@@ -373,7 +373,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                 value={referenciaActa}
                 onChange={e => setReferenciaActa(e.target.value)}
                 placeholder="Ej: Acta Asamblea No. 002"
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl text-slate-900"
+                className="w-full px-3 py-2 border border-[#D3CEC3] rounded-[5px] text-slate-900"
               />
             </div>
 
@@ -384,24 +384,24 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
                 required
                 value={fecha}
                 onChange={e => setFecha(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl text-slate-900 font-bold"
+                className="w-full px-3 py-2 border border-[#D3CEC3] rounded-[5px] text-slate-900 font-bold"
               />
             </div>
           </div>
 
           {/* Botones de Acción */}
-          <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#E6E3DC] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onCerrar}
-              className="px-4 py-2 border border-slate-300 rounded-xl text-slate-700 font-bold hover:bg-slate-50 transition"
+              className="px-4 py-2 border border-[#D3CEC3] rounded-[5px] text-slate-700 font-bold hover:bg-[#FAF9F6] transition"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={guardando}
-              className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-xl font-bold transition shadow-sm flex items-center gap-2 disabled:opacity-50"
+              className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[5px] font-bold transition flex items-center gap-2 disabled:opacity-50"
             >
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>{guardando ? 'Registrando...' : 'Formalizar Aumento y Asiento'}</span>

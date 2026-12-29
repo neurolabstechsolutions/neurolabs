@@ -148,12 +148,12 @@ export const QuotesView: React.FC = () => {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Encabezado */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-[5px] border border-[#E6E3DC]">
         <div>
           <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <FileSpreadsheet className="w-5 h-5 text-slate-900" />
+            <FileSpreadsheet className="w-5 h-5 text-[#0F5132]" />
             Cotizaciones & Propuestas Comerciales
           </h3>
           <p className="text-xs text-slate-500 mt-1">
@@ -163,7 +163,7 @@ export const QuotesView: React.FC = () => {
 
         <button
           onClick={() => setModalAbierto(true)}
-          className="flex items-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg shadow-sm transition"
+          className="flex items-center gap-2 px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-[4px] transition-colors"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Nueva Cotización Comercial</span>
@@ -171,7 +171,7 @@ export const QuotesView: React.FC = () => {
       </div>
 
       {/* Buscador */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center gap-3">
+      <div className="bg-white p-3.5 rounded-[5px] border border-[#E6E3DC] flex items-center gap-3">
         <Search className="w-4 h-4 text-slate-400" />
         <input
           type="text"
@@ -183,21 +183,21 @@ export const QuotesView: React.FC = () => {
       </div>
 
       {/* Tabla de Cotizaciones */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-[5px] border border-[#E6E3DC] overflow-hidden">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
-              <th className="py-3 px-4">Cotización</th>
-              <th className="py-3 px-4">Fecha / Vigencia</th>
-              <th className="py-3 px-4">Cliente / Prospecto</th>
-              <th className="py-3 px-4">Ítems Cotizados</th>
-              <th className="py-3 px-4 text-right">Subtotal</th>
-              <th className="py-3 px-4 text-right">Total Ofertado</th>
-              <th className="py-3 px-4 text-center">Estado</th>
-              <th className="py-3 px-4 text-center">Acción</th>
+            <tr className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-slate-500 uppercase text-[10px] tracking-wider font-bold">
+              <th className="py-2.5 px-4">Cotización</th>
+              <th className="py-2.5 px-4">Fecha / Vigencia</th>
+              <th className="py-2.5 px-4">Cliente / Prospecto</th>
+              <th className="py-2.5 px-4">Ítems Cotizados</th>
+              <th className="py-2.5 px-4 text-right">Subtotal</th>
+              <th className="py-2.5 px-4 text-right">Total Ofertado</th>
+              <th className="py-2.5 px-4 text-center">Estado</th>
+              <th className="py-2.5 px-4 text-center">Acción</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[#EFECE6]">
             {cotizacionesFiltradas.length === 0 ? (
               <tr>
                 <td colSpan={8} className="py-12 text-center text-slate-400">
@@ -207,7 +207,7 @@ export const QuotesView: React.FC = () => {
               </tr>
             ) : (
               cotizacionesFiltradas.map((cot) => (
-                <tr key={cot.id} className="hover:bg-slate-50 transition">
+                <tr key={cot.id} className="hover:bg-[#FAF9F6] transition-colors">
                   <td className="py-3 px-4 font-mono font-bold text-slate-900">{cot.numeroCompleto}</td>
                   <td className="py-3 px-4 text-slate-500">
                     <div>{cot.fecha}</div>
@@ -224,11 +224,11 @@ export const QuotesView: React.FC = () => {
                     $ {cot.total.toLocaleString('es-CO')}
                   </td>
                   <td className="py-3 px-4 text-center">
-                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                      cot.estado === 'FACTURADA'
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'bg-blue-50 text-blue-700 border border-blue-200'
-                    }`}>
+                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold${
+ cot.estado === 'FACTURADA'
+ ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+ : 'bg-blue-50 text-blue-700 border border-blue-200'
+ }`}>
                       {cot.estado === 'FACTURADA' ? (
                         <>
                           <CheckCircle2 className="w-3 h-3" />
@@ -244,7 +244,7 @@ export const QuotesView: React.FC = () => {
                       <button
                         onClick={() => handleDescargarPdf(cot)}
                         title="Descargar Propuesta Comercial en PDF"
-                        className="p-1 hover:bg-slate-100 text-slate-700 rounded transition"
+                        className="p-1 hover:bg-[#EFECE6] text-slate-700 rounded transition"
                       >
                         <Download className="w-4 h-4" />
                       </button>
@@ -252,7 +252,7 @@ export const QuotesView: React.FC = () => {
                         <button
                           onClick={() => handleConvertirFactura(cot.id)}
                           disabled={cargandoConversion}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-[11px] font-bold rounded shadow-sm transition disabled:opacity-50"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-[11px] font-bold rounded transition disabled:opacity-50"
                         >
                           <span>Facturar</span>
                           <ArrowRight className="w-3 h-3" />
@@ -272,8 +272,8 @@ export const QuotesView: React.FC = () => {
       {/* Modal Nueva Cotización */}
       {modalAbierto && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between p-4 border-b border-slate-200">
+          <div className="bg-white rounded-[5px] border border-[#E6E3DC] max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-4 border-b border-[#E6E3DC]">
               <h4 className="font-bold text-slate-900 flex items-center gap-2">
                 <FileSpreadsheet className="w-4 h-4 text-slate-900" />
                 <span>Nueva Cotización Comercial</span>
@@ -290,7 +290,7 @@ export const QuotesView: React.FC = () => {
                   <select
                     value={clienteId}
                     onChange={(e) => setClienteId(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-medium"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-medium"
                     required
                   >
                     <option value="">Selecciona cliente...</option>
@@ -305,14 +305,14 @@ export const QuotesView: React.FC = () => {
                     type="number"
                     value={diasVigencia}
                     onChange={(e) => setDiasVigencia(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                     required
                   />
                 </div>
               </div>
 
               {/* Agregar Ítems */}
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+              <div className="p-4 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] space-y-3">
                 <span className="font-bold text-slate-900 text-xs">Agregar Bien o Servicio del Catálogo</span>
                 <div className="grid grid-cols-12 gap-2 items-end">
                   <div className="col-span-6">
@@ -320,7 +320,7 @@ export const QuotesView: React.FC = () => {
                     <select
                       value={productoSelId}
                       onChange={(e) => setProductoSelId(e.target.value)}
-                      className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-slate-900"
+                      className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-slate-900"
                     >
                       <option value="">Selecciona producto...</option>
                       {state.productos.map(p => (
@@ -335,7 +335,7 @@ export const QuotesView: React.FC = () => {
                       min={1}
                       value={cantidad}
                       onChange={(e) => setCantidad(Number(e.target.value))}
-                      className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-slate-900 font-mono"
+                      className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded text-slate-900 font-mono"
                     />
                   </div>
                   <div className="col-span-2">
@@ -346,7 +346,7 @@ export const QuotesView: React.FC = () => {
                       max={100}
                       value={descuentoPorc}
                       onChange={(e) => setDescuentoPorc(Number(e.target.value))}
-                      className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-slate-900 font-mono"
+                      className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded text-slate-900 font-mono"
                     />
                   </div>
                   <div className="col-span-2">
@@ -363,9 +363,9 @@ export const QuotesView: React.FC = () => {
 
                 {/* Tabla de ítems en la cotización */}
                 {detalles.length > 0 && (
-                  <div className="border border-slate-200 rounded-lg overflow-hidden bg-white mt-2">
+                  <div className="border border-[#E6E3DC] rounded-[4px] overflow-hidden bg-white mt-2">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                      <thead className="bg-[#FAF9F6] text-slate-700 font-bold border-b border-[#E6E3DC]">
                         <tr>
                           <th className="py-2 px-3">Descripción</th>
                           <th className="py-2 px-2 text-center">Cant</th>
@@ -374,7 +374,7 @@ export const QuotesView: React.FC = () => {
                           <th className="py-2 px-2 text-center">Acción</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[#EFECE6]">
                         {detalles.map((d) => (
                           <tr key={d.id}>
                             <td className="py-2 px-3 font-medium text-slate-900">{d.descripcion}</td>
@@ -404,11 +404,11 @@ export const QuotesView: React.FC = () => {
                   rows={2}
                   value={condiciones}
                   onChange={(e) => setCondiciones(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                 />
               </div>
 
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono space-y-1">
+              <div className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[4px] text-xs font-mono space-y-1">
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal:</span>
                   <span>$ {subtotalTotal.toLocaleString('es-CO')}</span>
@@ -417,23 +417,23 @@ export const QuotesView: React.FC = () => {
                   <span>IVA Estimado:</span>
                   <span>+ $ {totalIva.toLocaleString('es-CO')}</span>
                 </div>
-                <div className="flex justify-between font-bold text-slate-900 pt-1 border-t border-slate-300 text-sm">
+                <div className="flex justify-between font-bold text-slate-900 pt-1 border-t border-[#D3CEC3] text-sm">
                   <span>Total Propuesta:</span>
                   <span>$ {totalCotizacion.toLocaleString('es-CO')}</span>
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-200">
+              <div className="flex justify-end gap-3 pt-3 border-t border-[#E6E3DC]">
                 <button
                   type="button"
                   onClick={() => setModalAbierto(false)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition"
+                  className="px-4 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 font-bold rounded-[4px] transition"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] transition"
                 >
                   Guardar Cotización
                 </button>

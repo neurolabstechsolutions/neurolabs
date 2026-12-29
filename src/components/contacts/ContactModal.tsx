@@ -118,25 +118,25 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-slate-900">
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-slate-900">
+        <div className="p-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
           <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
             <Building2 className="w-5 h-5 text-slate-800" />
             {tercero ? 'Editar Tercero' : 'Registrar Nuevo Tercero (Cliente / Proveedor)'}
           </h3>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-slate-900 transition">
+          <button onClick={onClose} className="p-1 rounded-[4px] text-slate-400 hover:text-slate-900 transition">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
-          <div className="flex gap-4 p-3 bg-slate-50 rounded-xl border border-slate-200">
+          <div className="flex gap-4 p-3 bg-[#FAF9F6] rounded-[5px] border border-[#E6E3DC]">
             <label className="flex items-center gap-2 text-slate-700 cursor-pointer">
               <input
                 type="checkbox"
                 checked={esCliente}
                 onChange={(e) => setEsCliente(e.target.checked)}
-                className="rounded border-slate-300 text-slate-900 focus:ring-0"
+                className="rounded border-[#D3CEC3] text-slate-900 focus:ring-0"
               />
               <span className="font-bold">Es Cliente</span>
             </label>
@@ -145,7 +145,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 type="checkbox"
                 checked={esProveedor}
                 onChange={(e) => setEsProveedor(e.target.checked)}
-                className="rounded border-slate-300 text-slate-900 focus:ring-0"
+                className="rounded border-[#D3CEC3] text-slate-900 focus:ring-0"
               />
               <span className="font-bold">Es Proveedor</span>
             </label>
@@ -157,7 +157,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               <select
                 value={tipoDocumento}
                 onChange={(e) => setTipoDocumento(e.target.value as any)}
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               >
                 <option value="31">31 - NIT</option>
                 <option value="13">13 - Cédula de Ciudadanía</option>
@@ -173,7 +173,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 value={numeroDocumento}
                 onChange={(e) => handleCambioNumeroDoc(e.target.value)}
                 placeholder="Ej: 900123456"
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono font-medium"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-medium"
                 required
               />
             </div>
@@ -188,7 +188,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 value={dv}
                 onChange={(e) => setDv(e.target.value)}
                 placeholder="0-9"
-                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-center font-bold text-slate-900 font-mono"
+                className="w-full px-2.5 py-1.5 bg-[#FAF9F6] border border-[#D3CEC3] rounded-[4px] text-center font-bold text-slate-900 font-mono"
                 maxLength={1}
               />
             </div>
@@ -202,7 +202,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 value={razonSocial}
                 onChange={(e) => setRazonSocial(e.target.value)}
                 placeholder="Ej: DISTRIBUIDORA DEL CARIBE S.A.S."
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900 font-semibold"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-semibold"
                 required
               />
             </div>
@@ -212,7 +212,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               <select
                 value={tipoPersona}
                 onChange={(e) => setTipoPersona(e.target.value as any)}
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               >
                 <option value="1">1 - Persona Jurídica</option>
                 <option value="2">2 - Persona Natural</option>
@@ -228,7 +228,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 value={direccion}
                 onChange={(e) => setDireccion(e.target.value)}
                 placeholder="Ej: Calle 10 # 5-20"
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               />
             </div>
 
@@ -239,7 +239,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 value={ciudad}
                 onChange={(e) => setCiudad(e.target.value)}
                 placeholder="Sitionuevo"
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               />
             </div>
           </div>
@@ -252,7 +252,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 value={telefono}
                 onChange={(e) => setTelefono(e.target.value)}
                 placeholder="3001234567"
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               />
             </div>
 
@@ -263,7 +263,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 value={emailFacturacion}
                 onChange={(e) => setEmailFacturacion(e.target.value)}
                 placeholder="facturas@cliente.com"
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               />
             </div>
           </div>
@@ -274,7 +274,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               <select
                 value={responsabilidadFiscal}
                 onChange={(e) => setResponsabilidadFiscal(e.target.value)}
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               >
                 <option value="R-99-PN">R-99-PN - No responsable de IVA</option>
                 <option value="O-13">O-13 - Gran Contribuyente</option>
@@ -289,7 +289,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               <select
                 value={regimen}
                 onChange={(e) => setRegimen(e.target.value)}
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               >
                 <option value="48">48 - Responsable de IVA</option>
                 <option value="49">49 - No responsable de IVA</option>
@@ -297,17 +297,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E6E3DC]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold transition"
+              className="px-4 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 rounded-[4px] font-semibold transition"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold shadow-sm transition"
+              className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold transition"
             >
               Guardar Tercero
             </button>

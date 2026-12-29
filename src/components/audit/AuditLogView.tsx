@@ -85,15 +85,15 @@ export const AuditLogView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Selector de Pestañas */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <button
             onClick={() => setTabActiva('AUDITORIA')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
-              tabActiva === 'AUDITORIA'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+ tabActiva === 'AUDITORIA'
+ ? 'bg-[#0F5132] text-white'
+ : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
+ }`}
           >
             <History className="w-4 h-4" />
             Bitácora de Auditoría Inalterable ({state.auditoriaLogs.length})
@@ -101,11 +101,11 @@ export const AuditLogView: React.FC = () => {
 
           <button
             onClick={() => setTabActiva('USUARIOS')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
-              tabActiva === 'USUARIOS'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+ tabActiva === 'USUARIOS'
+ ? 'bg-[#0F5132] text-white'
+ : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
+ }`}
           >
             <Users className="w-4 h-4" />
             Usuarios & Roles de Acceso ({state.usuarios.length})
@@ -115,7 +115,7 @@ export const AuditLogView: React.FC = () => {
         {tabActiva === 'USUARIOS' && (
           <button
             onClick={abrirCrearUsuario}
-            className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+            className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[5px] text-xs font-bold transition flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" />
             Crear Nuevo Usuario
@@ -126,7 +126,7 @@ export const AuditLogView: React.FC = () => {
       {/* PESTAÑA 1: BITÁCORA DE AUDITORÍA */}
       {tabActiva === 'AUDITORIA' && (
         <div className="space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="relative w-full sm:w-80">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
@@ -134,7 +134,7 @@ export const AuditLogView: React.FC = () => {
                 placeholder="Buscar en la bitácora..."
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-slate-800"
+                className="w-full pl-9 pr-4 py-2 border border-[#E6E3DC] rounded-[4px] text-xs focus:outline-none focus:border-slate-800"
               />
             </div>
 
@@ -144,11 +144,11 @@ export const AuditLogView: React.FC = () => {
                 <button
                   key={m}
                   onClick={() => setFiltroModulo(m)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 ${
-                    filtroModulo === m
-                      ? 'bg-[#0F5132] text-white'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
+                  className={`px-2.5 py-1 rounded-[4px] text-[11px] font-bold transition shrink-0${
+ filtroModulo === m
+ ? 'bg-[#0F5132] text-white'
+ : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
+ }`}
                 >
                   {m}
                 </button>
@@ -156,10 +156,10 @@ export const AuditLogView: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-600">
-                <thead className="bg-slate-50 text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200">
+                <thead className="bg-[#FAF9F6] text-[11px] font-bold text-slate-600 uppercase border-b border-[#E6E3DC]">
                   <tr>
                     <th className="py-3 px-4">Fecha y Hora</th>
                     <th className="py-3 px-4">Usuario</th>
@@ -169,7 +169,7 @@ export const AuditLogView: React.FC = () => {
                     <th className="py-3 px-4">Detalle de la Operación</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EFECE6]">
                   {logsFiltrados.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="py-8 text-center text-slate-400">
@@ -178,7 +178,7 @@ export const AuditLogView: React.FC = () => {
                     </tr>
                   ) : (
                     logsFiltrados.map((log) => (
-                      <tr key={log.id} className="hover:bg-slate-50 transition">
+                      <tr key={log.id} className="hover:bg-[#FAF9F6] transition">
                         <td className="py-3 px-4 font-mono text-slate-500 whitespace-nowrap text-[11px]">
                           {log.timestamp}
                         </td>
@@ -186,7 +186,7 @@ export const AuditLogView: React.FC = () => {
                           {log.usuarioNombre}
                         </td>
                         <td className="py-3 px-4">
-                          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded font-bold bg-[#FAF9F6] text-slate-700 border border-[#E6E3DC]">
                             {log.usuarioRol}
                           </span>
                         </td>
@@ -194,7 +194,7 @@ export const AuditLogView: React.FC = () => {
                           {log.modulo}
                         </td>
                         <td className="py-3 px-4 text-center">
-                          <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-slate-100 text-slate-800 border border-slate-200">
+                          <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-[#FAF9F6] text-slate-800 border border-[#E6E3DC]">
                             {log.accion}
                           </span>
                         </td>
@@ -213,28 +213,28 @@ export const AuditLogView: React.FC = () => {
 
       {/* PESTAÑA 2: USUARIOS Y ROLES */}
       {tabActiva === 'USUARIOS' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="space-y-5">
+          <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 md:grid-cols-3 gap-px">
             {state.usuarios.map((usr) => (
-              <div key={usr.id} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <div key={usr.id} className="bg-white p-5 space-y-3">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center text-sm">
+                    <div className="w-9 h-9 rounded-[4px] bg-[#0F5132] text-white font-bold flex items-center justify-center text-sm">
                       {usr.nombreCompleto.charAt(0)}
                     </div>
                     <div>
                       <h4 className="font-extrabold text-slate-900 text-xs">{usr.nombreCompleto}</h4>
-                      <p className="text-[11px] text-slate-400 font-mono">@{usr.username}</p>
+                      <p className="text-[11px] text-slate-500 font-mono">@{usr.username}</p>
                     </div>
                   </div>
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                    usr.activo ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
-                  }`}>
+                  <span className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold border${
+ usr.activo ? 'bg-emerald-50 text-[#0F5132] border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'
+ }`}>
                     {usr.activo ? 'Activo' : 'Inactivo'}
                   </span>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 space-y-1 text-xs">
+                <div className="pt-2 border-t border-[#EFECE6] space-y-1 text-xs">
                   <div className="flex justify-between text-slate-500">
                     <span>Rol Asignado:</span>
                     <span className="font-bold text-slate-900 font-mono">{usr.rol}</span>
@@ -249,10 +249,10 @@ export const AuditLogView: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
+                <div className="pt-2 flex justify-end gap-2 border-t border-[#EFECE6]">
                   <button
                     onClick={() => abrirEditarUsuario(usr)}
-                    className="px-3 py-1 border border-slate-200 hover:bg-slate-50 rounded-lg text-xs font-semibold text-slate-700 transition"
+                    className="px-3 py-1 border border-[#D3CEC3] bg-[#FAF9F6] hover:bg-[#EFECE6] rounded-[4px] text-xs font-semibold text-slate-700 transition-colors"
                   >
                     Editar
                   </button>
@@ -263,7 +263,7 @@ export const AuditLogView: React.FC = () => {
                           eliminarUsuario(usr.id);
                         }
                       }}
-                      className="px-2.5 py-1 text-rose-600 hover:bg-rose-50 rounded-lg text-xs font-semibold transition"
+                      className="px-2.5 py-1 text-rose-600 hover:bg-rose-50 rounded-[4px] text-xs font-semibold transition"
                     >
                       Eliminar
                     </button>
@@ -274,13 +274,13 @@ export const AuditLogView: React.FC = () => {
           </div>
 
           {/* Matriz de Permisos por Rol */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-5 space-y-3">
             <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
               Matriz Oficial de Permisos según Perfil
             </h4>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-600">
-                <thead className="bg-slate-50 text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200">
+                <thead className="bg-[#FAF9F6] text-[11px] font-bold text-slate-600 uppercase border-b border-[#E6E3DC]">
                   <tr>
                     <th className="py-2.5 px-3">Módulo / Capacidad</th>
                     <th className="py-2.5 px-3 text-center">ADMIN</th>
@@ -288,7 +288,7 @@ export const AuditLogView: React.FC = () => {
                     <th className="py-2.5 px-3 text-center">AUXILIAR</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
+                <tbody className="divide-y divide-[#EFECE6] font-mono text-[11px]">
                   <tr>
                     <td className="py-2 px-3 font-sans font-medium text-slate-800">Facturación & Notas DIAN</td>
                     <td className="py-2 px-3 text-center text-emerald-600 font-bold">Total</td>
@@ -323,8 +323,8 @@ export const AuditLogView: React.FC = () => {
       {/* Modal: Crear / Editar Usuario */}
       {modalUsuarioAbierto && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="px-6 py-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
               <div className="flex items-center gap-2">
                 <Users className="w-5 h-5 text-slate-800" />
                 <h3 className="text-sm font-extrabold text-slate-900">
@@ -347,7 +347,7 @@ export const AuditLogView: React.FC = () => {
                   onChange={(e) => setNombreCompleto(e.target.value)}
                   required
                   placeholder="Ej: Laura Restrepo C.P."
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs text-slate-800 focus:outline-none focus:border-slate-800"
                 />
               </div>
 
@@ -362,7 +362,7 @@ export const AuditLogView: React.FC = () => {
                   required
                   placeholder="Ej: lrestrepo"
                   autoComplete="username"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs font-mono text-slate-800 focus:outline-none focus:border-slate-800"
                 />
               </div>
 
@@ -377,7 +377,7 @@ export const AuditLogView: React.FC = () => {
                   required
                   placeholder="••••••••••••"
                   autoComplete="new-password"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs font-mono text-slate-800 focus:outline-none focus:border-slate-800"
                 />
               </div>
 
@@ -390,7 +390,7 @@ export const AuditLogView: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="usuario@neurolabs.co"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs text-slate-800 focus:outline-none focus:border-slate-800"
                 />
               </div>
 
@@ -401,7 +401,7 @@ export const AuditLogView: React.FC = () => {
                 <select
                   value={rol}
                   onChange={(e) => setRol(e.target.value as RolUsuario)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-800 font-bold"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-800 font-bold"
                 >
                   <option value="ADMIN">ADMIN - Control Total & Configuración</option>
                   <option value="CONTADOR">CONTADOR - Estados Financieros, Cierre & Declaraciones</option>
@@ -409,17 +409,17 @@ export const AuditLogView: React.FC = () => {
                 </select>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
+              <div className="pt-2 flex justify-end gap-2 border-t border-[#EFECE6]">
                 <button
                   type="button"
                   onClick={() => setModalUsuarioAbierto(false)}
-                  className="px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 text-xs font-semibold"
+                  className="px-4 py-2 border border-[#E6E3DC] rounded-[4px] text-slate-600 hover:bg-[#FAF9F6] text-xs font-semibold"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition shadow-sm"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold transition"
                 >
                   Guardar Usuario
                 </button>

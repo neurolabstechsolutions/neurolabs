@@ -3,8 +3,10 @@ import {
   handleAdminMarketingRoutes,
   handleMarketingRoutes,
   handlePublicMarketingLead,
+  handlePublicSocialRedirect,
   type MarketingDeps,
 } from './marketing';
+import { handleAdminCeoRoutes } from './ceoDocs';
 
 export interface Env {
   DATABASE_URL: string;
@@ -2479,7 +2481,14 @@ async function handleRoute(
     return jsonResponse({ ok: true });
   }
 
-  // 1c. Captación Pública de Leads de Marketing (neurolabsolutions.org / NeuroDoc)
+  // 1c. Enlace Corto Rastreable de Redes Sociales e Impulsos (/r/:code)
+  if (request.method === 'GET' && path.startsWith('/r/')) {
+    const sql = neon(env.DATABASE_URL);
+    await ensureSchemaUpgrades(sql);
+    return await handlePublicSocialRedirect(sql, path.slice(3), clientCountry);
+  }
+
+  // 1c-2. Captación Pública de Leads de Marketing (neurolabsolutions.org / NeuroDoc)
   if (request.method === 'POST' && path === '/public/marketing-lead') {
     const sql = neon(env.DATABASE_URL);
     await ensureSchemaUpgrades(sql);
@@ -2532,6 +2541,16 @@ async function handleRoute(
     };
     const adminMktRes = await handleAdminMarketingRoutes(request, sql, path, deps);
     if (adminMktRes) return adminMktRes;
+  }
+
+  // 1f. Agenda Ejecutiva y Documentos Oficiales del CEO / Rep. Legal (X-Master-Key)
+  if (path.startsWith('/admin/ceo/')) {
+    const masterErr = requireMasterKey(request, env);
+    if (masterErr) return masterErr;
+    const sql = neon(env.DATABASE_URL);
+    await ensureSchemaUpgrades(sql);
+    const ceoRes = await handleAdminCeoRoutes(request, url, sql, path, jsonResponse, extractDeleteId);
+    if (ceoRes) return ceoRes;
   }
 
       // 2. Onboarding / Alta de Nueva Empresa Cliente (Solo con MASTER_ADMIN_KEY)

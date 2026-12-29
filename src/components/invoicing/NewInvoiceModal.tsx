@@ -232,9 +232,9 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-slate-900">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-slate-900">
         {/* Cabecera */}
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div className="p-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
           <div>
             <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
               Nueva Factura Electrónica de Venta
@@ -245,7 +245,7 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-200 transition"
+            className="p-1 rounded-[4px] text-slate-400 hover:text-slate-900 hover:bg-slate-200 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -254,7 +254,7 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
         {/* Formulario */}
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
           {/* Fila 1: Cliente y Condiciones de Pago */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC]">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
                 Cliente / Adquiriente *
@@ -262,7 +262,7 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
               <select
                 value={clienteSeleccionadoId}
                 onChange={(e) => setClienteSeleccionadoId(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs text-slate-900 focus:outline-none focus:border-slate-900"
                 required
               >
                 {clientes.map(c => (
@@ -281,22 +281,22 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setFormaPago('1')}
-                  className={`py-2 px-3 rounded-lg text-xs font-bold border transition ${
-                    formaPago === '1'
-                      ? 'bg-[#0F5132] text-white border-[#0F5132]'
-                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
-                  }`}
+                  className={`py-2 px-3 rounded-[4px] text-xs font-bold border transition${
+ formaPago === '1'
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-white text-slate-700 border-[#D3CEC3] hover:bg-[#EFECE6]'
+ }`}
                 >
                   Contado
                 </button>
                 <button
                   type="button"
                   onClick={() => setFormaPago('2')}
-                  className={`py-2 px-3 rounded-lg text-xs font-bold border transition ${
-                    formaPago === '2'
-                      ? 'bg-[#0F5132] text-white border-[#0F5132]'
-                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
-                  }`}
+                  className={`py-2 px-3 rounded-[4px] text-xs font-bold border transition${
+ formaPago === '2'
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-white text-slate-700 border-[#D3CEC3] hover:bg-[#EFECE6]'
+ }`}
                 >
                   Crédito
                 </button>
@@ -310,7 +310,7 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
               <select
                 value={medioPago}
                 onChange={(e) => setMedioPago(e.target.value as any)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs text-slate-900 focus:outline-none focus:border-slate-900"
               >
                 <option value="10">10 - Efectivo</option>
                 <option value="42">42 - Transferencia Bancaria</option>
@@ -329,16 +329,16 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
               <button
                 type="button"
                 onClick={agregarLinea}
-                className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 rounded-lg text-xs font-bold flex items-center gap-1 transition"
+                className="px-2.5 py-1 bg-[#FAF9F6] hover:bg-slate-200 text-slate-900 border border-[#D3CEC3] rounded-[4px] text-xs font-bold flex items-center gap-1 transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Agregar Ítem</span>
               </button>
             </div>
 
-            <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+            <div className="border border-[#E6E3DC] rounded-[5px] overflow-hidden bg-white">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-50 text-slate-700 text-[10px] font-bold uppercase border-b border-slate-200">
+                <thead className="bg-[#FAF9F6] text-slate-700 text-[10px] font-bold uppercase border-b border-[#E6E3DC]">
                   <tr>
                     <th className="py-2.5 px-3">Producto / Servicio</th>
                     <th className="py-2.5 px-3 w-20">Cant.</th>
@@ -348,14 +348,14 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
                     <th className="py-2.5 px-3 w-10 text-center"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EFECE6]">
                   {detalles.map((d, idx) => (
-                    <tr key={d.id} className="hover:bg-slate-50">
+                    <tr key={d.id} className="hover:bg-[#FAF9F6]">
                       <td className="p-2">
                         <select
                           value={d.productoId}
                           onChange={(e) => handleSeleccionarProducto(idx, e.target.value)}
-                          className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-xs text-slate-900"
+                          className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs text-slate-900"
                         >
                           {productos.map(p => (
                             <option key={p.id} value={p.id}>
@@ -370,7 +370,7 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
                           min="1"
                           value={d.cantidad}
                           onChange={(e) => handleCambiarCantidad(idx, Number(e.target.value))}
-                          className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-xs text-slate-900 text-center font-mono"
+                          className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs text-slate-900 text-center font-mono"
                         />
                       </td>
                       <td className="p-2">
@@ -378,7 +378,7 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
                           type="number"
                           value={d.precioUnitario}
                           onChange={(e) => handleCambiarPrecio(idx, Number(e.target.value))}
-                          className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-xs text-slate-900 text-right font-mono"
+                          className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs text-slate-900 text-right font-mono"
                         />
                       </td>
                       <td className="p-2 text-center text-slate-700 font-mono">
@@ -405,7 +405,7 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
 
           {/* Fila 3: Retenciones y Totales */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div className="p-4 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] space-y-3">
               <h5 className="text-xs font-bold text-slate-800 uppercase">Retenciones Fiscales</h5>
               
               <div className="flex items-center justify-between text-xs">
@@ -414,7 +414,7 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
                     type="checkbox"
                     checked={aplicarReteFuente}
                     onChange={(e) => setAplicarReteFuente(e.target.checked)}
-                    className="rounded bg-white border-slate-300 text-slate-900 focus:ring-0"
+                    className="rounded bg-white border-[#D3CEC3] text-slate-900 focus:ring-0"
                   />
                   <span>Retención en la Fuente ({porcentajeReteFuente}%)</span>
                 </label>
@@ -429,7 +429,7 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
                     type="checkbox"
                     checked={aplicarReteIca}
                     onChange={(e) => setAplicarReteIca(e.target.checked)}
-                    className="rounded bg-white border-slate-300 text-slate-900 focus:ring-0"
+                    className="rounded bg-white border-[#D3CEC3] text-slate-900 focus:ring-0"
                   />
                   <span>ReteICA (5.4 x mil)</span>
                 </label>
@@ -445,13 +445,13 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
                   value={observaciones}
                   onChange={(e) => setObservaciones(e.target.value)}
                   placeholder="Detalles adicionales para la factura..."
-                  className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900"
+                  className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900"
                 />
               </div>
             </div>
 
             {/* Resumen de Liquidación */}
-            <div className="p-4 rounded-xl bg-slate-900 text-white border border-slate-800 flex flex-col justify-between space-y-2">
+            <div className="p-4 rounded-[5px] bg-slate-900 text-white border border-slate-800 flex flex-col justify-between space-y-2">
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between text-slate-300">
                   <span>Subtotal:</span>
@@ -490,26 +490,26 @@ export const NewInvoiceModal: React.FC<NewInvoiceModalProps> = ({
 
           {/* Estado de Transmisión */}
           {enviando && (
-            <div className="p-3 rounded-xl bg-slate-100 border border-slate-300 flex items-center gap-3 text-xs text-slate-900 animate-pulse">
+            <div className="p-3 rounded-[5px] bg-[#FAF9F6] border border-[#D3CEC3] flex items-center gap-3 text-xs text-slate-900 animate-pulse">
               <Loader2 className="w-4 h-4 animate-spin text-slate-900" />
               <span className="font-bold">{pasoEmision}</span>
             </div>
           )}
 
           {/* Botones de Acción */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E6E3DC]">
             <button
               type="button"
               onClick={onClose}
               disabled={enviando}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition"
+              className="px-4 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 rounded-[4px] text-xs font-semibold transition"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={enviando}
-              className="px-5 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold shadow-sm flex items-center gap-2 transition"
+              className="px-5 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold flex items-center gap-2 transition"
             >
               {enviando ? (
                 <>

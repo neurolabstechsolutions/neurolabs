@@ -179,56 +179,56 @@ export const AssemblyAndForensicsView: React.FC = () => {
 
   return (
     <div
-      className={`space-y-5 text-xs text-slate-900 ${
-        modoProyeccion ? 'bg-slate-50 p-4 sm:p-6 rounded-2xl border-2 border-slate-900 shadow-2xl' : ''
-      }`}
+      className={`space-y-5 text-xs text-slate-900${
+ modoProyeccion ? 'bg-[#FAF9F6] p-4 sm:p-6 rounded-[5px] border-2 border-slate-900 shadow-2xl' : ''
+ }`}
     >
       {/* Barra Superior Ejecutiva de Asamblea y Peritaje */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             onClick={() => setSubTab('indicadores')}
-            className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
-              subTab === 'indicadores' ? 'bg-[#0F5132] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-2 rounded-[4px] font-bold transition flex items-center gap-1.5${
+ subTab === 'indicadores' ? 'bg-[#0F5132] text-white' : 'text-slate-600 hover:bg-[#EFECE6]'
+ }`}
           >
             <Presentation className="w-3.5 h-3.5" />
             <span>Indicadores & Gráficas</span>
           </button>
           <button
             onClick={() => setSubTab('peritaje')}
-            className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
-              subTab === 'peritaje' ? 'bg-[#0F5132] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-2 rounded-[4px] font-bold transition flex items-center gap-1.5${
+ subTab === 'peritaje' ? 'bg-[#0F5132] text-white' : 'text-slate-600 hover:bg-[#EFECE6]'
+ }`}
           >
             <Scale className="w-3.5 h-3.5 text-amber-500" />
             <span>Peritaje & Auditoría</span>
             <span
-              className={`px-1.5 py-0.2 rounded-full text-[9.5px] font-bold font-mono ${
-                diagnostico.criticas > 0
-                  ? 'bg-rose-600 text-white'
-                  : diagnostico.advertencias > 0
-                    ? 'bg-amber-500 text-white'
-                    : 'bg-emerald-600 text-white'
-              }`}
+              className={`px-1.5 py-0.2 rounded-[4px] text-[9.5px] font-bold font-mono${
+ diagnostico.criticas > 0
+ ? 'bg-rose-600 text-white'
+ : diagnostico.advertencias > 0
+ ? 'bg-amber-500 text-white'
+ : 'bg-emerald-600 text-white'
+ }`}
             >
               {puntajeIntegridadPct}%
             </span>
           </button>
           <button
             onClick={() => setSubTab('proyeccion')}
-            className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
-              subTab === 'proyeccion' ? 'bg-[#0F5132] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[4px] font-bold transition-colors flex items-center gap-1.5${
+ subTab === 'proyeccion' ? 'bg-[#0F5132] text-white' : 'text-slate-600 hover:bg-[#EFECE6]'
+ }`}
           >
-            <PieChart className="w-3.5 h-3.5 text-emerald-500" />
+            <PieChart className="w-3.5 h-3.5 text-emerald-400" />
             <span>Proyección 60/40 & Estados</span>
           </button>
           <button
             onClick={() => setSubTab('acta')}
-            className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
-              subTab === 'acta' ? 'bg-[#0F5132] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[4px] font-bold transition-colors flex items-center gap-1.5${
+ subTab === 'acta' ? 'bg-[#0F5132] text-white' : 'text-slate-600 hover:bg-[#EFECE6]'
+ }`}
           >
             <FileCheck2 className="w-3.5 h-3.5" />
             <span>Acta de Asamblea (PDF)</span>
@@ -238,11 +238,11 @@ export const AssemblyAndForensicsView: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setModoProyeccion((v) => !v)}
-            className={`px-3 py-1.5 rounded-lg font-bold border transition flex items-center gap-1.5 text-[11px] ${
-              modoProyeccion
-                ? 'bg-[#0F5132] text-white border-[#0F5132]'
-                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[4px] font-bold border transition-colors flex items-center gap-1.5 text-[11px]${
+ modoProyeccion
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-white text-slate-700 border-[#D3CEC3] hover:bg-[#EFECE6]'
+ }`}
           >
             {modoProyeccion ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
             <span>{modoProyeccion ? 'Salir Modo Proyección' : 'Modo Proyección TV'}</span>
@@ -250,7 +250,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
           <button
             onClick={handleDescargarEstadosPdf}
             disabled={generandoPdf}
-            className="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-lg font-bold flex items-center gap-1.5 transition text-[11px] disabled:opacity-50"
+            className="px-3 py-1.5 bg-white hover:bg-[#EFECE6] text-slate-800 border border-[#D3CEC3] rounded-[4px] font-bold flex items-center gap-1.5 transition-colors text-[11px] disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Balance & PyG PDF</span>
@@ -258,7 +258,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
           <button
             onClick={() => handleDescargarActaAsamblea()}
             disabled={generandoPdf}
-            className="px-3 py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold flex items-center gap-1.5 transition text-[11px] disabled:opacity-50"
+            className="px-3 py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold flex items-center gap-1.5 transition-colors text-[11px] disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Acta + Dossier Completo</span>
@@ -272,24 +272,24 @@ export const AssemblyAndForensicsView: React.FC = () => {
       {subTab === 'indicadores' && (
         <div className="space-y-5">
           {/* Franja Ejecutiva de 6 Indicadores NIIF Clave */}
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
-            <div className="p-4 sm:p-5">
+          <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px">
+            <div className="bg-white p-4 sm:p-5">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                 Liquidez Total en Tesorería
               </span>
-              <div className={`font-bold font-mono text-emerald-700 mt-1 ${modoProyeccion ? 'text-3xl' : 'text-2xl'}`}>
+              <div className={`font-bold font-mono tabular-nums text-[#0F5132] mt-1${modoProyeccion ? 'text-3xl' : 'text-2xl'}`}>
                 ${indicadores.disponibleTesoreria.toLocaleString('es-CO')}
               </div>
-              <p className="text-[10.5px] text-slate-500 mt-1 font-mono">
+              <p className="text-[10.5px] text-slate-500 mt-1 font-mono tabular-nums">
                 Caja Gral ${indicadores.cajaGeneral.toLocaleString('es-CO')} • C. Menor ${indicadores.cajaMenor.toLocaleString('es-CO')} • Bancos ${indicadores.bancos.toLocaleString('es-CO')}
               </p>
             </div>
 
-            <div className="p-4 sm:p-5">
+            <div className="bg-white p-4 sm:p-5">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                 Capital de Trabajo Neto & Razón Corriente
               </span>
-              <div className={`font-bold font-mono text-slate-900 mt-1 ${modoProyeccion ? 'text-3xl' : 'text-2xl'}`}>
+              <div className={`font-bold font-mono tabular-nums text-slate-900 mt-1${modoProyeccion ? 'text-3xl' : 'text-2xl'}`}>
                 ${indicadores.capitalTrabajoNeto.toLocaleString('es-CO')}
               </div>
               <p className="text-[10.5px] text-slate-600 mt-1">
@@ -300,11 +300,11 @@ export const AssemblyAndForensicsView: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-4 sm:p-5">
+            <div className="bg-white p-4 sm:p-5">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                 Patrimonio Total & Dictamen Pericial
               </span>
-              <div className={`font-bold font-mono text-slate-900 mt-1 ${modoProyeccion ? 'text-3xl' : 'text-2xl'}`}>
+              <div className={`font-bold font-mono text-slate-900 mt-1${modoProyeccion ? 'text-3xl' : 'text-2xl'}`}>
                 ${balGeneral.totalPatrimonio.toLocaleString('es-CO')}
               </div>
               <p className="text-[10.5px] text-slate-600 mt-1 flex items-center gap-1.5">
@@ -317,7 +317,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
           </div>
 
           {/* Segunda Franja: Márgenes & Endeudamiento */}
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#E6E3DC]">
             <div className="p-3.5">
               <span className="text-[10px] font-bold text-slate-400 uppercase">Margen Bruto</span>
               <div className="text-lg font-bold font-mono text-slate-900 mt-0.5">{indicadores.margenBrutoPct}%</div>
@@ -343,7 +343,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
           {/* Gráficas Visuales para Proyección en Asamblea */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {/* Gráfica 1: Ingresos vs Costos/Gastos vs Utilidad */}
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs space-y-3">
+            <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="font-extrabold text-slate-900 uppercase text-[11px]">
                   1. Desempeño Ingresos vs Gastos
@@ -367,8 +367,8 @@ export const AssemblyAndForensicsView: React.FC = () => {
                         <span className="font-semibold text-slate-700">{bar.label}</span>
                         <span className="font-mono font-bold text-slate-900">${bar.val.toLocaleString('es-CO')}</span>
                       </div>
-                      <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                        <div className={`h-full rounded-full transition-all ${bar.color}`} style={{ width: `${widthPct}%` }} />
+                      <div className="w-full h-2.5 bg-[#FAF9F6] rounded-[4px] overflow-hidden">
+                        <div className={`h-full rounded-[4px] transition-all${bar.color}`} style={{ width: `${widthPct}%` }} />
                       </div>
                     </div>
                   );
@@ -377,7 +377,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
             </div>
 
             {/* Gráfica 2: Composición de Liquidez (Cajas y Bancos) */}
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs space-y-3">
+            <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="font-extrabold text-slate-900 uppercase text-[11px]">
                   2. Distribución de Liquidez Real
@@ -399,8 +399,8 @@ export const AssemblyAndForensicsView: React.FC = () => {
                           ${item.val.toLocaleString('es-CO')} ({pct}%)
                         </span>
                       </div>
-                      <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                        <div className={`h-full rounded-full transition-all ${item.color}`} style={{ width: `${pct}%` }} />
+                      <div className="w-full h-2.5 bg-[#FAF9F6] rounded-[4px] overflow-hidden">
+                        <div className={`h-full rounded-[4px] transition-all${item.color}`} style={{ width: `${pct}%` }} />
                       </div>
                     </div>
                   );
@@ -409,14 +409,14 @@ export const AssemblyAndForensicsView: React.FC = () => {
             </div>
 
             {/* Gráfica 3: Reparto Estatutario 60/40 y Participación */}
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs space-y-3">
+            <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="font-extrabold text-slate-900 uppercase text-[11px]">
                   3. Participación & Política {pctEmpresa}/{100 - pctEmpresa}
                 </h4>
                 <Users className="w-4 h-4 text-slate-500" />
               </div>
-              <div className="w-full h-4 rounded-full overflow-hidden flex border border-slate-200">
+              <div className="w-full h-4 rounded-[4px] overflow-hidden flex border border-[#E6E3DC]">
                 <div
                   className="bg-slate-900 text-white text-[9.5px] font-bold flex items-center justify-center"
                   style={{ width: `${pctEmpresa}%` }}
@@ -437,8 +437,8 @@ export const AssemblyAndForensicsView: React.FC = () => {
                       <span className="font-semibold text-slate-800 truncate max-w-[165px]">{s.nombreCompleto}</span>
                       <span className="font-mono font-bold text-slate-900">{s.porcentajeParticipacion}%</span>
                     </div>
-                    <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-slate-800 rounded-full" style={{ width: `${s.porcentajeParticipacion}%` }} />
+                    <div className="w-full h-1.5 bg-[#FAF9F6] rounded-full overflow-hidden">
+                      <div className="h-full bg-slate-800 rounded-[4px]" style={{ width: `${s.porcentajeParticipacion}%` }} />
                     </div>
                   </div>
                 ))}
@@ -454,16 +454,16 @@ export const AssemblyAndForensicsView: React.FC = () => {
       {subTab === 'peritaje' && (
         <div className="space-y-5">
           {/* Dictamen Pericial General */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 font-mono font-extrabold text-sm ${
-                  diagnostico.criticas > 0
-                    ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                    : diagnostico.advertencias > 0
-                      ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                      : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                }`}
+                className={`w-12 h-12 rounded-[5px] flex items-center justify-center shrink-0 font-mono font-extrabold text-sm${
+ diagnostico.criticas > 0
+ ? 'bg-rose-50 text-rose-700 border border-rose-200'
+ : diagnostico.advertencias > 0
+ ? 'bg-amber-50 text-amber-800 border border-amber-200'
+ : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+ }`}
               >
                 {puntajeIntegridadPct}%
               </div>
@@ -473,13 +473,13 @@ export const AssemblyAndForensicsView: React.FC = () => {
                     Dictamen Automático de Peritaje Contable
                   </span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                      diagnostico.criticas > 0
-                        ? 'bg-rose-50 text-rose-800 border-rose-200'
-                        : diagnostico.advertencias > 0
-                          ? 'bg-amber-50 text-amber-900 border-amber-200'
-                          : 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                    }`}
+                    className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold border${
+ diagnostico.criticas > 0
+ ? 'bg-rose-50 text-rose-800 border-rose-200'
+ : diagnostico.advertencias > 0
+ ? 'bg-amber-50 text-amber-900 border-amber-200'
+ : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+ }`}
                   >
                     {dictamenGeneral}
                   </span>
@@ -496,7 +496,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
             <button
               onClick={() => handleDescargarActaAsamblea()}
               disabled={generandoPdf}
-              className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold flex items-center gap-1.5 text-xs shrink-0"
+              className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold flex items-center gap-1.5 text-xs shrink-0"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Exportar Dictamen Pericial PDF</span>
@@ -508,7 +508,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
             {hallazgos.map((h) => (
               <div
                 key={h.id}
-                className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs flex items-start justify-between gap-3"
+                className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 flex items-start justify-between gap-3"
               >
                 <div className="flex items-start gap-2.5">
                   {h.estado === 'APROBADO' ? (
@@ -520,7 +520,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                   )}
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="px-1.5 py-0.2 rounded bg-slate-100 text-[9.5px] font-bold text-slate-600">
+                      <span className="px-1.5 py-0.2 rounded bg-[#FAF9F6] text-[9.5px] font-bold text-slate-600">
                         {h.categoria}
                       </span>
                       <h4 className="font-bold text-slate-900 text-xs">{h.titulo}</h4>
@@ -529,7 +529,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                   </div>
                 </div>
                 {h.valorReferencia && (
-                  <span className="px-2 py-0.5 rounded bg-slate-50 border border-slate-200 font-mono text-[10px] font-bold text-slate-800 shrink-0">
+                  <span className="px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E6E3DC] font-mono text-[10px] font-bold text-slate-800 shrink-0">
                     {h.valorReferencia}
                   </span>
                 )}
@@ -538,8 +538,8 @@ export const AssemblyAndForensicsView: React.FC = () => {
           </div>
 
           {/* Inspector Forense de Trazabilidad Contable & Soportes */}
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-            <div className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+            <div className="p-4 border-b border-[#E6E3DC] bg-[#FAF9F6] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div>
                 <h4 className="text-xs font-extrabold text-slate-900 uppercase">
                   Inspector Forense de Movimientos, Asientos y Soportes
@@ -549,7 +549,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1 bg-white border border-slate-200 p-1 rounded-lg">
+                <div className="flex items-center gap-1 bg-white border border-[#E6E3DC] p-1 rounded-[4px]">
                   {[
                     { id: 'TODOS', label: 'Todos' },
                     { id: 'DIAN', label: 'DIAN' },
@@ -559,9 +559,9 @@ export const AssemblyAndForensicsView: React.FC = () => {
                     <button
                       key={f.id}
                       onClick={() => setFiltroClasif(f.id as any)}
-                      className={`px-2 py-1 rounded text-[10.5px] font-bold transition ${
-                        filtroClasif === f.id ? 'bg-[#0F5132] text-white' : 'text-slate-600 hover:bg-slate-100'
-                      }`}
+                      className={`px-2 py-1 rounded text-[10.5px] font-bold transition${
+ filtroClasif === f.id ? 'bg-[#0F5132] text-white' : 'text-slate-600 hover:bg-[#EFECE6]'
+ }`}
                     >
                       {f.label}
                     </button>
@@ -574,7 +574,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                     value={busquedaPerito}
                     onChange={(e) => setBusquedaPerito(e.target.value)}
                     placeholder="Filtrar comprobante, tercero o PUC..."
-                    className="pl-8 pr-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs"
+                    className="pl-8 pr-3 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-xs"
                   />
                 </div>
               </div>
@@ -582,7 +582,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-slate-50 text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
+                <thead className="bg-[#FAF9F6] text-slate-700 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
                   <tr>
                     <th className="py-2.5 px-3">Documento</th>
                     <th className="py-2.5 px-3">Fecha</th>
@@ -593,7 +593,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                     <th className="py-2.5 px-3 text-right">Valor</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EFECE6]">
                   {trazabilidadFiltrada.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="py-8 text-center text-slate-400">
@@ -602,11 +602,11 @@ export const AssemblyAndForensicsView: React.FC = () => {
                     </tr>
                   ) : (
                     trazabilidadFiltrada.map((t) => (
-                      <tr key={t.id} className="hover:bg-slate-50">
+                      <tr key={t.id} className="hover:bg-[#FAF9F6]">
                         <td className="py-2.5 px-3 font-mono font-bold text-slate-900">{t.documento}</td>
                         <td className="py-2.5 px-3 font-mono text-slate-600">{t.fecha}</td>
                         <td className="py-2.5 px-3">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                          <span className="px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-[#FAF9F6] text-slate-800 border border-[#E6E3DC]">
                             {t.clasificacion}
                           </span>
                         </td>
@@ -662,7 +662,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
             porcentajeEmpresaInicial={pctEmpresa}
             onChangePolitica={(emp) => setPctEmpresa(emp)}
           />
-          <div className="p-4 bg-white border border-slate-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 bg-white border border-[#E6E3DC] rounded-[5px] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h4 className="text-xs font-extrabold text-slate-900">
                 Estados Financieros Certificados (Art. 37 Ley 222 de 1995)
@@ -674,7 +674,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
             <button
               onClick={handleDescargarEstadosPdf}
               disabled={generandoPdf}
-              className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold flex items-center gap-2 text-xs shrink-0"
+              className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold flex items-center gap-2 text-xs shrink-0"
             >
               <Download className="w-4 h-4" />
               <span>Descargar Balance & PyG Certificado (PDF)</span>
@@ -687,8 +687,8 @@ export const AssemblyAndForensicsView: React.FC = () => {
           SUB-VISTA 4: GENERADOR DE ACTA DE ASAMBLEA DE ACCIONISTAS
           ========================================================= */}
       {subTab === 'acta' && (
-        <form onSubmit={handleDescargarActaAsamblea} className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <form onSubmit={handleDescargarActaAsamblea} className="bg-white border border-[#E6E3DC] rounded-[5px] p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E6E3DC] pb-3">
             <div>
               <h3 className="text-sm font-extrabold text-slate-900">
                 Generador Oficial de Acta de Asamblea General de Accionistas + Dossier Pericial
@@ -697,7 +697,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 Genera un PDF completo con quórum real ({quorumPct.toFixed(2)}%), indicadores NIIF, dictamen pericial, repartición {pctEmpresa}/{100 - pctEmpresa} y firmas de todos los socios.
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono font-bold text-[11px]">
+            <span className="px-2.5 py-1 rounded-[4px] bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono font-bold text-[11px]">
               Quórum: {quorumPct.toFixed(2)}%
             </span>
           </div>
@@ -709,7 +709,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 type="text"
                 value={numeroActa}
                 onChange={(e) => setNumeroActa(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] font-mono text-xs"
                 required
               />
             </div>
@@ -718,7 +718,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
               <select
                 value={tipoReunion}
                 onChange={(e) => setTipoReunion(e.target.value as 'ORDINARIA' | 'EXTRAORDINARIA')}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs"
               >
                 <option value="ORDINARIA">Reunión Ordinaria de Accionistas</option>
                 <option value="EXTRAORDINARIA">Reunión Extraordinaria</option>
@@ -730,7 +730,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 type="text"
                 value={ciudadActa}
                 onChange={(e) => setCiudadActa(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs"
               />
             </div>
             <div>
@@ -739,7 +739,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 type="date"
                 value={fechaActa}
                 onChange={(e) => setFechaActa(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] font-mono text-xs"
                 required
               />
             </div>
@@ -749,7 +749,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 type="text"
                 value={horaActa}
                 onChange={(e) => setHoraActa(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] font-mono text-xs"
               />
             </div>
             <div>
@@ -758,7 +758,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 type="text"
                 value={presidenteNombre}
                 onChange={(e) => setPresidenteNombre(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs"
               />
             </div>
             <div>
@@ -767,7 +767,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 type="text"
                 value={secretarioNombre}
                 onChange={(e) => setSecretarioNombre(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs"
               />
             </div>
             <div>
@@ -777,7 +777,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 value={contadorNombre}
                 onChange={(e) => setContadorNombre(e.target.value)}
                 placeholder="Nombre completo del Contador"
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs"
               />
             </div>
             <div>
@@ -787,13 +787,13 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 value={tarjetaContador}
                 onChange={(e) => setTarjetaContador(e.target.value)}
                 placeholder="Ej: 129840-T"
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] font-mono text-xs"
               />
             </div>
           </div>
 
           {/* Control de Quórum por Accionista */}
-          <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+          <div className="p-3.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] space-y-2">
             <label className="block font-bold text-slate-800 text-[11px] uppercase">
               Verificación de Quórum (Marca los Accionistas Presentes):
             </label>
@@ -803,9 +803,9 @@ export const AssemblyAndForensicsView: React.FC = () => {
                 return (
                   <label
                     key={acc.id}
-                    className={`flex items-center gap-2 p-2.5 rounded-lg border cursor-pointer transition ${
-                      checked ? 'bg-white border-slate-900 shadow-2xs' : 'bg-white/60 border-slate-200 opacity-70'
-                    }`}
+                    className={`flex items-center gap-2 p-2.5 rounded-[4px] border cursor-pointer transition${
+ checked ? 'bg-white border-slate-900' : 'bg-white/60 border-[#E6E3DC] opacity-70'
+ }`}
                   >
                     <input
                       type="checkbox"
@@ -833,7 +833,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
               rows={3}
               value={observacionesActa}
               onChange={(e) => setObservacionesActa(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-800"
+              className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs text-slate-800"
             />
           </div>
 
@@ -841,7 +841,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
             <button
               type="submit"
               disabled={generandoPdf}
-              className="px-5 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold flex items-center gap-2 text-xs shadow-sm disabled:opacity-50"
+              className="px-5 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold flex items-center gap-2 text-xs disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>{generandoPdf ? 'Generando Dossier...' : 'Guardar en BD & Generar Acta + Dossier (PDF)'}</span>
@@ -849,13 +849,13 @@ export const AssemblyAndForensicsView: React.FC = () => {
           </div>
 
           {actasAsamblea.length > 0 && (
-            <div className="pt-4 border-t border-slate-200 space-y-2.5">
+            <div className="pt-4 border-t border-[#E6E3DC] space-y-2.5">
               <h4 className="text-xs font-extrabold text-slate-900 uppercase">
                 Actas de Asamblea Guardadas en Base de Datos ({actasAsamblea.length})
               </h4>
               <div className="space-y-2">
                 {actasAsamblea.map((a) => (
-                  <div key={a.id} className="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <div key={a.id} className="p-3 rounded-[4px] bg-[#FAF9F6] border border-[#E6E3DC] flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="font-bold text-slate-900 font-mono">
                         Acta No. {a.numeroActa} • {a.tipoReunion} ({a.fecha})
@@ -884,8 +884,8 @@ export const AssemblyAndForensicsView: React.FC = () => {
       {/* MODAL INSPECCIÓN DE ASIENTO PERICIAL */}
       {itemInspeccion && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden text-xs">
-            <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-2xl shadow-2xl overflow-hidden text-xs">
+            <div className="p-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
               <div>
                 <h4 className="font-bold text-slate-900 text-sm">
                   Inspección Pericial: {itemInspeccion.documento} ({itemInspeccion.clasificacion})
@@ -900,8 +900,8 @@ export const AssemblyAndForensicsView: React.FC = () => {
             </div>
             <div className="p-5 space-y-3">
               {itemInspeccion.asientoOriginal ? (
-                <table className="w-full text-left text-xs border border-slate-200 rounded-lg overflow-hidden">
-                  <thead className="bg-slate-50 text-slate-700 uppercase text-[10px] font-bold">
+                <table className="w-full text-left text-xs border border-[#E6E3DC] rounded-[4px] overflow-hidden">
+                  <thead className="bg-[#FAF9F6] text-slate-700 uppercase text-[10px] font-bold">
                     <tr>
                       <th className="py-2 px-3">PUC</th>
                       <th className="py-2 px-3">Cuenta</th>
@@ -910,7 +910,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                       <th className="py-2 px-3 text-right">Crédito</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-mono">
+                  <tbody className="divide-y divide-[#EFECE6] font-mono">
                     {itemInspeccion.asientoOriginal.lineas.map((l) => (
                       <tr key={l.id}>
                         <td className="py-2 px-3 font-bold text-slate-900">{l.cuentaCodigo}</td>
@@ -923,7 +923,7 @@ export const AssemblyAndForensicsView: React.FC = () => {
                   </tbody>
                 </table>
               ) : (
-                <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg text-amber-900">
+                <div className="p-4 bg-amber-50 border border-amber-200 rounded-[4px] text-amber-900">
                   No se encontró asiento contable vinculado directamente a este comprobante.
                 </div>
               )}
@@ -935,18 +935,18 @@ export const AssemblyAndForensicsView: React.FC = () => {
       {/* MODAL VISOR DE SOPORTE ADJUNTO */}
       {soporteModal && (
         <div className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="p-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="bg-white rounded-[5px] max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="p-3.5 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
               <span className="font-bold text-slate-900 truncate">{soporteModal.nombre}</span>
               <button onClick={() => setSoporteModal(null)} className="text-slate-500 hover:text-slate-900">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-4 overflow-auto flex items-center justify-center bg-slate-100 min-h-[300px]">
+            <div className="p-4 overflow-auto flex items-center justify-center bg-[#FAF9F6] min-h-[300px]">
               {soporteModal.url.startsWith('data:application/pdf') ? (
                 <iframe src={soporteModal.url} className="w-full h-[65vh] rounded border" title={soporteModal.nombre} />
               ) : (
-                <img src={soporteModal.url} alt={soporteModal.nombre} className="max-h-[70vh] object-contain rounded shadow-sm" />
+                <img src={soporteModal.url} alt={soporteModal.nombre} className="max-h-[70vh] object-contain rounded" />
               )}
             </div>
           </div>

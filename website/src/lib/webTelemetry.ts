@@ -3,9 +3,29 @@ import { useLocation } from "react-router-dom";
 
 const TELEMETRY_ENDPOINT =
   import.meta.env.VITE_TELEMETRY_URL ||
-  "https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev/public/web-hit";
+  "https://api.neurolabsolutions.org/public/web-hit";
 
 const SITE_ID = "neurolabs-web";
+
+export function getCapturedUtms(): { utmSource: string; utmMedium: string; utmCampaign: string } {
+  if (typeof window === "undefined") return { utmSource: "", utmMedium: "", utmCampaign: "" };
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const s = params.get("utm_source") || "";
+    const m = params.get("utm_medium") || "";
+    const c = params.get("utm_campaign") || "";
+    if (s || m || c) {
+      const payload = { utmSource: s, utmMedium: m, utmCampaign: c };
+      sessionStorage.setItem("nl_utm", JSON.stringify(payload));
+      return payload;
+    }
+    const saved = sessionStorage.getItem("nl_utm");
+    if (saved) return JSON.parse(saved);
+  } catch {
+    // ignorar errores de storage
+  }
+  return { utmSource: "", utmMedium: "", utmCampaign: "" };
+}
 
 function shouldTrackHost(): boolean {
   if (typeof window === "undefined") return false;
@@ -23,11 +43,13 @@ export function sendWebTelemetry(
 ): void {
   if (!shouldTrackHost()) return;
 
+  const utms = getCapturedUtms();
   const payload = JSON.stringify({
     siteId: SITE_ID,
     ruta: ruta || window.location.pathname || "/",
     evento,
     referrer: document.referrer || "",
+    ...utms,
   });
 
   try {

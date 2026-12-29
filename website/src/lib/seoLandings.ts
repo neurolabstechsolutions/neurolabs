@@ -208,8 +208,44 @@ export const SEO_LANDINGS: Record<string, SeoLandingConfig> = {
     securityNote: "Todos nuestros portales se despliegan con SSL/TLS estricto, Content-Security-Policy, aislamiento CORS y monitoreo de disponibilidad en tiempo real.",
     relatedLinks: [
       { label: "Ver portafolio real", href: "/portfolio" },
-      { label: "Ver Marketplace B2B", href: "/marketplace" },
+      { label: "Marketing Digital & SEO", href: "/marketing-digital" },
       { label: "Conocer NeuroLabs", href: "/nosotros" },
+    ],
+  },
+  "/marketing-digital": {
+    slug: "/marketing-digital",
+    eyebrow: "NeuroLabs Growth · Marketing Digital, SEO y Conversión",
+    h1: "Atrae clientes reales con marca visual confiable, SEO en Google y embudos automatizados.",
+    lead: "Combinamos posicionamiento en buscadores, diseño visual que transmite seguridad, pauta estratégica y Agentes IA en WhatsApp para convertir visitas en ventas medibles.",
+    ctaText: "Solicitar diagnóstico de marketing",
+    whatsappMessage: "Hola NeuroLabs, quiero un diagnóstico de Marketing Digital, SEO y captación de clientes para mi empresa.",
+    audienceTitle: "Ideal para empresas, clínicas, comercios y marcas que quieren crecer con orden",
+    audience: [
+      "Posicionamiento orgánico en Google y Bing con páginas rápidas y arquitectura SEO técnica",
+      "Identidad visual y sitios web enfocados en generar seguridad y confianza inmediata",
+      "Campañas rastreables con enlaces UTM en Instagram, Facebook, LinkedIn y Google Ads",
+      "Conexión directa a WhatsApp Business y Agentes IA 24/7 para no perder ningún prospecto",
+    ],
+    featuresTitle: "Marketing conectado con datos reales, no con likes vacíos",
+    features: [
+      {
+        title: "Atribución y analítica propia en tiempo real",
+        detail: "Mide qué canal, anuncio o búsqueda en Google está generando más clics, formularios y conversaciones reales de venta.",
+      },
+      {
+        title: "Velocidad Edge que multiplica conversiones",
+        detail: "Tus campañas aterrizan en páginas rápidas alojadas sobre Cloudflare sin tiempos muertos que desperdicien presupuesto de pauta.",
+      },
+      {
+        title: "Integración total con tu área comercial",
+        detail: "Cada prospecto captado pasa directo con su historial y canal de origen para que tu equipo cierre más rápido.",
+      },
+    ],
+    securityNote: "Cumplimiento de buenas prácticas de privacidad, cifrado TLS 1.3 en todas las páginas de aterrizaje y analítica propia sin scripts invasivos.",
+    relatedLinks: [
+      { label: "Desarrollo Web y E-Commerce", href: "/desarrollo-web-ecommerce" },
+      { label: "Agentes de IA para Ventas", href: "/agentes-ia" },
+      { label: "Herramientas NeuroDoc", href: "https://tools.neurolabsolutions.org" },
     ],
   },
 };

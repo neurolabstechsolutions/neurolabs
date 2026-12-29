@@ -1,9 +1,11 @@
-import { ArrowRight, ArrowUpRight, Check, Mail, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, Check, CheckCircle2, Mail, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { AgentDemoWidget } from "@/components/landing/AgentDemoWidget";
 import { BRAND, getMailtoUrl, getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
 import { SEO_LANDINGS } from "@/lib/seoLandings";
+import { getCapturedUtms } from "@/lib/webTelemetry";
 
 interface SeoLandingPageProps {
   slug: keyof typeof SEO_LANDINGS;
@@ -11,6 +13,56 @@ interface SeoLandingPageProps {
 
 const SeoLandingPage = ({ slug }: SeoLandingPageProps) => {
   const data = SEO_LANDINGS[slug];
+  const [nombre, setNombre] = useState("");
+  const [empresa, setEmpresa] = useState("");
+  const [telefono, setTelefono] = useState("");
+  const [correo, setCorreo] = useState("");
+  const [ciudad, setCiudad] = useState("");
+  const [mensaje, setMensaje] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sentOk, setSentOk] = useState(false);
+  const [sendError, setSendError] = useState("");
+
+  const serviceBySlug: Record<string, string> = {
+    "/erp-dian": "ERP_DIAN",
+    "/agentes-ia": "AGENTE_IA",
+    "/gestion-documental-ley-594": "SGDEA_ALCALDIAS",
+    "/desarrollo-web-ecommerce": "ECOMMERCE",
+    "/marketing-digital": "MARKETING_DIGITAL",
+  };
+
+  const handleLeadSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSendError("");
+    setSending(true);
+    try {
+      const utms = getCapturedUtms();
+      const res = await fetch("https://api.neurolabsolutions.org/public/marketing-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre,
+          empresa,
+          telefono,
+          correo,
+          ciudad,
+          mensaje,
+          servicio: serviceBySlug[data.slug] || "CONSULTORIA_GENERAL",
+          rutaOrigen: data.slug,
+          siteId: "neurolabs-web",
+          ...utms,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "No se pudo enviar tu solicitud.");
+      setSentOk(true);
+      trackLandingEvent("lead_form_submitted", "marketing_lead", data.slug);
+    } catch (err) {
+      setSendError(err instanceof Error ? err.message : "Error enviando solicitud.");
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#FAF8F4] selection:bg-[#191816] selection:text-[#FAF8F4] font-sans text-[#191816]">
@@ -78,6 +130,112 @@ const SeoLandingPage = ({ slug }: SeoLandingPageProps) => {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-20 bg-[#FAF8F4] border-b border-[#E3DED4] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto rounded-2xl bg-white border border-[#DFD9CE] p-6 sm:p-8 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#1F4E3D] mb-2">
+              Atención directa · NeuroLabs Tech Solutions
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#191816] mb-2">
+              Solicita tu propuesta o demostración personalizada
+            </h2>
+            <p className="text-sm text-[#57534B] mb-6">
+              Déjanos tus datos y nuestro equipo de Marketing y Consultoría te contactará con una solución adaptada a tu empresa.
+            </p>
+
+            {sentOk ? (
+              <div className="rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] p-5 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-[#1F4E3D] shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-semibold text-[#191816]">¡Solicitud recibida correctamente!</p>
+                  <p className="text-xs text-[#3F3C36] mt-1">
+                    Tu requerimiento ya está en el Centro de Marketing de NeuroLabs. Pronto nos comunicaremos contigo.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleLeadSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {sendError && (
+                  <div className="sm:col-span-2 rounded-lg bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 text-xs text-[#B91C1C]">
+                    {sendError}
+                  </div>
+                )}
+                <div>
+                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">Nombre completo *</label>
+                  <input
+                    type="text"
+                    required
+                    value={nombre}
+                    onChange={(e) => setNombre(e.target.value)}
+                    placeholder="Ej. María Fernanda López"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">Empresa o entidad</label>
+                  <input
+                    type="text"
+                    value={empresa}
+                    onChange={(e) => setEmpresa(e.target.value)}
+                    placeholder="Ej. Comercializadora del Caribe"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">WhatsApp / Celular *</label>
+                  <input
+                    type="tel"
+                    required
+                    value={telefono}
+                    onChange={(e) => setTelefono(e.target.value)}
+                    placeholder="300 000 0000"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">Correo electrónico</label>
+                  <input
+                    type="email"
+                    value={correo}
+                    onChange={(e) => setCorreo(e.target.value)}
+                    placeholder="contacto@empresa.com"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">Ciudad / Municipio</label>
+                  <input
+                    type="text"
+                    value={ciudad}
+                    onChange={(e) => setCiudad(e.target.value)}
+                    placeholder="Barranquilla, Santa Marta, Cartagena, Bogotá..."
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">¿Qué necesitas implementar?</label>
+                  <textarea
+                    rows={3}
+                    value={mensaje}
+                    onChange={(e) => setMensaje(e.target.value)}
+                    placeholder="Cuéntanos brevemente tu objetivo o servicio de interés..."
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                  />
+                </div>
+                <div className="sm:col-span-2 flex justify-end">
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-[#1F4E3D] text-white hover:bg-[#163A2D] disabled:opacity-60 transition-colors"
+                  >
+                    <span>{sending ? "Enviando solicitud..." : "Enviar solicitud ahora"}</span>
+                    <ArrowRight aria-hidden="true" className="w-4 h-4" />
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </section>
 

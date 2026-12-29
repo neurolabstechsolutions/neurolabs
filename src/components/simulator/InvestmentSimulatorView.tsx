@@ -479,15 +479,15 @@ export const InvestmentSimulatorView: React.FC = () => {
   return (
     <div className="space-y-5 text-xs text-slate-900">
       {/* Cabecera & Acciones Reales */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Calculator className="w-5 h-5 text-slate-900" />
+            <Calculator className="w-5 h-5 text-[#0F5132]" />
             <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
               Metas de Inversión, Compras &amp; Ahorro Real (Papelería / Equipos)
             </h2>
-            <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-800">
-              Conectado a Tesorería, PUC &amp; Supabase
+            <span className="px-2 py-0.5 rounded-[4px] bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-[#0F5132]">
+              Conectado a Tesorería, PUC &amp; Cloud
             </span>
           </div>
           <p className="text-[11px] text-slate-500 mt-0.5">
@@ -499,14 +499,14 @@ export const InvestmentSimulatorView: React.FC = () => {
           <button
             type="button"
             onClick={() => aplicarPreset(ESCENARIO_BASE_PAPELERIA)}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] transition"
+            className="px-2.5 py-1.5 rounded-[4px] bg-[#FAF9F6] hover:bg-[#EFECE6] border border-[#D3CEC3] text-slate-800 font-bold text-[11px] transition-colors"
           >
             Plantilla: Papelería / Reventa
           </button>
           <button
             type="button"
             onClick={() => aplicarPreset(ESCENARIO_EQUIPO_PRODUCTIVO)}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] transition"
+            className="px-2.5 py-1.5 rounded-[4px] bg-[#FAF9F6] hover:bg-[#EFECE6] border border-[#D3CEC3] text-slate-800 font-bold text-[11px] transition-colors"
           >
             Plantilla: Equipo Productivo
           </button>
@@ -514,7 +514,7 @@ export const InvestmentSimulatorView: React.FC = () => {
             type="button"
             onClick={handleGuardarEscenario}
             disabled={sincronizando}
-            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-[11px] flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-[4px] bg-white hover:bg-[#EFECE6] text-slate-900 border border-[#D3CEC3] font-bold text-[11px] flex items-center gap-1.5"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Guardar Proyecto BD</span>
@@ -523,24 +523,24 @@ export const InvestmentSimulatorView: React.FC = () => {
             type="button"
             onClick={handleSincronizarNube}
             disabled={sincronizando}
-            className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] flex items-center gap-1.5 disabled:opacity-50"
+            className="px-3 py-1.5 rounded-[4px] bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold text-[11px] flex items-center gap-1.5 disabled:opacity-50"
           >
             <Cloud className="w-3.5 h-3.5" />
-            <span>{sincronizando ? 'Subiendo...' : 'Sync Supabase'}</span>
+            <span>{sincronizando ? 'Subiendo...' : 'Sync Cloud'}</span>
           </button>
           <button
             type="button"
             onClick={handleExportarCsv}
-            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-[11px] flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-[4px] bg-white hover:bg-[#EFECE6] text-slate-900 border border-[#D3CEC3] font-bold text-[11px] flex items-center gap-1.5"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
+            <FileSpreadsheet className="w-3.5 h-3.5 text-[#0F5132]" />
             <span>Excel (.csv)</span>
           </button>
           <button
             type="button"
             onClick={handleDescargarPdf}
             disabled={generandoPdf}
-            className="px-3 py-1.5 rounded-lg bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold text-[11px] flex items-center gap-1.5 disabled:opacity-50"
+            className="px-3 py-1.5 rounded-[4px] bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] flex items-center gap-1.5 disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{generandoPdf ? 'Generando...' : 'Informe PDF'}</span>
@@ -549,10 +549,10 @@ export const InvestmentSimulatorView: React.FC = () => {
       </div>
 
       {/* PANEL DE EJECUCIÓN REAL DEL PROYECTO (COMPRAR REAL + REPORTAR GANANCIAS REALES %) */}
-      <div className="bg-white border-2 border-slate-900 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+      <div className="bg-white border border-[#D3CEC3] rounded-[5px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0F5132]">
               Control Real en Base de Datos • Proyecto Activo: {escenario.nombre}
             </span>
             <h3 className="text-sm font-extrabold text-slate-900 mt-0.5">
@@ -568,7 +568,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                 if (!compraConcepto) setCompraConcepto(`Compra stock: ${escenario.nombre}`);
                 if (!compraValor) setCompraValor(resultado.inversionInicialTotal);
               }}
-              className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-300 rounded-lg font-bold flex items-center gap-1.5 text-xs transition"
+              className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-300 rounded-[4px] font-bold flex items-center gap-1.5 text-xs transition-colors"
             >
               <ArrowUpRight className="w-4 h-4" />
               <span>1. Registrar Compra Real (CE)</span>
@@ -580,57 +580,57 @@ export const InvestmentSimulatorView: React.FC = () => {
                 setMostrarCompraReal(false);
                 if (!ingConcepto) setIngConcepto(`Ganancia ${escenario.nombre}`);
               }}
-              className="px-3.5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold flex items-center gap-1.5 text-xs transition shadow-xs"
+              className="px-3.5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold flex items-center gap-1.5 text-xs transition-colors"
             >
-              <ArrowDownRight className="w-4 h-4 text-emerald-400" />
+              <ArrowDownRight className="w-4 h-4 text-emerald-300" />
               <span>2. Reportar Ganancia Real a Empresa (%)</span>
             </button>
           </div>
         </div>
 
         {/* Franja Real vs Meta */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-            <span className="text-[10px] font-bold text-slate-500 uppercase">Invertido Real (Compras CE)</span>
-            <div className="text-lg font-bold font-mono text-rose-700 mt-0.5">
+        <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-2 lg:grid-cols-4 gap-px">
+          <div className="p-3.5 bg-[#FAF9F6]">
+            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Invertido Real (Compras CE)</span>
+            <div className="text-lg font-bold font-mono tabular-nums text-rose-700 mt-0.5">
               ${totalInvertidoReal.toLocaleString('es-CO')}
             </div>
-            <span className="text-[10px] text-slate-500 font-mono">
+            <span className="text-[10px] text-slate-500 font-mono tabular-nums">
               Presupuestado: ${resultado.inversionInicialTotal.toLocaleString('es-CO')}
             </span>
           </div>
-          <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-            <span className="text-[10px] font-bold text-slate-500 uppercase">Ingresos Reales a NeuroLabs</span>
-            <div className="text-lg font-bold font-mono text-emerald-700 mt-0.5">
+          <div className="p-3.5 bg-[#FAF9F6]">
+            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Ingresos Reales a NeuroLabs</span>
+            <div className="text-lg font-bold font-mono tabular-nums text-[#0F5132] mt-0.5">
               ${totalIngresadoReal.toLocaleString('es-CO')}
             </div>
-            <span className="text-[10px] text-slate-500 font-mono">
+            <span className="text-[10px] text-slate-500 font-mono tabular-nums">
               Meta {escenario.numeroPeriodos} per.: ${resultado.ingresosTotalesHorizonte.toLocaleString('es-CO')}
             </span>
           </div>
-          <div className="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200">
-            <span className="text-[10px] font-bold text-emerald-800 uppercase">Ahorro Real Acumulado</span>
-            <div className="text-lg font-bold font-mono text-emerald-800 mt-0.5">
+          <div className="p-3.5 bg-emerald-50/50">
+            <span className="text-[10px] font-bold text-[#0F5132] uppercase tracking-wider">Ahorro Real Acumulado</span>
+            <div className="text-lg font-bold font-mono tabular-nums text-[#0F5132] mt-0.5">
               ${totalAhorradoReal.toLocaleString('es-CO')}
             </div>
-            <span className="text-[10px] text-emerald-700 font-mono">
+            <span className="text-[10px] text-[#0F5132] font-mono tabular-nums">
               Meta ahorro: ${resultado.ahorroTotalAcumulado.toLocaleString('es-CO')} ({escenario.porcentajeAhorro}%)
             </span>
           </div>
-          <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-            <span className="text-[10px] font-bold text-slate-500 uppercase">Balance Real Proyecto</span>
-            <div className={`text-lg font-bold font-mono mt-0.5 ${recuperacionRealNeta >= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>
+          <div className="p-3.5 bg-[#FAF9F6]">
+            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Balance Real Proyecto</span>
+            <div className={`text-lg font-bold font-mono tabular-nums mt-0.5${recuperacionRealNeta >= 0 ? 'text-[#0F5132]' : 'text-amber-700'}`}>
               ${recuperacionRealNeta.toLocaleString('es-CO')}
             </div>
-            <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1.5">
-              <div className="h-full bg-emerald-600 rounded-full" style={{ width: `${cumplimientoMetaPct}%` }} />
+            <div className="w-full h-1.5 bg-[#E6E3DC] rounded-full overflow-hidden mt-1.5">
+              <div className="h-full bg-emerald-600 rounded-[4px]" style={{ width: `${cumplimientoMetaPct}%` }} />
             </div>
           </div>
         </div>
 
         {/* Formulario Inline A: Compra Real */}
         {mostrarCompraReal && (
-          <form onSubmit={handleRegistrarCompraReal} className="p-4 bg-rose-50/40 border border-rose-200 rounded-xl space-y-3">
+          <form onSubmit={handleRegistrarCompraReal} className="p-4 bg-rose-50/40 border border-rose-200 rounded-[5px] space-y-3">
             <div className="font-bold text-rose-950 text-xs">
               Registrar Compra Real (Descuenta de Caja/Banco y contabiliza en PUC + Supabase)
             </div>
@@ -642,7 +642,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                   value={compraProveedor}
                   onChange={(e) => setCompraProveedor(e.target.value)}
                   placeholder="Ej: Distribuidora Papelería"
-                  className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs"
+                  className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs"
                   required
                 />
               </div>
@@ -652,7 +652,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                   type="text"
                   value={compraConcepto}
                   onChange={(e) => setCompraConcepto(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs"
+                  className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs"
                   required
                 />
               </div>
@@ -663,7 +663,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                   min={1}
                   value={compraValor || ''}
                   onChange={(e) => setCompraValor(Number(e.target.value))}
-                  className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded font-mono font-bold text-xs"
+                  className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded font-mono font-bold text-xs"
                   required
                 />
               </div>
@@ -672,7 +672,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                 <select
                   value={compraOrigen}
                   onChange={(e) => setCompraOrigen(e.target.value as '110510' | '110505' | '111005')}
-                  className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded font-mono text-xs"
+                  className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                 >
                   <option value="110510">110510 Caja Menor</option>
                   <option value="110505">110505 Caja Gral</option>
@@ -684,7 +684,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                 <select
                   value={compraDestinoPuc}
                   onChange={(e) => setCompraDestinoPuc(e.target.value as '1435' | '152405' | '519530')}
-                  className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded font-mono text-xs"
+                  className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                 >
                   <option value="1435">1435 Mercancía / Stock</option>
                   <option value="152405">152405 Equipo Oficina</option>
@@ -696,7 +696,7 @@ export const InvestmentSimulatorView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMostrarCompraReal(false)}
-                className="px-3 py-1.5 bg-white border border-slate-300 rounded font-bold text-slate-700"
+                className="px-3 py-1.5 bg-white border border-[#D3CEC3] rounded font-bold text-slate-700"
               >
                 Cancelar
               </button>
@@ -712,7 +712,7 @@ export const InvestmentSimulatorView: React.FC = () => {
 
         {/* Formulario Inline B: Reportar Ganancia Real (%) hacia la Empresa */}
         {mostrarIngresoReal && (
-          <form onSubmit={handleRegistrarIngresoRealProyecto} className="p-4 bg-emerald-50/50 border border-emerald-200 rounded-xl space-y-3">
+          <form onSubmit={handleRegistrarIngresoRealProyecto} className="p-4 bg-emerald-50/50 border border-emerald-200 rounded-[5px] space-y-3">
             <div className="font-bold text-emerald-950 text-xs">
               Reportar Ganancia / Ingreso Real (%) hacia NeuroLabs (Entra a Caja + Libro Diario + PyG + Proyección 60/40)
             </div>
@@ -724,7 +724,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                   value={ingConcepto}
                   onChange={(e) => setIngConcepto(e.target.value)}
                   placeholder="Ej: Ganancia Papelería Semana 1"
-                  className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs"
+                  className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs"
                   required
                 />
               </div>
@@ -735,7 +735,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                   min={1}
                   value={ingValorBase || ''}
                   onChange={(e) => setIngValorBase(Number(e.target.value))}
-                  className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded font-mono font-bold text-xs"
+                  className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded font-mono font-bold text-xs"
                   required
                 />
               </div>
@@ -747,9 +747,9 @@ export const InvestmentSimulatorView: React.FC = () => {
                       key={p}
                       type="button"
                       onClick={() => setIngPorcentajeEmpresa(p)}
-                      className={`px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold border ${
-                        ingPorcentajeEmpresa === p ? 'bg-[#0F5132] text-white border-[#0F5132]' : 'bg-white text-slate-700 border-slate-300'
-                      }`}
+                      className={`px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold border${
+ ingPorcentajeEmpresa === p ? 'bg-[#0F5132] text-white border-[#0F5132]' : 'bg-white text-slate-700 border-[#D3CEC3]'
+ }`}
                     >
                       {p}%
                     </button>
@@ -761,7 +761,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                   max={100}
                   value={ingPorcentajeEmpresa}
                   onChange={(e) => setIngPorcentajeEmpresa(Number(e.target.value))}
-                  className="w-full px-2 py-1 bg-white border border-slate-300 rounded font-mono font-bold text-xs"
+                  className="w-full px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono font-bold text-xs"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -769,7 +769,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                 <select
                   value={ingCuentaCaja}
                   onChange={(e) => setIngCuentaCaja(e.target.value as '110510' | '110505')}
-                  className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded font-mono text-xs"
+                  className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                 >
                   <option value="110510">110510 Caja Menor</option>
                   <option value="110505">110505 Caja Gral</option>
@@ -780,7 +780,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                 <select
                   value={ingCuentaPuc}
                   onChange={(e) => setIngCuentaPuc(e.target.value as '429505' | '417515')}
-                  className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded font-mono text-xs"
+                  className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                 >
                   <option value="429505">429505 Otros Ing.</option>
                   <option value="417515">417515 Papelería/Imp.</option>
@@ -803,7 +803,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setMostrarIngresoReal(false)}
-                  className="px-3 py-1.5 bg-white border border-slate-300 rounded font-bold text-slate-700"
+                  className="px-3 py-1.5 bg-white border border-[#D3CEC3] rounded font-bold text-slate-700"
                 >
                   Cancelar
                 </button>
@@ -820,13 +820,13 @@ export const InvestmentSimulatorView: React.FC = () => {
 
         {/* Historial real vinculado al proyecto */}
         {(comprasRealesProyecto.length > 0 || ingresosRealesProyecto.length > 0) && (
-          <div className="pt-2 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="pt-2 border-t border-[#E6E3DC] grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="text-[11px] space-y-1">
               <span className="font-bold text-slate-700 uppercase text-[10px]">
                 Compras Reales Ejecutadas ({comprasRealesProyecto.length})
               </span>
               {comprasRealesProyecto.map((c) => (
-                <div key={c.id} className="flex justify-between p-2 rounded bg-slate-50 border border-slate-200">
+                <div key={c.id} className="flex justify-between p-2 rounded bg-[#FAF9F6] border border-[#E6E3DC]">
                   <span>{c.fecha} • {c.concepto}</span>
                   <strong className="font-mono text-rose-700">-${c.valor.toLocaleString('es-CO')}</strong>
                 </div>
@@ -849,11 +849,11 @@ export const InvestmentSimulatorView: React.FC = () => {
 
       {/* Alerta Inteligente de Liquidez Real vs Inversión Requerida */}
       <div
-        className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11.5px] ${
-          resultado.viabilidadLiquidez
-            ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
-            : 'bg-amber-50 border-amber-200 text-amber-950'
-        }`}
+        className={`p-3.5 rounded-[5px] border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11.5px]${
+ resultado.viabilidadLiquidez
+ ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+ : 'bg-amber-50 border-amber-200 text-amber-950'
+ }`}
       >
         <div className="flex items-start gap-2.5">
           {resultado.viabilidadLiquidez ? (
@@ -882,7 +882,7 @@ export const InvestmentSimulatorView: React.FC = () => {
       </div>
 
       {/* Franja Ejecutiva KPI (4 Métricas Clave) */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E6E3DC]">
         <div className="p-4">
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
             <Package className="w-3.5 h-3.5 text-slate-600" />
@@ -916,7 +916,7 @@ export const InvestmentSimulatorView: React.FC = () => {
             <TrendingUp className="w-3.5 h-3.5 text-emerald-700" />
             Utilidad Meta ({escenario.numeroPeriodos} per.)
           </span>
-          <div className={`text-xl font-bold font-mono mt-1 ${resultado.gananciaTotalHorizonte >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+          <div className={`text-xl font-bold font-mono mt-1${resultado.gananciaTotalHorizonte >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
             ${resultado.gananciaTotalHorizonte.toLocaleString('es-CO')}
           </div>
           <p className="text-[10px] text-slate-500 mt-0.5 font-mono">
@@ -941,8 +941,8 @@ export const InvestmentSimulatorView: React.FC = () => {
       {/* Configuración de Meta y Compras Pensadas */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Panel Izquierdo */}
-        <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 shadow-2xs space-y-3">
-          <h3 className="text-xs font-extrabold text-slate-900 uppercase border-b border-slate-100 pb-2">
+        <div className="lg:col-span-4 bg-white border border-[#E6E3DC] rounded-[5px] p-4 space-y-3">
+          <h3 className="text-xs font-extrabold text-slate-900 uppercase border-b border-[#EFECE6] pb-2">
             1. Estrategia, Gastos Automáticos &amp; Ahorro
           </h3>
 
@@ -952,7 +952,7 @@ export const InvestmentSimulatorView: React.FC = () => {
               type="text"
               value={escenario.nombre}
               onChange={(e) => setEscenario({ ...escenario, nombre: e.target.value })}
-              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+              className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs"
             />
           </div>
 
@@ -962,7 +962,7 @@ export const InvestmentSimulatorView: React.FC = () => {
               <select
                 value={escenario.frecuencia}
                 onChange={(e) => setEscenario({ ...escenario, frecuencia: e.target.value as EscenarioSimulador['frecuencia'] })}
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs"
               >
                 <option value="SEMANAL">Semanal</option>
                 <option value="QUINCENAL">Quincenal</option>
@@ -977,13 +977,13 @@ export const InvestmentSimulatorView: React.FC = () => {
                 max={60}
                 value={escenario.numeroPeriodos}
                 onChange={(e) => setEscenario({ ...escenario, numeroPeriodos: Number(e.target.value) })}
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg font-mono font-bold text-xs"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] font-mono font-bold text-xs"
               />
             </div>
           </div>
 
           {/* Estrategia de Utilidad y Ahorro en Incremento */}
-          <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
+          <div className="p-2.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[4px] space-y-2">
             <label className="block font-bold text-slate-800 text-[11px]">
               Estrategia de Crecimiento &amp; Ahorro
             </label>
@@ -995,7 +995,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                   estrategiaCrecimiento: e.target.value as EscenarioSimulador['estrategiaCrecimiento'],
                 })
               }
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-semibold"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs font-semibold"
             >
               <option value="FIJA">Rotación Fija (Inventario Real por Lotes)</option>
               <option value="CRECIMIENTO_VENTAS">Incremento Comercial (+% Ventas cada periodo)</option>
@@ -1015,7 +1015,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                     onChange={(e) =>
                       setEscenario({ ...escenario, porcentajeIncrementoPeriodo: Number(e.target.value) })
                     }
-                    className="w-full px-2 py-1 bg-white border border-slate-300 rounded font-mono text-xs"
+                    className="w-full px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                   />
                 </div>
                 {escenario.estrategiaCrecimiento === 'REINVERSION_INCREMENTO' && (
@@ -1029,7 +1029,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                       onChange={(e) =>
                         setEscenario({ ...escenario, porcentajeReinversionUtilidad: Number(e.target.value) })
                       }
-                      className="w-full px-2 py-1 bg-white border border-slate-300 rounded font-mono text-xs"
+                      className="w-full px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                     />
                   </div>
                 )}
@@ -1038,7 +1038,7 @@ export const InvestmentSimulatorView: React.FC = () => {
           </div>
 
           {/* Gastos Operativos Automáticos vs Manual */}
-          <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
+          <div className="p-2.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[4px] space-y-2">
             <div className="flex items-center justify-between">
               <label className="font-bold text-slate-800 text-[11px]">Gastos Operativos</label>
               <div className="flex gap-1">
@@ -1047,11 +1047,11 @@ export const InvestmentSimulatorView: React.FC = () => {
                     key={m}
                     type="button"
                     onClick={() => setEscenario({ ...escenario, modoGastosOperativos: m })}
-                    className={`px-2 py-0.5 rounded text-[9.5px] font-bold border ${
-                      (escenario.modoGastosOperativos || 'AUTOMATICO') === m
-                        ? 'bg-[#0F5132] text-white border-[#0F5132]'
-                        : 'bg-white text-slate-600 border-slate-300'
-                    }`}
+                    className={`px-2 py-0.5 rounded text-[9.5px] font-bold border${
+ (escenario.modoGastosOperativos || 'AUTOMATICO') === m
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-white text-slate-600 border-[#D3CEC3]'
+ }`}
                   >
                     {m === 'AUTOMATICO' ? 'Automático' : 'Manual'}
                   </button>
@@ -1074,7 +1074,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                       onChange={(e) =>
                         setEscenario({ ...escenario, porcentajeGastoVariableVenta: Number(e.target.value) })
                       }
-                      className="w-full px-2 py-1 bg-white border border-slate-300 rounded font-mono text-xs"
+                      className="w-full px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                     />
                   </div>
                   <div>
@@ -1090,7 +1090,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                       onChange={(e) =>
                         setEscenario({ ...escenario, porcentajeProrrateoGastoFijo: Number(e.target.value) })
                       }
-                      className="w-full px-2 py-1 bg-white border border-slate-300 rounded font-mono text-xs disabled:opacity-40"
+                      className="w-full px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono text-xs disabled:opacity-40"
                     />
                   </div>
                 </div>
@@ -1107,7 +1107,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                     Tomar gastos reales PUC 51 (Base: <strong className="font-mono">${gastoRealMensualPuc51.toLocaleString('es-CO')}/mes</strong>)
                   </span>
                 </label>
-                <div className="text-[10px] font-mono text-slate-600 bg-white px-2 py-1 rounded border border-slate-200">
+                <div className="text-[10px] font-mono text-slate-600 bg-white px-2 py-1 rounded border border-[#E6E3DC]">
                   Gasto auto promedio: <strong className="text-rose-700">${resultado.gastoOperativoPorPeriodo.toLocaleString('es-CO')}/per</strong>
                 </div>
               </div>
@@ -1117,7 +1117,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                 min={0}
                 value={escenario.gastoOperativoPeriodo}
                 onChange={(e) => setEscenario({ ...escenario, gastoOperativoPeriodo: Number(e.target.value) })}
-                className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded font-mono text-xs"
+                className="w-full px-3 py-1.5 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
               />
             )}
           </div>
@@ -1133,11 +1133,11 @@ export const InvestmentSimulatorView: React.FC = () => {
                   key={pct}
                   type="button"
                   onClick={() => setEscenario({ ...escenario, porcentajeAhorro: pct })}
-                  className={`px-2 py-1 rounded text-[10.5px] font-mono font-bold border transition ${
-                    escenario.porcentajeAhorro === pct
-                      ? 'bg-[#0F5132] text-white border-[#0F5132]'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                  }`}
+                  className={`px-2 py-1 rounded text-[10.5px] font-mono font-bold border transition${
+ escenario.porcentajeAhorro === pct
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-[#FAF9F6] text-slate-700 border-[#E6E3DC] hover:bg-[#EFECE6]'
+ }`}
                 >
                   {pct}%
                 </button>
@@ -1149,11 +1149,11 @@ export const InvestmentSimulatorView: React.FC = () => {
               max={100}
               value={escenario.porcentajeAhorro}
               onChange={(e) => setEscenario({ ...escenario, porcentajeAhorro: Number(e.target.value) })}
-              className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-xs"
+              className="w-full px-3 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] font-mono text-xs"
             />
           </div>
 
-          <label className="flex items-start gap-2 p-2.5 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer">
+          <label className="flex items-start gap-2 p-2.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[4px] cursor-pointer">
             <input
               type="checkbox"
               checked={escenario.aplicarRegla6040}
@@ -1170,8 +1170,8 @@ export const InvestmentSimulatorView: React.FC = () => {
         </div>
 
         {/* Panel Derecho */}
-        <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-4 shadow-2xs space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+        <div className="lg:col-span-8 bg-white border border-[#E6E3DC] rounded-[5px] p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE6] pb-2">
             <div>
               <h3 className="text-xs font-extrabold text-slate-900 uppercase">
                 2. Plan de Compras &amp; Meta de Ingresos
@@ -1183,7 +1183,7 @@ export const InvestmentSimulatorView: React.FC = () => {
             <button
               type="button"
               onClick={agregarItem}
-              className="px-3 py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold text-[11px] flex items-center gap-1"
+              className="px-3 py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold text-[11px] flex items-center gap-1"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Agregar Ítem</span>
@@ -1195,7 +1195,7 @@ export const InvestmentSimulatorView: React.FC = () => {
               const invItem = it.cantidadCompra * it.costoUnitarioCompra + (it.gastosAdicionalesCompra || 0);
               const ingPeriodoItem = it.precioVentaUnidad * it.unidadesPorPeriodo;
               return (
-                <div key={it.id} className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5">
+                <div key={it.id} className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] space-y-2.5">
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
                     <div className="sm:col-span-5">
                       <label className="block font-bold text-slate-700 mb-0.5 text-[10.5px]">Producto o Equipo *</label>
@@ -1203,7 +1203,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                         type="text"
                         value={it.nombre}
                         onChange={(e) => actualizarItem(it.id, { nombre: e.target.value })}
-                        className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-semibold"
+                        className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs font-semibold"
                       />
                     </div>
                     <div className="sm:col-span-4">
@@ -1211,7 +1211,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                       <select
                         value={it.tipoItem}
                         onChange={(e) => actualizarItem(it.id, { tipoItem: e.target.value as ItemSimuladorInversion['tipoItem'] })}
-                        className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-xs"
+                        className="w-full px-2 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs"
                       >
                         <option value="REVENTA">Compra para Reventa (Stock / Papelería)</option>
                         <option value="EQUIPO_PRODUCTIVO">Equipo Productivo (Servicios)</option>
@@ -1241,7 +1241,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                         min={1}
                         value={it.cantidadCompra}
                         onChange={(e) => actualizarItem(it.id, { cantidadCompra: Number(e.target.value) })}
-                        className="w-full px-2 py-1 bg-white border border-slate-300 rounded font-mono text-xs"
+                        className="w-full px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                       />
                     </div>
                     <div>
@@ -1251,7 +1251,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                         min={0}
                         value={it.costoUnitarioCompra}
                         onChange={(e) => actualizarItem(it.id, { costoUnitarioCompra: Number(e.target.value) })}
-                        className="w-full px-2 py-1 bg-white border border-slate-300 rounded font-mono text-xs"
+                        className="w-full px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                       />
                     </div>
                     <div>
@@ -1261,7 +1261,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                         min={0}
                         value={it.gastosAdicionalesCompra}
                         onChange={(e) => actualizarItem(it.id, { gastosAdicionalesCompra: Number(e.target.value) })}
-                        className="w-full px-2 py-1 bg-white border border-slate-300 rounded font-mono text-xs"
+                        className="w-full px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                       />
                     </div>
                     <div>
@@ -1273,7 +1273,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                         min={0}
                         value={it.precioVentaUnidad}
                         onChange={(e) => actualizarItem(it.id, { precioVentaUnidad: Number(e.target.value) })}
-                        className="w-full px-2 py-1 bg-white border border-slate-300 rounded font-mono text-xs font-bold text-emerald-700"
+                        className="w-full px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono text-xs font-bold text-emerald-700"
                       />
                     </div>
                     <div>
@@ -1285,7 +1285,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                         min={0}
                         value={it.unidadesPorPeriodo}
                         onChange={(e) => actualizarItem(it.id, { unidadesPorPeriodo: Number(e.target.value) })}
-                        className="w-full px-2 py-1 bg-white border border-slate-300 rounded font-mono text-xs"
+                        className="w-full px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono text-xs"
                       />
                     </div>
                   </div>
@@ -1300,7 +1300,7 @@ export const InvestmentSimulatorView: React.FC = () => {
       </div>
 
       {/* 3. Gráfica Financiera Interactiva SVG */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 sm:p-5 space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
           <div>
             <h3 className="text-xs font-extrabold text-slate-900 uppercase">
@@ -1328,7 +1328,7 @@ export const InvestmentSimulatorView: React.FC = () => {
 
         {/* Cinta inspectora del período activo */}
         {periodoInspeccionado && (
-          <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-[10.5px]">
+          <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 p-2.5 rounded-[4px] bg-[#FAF9F6] border border-[#E6E3DC] font-mono text-[10.5px]">
             <div>
               <span className="block text-[9.5px] font-sans font-bold text-slate-500 uppercase">Período</span>
               <strong className="text-slate-900">{periodoInspeccionado.etiqueta} ({periodoInspeccionado.unidadesVendidasPeriodo} u.)</strong>
@@ -1526,53 +1526,53 @@ export const InvestmentSimulatorView: React.FC = () => {
       {/* 4. Informe Analítico: P&G Proyectado, Estructura del Peso Vendido & Dictamen */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* P&G en Cascada */}
-        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-4 shadow-2xs space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div className="lg:col-span-6 bg-white border border-[#E6E3DC] rounded-[5px] p-4 space-y-3">
+          <div className="flex items-center justify-between border-b border-[#EFECE6] pb-2">
             <h3 className="text-xs font-extrabold text-slate-900 uppercase">
               4. Estado de Resultados Proyectado (P&amp;G del Horizonte)
             </h3>
-            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#FAF9F6] text-slate-700">
               Retorno {resultado.indicePaybackMultiple}x • ROI {resultado.roiHorizontePct}%
             </span>
           </div>
 
           <div className="space-y-1.5 font-mono text-[11px]">
-            <div className="flex justify-between py-1 border-b border-slate-100">
+            <div className="flex justify-between py-1 border-b border-[#EFECE6]">
               <span className="font-sans font-bold text-slate-800">(+) Ingresos Brutos Proyectados (100%)</span>
               <strong className="text-slate-900">${resultado.ingresosTotalesHorizonte.toLocaleString('es-CO')}</strong>
             </div>
-            <div className="flex justify-between py-1 border-b border-slate-100 text-rose-700">
+            <div className="flex justify-between py-1 border-b border-[#EFECE6] text-rose-700">
               <span className="font-sans">(-) Costo de Mercancía Vendida (CMV)</span>
               <span>-${resultado.costoMercanciaVendidaHorizonte.toLocaleString('es-CO')}</span>
             </div>
-            <div className="flex justify-between py-1 border-b border-slate-200 bg-slate-50 px-2 rounded">
+            <div className="flex justify-between py-1 border-b border-[#E6E3DC] bg-[#FAF9F6] px-2 rounded">
               <span className="font-sans font-bold text-slate-900">(=) Utilidad Bruta ({resultado.margenBrutoPct}%)</span>
               <strong className="text-slate-900">${resultado.utilidadBrutaHorizonte.toLocaleString('es-CO')}</strong>
             </div>
             {escenario.modoGastosOperativos !== 'MANUAL' ? (
               <>
-                <div className="flex justify-between py-1 border-b border-slate-100 text-rose-700">
+                <div className="flex justify-between py-1 border-b border-[#EFECE6] text-rose-700">
                   <span className="font-sans">(-) Gastos Variables s/ Venta ({escenario.porcentajeGastoVariableVenta ?? 4}%)</span>
                   <span>-${resultado.gastoVariableHorizonte.toLocaleString('es-CO')}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-slate-100 text-rose-700">
+                <div className="flex justify-between py-1 border-b border-[#EFECE6] text-rose-700">
                   <span className="font-sans">(-) Gastos Fijos PUC 51 Prorrateados ({escenario.porcentajeProrrateoGastoFijo ?? 20}%)</span>
                   <span>-${resultado.gastoFijoProrrateadoHorizonte.toLocaleString('es-CO')}</span>
                 </div>
               </>
             ) : (
-              <div className="flex justify-between py-1 border-b border-slate-100 text-rose-700">
+              <div className="flex justify-between py-1 border-b border-[#EFECE6] text-rose-700">
                 <span className="font-sans">(-) Gastos Operativos Manuales</span>
                 <span>-${resultado.gastosOperativosTotalesHorizonte.toLocaleString('es-CO')}</span>
               </div>
             )}
-            <div className="flex justify-between py-1.5 border-b border-slate-200 bg-emerald-50/50 px-2 rounded">
+            <div className="flex justify-between py-1.5 border-b border-[#E6E3DC] bg-emerald-50/50 px-2 rounded">
               <span className="font-sans font-extrabold text-slate-900">(=) Utilidad Neta Operativa ({resultado.margenNetoPct}%)</span>
               <strong className={resultado.gananciaTotalHorizonte >= 0 ? 'text-emerald-800' : 'text-rose-700'}>
                 ${resultado.gananciaTotalHorizonte.toLocaleString('es-CO')}
               </strong>
             </div>
-            <div className="flex justify-between py-1 border-b border-slate-100 text-emerald-700">
+            <div className="flex justify-between py-1 border-b border-[#EFECE6] text-emerald-700">
               <span className="font-sans">(-) Reserva Meta de Ahorro ({escenario.porcentajeAhorro}%)</span>
               <strong>-${resultado.ahorroTotalAcumulado.toLocaleString('es-CO')}</strong>
             </div>
@@ -1597,7 +1597,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                   <span>Distribución de cada $100 vendidos</span>
                   <span className="font-mono">CMV {pCmv}% • Gastos {pGas}% • Ahorro {pAho}% • Reparto {pRem}%</span>
                 </div>
-                <div className="w-full h-3 rounded-full overflow-hidden flex bg-slate-100 border border-slate-200">
+                <div className="w-full h-3 rounded-[4px] overflow-hidden flex bg-[#FAF9F6] border border-[#E6E3DC]">
                   <div className="bg-amber-500 h-full" style={{ width: `${pCmv}%` }} title={`CMV ${pCmv}%`} />
                   <div className="bg-rose-500 h-full" style={{ width: `${pGas}%` }} title={`Gastos ${pGas}%`} />
                   <div className="bg-emerald-600 h-full" style={{ width: `${pAho}%` }} title={`Ahorro ${pAho}%`} />
@@ -1609,27 +1609,27 @@ export const InvestmentSimulatorView: React.FC = () => {
         </div>
 
         {/* Dictamen Automático + Unit Economics */}
-        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-4 shadow-2xs space-y-3 flex flex-col justify-between">
+        <div className="lg:col-span-6 bg-white border border-[#E6E3DC] rounded-[5px] p-4 space-y-3 flex flex-col justify-between">
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+            <div className="flex items-center justify-between border-b border-[#EFECE6] pb-2">
               <h3 className="text-xs font-extrabold text-slate-900 uppercase flex items-center gap-1.5">
                 <Award className="w-4 h-4 text-emerald-700" />
                 <span>5. Dictamen Financiero &amp; Rentabilidad Unitaria</span>
               </h3>
               <span
-                className={`px-2 py-0.5 rounded text-[9.5px] font-extrabold border ${
-                  dictamen.nivel === 'OPTIMO'
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                    : dictamen.nivel === 'MODERADO'
-                      ? 'bg-amber-50 text-amber-800 border-amber-200'
-                      : 'bg-rose-50 text-rose-800 border-rose-200'
-                }`}
+                className={`px-2 py-0.5 rounded text-[9.5px] font-extrabold border${
+ dictamen.nivel === 'OPTIMO'
+ ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+ : dictamen.nivel === 'MODERADO'
+ ? 'bg-amber-50 text-amber-800 border-amber-200'
+ : 'bg-rose-50 text-rose-800 border-rose-200'
+ }`}
               >
                 {dictamen.nivel}
               </span>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
+            <div className="p-3 rounded-[4px] bg-[#FAF9F6] border border-[#E6E3DC] space-y-1.5">
               <div className="font-extrabold text-[11px] text-slate-900">{dictamen.titulo}</div>
               <p className="text-[11px] text-slate-600 leading-relaxed">{dictamen.resumen}</p>
               <ul className="space-y-1 pt-1">
@@ -1647,9 +1647,9 @@ export const InvestmentSimulatorView: React.FC = () => {
             <div className="text-[10px] font-extrabold text-slate-500 uppercase mb-1.5">
               Unit Economics por Ítem del Plan
             </div>
-            <div className="overflow-x-auto border border-slate-200 rounded-lg">
+            <div className="overflow-x-auto border border-[#E6E3DC] rounded-[4px]">
               <table className="w-full text-[10.5px] border-collapse">
-                <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                <thead className="bg-[#FAF9F6] text-slate-700 font-bold border-b border-[#E6E3DC]">
                   <tr>
                     <th className="py-1.5 px-2.5 text-left">Producto / Equipo</th>
                     <th className="py-1.5 px-2 text-right">Costo</th>
@@ -1658,13 +1658,13 @@ export const InvestmentSimulatorView: React.FC = () => {
                     <th className="py-1.5 px-2 text-right">% Inv.</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-mono">
+                <tbody className="divide-y divide-[#EFECE6] font-mono">
                   {unitEconomics.map((u) => (
                     <tr key={u.id}>
                       <td className="py-1.5 px-2.5 font-sans font-semibold text-slate-800">{u.nombre}</td>
                       <td className="py-1.5 px-2 text-right">${u.costoUnitario.toLocaleString('es-CO')}</td>
                       <td className="py-1.5 px-2 text-right">${u.precioVenta.toLocaleString('es-CO')}</td>
-                      <td className={`py-1.5 px-2 text-right font-bold ${u.margenPct >= 25 ? 'text-emerald-700' : 'text-amber-700'}`}>
+                      <td className={`py-1.5 px-2 text-right font-bold${u.margenPct >= 25 ? 'text-emerald-700' : 'text-amber-700'}`}>
                         ${u.margenUnitario.toLocaleString('es-CO')} ({u.margenPct}%)
                       </td>
                       <td className="py-1.5 px-2 text-right text-slate-500">{u.participacionInversionPct}%</td>
@@ -1678,8 +1678,8 @@ export const InvestmentSimulatorView: React.FC = () => {
       </div>
 
       {/* 6. Matriz Comparativa de las 3 Estrategias */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE6] pb-2">
           <div>
             <h3 className="text-xs font-extrabold text-slate-900 uppercase flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-slate-700" />
@@ -1696,11 +1696,11 @@ export const InvestmentSimulatorView: React.FC = () => {
             return (
               <div
                 key={comp.estrategia}
-                className={`p-3.5 rounded-xl border flex flex-col justify-between gap-2.5 transition ${
-                  activa
-                    ? 'border-slate-900 bg-slate-50/70 ring-1 ring-slate-900'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
+                className={`p-3.5 rounded-[5px] border flex flex-col justify-between gap-2.5 transition${
+ activa
+ ? 'border-slate-900 bg-[#FAF9F6] ring-1 ring-slate-900'
+ : 'border-[#E6E3DC] bg-white hover:border-[#D3CEC3]'
+ }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -1714,7 +1714,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                   <p className="text-[10px] text-slate-500">{comp.subtitulo}</p>
                 </div>
 
-                <div className="space-y-1 text-[11px] font-mono border-t border-b border-slate-200 py-2">
+                <div className="space-y-1 text-[11px] font-mono border-t border-b border-[#E6E3DC] py-2">
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-600">Ventas Totales:</span>
                     <strong>${comp.resultado.ingresosTotalesHorizonte.toLocaleString('es-CO')}</strong>
@@ -1754,11 +1754,11 @@ export const InvestmentSimulatorView: React.FC = () => {
                           : 0,
                     }))
                   }
-                  className={`w-full py-1.5 rounded-lg font-bold text-[10.5px] transition ${
-                    activa
-                      ? 'bg-slate-200 text-slate-600 cursor-default'
-                      : 'bg-[#0F5132] hover:bg-[#0B3D26] text-white'
-                  }`}
+                  className={`w-full py-1.5 rounded-[4px] font-bold text-[10.5px] transition${
+ activa
+ ? 'bg-slate-200 text-slate-600 cursor-default'
+ : 'bg-[#0F5132] hover:bg-[#0B3D26] text-white'
+ }`}
                 >
                   {activa ? 'Estrategia en Uso' : 'Aplicar esta Estrategia'}
                 </button>
@@ -1769,8 +1769,8 @@ export const InvestmentSimulatorView: React.FC = () => {
       </div>
 
       {/* 7. Tabla Detallada con Stock Vivo y Recompras */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-        <div className="px-4 py-3 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+        <div className="px-4 py-3 border-b border-[#E6E3DC] bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-xs font-extrabold text-slate-900 uppercase">
             7. Tabla Detallada de Inventario Vivo, Recompras &amp; Ahorro
           </h3>
@@ -1781,7 +1781,7 @@ export const InvestmentSimulatorView: React.FC = () => {
             <button
               type="button"
               onClick={handleExportarCsv}
-              className="px-2.5 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-[10.5px] flex items-center gap-1"
+              className="px-2.5 py-1 rounded bg-white border border-[#D3CEC3] hover:bg-[#EFECE6] text-slate-800 font-bold text-[10.5px] flex items-center gap-1"
             >
               <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
               <span>Exportar Excel</span>
@@ -1791,7 +1791,7 @@ export const InvestmentSimulatorView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <caption className="sr-only">Proyección detallada período a período del proyecto {escenario.nombre}</caption>
-            <thead className="bg-slate-50 text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
+            <thead className="bg-[#FAF9F6] text-slate-700 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
               <tr>
                 <th scope="col" className="py-2.5 px-3">Periodo</th>
                 <th scope="col" className="py-2.5 px-2.5 text-right">Vend.</th>
@@ -1805,12 +1805,12 @@ export const InvestmentSimulatorView: React.FC = () => {
                 <th scope="col" className="py-2.5 px-3 text-right">Flujo vs Inv.</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-mono">
+            <tbody className="divide-y divide-[#EFECE6] font-mono">
               {resultado.tablaPeriodos.map((f) => (
                 <tr
                   key={f.periodo}
                   onMouseEnter={() => setPeriodoHover(f.periodo)}
-                  className={`hover:bg-slate-50 ${periodoHover === f.periodo ? 'bg-slate-50/80' : ''}`}
+                  className={`hover:bg-[#FAF9F6]${periodoHover === f.periodo ? 'bg-[#FAF9F6]' : ''}`}
                 >
                   <td className="py-2.5 px-3 font-sans font-bold text-slate-900 whitespace-nowrap">
                     {f.etiqueta}{' '}
@@ -1829,14 +1829,14 @@ export const InvestmentSimulatorView: React.FC = () => {
                   <td className="py-2.5 px-3 text-right text-rose-700">
                     -${f.gastoOperativoPeriodo.toLocaleString('es-CO')}
                   </td>
-                  <td className={`py-2.5 px-3 text-right font-bold ${f.gananciaNetaPeriodo >= 0 ? 'text-slate-900' : 'text-rose-700'}`}>
+                  <td className={`py-2.5 px-3 text-right font-bold${f.gananciaNetaPeriodo >= 0 ? 'text-slate-900' : 'text-rose-700'}`}>
                     ${f.gananciaNetaPeriodo.toLocaleString('es-CO')}
                   </td>
                   <td className="py-2.5 px-3 text-right text-emerald-700">+${f.ahorroPeriodo.toLocaleString('es-CO')}</td>
                   <td className="py-2.5 px-3 text-right font-bold text-emerald-800">
                     ${f.ahorroAcumulado.toLocaleString('es-CO')}
                   </td>
-                  <td className={`py-2.5 px-3 text-right font-bold ${f.flujoRecuperacionAcumulado >= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>
+                  <td className={`py-2.5 px-3 text-right font-bold${f.flujoRecuperacionAcumulado >= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>
                     ${f.flujoRecuperacionAcumulado.toLocaleString('es-CO')}
                   </td>
                 </tr>
@@ -1862,7 +1862,7 @@ export const InvestmentSimulatorView: React.FC = () => {
 
       {/* Proyectos Guardados */}
       {escenariosSimulador.length > 0 && (
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs space-y-3">
+        <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 space-y-3">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-slate-700" />
             <h3 className="text-xs font-extrabold text-slate-900 uppercase">
@@ -1878,9 +1878,9 @@ export const InvestmentSimulatorView: React.FC = () => {
               return (
                 <div
                   key={esc.id}
-                  className={`p-3 border rounded-lg flex flex-col justify-between gap-2 ${
-                    esc.id === escenario.id ? 'border-slate-900 bg-white ring-1 ring-slate-900' : 'border-slate-200 bg-slate-50'
-                  }`}
+                  className={`p-3 border rounded-[4px] flex flex-col justify-between gap-2${
+ esc.id === escenario.id ? 'border-slate-900 bg-white ring-1 ring-slate-900' : 'border-[#E6E3DC] bg-[#FAF9F6]'
+ }`}
                 >
                   <div>
                     <div className="font-bold text-slate-900">{esc.nombre}</div>
@@ -1891,7 +1891,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                       Ingresado Real: ${ingReal.toLocaleString('es-CO')} / Meta Ahorro: ${sim.ahorroTotalAcumulado.toLocaleString('es-CO')}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between pt-1.5 border-t border-slate-200">
+                  <div className="flex items-center justify-between pt-1.5 border-t border-[#E6E3DC]">
                     <button
                       type="button"
                       onClick={() => setEscenario(esc)}

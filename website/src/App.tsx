@@ -76,6 +76,7 @@ const App = () => (
                 <Route path="/agentes-ia" element={<SeoLandingPage slug="/agentes-ia" />} />
                 <Route path="/gestion-documental-ley-594" element={<SeoLandingPage slug="/gestion-documental-ley-594" />} />
                 <Route path="/desarrollo-web-ecommerce" element={<SeoLandingPage slug="/desarrollo-web-ecommerce" />} />
+                <Route path="/marketing-digital" element={<SeoLandingPage slug="/marketing-digital" />} />
                 <Route path="/nosotros" element={<AboutPage />} />
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/talento-magdalena" element={<MagdalenaTalentPage />} />

@@ -22,7 +22,7 @@ export const CompanySettingsView: React.FC = () => {
 
   return (
     <div className="max-w-3xl space-y-5 text-xs text-slate-900">
-      <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+      <div className="p-4 rounded-[5px] bg-white border border-[#E6E3DC]">
         <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
           <Building2 className="w-5 h-5 text-slate-800" />
           Datos Fiscales y Comerciales de la Empresa Emisora
@@ -32,7 +32,7 @@ export const CompanySettingsView: React.FC = () => {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4">
+      <form onSubmit={handleSubmit} className="p-5 rounded-[5px] bg-white border border-[#E6E3DC] space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="sm:col-span-2">
             <label className="block font-bold text-slate-700 mb-1">Razón Social *</label>
@@ -40,7 +40,7 @@ export const CompanySettingsView: React.FC = () => {
               type="text"
               value={form.razonSocial}
               onChange={(e) => setForm({ ...form, razonSocial: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900 font-bold"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-bold"
               required
             />
           </div>
@@ -50,7 +50,7 @@ export const CompanySettingsView: React.FC = () => {
               type="text"
               value={form.sigla}
               onChange={(e) => setForm({ ...form, sigla: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900 font-bold font-mono"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-bold font-mono"
             />
           </div>
         </div>
@@ -62,7 +62,7 @@ export const CompanySettingsView: React.FC = () => {
               type="text"
               value={form.nit}
               onChange={(e) => setForm({ ...form, nit: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono font-medium"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-medium"
               required
             />
           </div>
@@ -72,7 +72,7 @@ export const CompanySettingsView: React.FC = () => {
               type="text"
               value={form.dv}
               onChange={(e) => setForm({ ...form, dv: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-center font-bold font-mono text-slate-900"
+              className="w-full px-2.5 py-1.5 bg-[#FAF9F6] border border-[#D3CEC3] rounded-[4px] text-center font-bold font-mono text-slate-900"
               maxLength={1}
               required
             />
@@ -86,7 +86,7 @@ export const CompanySettingsView: React.FC = () => {
               type="text"
               value={form.direccion}
               onChange={(e) => setForm({ ...form, direccion: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               required
             />
           </div>
@@ -96,7 +96,7 @@ export const CompanySettingsView: React.FC = () => {
               type="text"
               value={form.ciudad}
               onChange={(e) => setForm({ ...form, ciudad: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               required
             />
           </div>
@@ -107,7 +107,7 @@ export const CompanySettingsView: React.FC = () => {
               value={form.codigoDaneMunicipio}
               onChange={(e) => setForm({ ...form, codigoDaneMunicipio: e.target.value })}
               placeholder="47745"
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono"
             />
           </div>
         </div>
@@ -119,7 +119,7 @@ export const CompanySettingsView: React.FC = () => {
               type="text"
               value={form.departamento}
               onChange={(e) => setForm({ ...form, departamento: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
             />
           </div>
           <div>
@@ -129,7 +129,7 @@ export const CompanySettingsView: React.FC = () => {
               value={form.codigoDaneDepartamento}
               onChange={(e) => setForm({ ...form, codigoDaneDepartamento: e.target.value })}
               placeholder="47"
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono"
             />
           </div>
         </div>
@@ -141,7 +141,7 @@ export const CompanySettingsView: React.FC = () => {
               type="email"
               value={form.emailFacturacion}
               onChange={(e) => setForm({ ...form, emailFacturacion: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
               required
             />
           </div>
@@ -151,7 +151,7 @@ export const CompanySettingsView: React.FC = () => {
               type="text"
               value={form.telefono}
               onChange={(e) => setForm({ ...form, telefono: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
             />
           </div>
         </div>
@@ -163,7 +163,7 @@ export const CompanySettingsView: React.FC = () => {
               type="text"
               value={form.regimen}
               onChange={(e) => setForm({ ...form, regimen: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
             />
           </div>
           <div>
@@ -172,12 +172,12 @@ export const CompanySettingsView: React.FC = () => {
               type="text"
               value={form.responsabilidadFiscal}
               onChange={(e) => setForm({ ...form, responsabilidadFiscal: e.target.value })}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
             />
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-4 border-t border-slate-200">
+        <div className="flex items-center justify-between pt-4 border-t border-[#E6E3DC]">
           {guardadoExitoso ? (
             <span className="flex items-center gap-1.5 text-slate-900 font-bold">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -187,7 +187,7 @@ export const CompanySettingsView: React.FC = () => {
 
           <button
             type="submit"
-            className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition"
+            className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] flex items-center gap-2 transition"
           >
             <Save className="w-4 h-4" />
             <span>Guardar Configuración</span>
@@ -196,10 +196,10 @@ export const CompanySettingsView: React.FC = () => {
       </form>
 
       {/* Selector de Edición Normativa: Empresa Privada vs Alcaldía / Sector Público */}
-      <div className="p-5 rounded-xl bg-slate-50/90 border border-slate-200/90 shadow-sm space-y-4">
+      <div className="p-5 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-[#0F5132] text-white flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-[4px] bg-[#0F5132] text-white flex items-center justify-center shrink-0">
               <Landmark className="w-4 h-4" />
             </div>
             <div>
@@ -211,9 +211,9 @@ export const CompanySettingsView: React.FC = () => {
               </p>
             </div>
           </div>
-          <span className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold font-mono shrink-0 ${
-            esPublico ? 'bg-emerald-100 text-[#0F5132]' : 'bg-slate-200 text-slate-700'
-          }`}>
+          <span className={`px-2.5 py-1 rounded-[4px] text-[10.5px] font-bold font-mono shrink-0${
+ esPublico ? 'bg-emerald-100 text-[#0F5132]' : 'bg-slate-200 text-slate-700'
+ }`}>
             {esPublico ? 'SECTOR PÚBLICO ACTIVO' : 'PRIVADO NIIF PyMES'}
           </span>
         </div>
@@ -226,7 +226,7 @@ export const CompanySettingsView: React.FC = () => {
               value={codigoCHIP}
               onChange={(e) => setCodigoCHIP(e.target.value)}
               placeholder="214774500"
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] font-mono"
             />
           </div>
           <div>
@@ -234,7 +234,7 @@ export const CompanySettingsView: React.FC = () => {
             <select
               value={categoriaMun}
               onChange={(e) => setCategoriaMun(e.target.value as any)}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px]"
             >
               <option value="ESPECIAL">Categoría Especial</option>
               <option value="1">Categoría 1</option>
@@ -251,11 +251,11 @@ export const CompanySettingsView: React.FC = () => {
           <button
             type="button"
             onClick={() => activarPerfilPublicoAlcaldia(true, codigoCHIP, categoriaMun)}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
-              esPublico
-                ? 'bg-[#0F5132] text-white'
-                : 'bg-white border border-[#0F5132] text-[#0F5132] hover:bg-emerald-50'
-            }`}
+            className={`px-4 py-2 rounded-[4px] text-xs font-bold transition${
+ esPublico
+ ? 'bg-[#0F5132] text-white'
+ : 'bg-white border border-[#0F5132] text-[#0F5132] hover:bg-emerald-50'
+ }`}
           >
             {esPublico ? 'Actualizar Parámetros Sector Público (CCPET + CGN)' : 'Activar Edición Alcaldía / Sector Público'}
           </button>
@@ -264,7 +264,7 @@ export const CompanySettingsView: React.FC = () => {
             <button
               type="button"
               onClick={() => activarPerfilPublicoAlcaldia(false)}
-              className="px-4 py-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+              className="px-4 py-2 rounded-[4px] text-xs font-bold border border-[#D3CEC3] bg-white text-slate-700 hover:bg-[#EFECE6]"
             >
               Cambiar a Empresa Privada (NIIF PyMES)
             </button>

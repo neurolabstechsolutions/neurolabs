@@ -61,11 +61,11 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden flex flex-col">
+      <div className="bg-white rounded-[5px] shadow-2xl border border-[#E6E3DC] w-full max-w-lg overflow-hidden flex flex-col">
         {/* Cabecera */}
         <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-white/10 rounded-lg">
+            <div className="p-2 bg-white/10 rounded-[4px]">
               <Settings className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
@@ -79,7 +79,7 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white transition p-1 rounded-lg hover:bg-white/10"
+            className="text-slate-400 hover:text-white transition p-1 rounded-[4px] hover:bg-white/10"
           >
             <X className="w-5 h-5" />
           </button>
@@ -87,7 +87,7 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
 
         {/* Formulario */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2.5">
+          <div className="bg-amber-50 border border-amber-200 rounded-[5px] p-3 text-xs text-amber-900 flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
             <div>
               <strong>Políticas de Control Interno Contable:</strong> La caja menor debe tener un monto fijo autorizado y un único custodio legalmente responsable con acta de entrega de fondos.
@@ -108,7 +108,7 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
                 value={montoFijo || ''}
                 onChange={(e) => setMontoFijo(Number(e.target.value))}
                 placeholder="Ej: 500000"
-                className="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-mono font-bold text-slate-900 focus:outline-none focus:border-slate-900"
+                className="w-full pl-8 pr-3 py-2 bg-[#FAF9F6] border border-[#D3CEC3] rounded-[4px] text-sm font-mono font-bold text-slate-900 focus:outline-none focus:border-slate-900"
               />
             </div>
             <p className="text-[11px] text-slate-500 mt-1">
@@ -128,7 +128,7 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
                   value={responsableNombre}
                   onChange={(e) => setResponsableNombre(e.target.value)}
                   placeholder="Nombre y Apellidos"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 focus:outline-none focus:border-slate-900"
+                  className="w-full px-3 py-2 bg-[#FAF9F6] border border-[#D3CEC3] rounded-[4px] text-xs font-medium text-slate-900 focus:outline-none focus:border-slate-900"
                 />
               </div>
             </div>
@@ -142,7 +142,7 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
                 value={responsableDocumento}
                 onChange={(e) => setResponsableDocumento(e.target.value)}
                 placeholder="C.C. No."
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono text-slate-900 focus:outline-none focus:border-slate-900"
+                className="w-full px-3 py-2 bg-[#FAF9F6] border border-[#D3CEC3] rounded-[4px] text-xs font-mono text-slate-900 focus:outline-none focus:border-slate-900"
               />
             </div>
           </div>
@@ -155,7 +155,7 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
               type="text"
               value={cuentaPuc}
               onChange={(e) => setCuentaPuc(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-100 border border-slate-300 rounded-lg text-xs font-mono text-slate-700"
+              className="w-full px-3 py-2 bg-[#FAF9F6] border border-[#D3CEC3] rounded-[4px] text-xs font-mono text-slate-700"
               readOnly
             />
             <span className="text-[10px] text-slate-500 mt-0.5 block">
@@ -164,7 +164,7 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
           </div>
 
           {/* Opción de Apertura Contable Automática */}
-          <div className="border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2.5">
+          <div className="border border-[#E6E3DC] rounded-[5px] p-3 bg-[#FAF9F6] space-y-2.5">
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
@@ -190,7 +190,7 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
                 <select
                   value={cuentaBancoOrigen}
                   onChange={(e) => setCuentaBancoOrigen(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-mono text-slate-900 focus:outline-none focus:border-slate-900"
+                  className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-xs font-mono text-slate-900 focus:outline-none focus:border-slate-900"
                 >
                   <option value="111005">111005 • Bancos Nacionales</option>
                   <option value="110505">110505 • Caja General (Efectivo)</option>
@@ -207,17 +207,17 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
           </div>
 
           {/* Botones de acción */}
-          <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E6E3DC]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 text-slate-700 font-bold rounded-lg hover:bg-slate-100 transition text-xs"
+              className="px-4 py-2 border border-[#D3CEC3] text-slate-700 font-bold rounded-[4px] hover:bg-[#EFECE6] transition text-xs"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition text-xs flex items-center gap-1.5 shadow-sm"
+              className="px-5 py-2 bg-slate-900 text-white font-bold rounded-[4px] hover:bg-slate-800 transition text-xs flex items-center gap-1.5"
             >
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>Guardar Configuración</span>

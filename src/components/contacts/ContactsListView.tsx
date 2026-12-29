@@ -56,13 +56,13 @@ export const ContactsListView: React.FC = () => {
               placeholder="Buscar tercero por nombre, NIT, email o ciudad..."
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900"
+              className="w-full pl-9 pr-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900"
             />
           </div>
           <select
             value={filtroTipo}
             onChange={(e) => setFiltroTipo(e.target.value as any)}
-            className="px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus:border-slate-900"
+            className="px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs text-slate-700 focus:outline-none focus:border-slate-900"
           >
             <option value="TODOS">Todos ({terceros.length})</option>
             <option value="CLIENTES">Clientes ({terceros.filter(t => t.esCliente).length})</option>
@@ -72,7 +72,7 @@ export const ContactsListView: React.FC = () => {
 
         <button
           onClick={abrirNuevo}
-          className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition"
+          className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold flex items-center justify-center gap-2 transition"
         >
           <Plus className="w-4 h-4 text-white" />
           <span>Registrar Tercero</span>
@@ -89,12 +89,12 @@ export const ContactsListView: React.FC = () => {
           tercerosFiltrados.map((t) => (
             <div
               key={t.id}
-              className="p-4 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex flex-col justify-between transition shadow-sm"
+              className="p-4 rounded-[5px] bg-white border border-[#E6E3DC] hover:border-[#D3CEC3] flex flex-col justify-between transition"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs">
+                    <div className="w-8 h-8 rounded-[4px] bg-[#FAF9F6] text-slate-700 flex items-center justify-center font-bold text-xs">
                       {t.tipoPersona === '1' ? <Building2 className="w-4 h-4" /> : <User className="w-4 h-4" />}
                     </div>
                     <div>
@@ -107,19 +107,19 @@ export const ContactsListView: React.FC = () => {
 
                   <div className="flex gap-1">
                     {t.esCliente && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#FAF9F6] text-slate-800 border border-[#E6E3DC]">
                         Cliente
                       </span>
                     )}
                     {t.esProveedor && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#FAF9F6] text-slate-800 border border-[#E6E3DC]">
                         Prov
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-[11px] text-slate-600">
+                <div className="mt-3 pt-3 border-t border-[#EFECE6] space-y-1.5 text-[11px] text-slate-600">
                   <div className="flex items-center gap-2 truncate">
                     <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     <span className="truncate">{t.emailFacturacion || t.email || 'Sin correo registrado'}</span>
@@ -135,21 +135,21 @@ export const ContactsListView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+              <div className="mt-4 pt-3 border-t border-[#EFECE6] flex items-center justify-between text-xs">
                 <span className="text-[10px] text-slate-500 font-mono">
                   Resp: {t.responsabilidadFiscal}
                 </span>
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => abrirEditar(t)}
-                    className="p-1.5 rounded hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition"
+                    className="p-1.5 rounded hover:bg-[#EFECE6] text-slate-500 hover:text-slate-900 transition"
                     title="Editar"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => handleEliminar(t.id, t.razonSocial)}
-                    className="p-1.5 rounded hover:bg-slate-100 text-slate-500 hover:text-rose-600 transition"
+                    className="p-1.5 rounded hover:bg-[#EFECE6] text-slate-500 hover:text-rose-600 transition"
                     title="Eliminar"
                   >
                     <Trash2 className="w-3.5 h-3.5" />

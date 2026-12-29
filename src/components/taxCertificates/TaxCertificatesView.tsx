@@ -102,7 +102,7 @@ export const TaxCertificatesView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Encabezado */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+      <div className="bg-white p-5 rounded-[5px] border border-[#E6E3DC]">
         <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
           <FileBadge2 className="w-5 h-5 text-slate-900" />
           Certificados Tributarios de Retención en la Fuente (Art. 381 E.T.)
@@ -114,7 +114,7 @@ export const TaxCertificatesView: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Panel de Selección */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4 text-xs">
+        <div className="bg-white p-5 rounded-[5px] border border-[#E6E3DC] space-y-4 text-xs">
           <h4 className="font-bold text-slate-900 text-sm">Parámetros del Certificado</h4>
 
           <div>
@@ -122,7 +122,7 @@ export const TaxCertificatesView: React.FC = () => {
             <select
               value={anoGravable}
               onChange={(e) => setAnoGravable(Number(e.target.value))}
-              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-bold"
+              className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-bold"
             >
               <option value="2026">Año Gravable 2026</option>
               <option value="2025">Año Gravable 2025</option>
@@ -135,7 +135,7 @@ export const TaxCertificatesView: React.FC = () => {
             <select
               value={terceroId}
               onChange={(e) => setTerceroId(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-medium"
+              className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-medium"
             >
               <option value="">Selecciona el tercero...</option>
               {terceros.map(t => (
@@ -150,7 +150,7 @@ export const TaxCertificatesView: React.FC = () => {
             <button
               onClick={handleDescargarCertificado}
               disabled={!terceroSeleccionado || descargando}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] transition disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>{descargando ? 'Generando PDF...' : 'Descargar Certificado Oficial (PDF)'}</span>
@@ -159,7 +159,7 @@ export const TaxCertificatesView: React.FC = () => {
         </div>
 
         {/* Vista Previa de Valores */}
-        <div className="md:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4 text-xs">
+        <div className="md:col-span-2 bg-white p-5 rounded-[5px] border border-[#E6E3DC] space-y-4 text-xs">
           <h4 className="font-bold text-slate-900 text-sm flex items-center justify-between">
             <span>Resumen de Retenciones Practicadas</span>
             {terceroSeleccionado && (
@@ -172,19 +172,19 @@ export const TaxCertificatesView: React.FC = () => {
           {terceroSeleccionado ? (
             <div className="space-y-4">
               <div className="grid grid-cols-3 gap-3">
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                <div className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[4px]">
                   <p className="text-slate-500 text-[11px]">Base de Operaciones</p>
                   <p className="text-base font-bold font-mono text-slate-900 mt-0.5">
                     $ {baseTotal.toLocaleString('es-CO')}
                   </p>
                 </div>
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                <div className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[4px]">
                   <p className="text-slate-500 text-[11px]">ReteFuente Practicada</p>
                   <p className="text-base font-bold font-mono text-slate-900 mt-0.5">
                     $ {reteFuenteTotal.toLocaleString('es-CO')}
                   </p>
                 </div>
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                <div className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[4px]">
                   <p className="text-slate-500 text-[11px]">ReteICA Practicado</p>
                   <p className="text-base font-bold font-mono text-slate-900 mt-0.5">
                     $ {reteIcaTotal.toLocaleString('es-CO')}
@@ -192,7 +192,7 @@ export const TaxCertificatesView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2 text-slate-600">
+              <div className="p-4 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[4px] space-y-2 text-slate-600">
                 <p className="font-bold text-slate-800">Cumplimiento Legal y Tributario:</p>
                 <p>
                   • El certificado se genera conforme al <strong>Artículo 381 del Estatuto Tributario</strong> colombiano.

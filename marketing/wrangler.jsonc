@@ -1,0 +1,12 @@
+{
+  "$schema": "../cloudflare-worker/node_modules/wrangler/config-schema.json",
+  "name": "neurolabs-marketing",
+  "compatibility_date": "2025-02-01",
+  "routes": [
+    { "pattern": "marketing.neurolabsolutions.org", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}

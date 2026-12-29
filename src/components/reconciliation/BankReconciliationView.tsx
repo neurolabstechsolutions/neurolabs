@@ -80,14 +80,14 @@ export const BankReconciliationView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Indicadores de Conciliación Bancaria (Flat Unified Metrics Strip) */}
-      <div className="bg-white border border-slate-200/90 rounded-lg overflow-hidden divide-y md:divide-y-0 md:divide-x divide-slate-200 grid grid-cols-1 md:grid-cols-4 shadow-2xs">
+      <div className="bg-white border border-[#E6E3DC] rounded-[4px] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#E6E3DC] grid grid-cols-1 md:grid-cols-4">
         <div className="p-4 sm:p-5 flex items-center justify-between">
           <div>
             <p className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">Saldo en Libros (PUC 111005)</p>
             <p className="text-2xl font-bold text-slate-900 mt-1 font-mono">${saldoLibros.toLocaleString('es-CO')}</p>
             <p className="text-[11px] text-slate-500 mt-0.5">Registrado en contabilidad interna</p>
           </div>
-          <div className="w-8 h-8 rounded-md bg-slate-100 flex items-center justify-center text-slate-700">
+          <div className="w-8 h-8 rounded-md bg-[#FAF9F6] flex items-center justify-center text-slate-700">
             <Wallet className="w-4 h-4" />
           </div>
         </div>
@@ -98,7 +98,7 @@ export const BankReconciliationView: React.FC = () => {
             <p className="text-2xl font-bold text-slate-900 mt-1 font-mono">${saldoExtractoCalculado.toLocaleString('es-CO')}</p>
             <p className="text-[11px] text-slate-500 mt-0.5">Bancolombia Cta Ahorros / Corriente</p>
           </div>
-          <div className="w-8 h-8 rounded-md bg-slate-100 flex items-center justify-center text-slate-700">
+          <div className="w-8 h-8 rounded-md bg-[#FAF9F6] flex items-center justify-center text-slate-700">
             <Building2 className="w-4 h-4" />
           </div>
         </div>
@@ -117,32 +117,32 @@ export const BankReconciliationView: React.FC = () => {
         <div className="p-4 sm:p-5 flex items-center justify-between">
           <div>
             <p className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">Diferencia Neta</p>
-            <p className={`text-2xl font-bold mt-1 font-mono ${diferenciaConciliacion === 0 ? 'text-emerald-700' : 'text-slate-900'}`}>
+            <p className={`text-2xl font-bold mt-1 font-mono${diferenciaConciliacion === 0 ? 'text-emerald-700' : 'text-slate-900'}`}>
               ${Math.abs(diferenciaConciliacion).toLocaleString('es-CO')}
             </p>
             <p className="text-[11px] text-slate-500 mt-0.5">
               {diferenciaConciliacion === 0 ? 'Conciliación al 100% cuadrada' : 'Diferencia en tránsito'}
             </p>
           </div>
-          <div className="w-8 h-8 rounded-md bg-slate-100 flex items-center justify-center text-slate-700">
+          <div className="w-8 h-8 rounded-md bg-[#FAF9F6] flex items-center justify-center text-slate-700">
             <TrendingUp className="w-4 h-4" />
           </div>
         </div>
       </div>
 
       {/* Barra de Filtros y Acción */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <span className="text-xs font-bold text-slate-600">Filtrar:</span>
           {(['TODOS', 'PENDIENTE', 'CONCILIADO'] as const).map((est) => (
             <button
               key={est}
               onClick={() => setFiltroEstado(est)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                filtroEstado === est
-                  ? 'bg-[#0F5132] text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+              className={`px-3 py-1.5 rounded-[4px] text-xs font-bold transition${
+ filtroEstado === est
+ ? 'bg-[#0F5132] text-white'
+ : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
+ }`}
             >
               {est === 'TODOS' ? 'Todas' : est === 'PENDIENTE' ? 'Pendientes' : 'Conciliadas'}
             </button>
@@ -151,7 +151,7 @@ export const BankReconciliationView: React.FC = () => {
 
         <button
           onClick={() => setModalNuevoAbierto(true)}
-          className="w-full sm:w-auto px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 shadow-sm"
+          className="w-full sm:w-auto px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold transition flex items-center justify-center gap-2"
         >
           <Plus className="w-4 h-4" />
           Agregar Partida de Extracto
@@ -159,8 +159,8 @@ export const BankReconciliationView: React.FC = () => {
       </div>
 
       {/* Tabla de Partidas de Extracto Bancario */}
-      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+        <div className="p-4 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Building2 className="w-4 h-4 text-slate-800" />
             <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
@@ -174,7 +174,7 @@ export const BankReconciliationView: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-600">
-            <thead className="bg-slate-50 text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200">
+            <thead className="bg-[#FAF9F6] text-[11px] font-bold text-slate-600 uppercase border-b border-[#E6E3DC]">
               <tr>
                 <th className="py-3 px-4">Fecha</th>
                 <th className="py-3 px-4">Referencia Bancaria</th>
@@ -185,7 +185,7 @@ export const BankReconciliationView: React.FC = () => {
                 <th className="py-3 px-4 text-center">Acción de Conciliación</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE6]">
               {partidasFiltradas.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-slate-400">
@@ -198,29 +198,29 @@ export const BankReconciliationView: React.FC = () => {
                   const conciliada = partida.estadoConciliacion === 'CONCILIADO';
 
                   return (
-                    <tr key={partida.id} className="hover:bg-slate-50 transition">
+                    <tr key={partida.id} className="hover:bg-[#FAF9F6] transition">
                       <td className="py-3 px-4 font-mono text-slate-500">{partida.fecha}</td>
                       <td className="py-3 px-4 font-mono font-bold text-slate-900">{partida.referencia}</td>
                       <td className="py-3 px-4 text-slate-800 font-medium">{partida.descripcion}</td>
                       <td className="py-3 px-4 text-center">
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold ${
-                          esEntrada ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
-                        }`}>
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold${
+ esEntrada ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
+ }`}>
                           {esEntrada ? <ArrowDownLeft className="w-3 h-3" /> : <ArrowUpRight className="w-3 h-3" />}
                           {esEntrada ? 'Crédito Banco (Entrada)' : 'Débito Banco (Salida)'}
                         </span>
                       </td>
-                      <td className={`py-3 px-4 text-right font-mono font-bold ${esEntrada ? 'text-emerald-700' : 'text-slate-900'}`}>
+                      <td className={`py-3 px-4 text-right font-mono font-bold${esEntrada ? 'text-emerald-700' : 'text-slate-900'}`}>
                         {esEntrada ? '+' : '-'}${partida.monto.toLocaleString('es-CO')}
                       </td>
                       <td className="py-3 px-4 text-center">
                         {conciliada ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                             Conciliado
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
                             <Clock className="w-3 h-3 text-amber-600" />
                             Pendiente
                           </span>
@@ -232,7 +232,7 @@ export const BankReconciliationView: React.FC = () => {
                         ) : (
                           <button
                             onClick={() => conciliarPartidaExtracto(partida.id)}
-                            className="px-2.5 py-1 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded text-[11px] font-bold transition shadow-xs inline-flex items-center gap-1"
+                            className="px-2.5 py-1 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded text-[11px] font-bold transition inline-flex items-center gap-1"
                           >
                             <FileCheck className="w-3 h-3" />
                             Conciliar Partida
@@ -251,8 +251,8 @@ export const BankReconciliationView: React.FC = () => {
       {/* Modal: Agregar Partida Manual de Extracto */}
       {modalNuevoAbierto && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="px-6 py-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
               <div className="flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-slate-800" />
                 <h3 className="text-sm font-extrabold text-slate-900">Agregar Partida de Extracto Bancario</h3>
@@ -272,7 +272,7 @@ export const BankReconciliationView: React.FC = () => {
                   value={fecha}
                   onChange={(e) => setFecha(e.target.value)}
                   required
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs text-slate-800 focus:outline-none focus:border-slate-800"
                 />
               </div>
 
@@ -286,7 +286,7 @@ export const BankReconciliationView: React.FC = () => {
                   onChange={(e) => setDescripcion(e.target.value)}
                   placeholder="Ej: TRANSFERENCIA BANCARIA RECIBIDA CLIENTE TECH"
                   required
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs text-slate-800 focus:outline-none focus:border-slate-800"
                 />
               </div>
 
@@ -299,7 +299,7 @@ export const BankReconciliationView: React.FC = () => {
                   value={referencia}
                   onChange={(e) => setReferencia(e.target.value)}
                   placeholder="Ej: TRF-908129"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs font-mono text-slate-800 focus:outline-none focus:border-slate-800"
                 />
               </div>
 
@@ -311,7 +311,7 @@ export const BankReconciliationView: React.FC = () => {
                   <select
                     value={tipo}
                     onChange={(e) => setTipo(e.target.value as 'ENTRADA' | 'SALIDA')}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-800"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-800"
                   >
                     <option value="ENTRADA">Entrada (Abono / Pago de Cliente)</option>
                     <option value="SALIDA">Salida (Gasto / Pago Proveedor / 4x1000)</option>
@@ -328,22 +328,22 @@ export const BankReconciliationView: React.FC = () => {
                     value={monto}
                     onChange={(e) => setMonto(Number(e.target.value))}
                     required
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono font-bold text-slate-900 focus:outline-none focus:border-slate-800"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs font-mono font-bold text-slate-900 focus:outline-none focus:border-slate-800"
                   />
                 </div>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
+              <div className="pt-2 flex justify-end gap-2 border-t border-[#EFECE6]">
                 <button
                   type="button"
                   onClick={() => setModalNuevoAbierto(false)}
-                  className="px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 text-xs font-semibold"
+                  className="px-4 py-2 border border-[#E6E3DC] rounded-[4px] text-slate-600 hover:bg-[#FAF9F6] text-xs font-semibold"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition shadow-sm"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold transition"
                 >
                   Registrar Partida
                 </button>

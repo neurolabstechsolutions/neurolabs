@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #f7f7f4;
+  --surface: #ffffff;
+  --stone: #efefe9;
+  --hairline: #e4e4dc;
+  --hairline-strong: #cfcfc4;
+  --ink: #181a1b;
+  --muted: #575b60;
+  --accent: #0f5132;
+  --accent-hover: #0b3d26;
+  --accent-soft: #eaf4ee;
+  --error: #b42318;
+  --error-bg: #fef3f2;
+  --success: #0f5132;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+/* Form controls compliant with modern-web-guidance (tap targets >= 48px, >= 1rem to prevent iOS zoom) */
+.nl-input,
+.nl-select,
+.nl-textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  line-height: 1.45;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6875rem 0.875rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.nl-textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.nl-input:focus-visible,
+.nl-select:focus-visible,
+.nl-textarea:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:is(.nl-input, .nl-select, .nl-textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+
+:is(.nl-input, .nl-select, .nl-textarea):is(:user-valid, .user-valid-fallback) {
+  border-color: var(--success);
+}
+
+.error-msg {
+  display: none;
+  color: var(--error);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+}
+
+:is(.nl-input, .nl-select, .nl-textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: block;
+}
+
+/* Native <progress> styling without grouping vendor pseudo-elements */
+progress.nl-progress {
+  appearance: none;
+  border: 0 solid;
+  width: 100%;
+  height: 8px;
+  overflow: clip;
+  border-radius: 9999px;
+  background-color: var(--stone);
+  container-type: inline-size;
+  --progress-bar-indeterminate-size: 32%;
+  --progress-bar-indeterminate-duration: 1.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.nl-progress {
+    --progress-bar-indeterminate-duration: 10s;
+  }
+}
+
+progress.nl-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.nl-progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 9999px;
+  transition: inline-size 0.25s ease;
+}
+
+progress.nl-progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 9999px;
+  transition: inline-size 0.25s ease;
+}
+
+progress.nl-progress:indeterminate::-webkit-progress-value {
+  animation: nl-progress-indeterminate var(--progress-bar-indeterminate-duration) infinite linear;
+}
+
+progress.nl-progress:indeterminate::-moz-progress-bar {
+  animation: nl-progress-indeterminate var(--progress-bar-indeterminate-duration) infinite linear;
+}
+
+@keyframes nl-progress-indeterminate {
+  from,
+  to {
+    inline-size: var(--progress-bar-indeterminate-size);
+    margin-right: auto;
+  }
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 100cqi;
+  }
+}
+
+/* Canonical screen-reader-only utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+details.nl-faq > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.nl-faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Native popover menus (navbar guide pattern + fallback) */
+.nl-nav-popover:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
+.nl-nav-popover:is(:popover-open, .\:popover-open) {
+  position: fixed;
+  margin: 0;
+}
+
+@supports (position-area: block-end) {
+  .nl-nav-popover[popover] {
+    position: absolute;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline;
+    inset: auto;
+    height: auto;
+    margin-block-start: 0.5rem;
+  }
+}

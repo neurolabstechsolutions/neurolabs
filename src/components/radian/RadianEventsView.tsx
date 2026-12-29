@@ -63,10 +63,10 @@ export const RadianEventsView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Banner Informativo Normativo DIAN */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-sm border border-slate-800">
+      <div className="bg-slate-900 text-white rounded-[5px] p-6 border border-slate-800">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold border border-blue-400/30 mb-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] bg-blue-500/20 text-blue-300 text-[11px] font-bold border border-blue-400/30 mb-2">
               <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
               Resolución DIAN 000085 de 2022 • RADIAN
             </div>
@@ -80,7 +80,7 @@ export const RadianEventsView: React.FC = () => {
 
           <button
             onClick={() => setModalAbierto(true)}
-            className="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-900 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shrink-0 shadow-sm"
+            className="px-4 py-2.5 bg-white hover:bg-[#EFECE6] text-slate-900 rounded-[5px] text-xs font-bold transition flex items-center justify-center gap-2 shrink-0"
           >
             <Send className="w-4 h-4 text-slate-900" />
             Emitir Evento RADIAN
@@ -89,8 +89,8 @@ export const RadianEventsView: React.FC = () => {
 
         {/* Pasos Visuales del Ciclo RADIAN */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5 pt-4 border-t border-slate-800">
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center gap-3">
-            <span className="w-6 h-6 rounded-full bg-slate-800 text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 border border-slate-700">
+          <div className="bg-slate-900 border border-slate-800 rounded-[5px] p-3 flex items-center gap-3">
+            <span className="w-6 h-6 rounded-[4px] bg-slate-800 text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 border border-slate-700">
               030
             </span>
             <div>
@@ -99,8 +99,8 @@ export const RadianEventsView: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center gap-3">
-            <span className="w-6 h-6 rounded-full bg-slate-800 text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 border border-slate-700">
+          <div className="bg-slate-900 border border-slate-800 rounded-[5px] p-3 flex items-center gap-3">
+            <span className="w-6 h-6 rounded-[4px] bg-slate-800 text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 border border-slate-700">
               032
             </span>
             <div>
@@ -109,8 +109,8 @@ export const RadianEventsView: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center gap-3">
-            <span className="w-6 h-6 rounded-full bg-slate-800 text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 border border-slate-700">
+          <div className="bg-slate-900 border border-slate-800 rounded-[5px] p-3 flex items-center gap-3">
+            <span className="w-6 h-6 rounded-[4px] bg-slate-800 text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 border border-slate-700">
               033
             </span>
             <div>
@@ -122,8 +122,8 @@ export const RadianEventsView: React.FC = () => {
       </div>
 
       {/* Tabla de Facturas de Compra y Estado RADIAN */}
-      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+        <div className="p-4 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
           <div>
             <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
               Control de Facturas de Proveedores (Compras)
@@ -137,7 +137,7 @@ export const RadianEventsView: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-600">
-            <thead className="bg-slate-50 text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200">
+            <thead className="bg-[#FAF9F6] text-[11px] font-bold text-slate-600 uppercase border-b border-[#E6E3DC]">
               <tr>
                 <th className="py-3 px-4">Factura Compra</th>
                 <th className="py-3 px-4">Proveedor / Emisor</th>
@@ -148,7 +148,7 @@ export const RadianEventsView: React.FC = () => {
                 <th className="py-3 px-4 text-center">Acción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE6]">
               {state.compras.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-slate-400">
@@ -163,7 +163,7 @@ export const RadianEventsView: React.FC = () => {
                   const completado = tiene030 && tiene032 && tiene033;
 
                   return (
-                    <tr key={compra.id} className="hover:bg-slate-50 transition">
+                    <tr key={compra.id} className="hover:bg-[#FAF9F6] transition">
                       <td className="py-3 px-4 font-mono font-bold text-slate-900">
                         {compra.numeroFacturaProveedor}
                       </td>
@@ -177,39 +177,39 @@ export const RadianEventsView: React.FC = () => {
                       </td>
                       <td className="py-3 px-4 text-center">
                         <div className="flex items-center justify-center gap-1.5 font-mono text-[10px]">
-                          <span className={`px-2 py-0.5 rounded font-bold border ${
-                            tiene030 
-                              ? 'bg-[#0F5132] text-white border-[#0F5132]' 
-                              : 'bg-slate-100 text-slate-400 border-slate-200'
-                          }`}>
+                          <span className={`px-2 py-0.5 rounded font-bold border${
+ tiene030
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-[#FAF9F6] text-slate-400 border-[#E6E3DC]'
+ }`}>
                             030 {tiene030 && '✓'}
                           </span>
                           <span className="text-slate-300">→</span>
-                          <span className={`px-2 py-0.5 rounded font-bold border ${
-                            tiene032 
-                              ? 'bg-[#0F5132] text-white border-[#0F5132]' 
-                              : 'bg-slate-100 text-slate-400 border-slate-200'
-                          }`}>
+                          <span className={`px-2 py-0.5 rounded font-bold border${
+ tiene032
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-[#FAF9F6] text-slate-400 border-[#E6E3DC]'
+ }`}>
                             032 {tiene032 && '✓'}
                           </span>
                           <span className="text-slate-300">→</span>
-                          <span className={`px-2 py-0.5 rounded font-bold border ${
-                            tiene033 
-                              ? 'bg-[#0F5132] text-white border-[#0F5132]' 
-                              : 'bg-slate-100 text-slate-400 border-slate-200'
-                          }`}>
+                          <span className={`px-2 py-0.5 rounded font-bold border${
+ tiene033
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-[#FAF9F6] text-slate-400 border-[#E6E3DC]'
+ }`}>
                             033 {tiene033 && '✓'}
                           </span>
                         </div>
                       </td>
                       <td className="py-3 px-4 text-center">
                         {completado ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                             100% Deducible
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
                             <Clock className="w-3 h-3 text-amber-600" />
                             Incompleto
                           </span>
@@ -225,7 +225,7 @@ export const RadianEventsView: React.FC = () => {
                             else setTipoEvento('033');
                             setModalAbierto(true);
                           }}
-                          className="px-2.5 py-1 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded text-[11px] font-bold transition shadow-xs"
+                          className="px-2.5 py-1 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded text-[11px] font-bold transition"
                         >
                           Transmitir Evento
                         </button>
@@ -240,8 +240,8 @@ export const RadianEventsView: React.FC = () => {
       </div>
 
       {/* Historial de Eventos RADIAN Transmitidos */}
-      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+        <div className="p-4 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <FileCheck className="w-4 h-4 text-slate-800" />
             <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
@@ -253,17 +253,17 @@ export const RadianEventsView: React.FC = () => {
           </span>
         </div>
 
-        <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto">
+        <div className="divide-y divide-[#EFECE6] max-h-72 overflow-y-auto">
           {state.eventosRadian.length === 0 ? (
             <p className="py-6 text-center text-slate-400 text-xs">
               No se han registrado eventos RADIAN todavía.
             </p>
           ) : (
             state.eventosRadian.map((ev) => (
-              <div key={ev.id} className="p-3.5 hover:bg-slate-50 flex items-center justify-between text-xs transition">
+              <div key={ev.id} className="p-3.5 hover:bg-[#FAF9F6] flex items-center justify-between text-xs transition">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-slate-900 px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[10px]">
+                    <span className="font-mono font-bold text-slate-900 px-1.5 py-0.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded text-[10px]">
                       EV-{ev.tipoEvento}
                     </span>
                     <span className="font-bold text-slate-800">{ev.nombreEvento}</span>
@@ -282,7 +282,7 @@ export const RadianEventsView: React.FC = () => {
                   </span>
                   <button
                     onClick={() => setEventoXmlVer(ev)}
-                    className="p-1.5 border border-slate-200 hover:bg-slate-100 rounded text-slate-600 transition"
+                    className="p-1.5 border border-[#E6E3DC] hover:bg-[#EFECE6] rounded text-slate-600 transition"
                     title="Ver XML ApplicationResponse"
                   >
                     <FileCode className="w-3.5 h-3.5" />
@@ -297,8 +297,8 @@ export const RadianEventsView: React.FC = () => {
       {/* Modal: Transmitir Evento RADIAN */}
       {modalAbierto && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="px-6 py-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-slate-800" />
                 <h3 className="text-sm font-extrabold text-slate-900">Transmitir Evento RADIAN a la DIAN</h3>
@@ -317,7 +317,7 @@ export const RadianEventsView: React.FC = () => {
                   value={facturaSeleccionadaId}
                   onChange={(e) => setFacturaSeleccionadaId(e.target.value)}
                   required
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-800"
                 >
                   <option value="">-- Selecciona Factura de Compra --</option>
                   {state.compras.map(c => (
@@ -335,7 +335,7 @@ export const RadianEventsView: React.FC = () => {
                 <select
                   value={tipoEvento}
                   onChange={(e) => setTipoEvento(e.target.value as TipoEventoRadian)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-800"
                 >
                   <option value="030">030 - Acuse de recibo de Factura Electrónica de Venta</option>
                   <option value="032">032 - Recibo del bien y/o prestación del servicio</option>
@@ -353,7 +353,7 @@ export const RadianEventsView: React.FC = () => {
                     value={responsableNombre}
                     onChange={(e) => setResponsableNombre(e.target.value)}
                     required
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-slate-800"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs text-slate-800 focus:outline-none focus:border-slate-800"
                   />
                 </div>
                 <div>
@@ -365,30 +365,30 @@ export const RadianEventsView: React.FC = () => {
                     value={responsableCargo}
                     onChange={(e) => setResponsableCargo(e.target.value)}
                     required
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-slate-800"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs text-slate-800 focus:outline-none focus:border-slate-800"
                   />
                 </div>
               </div>
 
-              <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-[11px] text-blue-900 flex items-start gap-2">
+              <div className="p-3 bg-blue-50 border border-blue-200 rounded-[5px] text-[11px] text-blue-900 flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                 <span>
                   Al pulsar Transmitir, se construirá el mensaje XML <code className="font-mono bg-blue-100 px-1 rounded">&lt;ApplicationResponse&gt;</code>, se firmará con el certificado digital de NeuroLabs Tech Solutions y se registrará ante los servicios de la DIAN.
                 </span>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
+              <div className="pt-2 flex justify-end gap-2 border-t border-[#EFECE6]">
                 <button
                   type="button"
                   onClick={() => setModalAbierto(false)}
-                  className="px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 text-xs font-semibold"
+                  className="px-4 py-2 border border-[#E6E3DC] rounded-[4px] text-slate-600 hover:bg-[#FAF9F6] text-xs font-semibold"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={cargando}
-                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold transition flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {cargando ? 'Firmando y Registrando...' : 'Registrar en RADIAN DIAN'}
                 </button>
@@ -401,8 +401,8 @@ export const RadianEventsView: React.FC = () => {
       {/* Modal: Ver XML ApplicationResponse */}
       {eventoXmlVer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="px-6 py-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
               <div className="flex items-center gap-2">
                 <FileCode className="w-5 h-5 text-slate-800" />
                 <h3 className="text-sm font-extrabold text-slate-900">
@@ -415,7 +415,7 @@ export const RadianEventsView: React.FC = () => {
             </div>
 
             <div className="p-6 space-y-4 text-xs">
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+              <div className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] space-y-1">
                 <p className="font-bold text-slate-900">{eventoXmlVer.nombreEvento}</p>
                 <p className="text-slate-500 font-mono text-[11px]">
                   Factura #{eventoXmlVer.facturaNumero} • Proveedor: {eventoXmlVer.proveedorNombre}
@@ -425,7 +425,7 @@ export const RadianEventsView: React.FC = () => {
 
               <div>
                 <p className="text-[10px] font-bold text-slate-600 uppercase mb-1">Estructura XML Oficial Transmitida:</p>
-                <pre className="font-mono text-[10px] text-slate-100 bg-slate-900 p-3 rounded-xl max-h-56 overflow-y-auto overflow-x-auto">
+                <pre className="font-mono text-[10px] text-slate-100 bg-slate-900 p-3 rounded-[5px] max-h-56 overflow-y-auto overflow-x-auto">
                   {eventoXmlVer.xmlUbl}
                 </pre>
               </div>
@@ -433,7 +433,7 @@ export const RadianEventsView: React.FC = () => {
               <div className="pt-2 flex justify-end">
                 <button
                   onClick={() => setEventoXmlVer(null)}
-                  className="px-4 py-2 bg-slate-900 text-white rounded-lg font-bold text-xs hover:bg-slate-800 transition"
+                  className="px-4 py-2 bg-slate-900 text-white rounded-[4px] font-bold text-xs hover:bg-slate-800 transition"
                 >
                   Cerrar
                 </button>

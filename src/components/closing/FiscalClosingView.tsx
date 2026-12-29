@@ -98,7 +98,7 @@ export const FiscalClosingView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Selector de Periodo y Estado de Cierre */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <Calendar className="w-5 h-5 text-slate-800" />
@@ -112,7 +112,7 @@ export const FiscalClosingView: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer text-[11px] font-bold text-slate-800">
+          <label className="flex items-center gap-2 px-3 py-1.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] cursor-pointer text-[11px] font-bold text-slate-800">
             <input
               type="checkbox"
               checked={aplicarDistribucionCierre}
@@ -121,16 +121,16 @@ export const FiscalClosingView: React.FC = () => {
             />
             <span>Distribuir al cierre ({pctEmpresaCierre}/{pctSociosCierre})</span>
           </label>
-          <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl p-1">
+          <div className="flex items-center gap-1.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] p-1">
             {[2025, 2026, 2027].map((ano) => (
               <button
                 key={ano}
                 onClick={() => setAnioSeleccionado(ano)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                  anioSeleccionado === ano
-                    ? 'bg-[#0F5132] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`px-3 py-1.5 rounded-[4px] text-xs font-bold transition${
+ anioSeleccionado === ano
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900'
+ }`}
               >
                 Año {ano}
               </button>
@@ -140,11 +140,11 @@ export const FiscalClosingView: React.FC = () => {
           <button
             onClick={handleEjecutarCierre}
             disabled={ejecutando || !!asientoCierreExistente}
-            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-sm ${
-              asientoCierreExistente
-                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-not-allowed'
-                : 'bg-[#0F5132] hover:bg-[#0B3D26] text-white'
-            }`}
+            className={`px-4 py-2.5 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+ asientoCierreExistente
+ ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-not-allowed'
+ : 'bg-[#0F5132] hover:bg-[#0B3D26] text-white'
+ }`}
           >
             {asientoCierreExistente ? (
               <>
@@ -162,14 +162,14 @@ export const FiscalClosingView: React.FC = () => {
       </div>
 
       {/* Resumen de Resultados del Ejercicio en Franja Unificada */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#EFECE6]">
         <div className="p-4 sm:p-5 flex items-center justify-between">
           <div>
             <p className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">Total Ingresos (Clase 4)</p>
             <p className="text-xl font-bold text-slate-900 mt-1 font-mono">${totalIngresos.toLocaleString('es-CO')}</p>
             <p className="text-[11px] text-slate-500 mt-0.5">{cuentasIngresos.length} cuentas con movimiento</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700 shrink-0">
+          <div className="w-10 h-10 rounded-[5px] bg-emerald-50 flex items-center justify-center text-emerald-700 shrink-0">
             <TrendingUp className="w-5 h-5" />
           </div>
         </div>
@@ -180,7 +180,7 @@ export const FiscalClosingView: React.FC = () => {
             <p className="text-xl font-bold text-slate-900 mt-1 font-mono">${totalGastosCostos.toLocaleString('es-CO')}</p>
             <p className="text-[11px] text-slate-500 mt-0.5">{cuentasGastosCostos.length} cuentas con saldo acumulado</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-700 shrink-0">
+          <div className="w-10 h-10 rounded-[5px] bg-rose-50 flex items-center justify-center text-rose-700 shrink-0">
             <TrendingDown className="w-5 h-5" />
           </div>
         </div>
@@ -190,14 +190,14 @@ export const FiscalClosingView: React.FC = () => {
             <p className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">
               {esUtilidad ? 'Utilidad del Ejercicio' : 'Pérdida del Ejercicio'}
             </p>
-            <p className={`text-xl font-bold mt-1 font-mono ${esUtilidad ? 'text-emerald-700' : 'text-rose-700'}`}>
+            <p className={`text-xl font-bold mt-1 font-mono${esUtilidad ? 'text-emerald-700' : 'text-rose-700'}`}>
               ${Math.abs(resultadoNeto).toLocaleString('es-CO')}
             </p>
             <p className="text-[11px] text-slate-500 mt-0.5">
               Cuenta Patrimonio: <span className="font-mono font-bold">{esUtilidad ? '360505' : '361005'}</span>
             </p>
           </div>
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${esUtilidad ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+          <div className={`w-10 h-10 rounded-[5px] flex items-center justify-center shrink-0${esUtilidad ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
             <ShieldCheck className="w-5 h-5" />
           </div>
         </div>
@@ -206,8 +206,8 @@ export const FiscalClosingView: React.FC = () => {
       {/* Simulación de Asiento de Cierre Contable */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Lado Ingresos */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+          <div className="p-4 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
             <span className="text-xs font-extrabold text-slate-900 uppercase">
               1. Cancelación de Ingresos (Débitos)
             </span>
@@ -215,12 +215,12 @@ export const FiscalClosingView: React.FC = () => {
               ${totalIngresos.toLocaleString('es-CO')}
             </span>
           </div>
-          <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto">
+          <div className="divide-y divide-[#EFECE6] max-h-72 overflow-y-auto">
             {cuentasIngresos.length === 0 ? (
               <p className="p-4 text-center text-slate-400 text-xs">Sin ingresos acumulados</p>
             ) : (
               cuentasIngresos.map((c) => (
-                <div key={c.codigo} className="p-3 text-xs flex justify-between items-center hover:bg-slate-50">
+                <div key={c.codigo} className="p-3 text-xs flex justify-between items-center hover:bg-[#FAF9F6]">
                   <div>
                     <span className="font-mono font-bold text-slate-900">{c.codigo}</span>
                     <p className="text-slate-600 text-[11px]">{c.nombre}</p>
@@ -233,8 +233,8 @@ export const FiscalClosingView: React.FC = () => {
         </div>
 
         {/* Lado Gastos y Costos */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+          <div className="p-4 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
             <span className="text-xs font-extrabold text-slate-900 uppercase">
               2. Cancelación de Gastos y Costos (Créditos)
             </span>
@@ -242,12 +242,12 @@ export const FiscalClosingView: React.FC = () => {
               ${totalGastosCostos.toLocaleString('es-CO')}
             </span>
           </div>
-          <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto">
+          <div className="divide-y divide-[#EFECE6] max-h-72 overflow-y-auto">
             {cuentasGastosCostos.length === 0 ? (
               <p className="p-4 text-center text-slate-400 text-xs">Sin gastos ni costos acumulados</p>
             ) : (
               cuentasGastosCostos.map((c) => (
-                <div key={c.codigo} className="p-3 text-xs flex justify-between items-center hover:bg-slate-50">
+                <div key={c.codigo} className="p-3 text-xs flex justify-between items-center hover:bg-[#FAF9F6]">
                   <div>
                     <span className="font-mono font-bold text-slate-900">{c.codigo}</span>
                     <p className="text-slate-600 text-[11px]">{c.nombre}</p>
@@ -269,8 +269,8 @@ export const FiscalClosingView: React.FC = () => {
 
       {/* Detalle del Asiento Registrado si ya se ejecutó */}
       {asientoCierreExistente && (
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-[#E6E3DC] pb-3">
             <div className="flex items-center gap-2">
               <FileCheck2 className="w-5 h-5 text-emerald-600" />
               <h3 className="text-sm font-extrabold text-slate-900">
@@ -282,7 +282,7 @@ export const FiscalClosingView: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-600">
-              <thead className="bg-slate-50 font-bold text-[11px] text-slate-600 uppercase border-b border-slate-200">
+              <thead className="bg-[#FAF9F6] font-bold text-[11px] text-slate-600 uppercase border-b border-[#E6E3DC]">
                 <tr>
                   <th className="py-2.5 px-3">Cuenta PUC</th>
                   <th className="py-2.5 px-3">Nombre Cuenta</th>
@@ -291,7 +291,7 @@ export const FiscalClosingView: React.FC = () => {
                   <th className="py-2.5 px-3 text-right">Crédito</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
+              <tbody className="divide-y divide-[#EFECE6] font-mono text-[11px]">
                 {asientoCierreExistente.lineas.map((l) => (
                   <tr key={l.id}>
                     <td className="py-2 px-3 font-bold text-slate-900">{l.cuentaCodigo}</td>
@@ -302,7 +302,7 @@ export const FiscalClosingView: React.FC = () => {
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="border-t-2 border-slate-300 font-mono font-bold text-xs bg-slate-50">
+              <tfoot className="border-t-2 border-[#D3CEC3] font-mono font-bold text-xs bg-[#FAF9F6]">
                 <tr>
                   <td colSpan={3} className="py-2.5 px-3 text-right uppercase">Sumas Iguales (Partida Doble):</td>
                   <td className="py-2.5 px-3 text-right text-slate-900">

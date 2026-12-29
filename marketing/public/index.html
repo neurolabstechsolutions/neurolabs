@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>NeuroLabs Marketing · Dirección de Growth &amp; Captación</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #FFFFFF;
+      --canvas-soft: #FAF8F4;
+      --sidebar-bg: #F3EFE6;
+      --stone: #EFECE4;
+      --stone-hover: #E5E0D5;
+      --border: #E2DDD2;
+      --border-strong: #CCC5B7;
+      --ink: #141311;
+      --ink-secondary: #48443E;
+      --muted: #6E685E;
+      --primary: #1A2E44;
+      --primary-hover: #112132;
+      --primary-soft: #EEF3F8;
+      --brand-clay: #B55233;
+      --clay-soft: #FDF2EE;
+      --clay-border: #F5C2B2;
+      --brand-teal: #0F766E;
+      --teal-soft: #ECFEFF;
+      --teal-border: #99F6E4;
+      --brand-amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --brand-violet: #6D28D9;
+      --violet-soft: #F5F3FF;
+      --violet-border: #DDD6FE;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 7px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(20, 19, 17, 0.04);
+      --shadow-md: 0 14px 34px rgba(20, 19, 17, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-block-size: 100dvh;
+      inline-size: 100%;
+      overflow-x: clip;
+      font-family: var(--font-sans);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      background: var(--canvas-soft);
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    [hidden] { display: none !important; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .serif { font-family: var(--font-serif); letter-spacing: -0.02em; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* =====================================================================
+       CONTROLS
+    ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #1A2E44 0%, #102032 100%);
+      color: #FFFFFF;
+      border-color: #0E1B2B;
+      box-shadow: 0 4px 12px rgba(26, 46, 68, 0.18);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-teal {
+      background: linear-gradient(135deg, #0F766E 0%, #0D5C56 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+    }
+    .btn-teal:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-clay {
+      background: linear-gradient(135deg, #B55233 0%, #994126 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(181, 82, 51, 0.2);
+    }
+    .btn-clay:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-secondary { background: var(--canvas); color: var(--ink); border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
+    .btn-secondary:hover:not(:disabled) { background: var(--stone); border-color: var(--primary); }
+    .btn-danger-ghost { background: transparent; color: var(--danger); border-color: #FECACA; }
+    .btn-danger-ghost:hover:not(:disabled) { background: var(--danger-soft); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .btn-xs { padding: 4px 8px; font-size: 11.5px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
+    .input, .select, .textarea {
+      inline-size: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 46, 68, 0.12);
+    }
+    .textarea { resize: vertical; min-block-size: 92px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--stone);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .badge-cobalt { background: var(--primary-soft); border-color: #CBD5E1; color: var(--primary); }
+    .badge-teal { background: var(--teal-soft); border-color: var(--teal-border); color: var(--brand-teal); }
+    .badge-clay { background: var(--clay-soft); border-color: var(--clay-border); color: var(--brand-clay); }
+    .badge-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--brand-amber); }
+    .badge-violet { background: var(--violet-soft); border-color: var(--violet-border); color: var(--brand-violet); }
+    .badge-danger { background: var(--danger-soft); border-color: #FECACA; color: var(--danger); }
+
+    /* =====================================================================
+       SIGN-IN GATE (Unboxed Architectural Canvas & Animated Orbital Logo)
+    ===================================================================== */
+    .auth-screen {
+      position: relative;
+      isolation: isolate;
+      overflow-x: hidden;
+      overflow-y: auto;
+      min-block-size: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: clamp(28px, 4.5vw, 56px);
+      background-color: #F6F3EC;
+      background-image:
+        radial-gradient(ellipse 68% 54% at 14% 18%, rgba(26, 46, 68, 0.08), transparent 62%),
+        radial-gradient(ellipse 58% 48% at 86% 80%, rgba(181, 82, 51, 0.08), transparent 62%),
+        radial-gradient(ellipse 52% 44% at 62% 16%, rgba(15, 118, 110, 0.065), transparent 60%),
+        linear-gradient(155deg, #FAF8F3 0%, #F2EEE4 55%, #EAE4D7 100%);
+    }
+    .auth-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: radial-gradient(rgba(20, 19, 17, 0.075) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at 48% 50%, #000 30%, transparent 88%);
+      pointer-events: none;
+    }
+    .auth-aurora {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .auth-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(80px);
+      opacity: 0.72;
+      will-change: transform;
+    }
+    .auth-orb-a {
+      inline-size: min(46vw, 540px);
+      block-size: min(46vw, 540px);
+      inset-block-start: -16%;
+      inset-inline-start: -10%;
+      background: radial-gradient(circle, rgba(26, 46, 68, 0.15) 0%, rgba(26, 46, 68, 0) 70%);
+    }
+    .auth-orb-b {
+      inline-size: min(42vw, 500px);
+      block-size: min(42vw, 500px);
+      inset-block-end: -18%;
+      inset-inline-end: -8%;
+      background: radial-gradient(circle, rgba(181, 82, 51, 0.15) 0%, rgba(181, 82, 51, 0) 70%);
+    }
+    .auth-orb-c {
+      inline-size: min(34vw, 400px);
+      block-size: min(34vw, 400px);
+      inset-block-start: 20%;
+      inset-inline-start: 38%;
+      background: radial-gradient(circle, rgba(15, 118, 110, 0.11) 0%, rgba(15, 118, 110, 0) 70%);
+    }
+    .auth-ambient-toggle {
+      position: fixed;
+      inset-block-start: 16px;
+      inset-inline-end: 20px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 19, 17, 0.14);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .auth-screen.is-paused *,
+    .auth-screen.is-paused *::before,
+    .auth-screen.is-paused *::after { animation-play-state: paused !important; }
+
+    .auth-stage {
+      position: relative;
+      inline-size: min(1240px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, 430px);
+      align-items: center;
+      gap: clamp(32px, 5vw, 72px);
+      background: transparent;
+    }
+    .auth-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-inline-size: 0;
+    }
+    .auth-logo-hero {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 3.2vw, 36px);
+    }
+    .auth-logo-orbit-stage {
+      position: relative;
+      flex: none;
+      inline-size: 218px;
+      block-size: 218px;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+    .auth-logo-halo {
+      position: absolute;
+      inset: 20px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.45) 45%, transparent 72%);
+      filter: blur(16px);
+      z-index: -1;
+    }
+    .auth-orbit-svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+    .orbit-ring-outer, .orbit-ring-inner { transform-origin: 110px 110px; }
+    .auth-logo-frame { position: relative; z-index: 2; display: grid; place-items: center; }
+    .auth-full-logo {
+      display: block;
+      inline-size: auto;
+      block-size: 122px;
+      aspect-ratio: 320 / 375;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 18px rgba(20, 19, 17, 0.12));
+    }
+    .auth-logo-meta { display: grid; gap: 10px; }
+    .auth-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(26, 46, 68, 0.18);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .auth-eyebrow-dot {
+      inline-size: 7px;
+      block-size: 7px;
+      border-radius: 50%;
+      background: var(--brand-clay);
+      box-shadow: 0 0 0 4px rgba(181, 82, 51, 0.18);
+    }
+    .auth-showcase h2 {
+      font-size: clamp(1.65rem, 1.25rem + 1.1vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+    .auth-title-accent { color: var(--brand-clay); }
+    .auth-showcase-lead { font-size: 14px; line-height: 1.6; color: var(--ink-secondary); max-inline-size: 52ch; }
+    .auth-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .auth-dir-row {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(20, 19, 17, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .auth-dir-row.is-wide { grid-column: 1 / -1; }
+    .auth-dir-row:hover { background: rgba(255, 255, 255, 0.98); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20, 19, 17, 0.06); }
+    .auth-dir-main { display: grid; gap: 2px; min-inline-size: 0; }
+    .auth-dir-name { display: inline-flex; align-items: center; gap: 8px; font-size: 12.75px; font-weight: 600; }
+    .auth-dir-pip { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--primary); flex: none; }
+    .auth-dir-pip.teal { background: var(--brand-teal); }
+    .auth-dir-pip.clay { background: var(--brand-clay); }
+    .auth-dir-pip.amber { background: var(--brand-amber); }
+    .auth-dir-host { font-size: 11px; color: var(--muted); }
+    .auth-dir-meta {
+      flex: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--canvas-soft);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 8px;
+    }
+    .auth-showcase-foot { font-size: 12px; color: var(--muted); }
+
+    /* Unboxed open sign-in column (NO card container) */
+    .auth-card {
+      inline-size: 100%;
+      background: transparent;
+      border: none;
+      border-inline-start: 1px solid rgba(20, 19, 17, 0.11);
+      padding: 8px 0 8px clamp(28px, 4vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .auth-form-stack { display: grid; gap: 20px; }
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block-end: 14px;
+      border-block-end: 1px solid rgba(20, 19, 17, 0.10);
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+      display: grid;
+      place-items: center;
+      padding: 4px;
+      overflow: hidden;
+    }
+    .brand-logo-img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
+    .brand-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; }
+    .auth-head h1 { font-size: clamp(1.35rem, 1.15rem + 0.45vw, 1.6rem); font-weight: 700; letter-spacing: -0.028em; margin-block-end: 6px; }
+    .auth-head p { font-size: 13px; color: var(--ink-secondary); }
+    .auth-card input[type="text"], .auth-card input[type="password"] {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 6px rgba(20, 19, 17, 0.04);
+      padding-block: 10.5px;
+    }
+    .input-with-btn { position: relative; }
+    .input-with-btn input { padding-inline-end: 40px; }
+    .input-eye {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 6px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+    }
+    .btn-submit-lg {
+      position: relative;
+      overflow: hidden;
+      inline-size: 100%;
+      padding-block: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1A2E44 0%, #102032 100%);
+      border: 1px solid #0E1B2B;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(26, 46, 68, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .btn-submit-lg::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: -45%;
+      inline-size: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-20deg) translateX(-120%);
+      pointer-events: none;
+    }
+    .btn-submit-lg:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-submit-lg:hover:not(:disabled)::after { animation: authSheen 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .notice-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      border: 1px solid #FECACA;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    @keyframes authStageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes authLogoFloat { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -6px, 0); } }
+    @keyframes authOrbitSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes authOrbitSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes authHaloBreath { 0%, 100% { opacity: 0.78; transform: scale(0.97); } 50% { opacity: 1; transform: scale(1.05); } }
+    @keyframes authNodeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes authOrbFloatA { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(34px, 24px, 0) scale(1.06); } }
+    @keyframes authOrbFloatB { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-36px, -22px, 0) scale(1.08); } }
+    @keyframes authOrbFloatC { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-20px, 22px, 0) scale(0.96); } }
+    @keyframes authPulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.2); } }
+    @keyframes authSheen { from { transform: skewX(-20deg) translateX(-120%); } to { transform: skewX(-20deg) translateX(420%); } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .auth-stage { animation: authStageIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .auth-logo-frame { animation: authLogoFloat 6.5s ease-in-out infinite; }
+      .auth-logo-halo { animation: authHaloBreath 5.5s ease-in-out infinite; }
+      .orbit-ring-outer { animation: authOrbitSpinCW 38s linear infinite; }
+      .orbit-ring-inner { animation: authOrbitSpinCCW 26s linear infinite; }
+      .auth-dir-row { animation: authNodeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--stagger, 0) * 65ms + 120ms); }
+      .auth-orb-a { animation: authOrbFloatA 18s ease-in-out infinite; }
+      .auth-orb-b { animation: authOrbFloatB 22s ease-in-out infinite; }
+      .auth-orb-c { animation: authOrbFloatC 16s ease-in-out infinite; }
+      .auth-eyebrow-dot { animation: authPulseDot 2.8s ease-in-out infinite; }
+    }
+
+    @media (max-width: 960px) {
+      .auth-stage { grid-template-columns: 1fr; max-inline-size: 560px; gap: 32px; }
+      .auth-card { order: -1; border-inline-start: none; border-block-end: 1px solid rgba(20, 19, 17, 0.11); padding: 0 0 28px; }
+      .auth-logo-hero { flex-direction: column; text-align: center; }
+      .auth-eyebrow { justify-self: center; }
+      .auth-directory { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================================
+       WORKSPACE INTERIOR (Color-balanced Cobalt, Terracotta & Teal)
+    ===================================================================== */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 262px minmax(0, 1fr);
+      min-block-size: 100dvh;
+      background:
+        radial-gradient(ellipse 60% 40% at 95% 0%, rgba(26, 46, 68, 0.055), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 20% 100%, rgba(181, 82, 51, 0.045), transparent 60%),
+        var(--canvas-soft);
+    }
+    .sidebar {
+      background: linear-gradient(180deg, #F6F3EC 0%, #EFEAE0 100%);
+      border-inline-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 14px;
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100dvh;
+    }
+    .sb-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 8px 16px;
+      border-block-end: 1px solid var(--border);
+    }
+    .sb-head img {
+      inline-size: 36px;
+      block-size: 36px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+    }
+    .sb-nav { display: grid; gap: 5px; margin-block-start: 16px; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: start;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.72); color: var(--ink); }
+    .nav-btn[aria-current="page"] {
+      background: linear-gradient(135deg, #1A2E44 0%, #102032 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(26, 46, 68, 0.18);
+    }
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(26, 46, 68, 0.1);
+      color: var(--primary);
+    }
+    .nav-btn[aria-current="page"] .nav-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .workspace { display: flex; flex-direction: column; min-inline-size: 0; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 26px;
+      border-block-end: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+    }
+    .view-pad { padding: 22px 26px 68px; display: grid; gap: 18px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      background: var(--canvas);
+    }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: minmax(0, 1fr); } }
+    .card {
+      background: transparent;
+      border: 0;
+      border-block-end: 1px solid var(--border);
+      border-radius: 0;
+      padding: 18px 0;
+      box-shadow: none;
+    }
+    .kpi-card {
+      padding: 16px 18px;
+      border-block-end: 0;
+      border-inline-start: 1px solid var(--border);
+      border-block-start: 3px solid var(--primary);
+      background: var(--canvas);
+    }
+    .kpi-card:first-child { border-inline-start: 0; }
+    .kpi-card.teal { border-block-start-color: var(--brand-teal); }
+    .kpi-card.clay { border-block-start-color: var(--brand-clay); }
+    .kpi-card.violet { border-block-start-color: var(--brand-violet); }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-val { font-family: var(--font-serif); font-size: 32px; font-weight: 500; line-height: 1.08; margin-block: 8px 4px; color: var(--ink); }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 28px; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--canvas); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 11px 12px; border-block-end: 1px solid var(--border); text-align: start; vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--canvas-soft); }
+    tr:last-child td { border-block-end: 0; }
+
+    .toast {
+      position: fixed;
+      inset-block-end: 20px;
+      inset-inline-end: 20px;
+      z-index: 90;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: minmax(0, 1fr); }
+      .sidebar { display: none; }
+      .topbar { padding: 12px 16px; }
+      .view-pad { padding: 16px 14px 82px; }
+      .mobile-nav {
+        position: fixed;
+        inset-block-end: 0;
+        inset-inline: 0;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-block-start: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        z-index: 30;
+      }
+      .mobile-nav button {
+        border: 0;
+        background: transparent;
+        padding: 11px 4px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .mobile-nav button[aria-current="page"] { color: var(--primary); }
+    }
+    @media (min-width: 901px) { .mobile-nav { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- UNBOXED EDITORIAL LOGIN -->
+  <section id="auth-view" class="auth-screen" aria-label="Acceso Dirección de Marketing">
+    <div class="auth-aurora" aria-hidden="true">
+      <div class="auth-orb auth-orb-a"></div>
+      <div class="auth-orb auth-orb-b"></div>
+      <div class="auth-orb auth-orb-c"></div>
+    </div>
+
+    <button type="button" id="btn-toggle-ambient" class="auth-ambient-toggle" aria-pressed="false">
+      <span id="ambient-toggle-label">Pausar animación</span>
+    </button>
+
+    <div class="auth-stage">
+      <aside class="auth-showcase">
+        <div class="auth-logo-hero">
+          <div class="auth-logo-orbit-stage">
+            <div class="auth-logo-halo" aria-hidden="true"></div>
+            <svg class="auth-orbit-svg" viewBox="0 0 220 220" aria-hidden="true">
+              <g class="orbit-ring-outer">
+                <circle cx="110" cy="110" r="102" fill="none" stroke="rgba(26, 46, 68, 0.22)" stroke-width="1" stroke-dasharray="6 7" />
+                <circle cx="110" cy="8" r="4" fill="#1A2E44" />
+                <circle cx="198" cy="161" r="3" fill="#B55233" />
+                <circle cx="22" cy="161" r="3" fill="#0F766E" />
+              </g>
+              <g class="orbit-ring-inner">
+                <circle cx="110" cy="110" r="84" fill="none" stroke="rgba(181, 82, 51, 0.24)" stroke-width="1" stroke-dasharray="2 6" />
+                <circle cx="194" cy="110" r="3.5" fill="#B55233" />
+                <circle cx="26" cy="110" r="2.5" fill="#1A2E44" />
+              </g>
+            </svg>
+            <div class="auth-logo-frame">
+              <img src="/brand-logo-transparent.png" alt="Logo oficial NeuroLabs Tech Solutions S.A.S." width="320" height="375" class="auth-full-logo" />
+            </div>
+          </div>
+
+          <div class="auth-logo-meta">
+            <div class="auth-eyebrow"><span class="auth-eyebrow-dot" aria-hidden="true"></span><span>NeuroLabs Growth</span></div>
+            <h2>Centro de <span class="auth-title-accent">Marketing</span></h2>
+            <p class="auth-showcase-lead">
+              Motor de atracción orgánica, campañas UTM, captura de leads y posicionamiento SEO conectado en vivo con todo el ecosistema.
+            </p>
+          </div>
+        </div>
+
+        <div class="auth-directory" aria-label="Canales de atracción activos">
+          <div class="auth-dir-row" style="--stagger:0">
+            <div class="auth-dir-main">
+              <span class="auth-dir-name"><span class="auth-dir-pip" aria-hidden="true"></span>Web Corporativa &amp; SEO</span>
+              <span class="auth-dir-host mono">neurolabsolutions.org/marketing-digital</span>
+            </div>
+            <span class="auth-dir-meta mono">Leads</span>
+          </div>
+          <div class="auth-dir-row" style="--stagger:1">
+            <div class="auth-dir-main">
+              <span class="auth-dir-name"><span class="auth-dir-pip teal" aria-hidden="true"></span>NeuroDoc Tráfico Masivo</span>
+              <span class="auth-dir-host mono">tools.neurolabsolutions.org</span>
+            </div>
+            <span class="auth-dir-meta mono">AdSense</span>
+          </div>
+          <div class="auth-dir-row" style="--stagger:2">
+            <div class="auth-dir-main">
+              <span class="auth-dir-name"><span class="auth-dir-pip clay" aria-hidden="true"></span>Puente Directo a Ventas</span>
+              <span class="auth-dir-host mono">comercial.neurolabsolutions.org</span>
+            </div>
+            <span class="auth-dir-meta mono">Pipeline</span>
+          </div>
+          <div class="auth-dir-row" style="--stagger:3">
+            <div class="auth-dir-main">
+              <span class="auth-dir-name"><span class="auth-dir-pip amber" aria-hidden="true"></span>Indexación Instantánea</span>
+              <span class="auth-dir-host mono">Google · Bing IndexNow</span>
+            </div>
+            <span class="auth-dir-meta mono">En vivo</span>
+          </div>
+        </div>
+
+        <div class="auth-showcase-foot">
+          Acceso exclusivo para la Dirección de Marketing. Cada sesión valida credenciales firmadas en <span class="mono">api.neurolabsolutions.org</span>.
+        </div>
+      </aside>
+
+      <div class="auth-card">
+        <div class="auth-form-stack">
+          <div class="auth-brand">
+            <div class="brand-lockup">
+              <div class="brand-mark">
+                <img src="/logo.png" alt="Isotipo NeuroLabs" class="brand-logo-img" />
+              </div>
+              <div>
+                <span class="brand-name">NeuroLabs Tech</span>
+                <span class="brand-sub">DIRECCIÓN DE MARKETING &amp; GROWTH</span>
+              </div>
+            </div>
+            <span class="badge badge-clay mono">MARKETING</span>
+          </div>
+
+          <div class="auth-head">
+            <h1>Ingresar al Centro de Mando</h1>
+            <p>Accede con tu usuario asignado para gestionar campañas UTM, leads, copys e indexación SEO.</p>
+          </div>
+
+          <div id="login-error" class="notice-box" hidden></div>
+
+          <form id="login-form" style="display:grid; gap:14px;">
+            <div class="field">
+              <label for="login-user">Usuario o correo corporativo</label>
+              <input id="login-user" class="input" type="text" placeholder="jafet o marketing@neurolabsolutions.org" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="login-pass">Contraseña</label>
+              <div class="input-with-btn">
+                <input id="login-pass" class="input" type="password" placeholder="Ingresa tu contraseña..." autocomplete="current-password" required />
+                <button type="button" id="btn-eye" class="input-eye" aria-label="Mostrar contraseña">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" id="btn-login" class="btn btn-submit-lg">
+              <span>Entrar al Área de Marketing</span>
+            </button>
+          </form>
+        </div>
+
+        <div style="font-size:11.5px; color:var(--muted); border-block-start:1px solid rgba(20, 19, 17, 0.10); padding-block-start:12px;">
+          Activación de clave disponible en <span class="mono">admin.neurolabsolutions.org → Área de Marketing</span>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSPACE -->
+  <div id="app-view" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div>
+        <div class="sb-head">
+          <img src="/brand-logo-transparent.png" alt="NeuroLabs" />
+          <div>
+            <strong style="font-size:13.5px; display:block;">NeuroLabs Marketing</strong>
+            <span class="mono" style="font-size:11px; color:var(--brand-clay);">Growth &amp; Captación</span>
+          </div>
+        </div>
+        <nav class="sb-nav" aria-label="Navegación Marketing">
+          <button type="button" class="nav-btn" data-tab="resumen" aria-current="page"><span>Centro de Mando</span><span id="cnt-visitas" class="nav-count">0</span></button>
+          <button type="button" class="nav-btn" data-tab="redes"><span>Redes &amp; Impulsos</span><span id="cnt-redes" class="nav-count">0</span></button>
+          <button type="button" class="nav-btn" data-tab="leads"><span>Leads &amp; Embudo</span><span id="cnt-leads" class="nav-count">0</span></button>
+          <button type="button" class="nav-btn" data-tab="campanas"><span>Campañas &amp; UTM</span><span id="cnt-camp" class="nav-count">0</span></button>
+          <button type="button" class="nav-btn" data-tab="contenidos"><span>Copys &amp; Contenido</span><span id="cnt-cnt" class="nav-count">0</span></button>
+          <button type="button" class="nav-btn" data-tab="seo"><span>Radar SEO &amp; AdSense</span></button>
+        </nav>
+      </div>
+      <div style="display:grid; gap:10px; border-block-start:1px solid var(--border); padding-block-start:14px;">
+        <div style="font-size:12px;">
+          <strong id="sb-user-name" style="display:block;">Jafet</strong>
+          <span id="sb-user-role" class="mono" style="font-size:11px; color:var(--muted);">Director de Marketing</span>
+        </div>
+        <button type="button" id="btn-logout" class="btn btn-secondary btn-sm">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div>
+          <h2 id="topbar-title" class="serif" style="font-size:23px;">Centro de Mando de Marketing</h2>
+          <p style="font-size:12px; color:var(--muted);">Atracción multicanal conectada con <span class="mono">neurolabsolutions.org</span>, <span class="mono">tools.neurolabsolutions.org</span> y Ventas.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="https://neurolabsolutions.org/marketing-digital" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ver Landing Marketing ↗</a>
+          <button type="button" id="btn-refresh" class="btn btn-primary btn-sm">Sincronizar</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: RESUMEN -->
+      <section id="tab-resumen" class="view-pad">
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-label">Visitas 30 días (Ecosistema)</div>
+            <div id="kpi-visitas" class="kpi-val">0</div>
+            <div id="kpi-visitas-sub" class="kpi-sub">Meta mes: 15,000</div>
+          </div>
+          <div class="card kpi-card teal">
+            <div class="kpi-label">Conversiones CTA / Formularios</div>
+            <div id="kpi-ctas" class="kpi-val">0</div>
+            <div id="kpi-conv-rate" class="kpi-sub">Tasa: 0%</div>
+          </div>
+          <div class="card kpi-card clay">
+            <div class="kpi-label">Leads Captados</div>
+            <div id="kpi-leads" class="kpi-val">0</div>
+            <div id="kpi-leads-sub" class="kpi-sub">0 nuevos sin contactar</div>
+          </div>
+          <div class="card kpi-card violet">
+            <div class="kpi-label">Pasados a Ventas (Richard)</div>
+            <div id="kpi-escalated" class="kpi-val">0</div>
+            <div id="kpi-camps-sub" class="kpi-sub">0 campañas activas</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-block-end:12px;">
+              <div>
+                <h3 style="font-size:15px;">Tendencia diaria de visitas (14 días)</h3>
+                <p style="font-size:12px; color:var(--muted);">Datos reales captados por Cloudflare Worker</p>
+              </div>
+              <span class="badge badge-teal">En vivo</span>
+            </div>
+            <svg id="chart-daily" viewBox="0 0 540 160" style="inline-size:100%; block-size:160px; display:block;"></svg>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px; margin-block-end:10px;">Tráfico por Sitio &amp; Acciones CTA</h3>
+            <div id="resumen-sites" style="display:grid; gap:8px; margin-block-end:14px;"></div>
+            <h4 style="font-size:12px; text-transform:uppercase; color:var(--muted); margin-block-end:6px;">Principales eventos de conversión</h4>
+            <div id="resumen-events" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:15px; margin-block-end:10px;">Top Páginas que más atraen</h3>
+            <div id="resumen-routes"></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15px; margin-block-end:10px;">Top Canales, Referrers &amp; Campañas UTM</h3>
+            <div id="resumen-sources"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1B: REDES SOCIALES & IMPULSOS -->
+      <section id="tab-redes" class="view-pad" hidden>
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-label">Alcance Total en Redes</div>
+            <div id="soc-kpi-alcance" class="kpi-val">0</div>
+            <div id="soc-kpi-alcance-avg" class="kpi-sub">Promedio / post: 0</div>
+          </div>
+          <div class="card kpi-card teal">
+            <div class="kpi-label">Vistas Totales / Promedio</div>
+            <div id="soc-kpi-vistas" class="kpi-val">0</div>
+            <div id="soc-kpi-vistas-avg" class="kpi-sub">Promedio / video o post: 0</div>
+          </div>
+          <div class="card kpi-card clay">
+            <div class="kpi-label">Likes &amp; Engagement (ER)</div>
+            <div id="soc-kpi-likes" class="kpi-val">0</div>
+            <div id="soc-kpi-er" class="kpi-sub">ER: 0% · 0 interacciones</div>
+          </div>
+          <div class="card kpi-card violet">
+            <div class="kpi-label">Inversión en Impulsos</div>
+            <div id="soc-kpi-inv" class="kpi-val">$0</div>
+            <div id="soc-kpi-cpm" class="kpi-sub">CPM: $0 · Clics bio/post: 0</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:15px; margin-block-end:10px;">Rendimiento por Red Social</h3>
+            <div id="soc-by-network" style="display:grid; gap:8px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px; margin-block-end:6px;">Simulador de Impulsos (Meta / TikTok Ads Colombia)</h3>
+            <p style="font-size:12px; color:var(--muted); margin-block-end:10px;">Estima alcance, vistas y clics antes de lanzar un impulso pago.</p>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>Red objetivo</label>
+                <select id="sim-soc-red" class="select">
+                  <option value="INSTAGRAM">Instagram Reels / Feed</option>
+                  <option value="FACEBOOK">Facebook Pauta Local</option>
+                  <option value="TIKTOK">TikTok Video Views</option>
+                  <option value="LINKEDIN">LinkedIn B2B</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Presupuesto impulso (COP)</label>
+                <input id="sim-soc-budget" class="input" type="number" min="20000" step="20000" value="200000" />
+              </div>
+            </div>
+            <div id="sim-soc-output" style="margin-block-start:12px; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--canvas-soft); display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-block-end:10px;">
+            <div>
+              <h3 style="font-size:15px;">Registrar o Actualizar Publicación / Impulso</h3>
+              <p style="font-size:12px; color:var(--muted);">Cada registro genera un enlace rastreable <span class="mono">/r/codigo</span> para medir clics reales desde bio o anuncio.</p>
+            </div>
+            <button type="button" id="btn-soc-reset" class="btn btn-secondary btn-xs">Limpiar formulario</button>
+          </div>
+          <form id="social-form" class="form-grid-2">
+            <input type="hidden" id="soc-id" />
+            <div class="field">
+              <label>Red Social *</label>
+              <select id="soc-red" class="select">
+                <option value="INSTAGRAM">Instagram</option>
+                <option value="FACEBOOK">Facebook</option>
+                <option value="TIKTOK">TikTok</option>
+                <option value="LINKEDIN">LinkedIn</option>
+                <option value="YOUTUBE">YouTube / Shorts</option>
+                <option value="WHATSAPP">WhatsApp Canales / Estados</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Formato *</label>
+              <select id="soc-formato" class="select">
+                <option value="REEL">Reel / Video Corto</option>
+                <option value="IMPULSO_PAUTA">Impulso Pagado (Boost/Ads)</option>
+                <option value="CARRUSEL">Carrusel Educativo</option>
+                <option value="POST">Post Imagen</option>
+                <option value="STORY">Historia / Estado</option>
+                <option value="VIDEO">Video Largo</option>
+              </select>
+            </div>
+            <div class="field"><label>Título de la pieza o campaña *</label><input id="soc-titulo" class="input" required placeholder="Ej. Reel Demo Factura DIAN en 10s" /></div>
+            <div class="field">
+              <label>Estado</label>
+              <select id="soc-estado" class="select">
+                <option value="ORGANICO">Orgánico</option>
+                <option value="IMPULSADO">Impulsado (Con pauta)</option>
+                <option value="PAUSADO">Pausado</option>
+                <option value="FINALIZADO">Finalizado</option>
+              </select>
+            </div>
+            <div class="field"><label>URL destino (web/WhatsApp)</label><input id="soc-dest" class="input" value="https://neurolabsolutions.org/marketing-digital" /></div>
+            <div class="field"><label>Código corto (/r/codigo)</label><input id="soc-code" class="input mono" placeholder="ig-erp-01" /></div>
+            <div class="field"><label>Alcance (Reach)</label><input id="soc-alcance" class="input" type="number" min="0" value="0" /></div>
+            <div class="field"><label>Vistas (Views)</label><input id="soc-vistas" class="input" type="number" min="0" value="0" /></div>
+            <div class="field"><label>Likes (Me gusta)</label><input id="soc-likes" class="input" type="number" min="0" value="0" /></div>
+            <div class="field"><label>Comentarios</label><input id="soc-com" class="input" type="number" min="0" value="0" /></div>
+            <div class="field"><label>Compartidos</label><input id="soc-comp" class="input" type="number" min="0" value="0" /></div>
+            <div class="field"><label>Guardados</label><input id="soc-guard" class="input" type="number" min="0" value="0" /></div>
+            <div class="field"><label>Inversión impulso (COP)</label><input id="soc-inv" class="input" type="number" min="0" step="10000" value="0" /></div>
+            <div class="field"><label>Fecha publicación</label><input id="soc-fecha" class="input" type="date" /></div>
+            <div class="field" style="grid-column:1 / -1;"><label>URL de la publicación / Notas</label><input id="soc-url" class="input" placeholder="https://instagram.com/reel/... o nota de segmentación" /></div>
+            <div style="grid-column:1 / -1; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-clay btn-sm">Guardar Publicación / Impulso</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px; margin-block-end:10px;">Historial de Publicaciones e Impulsos</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Publicación</th>
+                  <th>Alcance &amp; Vistas</th>
+                  <th>Likes &amp; ER</th>
+                  <th>Impulso &amp; Clics</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="social-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LEADS -->
+      <section id="tab-leads" class="view-pad" hidden>
+        <div class="card">
+          <h3 style="font-size:15px; margin-block-end:10px;">Registrar prospecto captado (WhatsApp, Redes o Pauta)</h3>
+          <form id="lead-form" class="form-grid-2">
+            <div class="field"><label>Nombre completo *</label><input id="lead-nombre" class="input" required placeholder="Ej. Carlos Mendoza" /></div>
+            <div class="field"><label>Empresa / Entidad</label><input id="lead-empresa" class="input" placeholder="Ej. Distribuidora Caribe" /></div>
+            <div class="field"><label>Teléfono / WhatsApp *</label><input id="lead-tel" class="input" placeholder="3001234567" /></div>
+            <div class="field"><label>Correo</label><input id="lead-correo" class="input" type="email" placeholder="gerencia@empresa.co" /></div>
+            <div class="field">
+              <label>Servicio de interés</label>
+              <select id="lead-servicio" class="select">
+                <option value="ERP_DIAN">ERP Contable DIAN</option>
+                <option value="AGENTE_IA">Agentes IA WhatsApp</option>
+                <option value="SGDEA_ALCALDIAS">SGDEA Ley 594 / Alcaldías</option>
+                <option value="SICP_PATRIMONIO">SICP Cultura / Inventario</option>
+                <option value="MARKETING_DIGITAL">Marketing Digital &amp; Web</option>
+                <option value="ECOMMERCE">E-Commerce / Portal Edge</option>
+                <option value="LMS_EDUCATIVO">Plataforma LMS Educativa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Canal de origen</label>
+              <select id="lead-canal" class="select">
+                <option value="WHATSAPP">WhatsApp Directo</option>
+                <option value="INSTAGRAM">Instagram / Reels</option>
+                <option value="FACEBOOK_ADS">Facebook / Meta Ads</option>
+                <option value="GOOGLE_SEO">Google Búsqueda / SEO</option>
+                <option value="LINKEDIN">LinkedIn B2B</option>
+                <option value="NEURODOC">NeuroDoc (tools)</option>
+                <option value="REFERIDO">Referido / Alianza</option>
+              </select>
+            </div>
+            <div class="field"><label>Ciudad</label><input id="lead-ciudad" class="input" placeholder="Barranquilla / Santa Marta" /></div>
+            <div class="field"><label>Valor estimado (COP)</label><input id="lead-valor" class="input" type="number" min="0" step="100000" value="1800000" /></div>
+            <div class="field" style="grid-column:1 / -1;"><label>Necesidad o nota</label><input id="lead-mensaje" class="input" placeholder="Busca facturación electrónica DIAN + control de inventario..." /></div>
+            <div style="grid-column:1 / -1; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-teal btn-sm">Guardar Lead en Embudo</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-block-end:12px;">
+            <h3 style="font-size:15px;">Bandeja de Leads &amp; Entrega a Ventas</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="lead-filter-status" class="select" style="inline-size:auto;">
+                <option value="ALL">Todos los estados</option>
+                <option value="NUEVO">Nuevos</option>
+                <option value="CONTACTADO">Contactados</option>
+                <option value="CALIFICADO">Calificados</option>
+                <option value="ENVIADO_COMERCIAL">Enviados a Richard</option>
+              </select>
+              <input id="lead-search" class="input" type="search" placeholder="Buscar nombre, empresa o ciudad..." style="inline-size:220px;" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Prospecto / Empresa</th>
+                  <th>Contacto</th>
+                  <th>Servicio &amp; Origen</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CAMPAÑAS & UTM -->
+      <section id="tab-campanas" class="view-pad" hidden>
+        <div class="card">
+          <h3 style="font-size:15px; margin-block-end:10px;">Constructor de Campañas &amp; Enlaces UTM Rastreables</h3>
+          <form id="campaign-form" class="form-grid-2">
+            <div class="field"><label>Nombre de campaña *</label><input id="camp-nombre" class="input" required placeholder="Ej. Pauta ERP Contadores Atlántico" /></div>
+            <div class="field">
+              <label>URL destino en ecosistema *</label>
+              <select id="camp-url" class="select">
+                <option value="https://neurolabsolutions.org/erp-dian">neurolabsolutions.org/erp-dian</option>
+                <option value="https://neurolabsolutions.org/agentes-ia">neurolabsolutions.org/agentes-ia</option>
+                <option value="https://neurolabsolutions.org/marketing-digital">neurolabsolutions.org/marketing-digital</option>
+                <option value="https://neurolabsolutions.org/gestion-documental-ley-594">neurolabsolutions.org/gestion-documental-ley-594</option>
+                <option value="https://neurolabsolutions.org/desarrollo-web-ecommerce">neurolabsolutions.org/desarrollo-web-ecommerce</option>
+                <option value="https://tools.neurolabsolutions.org/">tools.neurolabsolutions.org (NeuroDoc)</option>
+                <option value="https://tools.neurolabsolutions.org/unir-pdf">tools.neurolabsolutions.org/unir-pdf</option>
+                <option value="https://neurolabsolutions.org/">neurolabsolutions.org (Home)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Canal</label>
+              <select id="camp-canal" class="select">
+                <option value="GOOGLE_SEO">Google SEO / Búsqueda</option>
+                <option value="GOOGLE_ADS">Google Ads</option>
+                <option value="META_ADS">Meta Ads (FB/IG)</option>
+                <option value="INSTAGRAM">Instagram Orgánico / Reels</option>
+                <option value="WHATSAPP">WhatsApp Difusión</option>
+                <option value="LINKEDIN">LinkedIn B2B</option>
+                <option value="TIKTOK">TikTok</option>
+                <option value="NEURODOC">Tráfico NeuroDoc</option>
+              </select>
+            </div>
+            <div class="field"><label>utm_source *</label><input id="camp-source" class="input" value="instagram" required /></div>
+            <div class="field"><label>utm_medium *</label><input id="camp-medium" class="input" value="reel" required /></div>
+            <div class="field"><label>utm_campaign *</label><input id="camp-campaign" class="input" value="erp-dian-2027" required /></div>
+            <div class="field"><label>utm_content</label><input id="camp-content" class="input" placeholder="video-demo-1" /></div>
+            <div class="field"><label>Presupuesto (COP)</label><input id="camp-budget" class="input" type="number" min="0" step="50000" value="300000" /></div>
+            <div class="field" style="grid-column:1 / -1;">
+              <label>Vista previa enlace UTM rastreable</label>
+              <div style="display:flex; gap:8px;">
+                <input id="camp-preview" class="input mono" readonly />
+                <button type="button" id="btn-copy-utm" class="btn btn-secondary btn-sm">Copiar URL</button>
+              </div>
+            </div>
+            <div style="grid-column:1 / -1; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary btn-sm">Guardar Campaña en Neon</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px; margin-block-end:10px;">Campañas Activas y Registradas</h3>
+          <div id="campaigns-list" style="display:grid; gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ESTUDIO DE COPYS & CONTENIDO -->
+      <section id="tab-contenidos" class="view-pad" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:15px; margin-block-end:10px;">Generador Instantáneo de Copys &amp; Guiones de Venta</h3>
+            <div style="display:grid; gap:10px;">
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>Producto / Línea</label>
+                  <select id="gen-prod" class="select">
+                    <option value="ERP_DIAN">ERP Contable &amp; Facturación DIAN</option>
+                    <option value="AGENTE_IA">Agentes de IA para WhatsApp 24/7</option>
+                    <option value="SGDEA_ALCALDIAS">SGDEA Ley 594 para Alcaldías</option>
+                    <option value="NEURODOC">NeuroDoc PDF &amp; Documentos Gratis</option>
+                    <option value="MARKETING_DIGITAL">Marketing Digital, SEO &amp; Web</option>
+                    <option value="SICP_PATRIMONIO">SICP Inventario Público / Cultura</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Canal de publicación</label>
+                  <select id="gen-canal" class="select">
+                    <option value="WHATSAPP">WhatsApp Outbound / Estados</option>
+                    <option value="INSTAGRAM">Instagram Reel / Post</option>
+                    <option value="LINKEDIN">LinkedIn B2B / Gerencial</option>
+                    <option value="FACEBOOK">Facebook / Meta Ads</option>
+                    <option value="GOOGLE_ADS">Google Search Ads (Titulares)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Enfoque principal</label>
+                <select id="gen-angle" class="select">
+                  <option value="CONFIANZA">Seguridad, cumplimiento legal y respaldo real</option>
+                  <option value="AHORRO">Ahorro de costos y cero licencias abusivas</option>
+                  <option value="VELOCIDAD">Velocidad y automatización 24/7</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="btn-gen-copy" class="btn btn-clay btn-sm">Generar Copy Listo</button>
+                <button type="button" id="btn-copy-generated" class="btn btn-secondary btn-sm">Copiar texto</button>
+                <button type="button" id="btn-save-generated" class="btn btn-primary btn-sm">Guardar en Calendario</button>
+              </div>
+              <div class="field">
+                <label>Resultado editable</label>
+                <textarea id="gen-output" class="textarea" rows="8"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px; margin-block-end:10px;">Calendario &amp; Biblioteca de Contenidos</h3>
+            <div id="contents-list" style="display:grid; gap:10px; max-block-size:480px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: RADAR SEO, INDEXNOW & ADSENSE -->
+      <section id="tab-seo" class="view-pad" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:15px; margin-block-end:8px;">IndexNow en Vivo (Bing / Edge / DuckDuckGo / Yandex)</h3>
+            <p style="font-size:12.5px; color:var(--muted); margin-block-end:14px;">
+              Notifica al instante cuando publiques cambios en el sitio corporativo o en NeuroDoc sin esperar rastreos lentos.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btn-idx-web" class="btn btn-teal btn-sm">Enviar URLs neurolabsolutions.org</button>
+              <button type="button" id="btn-idx-tools" class="btn btn-secondary btn-sm">Enviar URLs tools.neurolabsolutions.org</button>
+            </div>
+            <div id="indexnow-result" class="mono" style="margin-block-start:12px; font-size:12px; color:var(--ink-secondary);"></div>
+
+            <hr style="border:0; border-block-start:1px solid var(--border); margin-block:16px;" />
+            <h4 style="font-size:13px; margin-block-end:8px;">Propiedades del Ecosistema</h4>
+            <div style="display:grid; gap:8px; font-size:12.5px;">
+              <div style="display:flex; justify-content:space-between;"><span>Web Corporativa &amp; SEO</span><a href="https://neurolabsolutions.org/sitemap.xml" target="_blank" class="mono">sitemap.xml ↗</a></div>
+              <div style="display:flex; justify-content:space-between;"><span>NeuroDoc (18 herramientas + CO)</span><a href="https://tools.neurolabsolutions.org/sitemap.xml" target="_blank" class="mono">sitemap.xml ↗</a></div>
+              <div style="display:flex; justify-content:space-between;"><span>AdSense Publisher ID</span><span id="seo-adsense-id" class="mono">ca-pub-8413991291102968</span></div>
+              <div style="display:flex; justify-content:space-between;"><span>Google Search Console</span><a href="https://search.google.com/search-console" target="_blank" class="mono">Abrir Consola ↗</a></div>
+              <div style="display:flex; justify-content:space-between;"><span>Bing Webmaster Tools</span><a href="https://www.bing.com/webmasters" target="_blank" class="mono">Abrir Bing ↗</a></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px; margin-block-end:10px;">Metas y Parámetros del Área de Marketing</h3>
+            <form id="mkt-config-form" style="display:grid; gap:10px;">
+              <div class="form-grid-2">
+                <div class="field"><label>Meta de Visitas / mes</label><input id="cfg-visitas" class="input" type="number" min="100" /></div>
+                <div class="field"><label>Meta de Leads / mes</label><input id="cfg-leads" class="input" type="number" min="1" /></div>
+                <div class="field"><label>Presupuesto pauta (COP)</label><input id="cfg-budget" class="input" type="number" min="0" step="50000" /></div>
+                <div class="field"><label>WhatsApp receptor leads</label><input id="cfg-wa" class="input" type="text" /></div>
+              </div>
+              <div class="field"><label>Directriz estratégica</label><textarea id="cfg-notes" class="textarea" rows="4"></textarea></div>
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary btn-sm">Guardar Metas</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" hidden>
+    <button type="button" data-tab="resumen" aria-current="page">Mando</button>
+    <button type="button" data-tab="redes">Redes</button>
+    <button type="button" data-tab="leads">Leads</button>
+    <button type="button" data-tab="campanas">UTM</button>
+    <button type="button" data-tab="contenidos">Copys</button>
+    <button type="button" data-tab="seo">SEO</button>
+  </nav>
+
+  <script>
+    const API_BASE = 'https://api.neurolabsolutions.org';
+    const TOKEN_KEY = 'neurolabs_marketing_token_v1';
+    const $ = (id) => document.getElementById(id);
+
+    const state = {
+      token: localStorage.getItem(TOKEN_KEY) || '',
+      user: null,
+      data: null,
+      activeTab: 'resumen',
+    };
+
+    $('btn-toggle-ambient').addEventListener('click', () => {
+      const paused = $('auth-view').classList.toggle('is-paused');
+      $('btn-toggle-ambient').setAttribute('aria-pressed', paused ? 'true' : 'false');
+      $('ambient-toggle-label').textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+    });
+
+    $('btn-eye').addEventListener('click', () => {
+      const inp = $('login-pass');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    function esc(v) {
+      return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function cop(n) {
+      return '$' + Math.round(Number(n || 0)).toLocaleString('es-CO');
+    }
+
+    async function api(path, opts = {}) {
+      const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+      if (state.token) headers['Authorization'] = `Bearer ${state.token}`;
+      const res = await fetch(`${API_BASE}${path}`, { ...opts, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (res.status === 401 && path !== '/marketing/auth/login') logout();
+        throw new Error(data.error || `Error HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function logout() {
+      state.token = '';
+      state.user = null;
+      localStorage.removeItem(TOKEN_KEY);
+      $('app-view').hidden = true;
+      $('mobile-nav').hidden = true;
+      $('auth-view').hidden = false;
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      ['resumen', 'redes', 'leads', 'campanas', 'contenidos', 'seo'].forEach((t) => {
+        $(`tab-${t}`).hidden = t !== tabId;
+      });
+      document.querySelectorAll('[data-tab]').forEach((b) => {
+        b.setAttribute('aria-current', b.dataset.tab === tabId ? 'page' : 'false');
+      });
+      const titles = {
+        resumen: 'Centro de Mando de Marketing',
+        redes: 'Redes Sociales, Alcance & Impulsos',
+        leads: 'Embudo de Leads & Captación',
+        campanas: 'Campañas & Generador UTM Pro',
+        contenidos: 'Estudio de Copys & Calendario Editorial',
+        seo: 'Radar SEO, IndexNow & AdSense',
+      };
+      $('topbar-title').textContent = titles[tabId] || 'Marketing';
+    }
+
+    document.querySelectorAll('[data-tab]').forEach((b) => {
+      b.addEventListener('click', () => switchTab(b.dataset.tab));
+    });
+
+    async function loadOverview(silent = false) {
+      const data = await api('/marketing/overview', { method: 'GET' });
+      state.data = data;
+      state.user = data.user;
+      renderAll();
+      if (!silent) showToast('Datos de Marketing sincronizados.');
+    }
+
+    function renderDailyChart(series) {
+      const svg = $('chart-daily');
+      if (!series || series.length === 0) {
+        svg.innerHTML = '<text x="270" y="85" text-anchor="middle" fill="#6E685E" font-size="13">Aún no hay visitas registradas en los últimos 14 días</text>';
+        return;
+      }
+      const w = 540, h = 160, padX = 22, padY = 20;
+      const max = Math.max(1, ...series.map((d) => Number(d.visitas || 0)));
+      const step = series.length > 1 ? (w - padX * 2) / (series.length - 1) : 0;
+      const pts = series.map((d, i) => {
+        const x = padX + i * step;
+        const y = h - padY - ((Number(d.visitas || 0) / max) * (h - padY * 2));
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      const circles = series.map((d, i) => {
+        const x = padX + i * step;
+        const y = h - padY - ((Number(d.visitas || 0) / max) * (h - padY * 2));
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="#B55233"><title>${d.fecha}: ${d.visitas} visitas</title></circle>`;
+      }).join('');
+      svg.innerHTML = `
+        <line x1="${padX}" y1="${h-padY}" x2="${w-padX}" y2="${h-padY}" stroke="#E2DDD2" />
+        <polyline fill="none" stroke="#1A2E44" stroke-width="2.5" stroke-linejoin="round" points="${pts}" />
+        ${circles}
+      `;
+    }
+
+    function renderAll() {
+      const d = state.data;
+      if (!d) return;
+      const k = d.kpis || {};
+      const cfg = d.config || {};
+      const t = d.traffic || {};
+
+      $('sb-user-name').textContent = state.user?.nombreCompleto || 'Jafet';
+      $('sb-user-role').textContent = state.user?.cargo || 'Director de Marketing';
+
+      $('cnt-visitas').textContent = String(k.visitas30d || 0);
+      $('cnt-redes').textContent = String((d.socialPosts || []).length);
+      $('cnt-leads').textContent = String(k.leadsTotal || 0);
+      $('cnt-camp').textContent = String((d.campaigns || []).length);
+      $('cnt-cnt').textContent = String((d.contents || []).length);
+
+      $('kpi-visitas').textContent = Number(k.visitas30d || 0).toLocaleString('es-CO');
+      $('kpi-visitas-sub').textContent = `Meta mes: ${Number(cfg.metaVisitasMes || 15000).toLocaleString('es-CO')}`;
+      $('kpi-ctas').textContent = Number(k.ctas30d || 0).toLocaleString('es-CO');
+      $('kpi-conv-rate').textContent = `Tasa conversión: ${k.tasaConversionPct || 0}%`;
+      $('kpi-leads').textContent = String(k.leadsTotal || 0);
+      $('kpi-leads-sub').textContent = `${k.leadsNuevos || 0} nuevos por atender`;
+      $('kpi-escalated').textContent = String(k.leadsEnviadosComercial || 0);
+      $('kpi-camps-sub').textContent = `${k.campanasActivas || 0} campañas activas`;
+
+      renderDailyChart(t.dailySeries || []);
+
+      $('resumen-sites').innerHTML = (t.sites || []).length === 0
+        ? '<p style="color:var(--muted); font-size:12.5px;">Sin tráfico registrado aún.</p>'
+        : t.sites.map((s) => `
+            <div style="display:flex; justify-content:space-between; padding:8px 10px; border:1px solid var(--border); border-radius:6px; background:var(--canvas-soft);">
+              <strong class="mono" style="font-size:12px;">${esc(s.siteId)}</strong>
+              <span class="mono" style="font-size:12px; color:var(--primary);">${s.pageviews} visitas · ${s.conversions} CTAs</span>
+            </div>`).join('');
+
+      $('resumen-events').innerHTML = (t.topEvents || []).length === 0
+        ? '<span style="color:var(--muted); font-size:12px;">Sin clics CTA aún.</span>'
+        : t.topEvents.map((e) => `<span class="badge badge-cobalt">${esc(e.evento)} · ${e.total}</span>`).join('');
+
+      $('resumen-routes').innerHTML = (t.topRoutes || []).length === 0
+        ? '<p style="color:var(--muted); font-size:12.5px;">Sin rutas aún.</p>'
+        : t.topRoutes.map((r) => `
+            <div style="display:flex; justify-content:space-between; padding:7px 0; border-block-end:1px solid var(--border); font-size:12.5px;">
+              <span class="mono">${esc(r.siteId)}: ${esc(r.ruta)}</span>
+              <strong class="mono">${r.visitas}</strong>
+            </div>`).join('');
+
+      $('resumen-sources').innerHTML = (t.topSources || []).length === 0
+        ? '<p style="color:var(--muted); font-size:12.5px;">Sin referrers o UTMs aún.</p>'
+        : t.topSources.map((s) => `
+            <div style="display:flex; justify-content:space-between; padding:7px 0; border-block-end:1px solid var(--border); font-size:12.5px;">
+              <span class="mono">${esc(s.origen)}</span>
+              <strong class="mono">${s.visitas}</strong>
+            </div>`).join('');
+
+      renderLeads();
+      renderCampaigns();
+      renderContents();
+      renderSocial();
+
+      $('seo-adsense-id').textContent = cfg.adsensePubId || 'ca-pub-8413991291102968';
+      $('cfg-visitas').value = String(cfg.metaVisitasMes || 15000);
+      $('cfg-leads').value = String(cfg.metaLeadsMes || 45);
+      $('cfg-budget').value = String(cfg.presupuestoPautaCop || 1200000);
+      $('cfg-wa').value = String(cfg.whatsappComercial || '573001234567');
+      $('cfg-notes').value = String(cfg.notasDireccion || '');
+    }
+
+    function renderLeads() {
+      const leads = state.data?.leads || [];
+      const st = $('lead-filter-status').value;
+      const q = $('lead-search').value.trim().toLowerCase();
+      const filtered = leads.filter((l) => {
+        if (st !== 'ALL' && l.estado !== st) return false;
+        if (q && !(`${l.nombre} ${l.empresa} ${l.ciudad} ${l.servicio}`).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      $('leads-tbody').innerHTML = filtered.length === 0
+        ? '<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:24px;">No hay leads para este filtro.</td></tr>'
+        : filtered.map((l) => {
+            const waNum = String(l.telefono || '').replace(/\D/g, '');
+            const waHref = waNum ? `https://wa.me/${waNum.startsWith('57') ? waNum : '57' + waNum}?text=${encodeURIComponent(`Hola ${l.nombre}, te escribimos de NeuroLabs Tech Solutions sobre ${l.servicio}.`)}` : '#';
+            const badgeCls = l.estado === 'ENVIADO_COMERCIAL' || l.estado === 'GANADO' ? 'badge-teal' : l.estado === 'NUEVO' ? 'badge-amber' : 'badge-cobalt';
+            return `
+              <tr>
+                <td>
+                  <strong>${esc(l.nombre)}</strong>
+                  <div style="font-size:12px; color:var(--muted);">${esc(l.empresa || 'Particular')} · ${esc(l.ciudad || l.pais || 'CO')}</div>
+                  ${l.mensaje ? `<div style="font-size:11.5px; color:var(--ink-secondary); margin-block-start:4px;">${esc(l.mensaje)}</div>` : ''}
+                </td>
+                <td class="mono" style="font-size:12px;">
+                  <div>${esc(l.telefono || '—')}</div>
+                  <div style="color:var(--muted);">${esc(l.correo || '—')}</div>
+                </td>
+                <td>
+                  <span class="badge badge-cobalt">${esc(l.servicio)}</span>
+                  <div class="mono" style="font-size:11px; color:var(--muted); margin-block-start:4px;">${esc(l.canal)} ${l.utmCampaign ? '· ' + esc(l.utmCampaign) : ''}</div>
+                </td>
+                <td><span class="badge ${badgeCls}">${esc(l.estado)}</span></td>
+                <td>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    ${waNum ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs">WhatsApp</a>` : ''}
+                    ${l.estado !== 'ENVIADO_COMERCIAL' ? `<button type="button" class="btn btn-teal btn-xs" data-escalate="${esc(l.id)}">Pasar a Richard</button>` : '<span class="mono" style="font-size:11px; color:var(--brand-teal);">En Ventas</span>'}
+                    <button type="button" class="btn btn-danger-ghost btn-xs" data-del-lead="${esc(l.id)}">Eliminar</button>
+                  </div>
+                </td>
+              </tr>`;
+          }).join('');
+    }
+
+    function renderCampaigns() {
+      const camps = state.data?.campaigns || [];
+      $('campaigns-list').innerHTML = camps.length === 0
+        ? '<p style="color:var(--muted);">Sin campañas creadas.</p>'
+        : camps.map((c) => `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--canvas-soft);">
+              <div style="min-inline-size:240px; flex:1;">
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  <strong>${esc(c.nombre)}</strong>
+                  <span class="badge badge-teal">${esc(c.estado)}</span>
+                  <span class="badge badge-cobalt">${esc(c.canal)}</span>
+                </div>
+                <div class="mono" style="font-size:11.5px; color:var(--muted); margin-block-start:4px; word-break:break-all;">${esc(c.urlFinal)}</div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="mono" style="font-size:12px;">${cop(c.presupuestoCop)}</span>
+                <button type="button" class="btn btn-secondary btn-xs" data-copy-url="${esc(c.urlFinal)}">Copiar link</button>
+                <button type="button" class="btn btn-danger-ghost btn-xs" data-del-camp="${esc(c.id)}">Borrar</button>
+              </div>
+            </div>`).join('');
+    }
+
+    function renderContents() {
+      const cnts = state.data?.contents || [];
+      $('contents-list').innerHTML = cnts.length === 0
+        ? '<p style="color:var(--muted);">Sin contenidos guardados.</p>'
+        : cnts.map((c) => `
+            <div style="padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--canvas-soft);">
+              <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                <strong>${esc(c.titulo)}</strong>
+                <span class="badge badge-violet">${esc(c.canal)}</span>
+              </div>
+              <p style="font-size:12.5px; color:var(--ink-secondary); margin-block:6px; white-space:pre-wrap;">${esc(c.copyTexto)}</p>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="mono" style="font-size:11px; color:var(--muted);">${esc(c.fechaProgramada)}</span>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-xs" data-copy-text="${esc(c.copyTexto)}">Copiar</button>
+                  <button type="button" class="btn btn-danger-ghost btn-xs" data-del-cnt="${esc(c.id)}">Borrar</button>
+                </div>
+              </div>
+            </div>`).join('');
+    }
+
+    function updateUtmPreview() {
+      try {
+        const u = new URL($('camp-url').value);
+        const s = $('camp-source').value.trim();
+        const m = $('camp-medium').value.trim();
+        const c = $('camp-campaign').value.trim();
+        const ct = $('camp-content').value.trim();
+        if (s) u.searchParams.set('utm_source', s);
+        if (m) u.searchParams.set('utm_medium', m);
+        if (c) u.searchParams.set('utm_campaign', c);
+        if (ct) u.searchParams.set('utm_content', ct);
+        $('camp-preview').value = u.toString();
+      } catch {
+        $('camp-preview').value = $('camp-url').value;
+      }
+    }
+    ['camp-url','camp-source','camp-medium','camp-campaign','camp-content'].forEach((id) => {
+      $(id).addEventListener('input', updateUtmPreview);
+      $(id).addEventListener('change', updateUtmPreview);
+    });
+    updateUtmPreview();
+
+    $('btn-copy-utm').addEventListener('click', () => {
+      navigator.clipboard.writeText($('camp-preview').value);
+      showToast('Enlace UTM copiado al portapapeles.');
+    });
+
+    $('btn-gen-copy').addEventListener('click', () => {
+      const prod = $('gen-prod').value;
+      const canal = $('gen-canal').value;
+      const angle = $('gen-angle').value;
+      const prodMap = {
+        ERP_DIAN: {
+          name: 'NeuroLabs ERP Contable + Facturación DIAN',
+          url: 'https://neurolabsolutions.org/erp-dian',
+          hook: 'Factura electrónica UBL 2.1, Nómina y Partida Doble PUC/NIIF en piloto automático.',
+        },
+        AGENTE_IA: {
+          name: 'Agentes Comerciales de IA para WhatsApp 24/7',
+          url: 'https://neurolabsolutions.org/agentes-ia',
+          hook: 'Responde clientes en 3 segundos usando únicamente tu catálogo y precios reales.',
+        },
+        SGDEA_ALCALDIAS: {
+          name: 'SGDEA Ley 594 / AGN para Alcaldías y Secretarías',
+          url: 'https://neurolabsolutions.org/gestion-documental-ley-594',
+          hook: 'Radicación consecutiva, TRD y sellado criptográfico SHA-256 sin licencias Oracle.',
+        },
+        NEURODOC: {
+          name: 'NeuroDoc · 18 Herramientas PDF y Documentos Colombia Gratis',
+          url: 'https://tools.neurolabsolutions.org/',
+          hook: 'Une, comprime, convierte PDF a Word y genera documentos de Colombia directo en tu navegador.',
+        },
+        MARKETING_DIGITAL: {
+          name: 'NeuroLabs Growth · Web Edge, SEO y Captación',
+          url: 'https://neurolabsolutions.org/marketing-digital',
+          hook: 'Páginas rápidas sobre Cloudflare que posicionan en Google e inspiran confianza real.',
+        },
+        SICP_PATRIMONIO: {
+          name: 'SICP Control Patrimonial e Inventario Público',
+          url: 'https://neurolabsolutions.org/portfolio',
+          hook: 'Actas de traslado, cuentadantes, préstamos y Paz y Salvo con QR verificable.',
+        },
+      };
+      const angleTxt = {
+        CONFIANZA: 'Con seguridad TLS 1.3, respaldo en PostgreSQL y soporte directo en Colombia.',
+        AHORRO: 'Sin cobros ocultos por cada usuario ni plugins lentos o vulnerables.',
+        VELOCIDAD: 'Implementación ágil lista para producir desde la primera semana.',
+      };
+      const p = prodMap[prod] || prodMap.ERP_DIAN;
+      const utm = `${p.url}?utm_source=${canal.toLowerCase()}&utm_medium=campaign&utm_campaign=${prod.toLowerCase()}`;
+      let txt = '';
+      if (canal === 'WHATSAPP') {
+        txt = `Hola! Soy parte del equipo de NeuroLabs Tech Solutions.\n\nTe comparto ${p.name}: ${p.hook} ${angleTxt[angle]}\n\nPuedes revisarlo aquí: ${utm}\n\n¿Te agendamos una demo rápida de 15 minutos esta semana?`;
+      } else if (canal === 'GOOGLE_ADS') {
+        txt = `Titular 1: ${p.name}\nTitular 2: Seguridad y Soporte en Colombia\nTitular 3: Solicita Demo Gratis Hoy\nDescripción: ${p.hook} ${angleTxt[angle]}\nURL Final: ${utm}`;
+      } else {
+        txt = `🚀 ${p.name}\n\n${p.hook}\n${angleTxt[angle]}\n\n👉 Conoce más y solicita tu diagnóstico aquí:\n${utm}\n\n#NeuroLabs #Colombia #SoftwareEmpresarial #${prod}`;
+      }
+      $('gen-output').value = txt;
+    });
+
+    $('btn-copy-generated').addEventListener('click', () => {
+      if (!$('gen-output').value.trim()) return;
+      navigator.clipboard.writeText($('gen-output').value);
+      showToast('Copy copiado.');
+    });
+
+    $('btn-save-generated').addEventListener('click', async () => {
+      const txt = $('gen-output').value.trim();
+      if (!txt) return showToast('Genera o escribe un copy primero.');
+      try {
+        await api('/marketing/contents', {
+          method: 'POST',
+          body: JSON.stringify({
+            titulo: `${$('gen-canal').value} · ${$('gen-prod').value}`,
+            canal: $('gen-canal').value,
+            producto: $('gen-prod').value,
+            estado: 'LISTO',
+            copyTexto: txt,
+          }),
+        });
+        await loadOverview(true);
+        showToast('Contenido guardado en calendario.');
+      } catch (err) { showToast(err.message); }
+    });
+
+    $('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('login-error').hidden = true;
+      $('btn-login').disabled = true;
+      try {
+        const res = await api('/marketing/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            usuario: $('login-user').value.trim(),
+            password: $('login-pass').value,
+          }),
+        });
+        state.token = res.token;
+        localStorage.setItem(TOKEN_KEY, res.token);
+        $('auth-view').hidden = true;
+        $('app-view').hidden = false;
+        $('mobile-nav').hidden = false;
+        await loadOverview(true);
+      } catch (err) {
+        $('login-error').textContent = err.message;
+        $('login-error').hidden = false;
+      } finally {
+        $('btn-login').disabled = false;
+      }
+    });
+
+    $('btn-logout').addEventListener('click', logout);
+    $('btn-refresh').addEventListener('click', () => loadOverview(false));
+    $('lead-filter-status').addEventListener('change', renderLeads);
+    $('lead-search').addEventListener('input', renderLeads);
+
+    $('lead-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/marketing/leads', {
+          method: 'POST',
+          body: JSON.stringify({
+            nombre: $('lead-nombre').value.trim(),
+            empresa: $('lead-empresa').value.trim(),
+            telefono: $('lead-tel').value.trim(),
+            correo: $('lead-correo').value.trim(),
+            servicio: $('lead-servicio').value,
+            canal: $('lead-canal').value,
+            ciudad: $('lead-ciudad').value.trim(),
+            valorEstimadoCop: Number($('lead-valor').value || 0),
+            mensaje: $('lead-mensaje').value.trim(),
+          }),
+        });
+        e.target.reset();
+        await loadOverview(true);
+        showToast('Lead guardado en el embudo.');
+      } catch (err) { showToast(err.message); }
+    });
+
+    $('campaign-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/marketing/campaigns', {
+          method: 'POST',
+          body: JSON.stringify({
+            nombre: $('camp-nombre').value.trim(),
+            urlDestino: $('camp-url').value,
+            canal: $('camp-canal').value,
+            utmSource: $('camp-source').value.trim(),
+            utmMedium: $('camp-medium').value.trim(),
+            utmCampaign: $('camp-campaign').value.trim(),
+            utmContent: $('camp-content').value.trim(),
+            presupuestoCop: Number($('camp-budget').value || 0),
+          }),
+        });
+        await loadOverview(true);
+        showToast('Campaña UTM guardada en Neon.');
+      } catch (err) { showToast(err.message); }
+    });
+
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      try {
+        if (btn.dataset.escalate) {
+          await api('/marketing/leads/escalate', { method: 'POST', body: JSON.stringify({ leadId: btn.dataset.escalate }) });
+          await loadOverview(true);
+          showToast('Lead enviado al pipeline de Richard (Comercial).');
+        } else if (btn.dataset.delLead) {
+          await api(`/marketing/leads?id=${encodeURIComponent(btn.dataset.delLead)}`, { method: 'DELETE' });
+          await loadOverview(true);
+          showToast('Lead eliminado.');
+        } else if (btn.dataset.copyUrl) {
+          navigator.clipboard.writeText(btn.dataset.copyUrl);
+          showToast('URL copiada.');
+        } else if (btn.dataset.delCamp) {
+          await api(`/marketing/campaigns?id=${encodeURIComponent(btn.dataset.delCamp)}`, { method: 'DELETE' });
+          await loadOverview(true);
+          showToast('Campaña eliminada.');
+        } else if (btn.dataset.copyText) {
+          navigator.clipboard.writeText(btn.dataset.copyText);
+          showToast('Copy copiado.');
+        } else if (btn.dataset.delCnt) {
+          await api(`/marketing/contents?id=${encodeURIComponent(btn.dataset.delCnt)}`, { method: 'DELETE' });
+          await loadOverview(true);
+          showToast('Contenido eliminado.');
+        } else if (btn.dataset.editSoc) {
+          const post = (state.data?.socialPosts || []).find((p) => p.id === btn.dataset.editSoc);
+          if (post) {
+            $('soc-id').value = post.id;
+            $('soc-red').value = post.red;
+            $('soc-formato').value = post.formato;
+            $('soc-titulo').value = post.titulo;
+            $('soc-estado').value = post.estado;
+            $('soc-dest').value = post.urlDestino || '';
+            $('soc-code').value = post.shortCode || '';
+            $('soc-alcance').value = String(post.alcance || 0);
+            $('soc-vistas').value = String(post.vistas || 0);
+            $('soc-likes').value = String(post.likes || 0);
+            $('soc-com').value = String(post.comentarios || 0);
+            $('soc-comp').value = String(post.compartidos || 0);
+            $('soc-guard').value = String(post.guardados || 0);
+            $('soc-inv').value = String(post.inversionImpulsoCop || 0);
+            $('soc-fecha').value = post.fechaPublicacion || '';
+            $('soc-url').value = post.urlPost || '';
+            $('soc-titulo').focus();
+          }
+        } else if (btn.dataset.delSoc) {
+          await api(`/marketing/social?id=${encodeURIComponent(btn.dataset.delSoc)}`, { method: 'DELETE' });
+          await loadOverview(true);
+          showToast('Publicación social eliminada.');
+        }
+      } catch (err) { showToast(err.message); }
+    });
+
+    function renderSocial() {
+      const sk = state.data?.socialKpis || {};
+      const posts = state.data?.socialPosts || [];
+      const byNet = state.data?.socialByNetwork || [];
+
+      $('soc-kpi-alcance').textContent = Number(sk.alcanceTotal || 0).toLocaleString('es-CO');
+      $('soc-kpi-alcance-avg').textContent = `Promedio / post: ${Number(sk.alcancePromedio || 0).toLocaleString('es-CO')}`;
+      $('soc-kpi-vistas').textContent = Number(sk.vistasTotal || 0).toLocaleString('es-CO');
+      $('soc-kpi-vistas-avg').textContent = `Promedio de vistas: ${Number(sk.vistasPromedio || 0).toLocaleString('es-CO')}`;
+      $('soc-kpi-likes').textContent = Number(sk.likesTotal || 0).toLocaleString('es-CO');
+      $('soc-kpi-er').textContent = `ER: ${sk.engagementRatePct || 0}% · ${Number(sk.interaccionesTotal || 0).toLocaleString('es-CO')} interacciones`;
+      $('soc-kpi-inv').textContent = cop(sk.inversionImpulsosCop || 0);
+      $('soc-kpi-cpm').textContent = `CPM: ${cop(sk.cpmCop || 0)} · Clics enlace: ${sk.clicsSocialTotal || 0}`;
+
+      $('soc-by-network').innerHTML = byNet.length === 0
+        ? '<p style="color:var(--muted); font-size:12.5px;">Registra tus primeros Reels, posts o impulsos para ver comparativa por red.</p>'
+        : byNet.map((n) => `
+            <div style="padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--canvas-soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div>
+                <strong>${esc(n.red)}</strong>
+                <div class="mono" style="font-size:11.5px; color:var(--muted);">${n.posts} posts (${n.impulsados} impulsos) · Prom. ${Number(n.vistasPromedio).toLocaleString('es-CO')} vistas</div>
+              </div>
+              <div class="mono" style="text-align:right; font-size:12px;">
+                <div>Alcance ${Number(n.alcance).toLocaleString('es-CO')} · Likes ${Number(n.likes).toLocaleString('es-CO')}</div>
+                <span class="badge badge-teal">ER ${n.erPct}%</span>
+              </div>
+            </div>`).join('');
+
+      $('social-tbody').innerHTML = posts.length === 0
+        ? '<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:24px;">Aún no hay publicaciones o impulsos registrados.</td></tr>'
+        : posts.map((p) => {
+            const inter = Number(p.likes||0)+Number(p.comentarios||0)+Number(p.compartidos||0)+Number(p.guardados||0);
+            const er = Number(p.alcance||0) > 0 ? ((inter / Number(p.alcance)) * 100).toFixed(2) : '0.00';
+            const trackUrl = `https://api.neurolabsolutions.org/r/${p.shortCode || p.id}`;
+            return `
+              <tr>
+                <td>
+                  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                    <span class="badge badge-cobalt">${esc(p.red)}</span>
+                    <span class="badge ${p.estado === 'IMPULSADO' ? 'badge-clay' : ''}">${esc(p.estado)}</span>
+                  </div>
+                  <strong style="display:block; margin-block-start:4px;">${esc(p.titulo)}</strong>
+                  <div class="mono" style="font-size:11px; color:var(--muted);">${esc(p.fechaPublicacion)} · ${esc(p.formato)}</div>
+                </td>
+                <td class="mono" style="font-size:12px;">
+                  <div>Alcance: <strong>${Number(p.alcance||0).toLocaleString('es-CO')}</strong></div>
+                  <div>Vistas: <strong>${Number(p.vistas||0).toLocaleString('es-CO')}</strong></div>
+                </td>
+                <td class="mono" style="font-size:12px;">
+                  <div>Likes: <strong>${Number(p.likes||0).toLocaleString('es-CO')}</strong> · ER ${er}%</div>
+                  <div style="color:var(--muted);">Com ${p.comentarios||0} · Comp ${p.compartidos||0} · Guard ${p.guardados||0}</div>
+                </td>
+                <td class="mono" style="font-size:12px;">
+                  <div>${cop(p.inversionImpulsoCop || 0)}</div>
+                  <div style="color:var(--brand-teal);">${p.clics || 0} clics en /r/${esc(p.shortCode || '')}</div>
+                </td>
+                <td>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-secondary btn-xs" data-copy-url="${esc(trackUrl)}">Copiar /r/</button>
+                    <button type="button" class="btn btn-primary btn-xs" data-edit-soc="${esc(p.id)}">Actualizar</button>
+                    <button type="button" class="btn btn-danger-ghost btn-xs" data-del-soc="${esc(p.id)}">Borrar</button>
+                  </div>
+                </td>
+              </tr>`;
+          }).join('');
+    }
+
+    function updateBoostSim() {
+      const red = $('sim-soc-red').value;
+      const budget = Math.max(0, Number($('sim-soc-budget').value || 0));
+      const cpmMap = { INSTAGRAM: 6500, FACEBOOK: 5500, TIKTOK: 4200, LINKEDIN: 24000 };
+      const cpcMap = { INSTAGRAM: 550, FACEBOOK: 450, TIKTOK: 380, LINKEDIN: 3800 };
+      const estViews = Math.round((budget / (cpmMap[red] || 6500)) * 1000);
+      const estReach = Math.round(estViews * 0.78);
+      const estClicks = Math.round(budget / (cpcMap[red] || 550));
+      $('sim-soc-output').innerHTML = `
+        <div><div class="kpi-label">Alcance Est.</div><strong class="mono" style="font-size:18px;">${estReach.toLocaleString('es-CO')}</strong></div>
+        <div><div class="kpi-label">Vistas Est.</div><strong class="mono" style="font-size:18px; color:var(--brand-teal);">${estViews.toLocaleString('es-CO')}</strong></div>
+        <div><div class="kpi-label">Clics Est.</div><strong class="mono" style="font-size:18px; color:var(--brand-clay);">${estClicks.toLocaleString('es-CO')}</strong></div>
+      `;
+    }
+    $('sim-soc-red').addEventListener('change', updateBoostSim);
+    $('sim-soc-budget').addEventListener('input', updateBoostSim);
+    updateBoostSim();
+
+    $('btn-soc-reset').addEventListener('click', () => {
+      $('social-form').reset();
+      $('soc-id').value = '';
+    });
+
+    $('social-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/marketing/social', {
+          method: 'POST',
+          body: JSON.stringify({
+            id: $('soc-id').value || undefined,
+            red: $('soc-red').value,
+            formato: $('soc-formato').value,
+            titulo: $('soc-titulo').value.trim(),
+            estado: $('soc-estado').value,
+            urlDestino: $('soc-dest').value.trim(),
+            shortCode: $('soc-code').value.trim() || undefined,
+            alcance: Number($('soc-alcance').value || 0),
+            vistas: Number($('soc-vistas').value || 0),
+            likes: Number($('soc-likes').value || 0),
+            comentarios: Number($('soc-com').value || 0),
+            compartidos: Number($('soc-comp').value || 0),
+            guardados: Number($('soc-guard').value || 0),
+            inversionImpulsoCop: Number($('soc-inv').value || 0),
+            fechaPublicacion: $('soc-fecha').value || undefined,
+            urlPost: $('soc-url').value.trim(),
+          }),
+        });
+        $('social-form').reset();
+        $('soc-id').value = '';
+        await loadOverview(true);
+        showToast('Publicación e impulso social guardados en Neon.');
+      } catch (err) { showToast(err.message); }
+    });
+
+    async function sendIndexNow(host) {
+      $('indexnow-result').textContent = `Enviando ${host} a IndexNow...`;
+      try {
+        const res = await api('/marketing/indexnow', { method: 'POST', body: JSON.stringify({ host }) });
+        $('indexnow-result').textContent = `IndexNow ${host}: HTTP ${res.status} (${res.count} URLs enviadas)`;
+        showToast(`IndexNow ${host}: HTTP ${res.status}`);
+      } catch (err) {
+        $('indexnow-result').textContent = `Error: ${err.message}`;
+      }
+    }
+    $('btn-idx-web').addEventListener('click', () => sendIndexNow('neurolabsolutions.org'));
+    $('btn-idx-tools').addEventListener('click', () => sendIndexNow('tools.neurolabsolutions.org'));
+
+    $('mkt-config-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/marketing/config', {
+          method: 'POST',
+          body: JSON.stringify({
+            metaVisitasMes: Number($('cfg-visitas').value || 15000),
+            metaLeadsMes: Number($('cfg-leads').value || 45),
+            presupuestoPautaCop: Number($('cfg-budget').value || 0),
+            whatsappComercial: $('cfg-wa').value.trim(),
+            notasDireccion: $('cfg-notes').value.trim(),
+          }),
+        });
+        await loadOverview(true);
+        showToast('Metas de Marketing actualizadas.');
+      } catch (err) { showToast(err.message); }
+    });
+
+    if (state.token) {
+      $('auth-view').hidden = true;
+      $('app-view').hidden = false;
+      $('mobile-nav').hidden = false;
+      loadOverview(true).catch(logout);
+    }
+  </script>
+</body>
+</html>

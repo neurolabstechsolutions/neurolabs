@@ -52,71 +52,77 @@ export const FinancialReportsView: React.FC = () => {
   const totalSaldoPendiente = accionistas.reduce((acc, c) => acc + c.saldoPendiente, 0);
 
   return (
-    <div className="space-y-5 text-xs text-slate-900">
+    <div className="space-y-4 text-xs text-slate-900">
       {/* Selector de Informes Financieros */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-white border border-slate-200 rounded-xl shadow-sm">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 p-2.5 bg-white border border-[#E6E3DC] rounded-[5px]">
+        <div className="flex flex-wrap items-center gap-1 bg-[#FAF9F6] border border-[#E6E3DC] p-0.5 rounded-[4px]">
           <button
+            type="button"
             onClick={() => setTipoReporte('balance_general')}
-            className={`px-3 py-2 rounded-lg font-bold transition ${
-              tipoReporte === 'balance_general'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition cursor-pointer${
+ tipoReporte === 'balance_general'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+ }`}
           >
             Balance General
           </button>
           <button
+            type="button"
             onClick={() => setTipoReporte('pyg')}
-            className={`px-3 py-2 rounded-lg font-bold transition ${
-              tipoReporte === 'pyg'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition cursor-pointer${
+ tipoReporte === 'pyg'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+ }`}
           >
             Estado de Resultados (PyG)
           </button>
           <button
+            type="button"
             onClick={() => setTipoReporte('comprobacion')}
-            className={`px-3 py-2 rounded-lg font-bold transition ${
-              tipoReporte === 'comprobacion'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition cursor-pointer${
+ tipoReporte === 'comprobacion'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+ }`}
           >
             Balance de Comprobación
           </button>
           <button
+            type="button"
             onClick={() => setTipoReporte('accionistas')}
-            className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
-              tipoReporte === 'accionistas'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+ tipoReporte === 'accionistas'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+ }`}
           >
-            <Users className="w-3.5 h-3.5" />
-            Libro de Accionistas & Capital
+            <Users className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Libro de Accionistas</span>
           </button>
           <button
+            type="button"
             onClick={() => setTipoReporte('proyeccion')}
-            className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
-              tipoReporte === 'proyeccion'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+ tipoReporte === 'proyeccion'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+ }`}
           >
-            <PieChart className="w-3.5 h-3.5 text-emerald-500" />
-            Proyección 60/40 & Liquidez
+            <PieChart className={`w-3.5 h-3.5${tipoReporte === 'proyeccion' ? 'text-emerald-200' : 'text-[#0F5132]'}`} aria-hidden="true" />
+            <span>Proyección 60/40</span>
           </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
+            type="button"
             onClick={handleDescargarPdfBalanceYPyG}
             disabled={generandoPdf}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold text-[11px] transition disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold text-[11px] transition disabled:opacity-50 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Balance &amp; PyG Certificado (PDF)</span>
           </button>
           <span className="text-slate-500 text-[11px] font-mono">
@@ -127,82 +133,82 @@ export const FinancialReportsView: React.FC = () => {
 
       {/* 1. BALANCE GENERAL */}
       {tipoReporte === 'balance_general' && (
-        <div className="space-y-4">
-          <div className="bg-white border border-slate-200/90 rounded-lg overflow-hidden divide-y md:divide-y-0 md:divide-x divide-slate-200 grid grid-cols-1 md:grid-cols-3 shadow-2xs">
-            <div className="p-4 sm:p-5">
-              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Total Activos (1)</span>
-              <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+        <div className="space-y-3.5">
+          <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 md:grid-cols-3 gap-px">
+            <div className="bg-white p-4">
+              <span className="text-slate-500 uppercase font-mono font-bold text-[10px] tracking-wider">Total Activos (1)</span>
+              <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1">
                 ${balanceGeneral.totalActivos.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
               </div>
             </div>
-            <div className="p-4 sm:p-5">
-              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Total Pasivos (2)</span>
-              <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+            <div className="bg-white p-4">
+              <span className="text-slate-500 uppercase font-mono font-bold text-[10px] tracking-wider">Total Pasivos (2)</span>
+              <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1">
                 ${balanceGeneral.totalPasivos.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
               </div>
             </div>
-            <div className="p-4 sm:p-5">
-              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Total Patrimonio (3)</span>
-              <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+            <div className="bg-white p-4">
+              <span className="text-slate-500 uppercase font-mono font-bold text-[10px] tracking-wider">Total Patrimonio (3)</span>
+              <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1">
                 ${balanceGeneral.totalPatrimonio.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
               </div>
             </div>
           </div>
 
-          <div className="p-3 bg-white border border-slate-200 rounded-xl flex items-center justify-between text-xs shadow-sm">
+          <div className="px-4 py-2.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] flex items-center justify-between text-xs">
             <span className="font-bold text-slate-800">
               Ecuación Contable: Activo = Pasivo + Patrimonio
             </span>
             {balanceGeneral.ecuacionBalanceada ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-slate-900 bg-slate-100 font-bold border border-slate-300">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                Balance Cuadrado Exitosamente
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] font-mono text-[10.5px] text-[#0F5132] bg-emerald-50 font-bold border border-emerald-200">
+                <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                Balance Cuadrado
               </span>
             ) : (
-              <span className="text-amber-800 font-bold">
+              <span className="text-amber-800 font-mono font-bold">
                 Diferencia: ${balanceGeneral.diferencia.toFixed(2)}
               </span>
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
-              <h4 className="font-extrabold text-slate-900 uppercase text-xs border-b border-slate-100 pb-2">
+          <div className="border border-[#E6E3DC] rounded-[5px] overflow-hidden bg-[#E6E3DC] grid grid-cols-1 md:grid-cols-2 gap-px">
+            <div className="p-4 bg-white space-y-2.5">
+              <h4 className="font-extrabold text-slate-900 uppercase text-[11px] font-mono border-b border-[#E6E3DC] pb-2">
                 1. Activos
               </h4>
-              <div className="space-y-1.5 font-mono">
+              <div className="divide-y divide-[#EFECE6] font-mono">
                 {balanceGeneral.activosDetalle.map(a => (
-                  <div key={a.codigo} className="flex justify-between items-center text-slate-700">
-                    <span className="font-sans text-[11px] truncate max-w-[200px]">{a.codigo} - {a.nombre}</span>
+                  <div key={a.codigo} className="flex justify-between items-center py-1.5 text-slate-700">
+                    <span className="font-sans text-[11.5px] truncate max-w-[240px]">{a.codigo} · {a.nombre}</span>
                     <span className="font-bold text-slate-900">${a.saldo.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
-                <h4 className="font-extrabold text-slate-900 uppercase text-xs border-b border-slate-100 pb-2">
+            <div className="bg-[#E6E3DC] flex flex-col gap-px">
+              <div className="p-4 bg-white space-y-2.5 flex-1">
+                <h4 className="font-extrabold text-slate-900 uppercase text-[11px] font-mono border-b border-[#E6E3DC] pb-2">
                   2. Pasivos
                 </h4>
-                <div className="space-y-1.5 font-mono">
+                <div className="divide-y divide-[#EFECE6] font-mono">
                   {balanceGeneral.pasivosDetalle.map(p => (
-                    <div key={p.codigo} className="flex justify-between items-center text-slate-700">
-                      <span className="font-sans text-[11px] truncate max-w-[200px]">{p.codigo} - {p.nombre}</span>
+                    <div key={p.codigo} className="flex justify-between items-center py-1.5 text-slate-700">
+                      <span className="font-sans text-[11.5px] truncate max-w-[240px]">{p.codigo} · {p.nombre}</span>
                       <span className="font-bold text-slate-900">${p.saldo.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
-                <h4 className="font-extrabold text-slate-900 uppercase text-xs border-b border-slate-100 pb-2">
+              <div className="p-4 bg-white space-y-2.5 flex-1">
+                <h4 className="font-extrabold text-slate-900 uppercase text-[11px] font-mono border-b border-[#E6E3DC] pb-2">
                   3. Patrimonio
                 </h4>
-                <div className="space-y-1.5 font-mono">
+                <div className="divide-y divide-[#EFECE6] font-mono">
                   {balanceGeneral.patrimonioDetalle.map(pt => (
-                    <div key={pt.codigo} className="flex justify-between items-center text-slate-700">
-                      <span className="font-sans text-[11px] truncate max-w-[200px]">{pt.codigo} - {pt.nombre}</span>
+                    <div key={pt.codigo} className="flex justify-between items-center py-1.5 text-slate-700">
+                      <span className="font-sans text-[11.5px] truncate max-w-[240px]">{pt.codigo} · {pt.nombre}</span>
                       <span className="font-bold text-slate-900">${pt.saldo.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
                     </div>
                   ))}
@@ -215,44 +221,47 @@ export const FinancialReportsView: React.FC = () => {
 
       {/* 2. ESTADO DE RESULTADOS (PyG) */}
       {tipoReporte === 'pyg' && (
-        <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4 max-w-2xl mx-auto">
-          <div className="border-b border-slate-100 pb-3 text-center">
-            <h3 className="text-base font-extrabold text-slate-900">Estado de Resultados Integral (Pérdidas y Ganancias)</h3>
-            <p className="text-slate-500 text-[11px]">{empresa.razonSocial} • Pesos Colombianos (COP)</p>
+        <div className="rounded-[5px] bg-white border border-[#E6E3DC] overflow-hidden max-w-2xl mx-auto">
+          <div className="px-5 py-3.5 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-extrabold text-slate-900">Estado de Resultados Integral (PyG)</h3>
+              <p className="text-slate-500 text-[11px]">{empresa.razonSocial} · Pesos Colombianos (COP)</p>
+            </div>
+            <span className="font-mono text-[10px] font-bold text-slate-500 uppercase">NIIF PYMES</span>
           </div>
 
-          <div className="space-y-2.5 font-mono text-xs">
-            <div className="flex justify-between items-center p-2 rounded bg-slate-50">
-              <span className="font-sans font-bold text-slate-800">INGRESOS OPERACIONALES (4)</span>
+          <div className="divide-y divide-[#EFECE6] font-mono text-xs">
+            <div className="flex justify-between items-center px-5 py-2.5">
+              <span className="font-sans font-semibold text-slate-800">INGRESOS OPERACIONALES (4)</span>
               <span className="font-bold text-slate-900">+${pyg.ingresosOperacionales.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
             </div>
 
-            <div className="flex justify-between items-center p-2 rounded bg-slate-50">
-              <span className="font-sans font-bold text-slate-800">COSTO DE VENTAS (6)</span>
+            <div className="flex justify-between items-center px-5 py-2.5">
+              <span className="font-sans font-semibold text-slate-800">COSTO DE VENTAS (6)</span>
               <span className="font-bold text-slate-700">-${pyg.costoVentas.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
             </div>
 
-            <div className="flex justify-between items-center p-2.5 rounded bg-slate-100 font-bold">
+            <div className="flex justify-between items-center px-5 py-2.5 bg-[#FAF9F6] font-bold">
               <span className="font-sans text-slate-900">(=) UTILIDAD BRUTA OPERACIONAL</span>
               <span className="text-slate-900">${pyg.utilidadBruta.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
             </div>
 
-            <div className="flex justify-between items-center p-2 rounded bg-slate-50">
-              <span className="font-sans font-bold text-slate-800">GASTOS OPERACIONALES DE ADMINISTRACIÓN (5)</span>
+            <div className="flex justify-between items-center px-5 py-2.5">
+              <span className="font-sans font-semibold text-slate-800">GASTOS OPERACIONALES DE ADMINISTRACIÓN (5)</span>
               <span className="font-bold text-slate-700">-${pyg.gastosOperacionales.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
             </div>
 
-            <div className="flex justify-between items-center p-2.5 rounded bg-slate-100 font-bold">
+            <div className="flex justify-between items-center px-5 py-2.5 bg-[#FAF9F6] font-bold">
               <span className="font-sans text-slate-900">(=) UTILIDAD OPERACIONAL ANTES DE IMPUESTOS</span>
               <span className="text-slate-900">${pyg.utilidadOperacional.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
             </div>
 
-            <div className="flex justify-between items-center p-2 rounded bg-slate-50">
+            <div className="flex justify-between items-center px-5 py-2.5">
               <span className="font-sans text-slate-700">Provisión Impuesto de Renta (35%)</span>
               <span className="text-slate-700">-${pyg.impuestosEstimados.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
             </div>
 
-            <div className="flex justify-between items-center p-3 rounded-xl bg-slate-900 text-white text-sm font-bold shadow-sm">
+            <div className="flex justify-between items-center px-5 py-3 bg-[#0F5132] text-white text-sm font-bold">
               <span className="font-sans">(=) UTILIDAD NETA DEL EJERCICIO</span>
               <span className="font-mono">${pyg.utilidadNeta.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
             </div>
@@ -266,38 +275,38 @@ export const FinancialReportsView: React.FC = () => {
           tabIndex={0}
           role="region"
           aria-label="Balance de comprobación de cuentas PUC"
-          className="table-scroll-affordance overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="table-scroll-affordance overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132]"
         >
           <table className="w-full text-xs text-left border-collapse">
-            <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-xs text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
+            <thead className="sticky top-0 z-10 bg-[#FAF9F6] text-slate-600 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
               <tr>
-                <th className="py-3 px-3.5 whitespace-nowrap" style={{ textWrap: 'balance' }}>Cuenta PUC</th>
-                <th className="py-3 px-3.5" style={{ textWrap: 'balance' }}>Nombre</th>
-                <th className="py-3 px-3.5 text-right whitespace-nowrap" style={{ textWrap: 'balance' }}>Saldo Inicial</th>
-                <th className="py-3 px-3.5 text-right whitespace-nowrap" style={{ textWrap: 'balance' }}>Débitos</th>
-                <th className="py-3 px-3.5 text-right whitespace-nowrap" style={{ textWrap: 'balance' }}>Créditos</th>
-                <th className="py-3 px-3.5 text-right whitespace-nowrap" style={{ textWrap: 'balance' }}>Saldo Final</th>
+                <th className="py-2.5 px-3 whitespace-nowrap">Cuenta PUC</th>
+                <th className="py-2.5 px-3">Nombre</th>
+                <th className="py-2.5 px-3 text-right whitespace-nowrap">Saldo Inicial</th>
+                <th className="py-2.5 px-3 text-right whitespace-nowrap">Débitos</th>
+                <th className="py-2.5 px-3 text-right whitespace-nowrap">Créditos</th>
+                <th className="py-2.5 px-3 text-right whitespace-nowrap">Saldo Final</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-mono">
+            <tbody className="divide-y divide-[#EFECE6] font-mono">
               {balanceComprobacion.items.map(i => (
-                <tr key={i.codigo} className="hover:bg-slate-50/80 transition-colors">
-                  <td className="py-2.5 px-3.5 font-bold text-slate-900 whitespace-nowrap">{i.codigo}</td>
-                  <td className="py-2.5 px-3.5 font-sans text-slate-800">{i.nombre}</td>
-                  <td className="py-2.5 px-3.5 text-right text-slate-500 whitespace-nowrap">${i.saldoAnterior.toLocaleString('es-CO')}</td>
-                  <td className="py-2.5 px-3.5 text-right text-slate-900 whitespace-nowrap">${i.movimientoDebito.toLocaleString('es-CO')}</td>
-                  <td className="py-2.5 px-3.5 text-right text-slate-900 whitespace-nowrap">${i.movimientoCredito.toLocaleString('es-CO')}</td>
-                  <td className="py-2.5 px-3.5 text-right font-bold text-slate-900 whitespace-nowrap">${i.saldoFinal.toLocaleString('es-CO')}</td>
+                <tr key={i.codigo} className="hover:bg-[#FAF9F6] transition-colors">
+                  <td className="py-2 px-3 font-bold text-slate-900 whitespace-nowrap">{i.codigo}</td>
+                  <td className="py-2 px-3 font-sans text-slate-800">{i.nombre}</td>
+                  <td className="py-2 px-3 text-right text-slate-500 whitespace-nowrap">${i.saldoAnterior.toLocaleString('es-CO')}</td>
+                  <td className="py-2 px-3 text-right text-slate-900 whitespace-nowrap">${i.movimientoDebito.toLocaleString('es-CO')}</td>
+                  <td className="py-2 px-3 text-right text-slate-900 whitespace-nowrap">${i.movimientoCredito.toLocaleString('es-CO')}</td>
+                  <td className="py-2 px-3 text-right font-bold text-slate-900 whitespace-nowrap">${i.saldoFinal.toLocaleString('es-CO')}</td>
                 </tr>
               ))}
             </tbody>
-            <tfoot className="bg-slate-50 font-bold border-t border-slate-200 text-xs">
+            <tfoot className="bg-[#FAF9F6] font-bold border-t border-[#E6E3DC] text-xs">
               <tr>
-                <td colSpan={3} className="py-3 px-3.5 text-right text-slate-700">SUMAS IGUALES:</td>
-                <td className="py-3 px-3.5 text-right font-mono text-slate-900 whitespace-nowrap">
+                <td colSpan={3} className="py-2.5 px-3 text-right text-slate-700">SUMAS IGUALES:</td>
+                <td className="py-2.5 px-3 text-right font-mono text-slate-900 whitespace-nowrap">
                   ${balanceComprobacion.totalDebitos.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
                 </td>
-                <td className="py-3 px-3.5 text-right font-mono text-slate-900 whitespace-nowrap">
+                <td className="py-2.5 px-3 text-right font-mono text-slate-900 whitespace-nowrap">
                   ${balanceComprobacion.totalCreditos.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
                 </td>
                 <td></td>
@@ -309,14 +318,14 @@ export const FinancialReportsView: React.FC = () => {
 
       {/* 4. LIBRO DE ACCIONISTAS & CAPITAL SOCIAL */}
       {tipoReporte === 'accionistas' && (
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           {/* Cabecera del Libro con Botón de Descarga PDF */}
-          <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="p-3.5 rounded-[5px] bg-white border border-[#E6E3DC] flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-extrabold text-slate-900">Libro Oficial de Accionistas & Capital Social</h3>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-200">
-                  S.A.S. • Ley 1258 de 2008
+                <h3 className="text-sm font-extrabold text-slate-900">Libro Oficial de Accionistas &amp; Capital Social</h3>
+                <span className="px-2 py-0.5 rounded-[4px] font-mono text-[10px] font-bold bg-[#FAF9F6] text-slate-800 border border-[#E6E3DC]">
+                  S.A.S. · Ley 1258/2008
                 </span>
               </div>
               <p className="text-slate-500 text-[11px] mt-0.5">
@@ -325,38 +334,40 @@ export const FinancialReportsView: React.FC = () => {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
+                type="button"
                 onClick={() => setModalAumentoAbierto(true)}
-                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-sm"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold transition cursor-pointer"
               >
-                <PlusCircle className="w-4 h-4" />
+                <PlusCircle className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Registrar Compra / Aumento</span>
               </button>
               <button
+                type="button"
                 onClick={handleDescargarPdfAccionistas}
                 disabled={generandoPdf}
-                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 text-white font-bold hover:bg-slate-800 transition shadow-sm disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-white hover:bg-[#FAF9F6] text-slate-800 border border-[#D3CEC3] font-bold transition disabled:opacity-50 cursor-pointer"
               >
-                <Download className="w-4 h-4" />
-                {generandoPdf ? 'Generando PDF...' : 'Certificado Oficial en PDF'}
+                <Download className="w-3.5 h-3.5 text-[#0F5132]" aria-hidden="true" />
+                <span>{generandoPdf ? 'Generando PDF...' : 'Certificado Oficial PDF'}</span>
               </button>
             </div>
           </div>
 
-          {/* Franja Ejecutiva de Capital Social (Flat Unified Metrics Strip) */}
-          <div className="bg-white border border-slate-200/90 rounded-lg overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 shadow-2xs">
-            <div className="p-4 sm:p-5 flex flex-col justify-between">
-              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Capital Suscrito y Pagado</span>
-              <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+          {/* Franja Ejecutiva de Capital Social */}
+          <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px">
+            <div className="bg-white p-4 flex flex-col justify-between">
+              <span className="text-slate-500 uppercase font-mono font-bold text-[10px] tracking-wider">Capital Suscrito y Pagado</span>
+              <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1">
                 ${totalCapitalPagado.toLocaleString('es-CO')}
               </div>
-              <span className="text-[11px] text-emerald-700 font-semibold mt-1 inline-flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> 100% Pagado en Efectivo / Bancos
+              <span className="text-[11px] text-[#0F5132] font-semibold mt-1 inline-flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" /> 100% Pagado en Efectivo / Bancos
               </span>
             </div>
 
-            <div className="p-4 sm:p-5 flex flex-col justify-between">
-              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Acciones en Circulación</span>
-              <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+            <div className="bg-white p-4 flex flex-col justify-between">
+              <span className="text-slate-500 uppercase font-mono font-bold text-[10px] tracking-wider">Acciones en Circulación</span>
+              <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1">
                 {totalAcciones.toLocaleString('es-CO')}
               </div>
               <span className="text-[11px] text-slate-500 mt-1 block">
@@ -364,19 +375,19 @@ export const FinancialReportsView: React.FC = () => {
               </span>
             </div>
 
-            <div className="p-4 sm:p-5 flex flex-col justify-between">
-              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Saldo Pendiente de Pago</span>
-              <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+            <div className="bg-white p-4 flex flex-col justify-between">
+              <span className="text-slate-500 uppercase font-mono font-bold text-[10px] tracking-wider">Saldo Pendiente de Pago</span>
+              <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1">
                 ${totalSaldoPendiente.toLocaleString('es-CO')}
               </div>
-              <span className="text-[11px] text-emerald-700 font-bold mt-1 inline-flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5" /> Paz y Salvo Total (Sin Deudas)
+              <span className="text-[11px] text-[#0F5132] font-bold mt-1 inline-flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" /> Paz y Salvo Total
               </span>
             </div>
 
-            <div className="p-4 sm:p-5 flex flex-col justify-between">
-              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Composición Accionaria</span>
-              <div className="text-2xl font-bold font-mono text-slate-900 mt-1">
+            <div className="bg-white p-4 flex flex-col justify-between">
+              <span className="text-slate-500 uppercase font-mono font-bold text-[10px] tracking-wider">Composición Accionaria</span>
+              <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1">
                 {accionistas.length} Accionistas
               </div>
               <span className="text-[11px] text-slate-500 mt-1 block">
@@ -386,27 +397,29 @@ export const FinancialReportsView: React.FC = () => {
           </div>
 
           {/* Selector de Sub-pestañas: Libro vs Historial */}
-          <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
+          <div className="flex items-center gap-1 border-b border-[#E6E3DC] pb-2">
             <button
+              type="button"
               onClick={() => setSubTabAccionistas('libro')}
-              className={`px-3 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1.5 ${
-                subTabAccionistas === 'libro'
-                  ? 'bg-[#0F5132] text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              className={`px-3 py-1.5 rounded-[4px] font-bold text-xs transition flex items-center gap-1.5 cursor-pointer${
+ subTabAccionistas === 'libro'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:bg-[#FAF9F6] hover:text-slate-900'
+ }`}
             >
-              <Users className="w-3.5 h-3.5" />
-              <span>Estructura & Participación ({accionistas.length} Socios)</span>
+              <Users className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Estructura &amp; Participación ({accionistas.length} Socios)</span>
             </button>
             <button
+              type="button"
               onClick={() => setSubTabAccionistas('historial')}
-              className={`px-3 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1.5 ${
-                subTabAccionistas === 'historial'
-                  ? 'bg-[#0F5132] text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              className={`px-3 py-1.5 rounded-[4px] font-bold text-xs transition flex items-center gap-1.5 cursor-pointer${
+ subTabAccionistas === 'historial'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:bg-[#FAF9F6] hover:text-slate-900'
+ }`}
             >
-              <History className="w-3.5 h-3.5" />
+              <History className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Historial de Actas y Emisiones ({movimientosAccionarios.length})</span>
             </button>
           </div>
@@ -414,15 +427,15 @@ export const FinancialReportsView: React.FC = () => {
           {/* Tabla Oficial de Accionistas */}
           {subTabAccionistas === 'libro' && (
           <div className="space-y-3">
-            <div className="p-3.5 bg-white border border-slate-200 rounded-2xl flex items-center justify-between shadow-2xs">
+            <div className="px-4 py-2.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-slate-800" />
+                <Users className="w-4 h-4 text-[#0F5132]" aria-hidden="true" />
                 <span className="font-extrabold text-slate-900 text-xs uppercase tracking-wide">
                   Registro Individual del Libro de Accionistas
                 </span>
               </div>
               <span className="text-[11px] text-slate-500 font-mono">
-                Cuenta PUC: <strong className="text-slate-900">310505 - Capital Autorizado, Suscrito y Pagado</strong>
+                Cuenta PUC: <strong className="text-slate-900">310505 · Capital Suscrito y Pagado</strong>
               </span>
             </div>
 
@@ -430,10 +443,10 @@ export const FinancialReportsView: React.FC = () => {
               tabIndex={0}
               role="region"
               aria-label="Libro oficial de accionistas y aportes de capital"
-              className="table-scroll-affordance overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+              className="table-scroll-affordance overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132]"
             >
               <table className="w-full text-xs text-left border-collapse">
-                <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-xs text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
+                <thead className="sticky top-0 z-10 bg-[#FAF9F6] text-slate-600 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
                   <tr>
                     <th className="py-3 px-3.5 text-center whitespace-nowrap" style={{ textWrap: 'balance' }}>No.</th>
                     <th className="py-3 px-3.5" style={{ textWrap: 'balance' }}>Accionista / Rol</th>
@@ -447,9 +460,9 @@ export const FinancialReportsView: React.FC = () => {
                     <th className="py-3 px-3.5 text-center whitespace-nowrap" style={{ textWrap: 'balance' }}>Distribución</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#EFECE6]">
                   {accionistas.map((acc, index) => (
-                  <tr key={acc.id} className="hover:bg-slate-50 transition">
+                  <tr key={acc.id} className="hover:bg-[#FAF9F6] transition">
                     <td className="py-3 px-3 text-center font-mono text-slate-400 font-bold">{index + 1}</td>
                     <td className="py-3 px-3">
                       <div className="font-bold text-slate-900">{acc.nombreCompleto}</div>
@@ -491,7 +504,7 @@ export const FinancialReportsView: React.FC = () => {
                       {acc.porcentajeParticipacion.toFixed(2)}%
                     </td>
                     <td className="py-3 px-3 text-center">
-                      <div className="w-20 bg-slate-100 rounded-full h-2 mx-auto overflow-hidden">
+                      <div className="w-20 bg-[#FAF9F6] rounded-full h-2 mx-auto overflow-hidden">
                         <div
                           className="bg-slate-900 h-2 rounded-full"
                           style={{ width: `${acc.porcentajeParticipacion}%` }}
@@ -501,7 +514,7 @@ export const FinancialReportsView: React.FC = () => {
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="bg-slate-50 font-bold border-t border-slate-200 text-xs">
+              <tfoot className="bg-[#FAF9F6] font-bold border-t border-[#E6E3DC] text-xs">
                 <tr>
                   <td colSpan={4} className="py-3 px-3 text-right text-slate-700 uppercase tracking-wide">
                     TOTALES CONSOLIDADOS:
@@ -530,11 +543,11 @@ export const FinancialReportsView: React.FC = () => {
         {/* Historial de Emisiones, Suscripciones y Movimientos Accionarios */}
         {subTabAccionistas === 'historial' && (
           <div className="space-y-3">
-            <div className="p-3.5 bg-white border border-slate-200 rounded-2xl flex items-center justify-between shadow-2xs">
+            <div className="px-4 py-2.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <History className="w-4 h-4 text-slate-800" />
+                <History className="w-4 h-4 text-[#0F5132]" aria-hidden="true" />
                 <span className="font-extrabold text-slate-900 text-xs uppercase tracking-wide">
-                  Historial Cronológico de Movimientos Societarios y Emisión de Acciones
+                  Historial Cronológico de Movimientos Societarios
                 </span>
               </div>
               <span className="text-[11px] text-slate-500 font-mono">
@@ -546,10 +559,10 @@ export const FinancialReportsView: React.FC = () => {
               tabIndex={0}
               role="region"
               aria-label="Historial de movimientos societarios"
-              className="table-scroll-affordance overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+              className="table-scroll-affordance overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132]"
             >
               <table className="w-full text-xs text-left border-collapse">
-                <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-xs text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
+                <thead className="sticky top-0 z-10 bg-[#FAF9F6] text-slate-600 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
                   <tr>
                     <th className="py-3 px-3.5 whitespace-nowrap">Fecha</th>
                     <th className="py-3 px-3.5 whitespace-nowrap">Operación</th>
@@ -562,7 +575,7 @@ export const FinancialReportsView: React.FC = () => {
                     <th className="py-3 px-3.5">Detalle / Soporte Legal</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-sans">
+                <tbody className="divide-y divide-[#EFECE6] font-sans">
                   {movimientosAccionarios.length === 0 ? (
                     <tr>
                       <td colSpan={9} className="py-8 text-center text-slate-400">
@@ -571,7 +584,7 @@ export const FinancialReportsView: React.FC = () => {
                     </tr>
                   ) : (
                     movimientosAccionarios.map(mov => (
-                      <tr key={mov.id} className="hover:bg-slate-50 transition">
+                      <tr key={mov.id} className="hover:bg-[#FAF9F6] transition">
                         <td className="py-3 px-3.5 font-mono text-slate-700 whitespace-nowrap font-bold">
                           {mov.fecha}
                         </td>
@@ -648,7 +661,7 @@ export const FinancialReportsView: React.FC = () => {
         />
 
           {/* Nota Legal & Respaldo Estatutario */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs space-y-2">
+          <div className="p-4 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] text-slate-700 text-xs space-y-2">
             <div className="flex items-center gap-2 font-bold text-slate-900">
               <Building2 className="w-4 h-4 text-slate-700" />
               <span>Respaldo Estatutario y Representación Legal</span>

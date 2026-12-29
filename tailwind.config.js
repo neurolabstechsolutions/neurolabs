@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Inter"', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'Consolas', 'Monaco', 'monospace'],
       },
       colors: {
@@ -16,8 +16,12 @@ export default {
           DEFAULT: '#0F5132',
           hover: '#0B3D26',
           light: '#ECFDF5',
-          teal: '#0D9488',
-          sky: '#0284C7',
+        },
+        paper: {
+          canvas: '#F6F5F1',
+          subtle: '#FAF9F6',
+          line: '#E6E3DC',
+          strong: '#D3CEC3',
         },
         // Paleta Corporativa Ejecutiva
         corp: {

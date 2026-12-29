@@ -3,21 +3,21 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 
 const badgeVariants = cva(
-  'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-tight transition-colors focus:outline-none focus:ring-2 focus:ring-[#0F5132] focus:ring-offset-2 badge-clean',
+  'inline-flex items-center gap-1 rounded-[4px] px-2 py-0.5 text-[10px] font-semibold tracking-tight transition-colors focus:outline-none focus:ring-2 focus:ring-[#0F5132] focus:ring-offset-2 badge-clean',
   {
     variants: {
       variant: {
         default:
-          'border border-emerald-200 bg-emerald-50 text-[#0F5132] hover:bg-emerald-100/80',
+          'border border-emerald-200/90 bg-emerald-50 text-[#0F5132]',
         secondary:
-          'border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200/70',
+          'border border-[#E6E3DC] bg-[#FAF9F6] text-slate-700',
         destructive:
-          'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100',
-        outline: 'border border-slate-200 text-slate-700 bg-white',
+          'border border-rose-200 bg-rose-50 text-rose-700',
+        outline: 'border border-[#D3CEC3] text-slate-700 bg-white',
         success:
-          'border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100',
+          'border border-emerald-200 bg-emerald-50 text-emerald-800',
         warning:
-          'border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100',
+          'border border-amber-200 bg-amber-50 text-amber-800',
       },
     },
     defaultVariants: {

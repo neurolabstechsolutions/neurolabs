@@ -137,15 +137,15 @@ export const PublicBudgetView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-5 max-w-7xl mx-auto">
       {/* Cabecera Ejecutiva */}
-      <div className="bg-slate-50/90 rounded-2xl p-6 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-[5px] p-5 border border-[#E6E3DC] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-[#0F5132] text-white flex items-center justify-center">
+          <div className="w-10 h-10 rounded-[4px] bg-[#0F5132] text-white flex items-center justify-center shrink-0">
             <Landmark className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-base font-bold text-slate-900">
               Presupuesto Público CCPET, Cadena Presupuestal & PAC (Vigencia {pub.vigenciaActual})
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -154,44 +154,44 @@ export const PublicBudgetView: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[4px] overflow-hidden flex flex-wrap gap-px">
           {pub.cuentasBancarias.map((cb) => (
-            <div key={cb.id} className="px-3 py-1.5 rounded-xl bg-white border border-slate-200/90 text-[11px]">
+            <div key={cb.id} className="px-3 py-1.5 bg-[#FAF9F6] text-[11px]">
               <div className="font-bold text-[#0F5132]">{cb.fuente}</div>
-              <div className="font-mono text-slate-800 font-semibold">{fmt(cb.saldoDisponible)}</div>
+              <div className="font-mono tabular-nums text-slate-800 font-semibold">{fmt(cb.saldoDisponible)}</div>
             </div>
           ))}
         </div>
       </div>
 
       {/* KPIs Cadena Presupuestal */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <div className="bg-white p-4 rounded-xl border border-slate-200/90">
-          <div className="text-[10.5px] font-bold uppercase text-slate-500">Presup. Ingresos</div>
-          <div className="text-lg font-extrabold font-mono text-slate-900 mt-1">{fmt(totalIngresosDef)}</div>
+      <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-2 lg:grid-cols-5 gap-px">
+        <div className="bg-white p-4">
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Presup. Ingresos</div>
+          <div className="text-lg font-extrabold font-mono tabular-nums text-slate-900 mt-1">{fmt(totalIngresosDef)}</div>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-slate-200/90">
-          <div className="text-[10.5px] font-bold uppercase text-slate-500">Aprop. Def. Gastos</div>
-          <div className="text-lg font-extrabold font-mono text-slate-900 mt-1">{fmt(totalGastosDef)}</div>
+        <div className="bg-white p-4">
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Aprop. Def. Gastos</div>
+          <div className="text-lg font-extrabold font-mono tabular-nums text-slate-900 mt-1">{fmt(totalGastosDef)}</div>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-slate-200/90">
-          <div className="text-[10.5px] font-bold uppercase text-slate-500">Compromisos (RP)</div>
-          <div className="text-lg font-extrabold font-mono text-[#0F5132] mt-1">{fmt(totalRP)}</div>
+        <div className="bg-white p-4">
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Compromisos (RP)</div>
+          <div className="text-lg font-extrabold font-mono tabular-nums text-[#0F5132] mt-1">{fmt(totalRP)}</div>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-slate-200/90">
-          <div className="text-[10.5px] font-bold uppercase text-slate-500">Obligado (NICSP)</div>
-          <div className="text-lg font-extrabold font-mono text-slate-900 mt-1">{fmt(totalObligado)}</div>
+        <div className="bg-white p-4">
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Obligado (NICSP)</div>
+          <div className="text-lg font-extrabold font-mono tabular-nums text-slate-900 mt-1">{fmt(totalObligado)}</div>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-slate-200/90">
-          <div className="text-[10.5px] font-bold uppercase text-slate-500">Pagado (OP + PAC)</div>
-          <div className="text-lg font-extrabold font-mono text-emerald-700 mt-1">{fmt(totalPagado)}</div>
+        <div className="bg-white p-4">
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Pagado (OP + PAC)</div>
+          <div className="text-lg font-extrabold font-mono tabular-nums text-[#0F5132] mt-1">{fmt(totalPagado)}</div>
         </div>
       </div>
 
       {alerta && (
-        <div className={`p-3.5 rounded-xl border text-xs flex items-center justify-between ${
-          alerta.tipo === 'ok' ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'
-        }`}>
+        <div className={`p-3.5 rounded-[5px] border text-xs flex items-center justify-between${
+ alerta.tipo === 'ok' ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'
+ }`}>
           <span className="font-semibold flex items-center gap-2">
             {alerta.tipo === 'ok' ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
             {alerta.texto}
@@ -201,7 +201,7 @@ export const PublicBudgetView: React.FC = () => {
       )}
 
       {/* Sub-Navegación */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200/90 pb-2">
+      <div className="flex flex-wrap gap-2 border-b border-[#E6E3DC] pb-2">
         {[
           { id: 'cadena', label: '1. Cadena Presupuestal (CDP → RP → Obligación → OP)', icon: ArrowRight },
           { id: 'ccpet', label: '2. Catálogo & Ejecución CCPET', icon: FileText },
@@ -214,9 +214,9 @@ export const PublicBudgetView: React.FC = () => {
               key={t.id}
               type="button"
               onClick={() => setSubTab(t.id as any)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
-                subTab === t.id ? 'bg-[#0F5132] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
-              }`}
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-[4px] text-xs font-bold transition-colors${
+ subTab === t.id ? 'bg-[#0F5132] text-white' : 'text-slate-600 hover:bg-[#EFECE6]'
+ }`}
             >
               <Icon className="w-3.5 h-3.5" />
               <span>{t.label}</span>
@@ -245,7 +245,7 @@ export const PublicBudgetView: React.FC = () => {
                   setCdpValor('');
                 }, 'CDP expedido y descontado del saldo disponible del rubro CCPET.');
               }}
-              className="bg-white rounded-2xl p-5 border border-slate-200/90 space-y-3 shadow-sm"
+              className="bg-white rounded-[5px] p-5 border border-[#E6E3DC] space-y-3"
             >
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F5132]">
                 Paso 1 • Expedir CDP (Disponibilidad Presupuestal)
@@ -255,7 +255,7 @@ export const PublicBudgetView: React.FC = () => {
                 <select
                   value={cdpRubroId}
                   onChange={(e) => setCdpRubroId(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-200/90 rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white"
                   required
                 >
                   {rubrosGasto.map((r) => (
@@ -272,7 +272,7 @@ export const PublicBudgetView: React.FC = () => {
                     type="text"
                     value={cdpDep}
                     onChange={(e) => setCdpDep(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-slate-200/90 rounded-lg"
+                    className="w-full px-3 py-2 text-xs border border-[#E6E3DC] rounded-[4px]"
                     required
                   />
                 </div>
@@ -283,7 +283,7 @@ export const PublicBudgetView: React.FC = () => {
                     min={1}
                     value={cdpValor}
                     onChange={(e) => setCdpValor(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-slate-200/90 rounded-lg font-mono"
+                    className="w-full px-3 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono"
                     required
                   />
                 </div>
@@ -295,11 +295,11 @@ export const PublicBudgetView: React.FC = () => {
                   value={cdpObjeto}
                   onChange={(e) => setCdpObjeto(e.target.value)}
                   placeholder="Ej. Mantenimiento vial zona rural / Prestación de servicios"
-                  className="w-full px-3 py-2 text-xs border border-slate-200/90 rounded-lg"
+                  className="w-full px-3 py-2 text-xs border border-[#E6E3DC] rounded-[4px]"
                   required
                 />
               </div>
-              <button type="submit" className="w-full py-2 bg-[#0F5132] hover:bg-[#0c4128] text-white text-xs font-bold rounded-lg">
+              <button type="submit" className="w-full py-2 bg-[#0F5132] hover:bg-[#0c4128] text-white text-xs font-bold rounded-[4px]">
                 Expedir CDP Oficial
               </button>
             </form>
@@ -325,7 +325,7 @@ export const PublicBudgetView: React.FC = () => {
                   setRpValor('');
                 }, 'Registro Presupuestal (RP) comprometido contra el CDP.');
               }}
-              className="bg-white rounded-2xl p-5 border border-slate-200/90 space-y-3 shadow-sm"
+              className="bg-white rounded-[5px] p-5 border border-[#E6E3DC] space-y-3"
             >
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
                 Paso 2 • Expedir RP (Registro Presupuestal)
@@ -335,7 +335,7 @@ export const PublicBudgetView: React.FC = () => {
                 <select
                   value={rpCdpId || cdpsVigentes[0]?.id || ''}
                   onChange={(e) => setRpCdpId(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-200/90 rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white"
                   required
                 >
                   {cdpsVigentes.length === 0 ? (
@@ -352,28 +352,28 @@ export const PublicBudgetView: React.FC = () => {
               <div className="grid grid-cols-3 gap-2">
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">NIT / CC Tercero *</label>
-                  <input type="text" value={rpDoc} onChange={(e) => setRpDoc(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
+                  <input type="text" value={rpDoc} onChange={(e) => setRpDoc(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" required />
                 </div>
                 <div className="col-span-2">
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">Contratista / Beneficiario *</label>
-                  <input type="text" value={rpNombre} onChange={(e) => setRpNombre(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
+                  <input type="text" value={rpNombre} onChange={(e) => setRpNombre(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px]" required />
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">N° Contrato</label>
-                  <input type="text" value={rpContrato} onChange={(e) => setRpContrato(e.target.value)} placeholder="CTO-015" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" />
+                  <input type="text" value={rpContrato} onChange={(e) => setRpContrato(e.target.value)} placeholder="CTO-015" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" />
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">Valor RP *</label>
-                  <input type="number" min={1} value={rpValor} onChange={(e) => setRpValor(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
+                  <input type="number" min={1} value={rpValor} onChange={(e) => setRpValor(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" required />
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">Objeto *</label>
-                  <input type="text" value={rpObjeto} onChange={(e) => setRpObjeto(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
+                  <input type="text" value={rpObjeto} onChange={(e) => setRpObjeto(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px]" required />
                 </div>
               </div>
-              <button type="submit" disabled={cdpsVigentes.length === 0} className="w-full py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg disabled:opacity-40">
+              <button type="submit" disabled={cdpsVigentes.length === 0} className="w-full py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-[4px] disabled:opacity-40">
                 Registrar RP Comprometido
               </button>
             </form>
@@ -397,7 +397,7 @@ export const PublicBudgetView: React.FC = () => {
                   setOblBruto('');
                 }, 'Obligación causada con asiento automático NICSP (CGN Res. 533).');
               }}
-              className="bg-white rounded-2xl p-5 border border-slate-200/90 space-y-3 shadow-sm"
+              className="bg-white rounded-[5px] p-5 border border-[#E6E3DC] space-y-3"
             >
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
                 Paso 3 • Causar Obligación (Contabilidad NICSP Automática)
@@ -407,7 +407,7 @@ export const PublicBudgetView: React.FC = () => {
                 <select
                   value={oblRpId || rpsVigentes[0]?.id || ''}
                   onChange={(e) => setOblRpId(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-200/90 rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white"
                   required
                 >
                   {rpsVigentes.length === 0 ? (
@@ -424,28 +424,28 @@ export const PublicBudgetView: React.FC = () => {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">Factura / Doc. Soporte *</label>
-                  <input type="text" value={oblFactura} onChange={(e) => setOblFactura(e.target.value)} placeholder="DS-102 / FE-44" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
+                  <input type="text" value={oblFactura} onChange={(e) => setOblFactura(e.target.value)} placeholder="DS-102 / FE-44" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" required />
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">Valor Bruto ($ COP) *</label>
-                  <input type="number" min={1} value={oblBruto} onChange={(e) => setOblBruto(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
+                  <input type="number" min={1} value={oblBruto} onChange={(e) => setOblBruto(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" required />
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">ReteFuente ($)</label>
-                  <input type="number" min={0} value={oblReteF} onChange={(e) => setOblReteF(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" />
+                  <input type="number" min={0} value={oblReteF} onChange={(e) => setOblReteF(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" />
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">Estampillas ($)</label>
-                  <input type="number" min={0} value={oblEstamp} onChange={(e) => setOblEstamp(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" />
+                  <input type="number" min={0} value={oblEstamp} onChange={(e) => setOblEstamp(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" />
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">Concepto *</label>
-                  <input type="text" value={oblConcepto} onChange={(e) => setOblConcepto(e.target.value)} placeholder="Acta parcial #1" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
+                  <input type="text" value={oblConcepto} onChange={(e) => setOblConcepto(e.target.value)} placeholder="Acta parcial #1" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px]" required />
                 </div>
               </div>
-              <button type="submit" disabled={rpsVigentes.length === 0} className="w-full py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg disabled:opacity-40">
+              <button type="submit" disabled={rpsVigentes.length === 0} className="w-full py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-[4px] disabled:opacity-40">
                 Causar Obligación NICSP
               </button>
             </form>
@@ -464,7 +464,7 @@ export const PublicBudgetView: React.FC = () => {
                   setOpValor('');
                 }, 'Orden de Pago girada: afectó Banco, PAC del mes, Ejecución CCPET y Libro Diario NICSP.');
               }}
-              className="bg-white rounded-2xl p-5 border border-slate-200/90 space-y-3 shadow-sm"
+              className="bg-white rounded-[5px] p-5 border border-[#E6E3DC] space-y-3"
             >
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
                 Paso 4 • Emitir Orden de Pago (Tesorería + Control PAC)
@@ -478,7 +478,7 @@ export const PublicBudgetView: React.FC = () => {
                     const found = oblsPendientes.find((o) => o.id === e.target.value);
                     if (found) setOpValor(String(found.saldoPorPagar));
                   }}
-                  className="w-full px-3 py-2 text-xs border border-slate-200/90 rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white"
                   required
                 >
                   {oblsPendientes.length === 0 ? (
@@ -498,7 +498,7 @@ export const PublicBudgetView: React.FC = () => {
                   <select
                     value={opBancoId}
                     onChange={(e) => setOpBancoId(e.target.value)}
-                    className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white"
+                    className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white"
                     required
                   >
                     {pub.cuentasBancarias.map((cb) => (
@@ -513,7 +513,7 @@ export const PublicBudgetView: React.FC = () => {
                   <select
                     value={opMesPac}
                     onChange={(e) => setOpMesPac(Number(e.target.value))}
-                    className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white"
+                    className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white"
                   >
                     {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                       <option key={m} value={m}>Mes {m}</option>
@@ -523,16 +523,16 @@ export const PublicBudgetView: React.FC = () => {
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">Valor a Girar ($ COP) *</label>
-                <input type="number" min={1} value={opValor} onChange={(e) => setOpValor(e.target.value)} className="w-full px-3 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
+                <input type="number" min={1} value={opValor} onChange={(e) => setOpValor(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" required />
               </div>
-              <button type="submit" disabled={oblsPendientes.length === 0} className="w-full py-2 bg-[#0F5132] hover:bg-[#0c4128] text-white text-xs font-bold rounded-lg disabled:opacity-40">
+              <button type="submit" disabled={oblsPendientes.length === 0} className="w-full py-2 bg-[#0F5132] hover:bg-[#0c4128] text-white text-xs font-bold rounded-[4px] disabled:opacity-40">
                 Autorizar y Girar Orden de Pago
               </button>
             </form>
           </div>
 
           {/* Historial Trazable con PDF Oficiales */}
-          <div className="bg-white rounded-2xl p-5 border border-slate-200/90 space-y-4">
+          <div className="bg-white rounded-[5px] p-5 border border-[#E6E3DC] space-y-4">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
               Documentos Expedidos (Descarga PDF Oficial con Firmas)
             </h3>
@@ -541,7 +541,7 @@ export const PublicBudgetView: React.FC = () => {
                 <div className="font-bold text-slate-700 mb-2">CDPs ({pub.cdps.length})</div>
                 <div className="space-y-1.5 max-h-48 overflow-auto">
                   {pub.cdps.map((c) => (
-                    <div key={c.id} className="p-2.5 rounded-lg border border-slate-200/90 bg-slate-50/90 flex items-center justify-between gap-2">
+                    <div key={c.id} className="p-2.5 rounded-[4px] border border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between gap-2">
                       <div>
                         <div className="font-mono font-bold">{c.numero}</div>
                         <div className="text-[11px] text-slate-500">{fmt(c.valorSolicitado)} • Disp: {fmt(c.saldoDisponible)}</div>
@@ -562,7 +562,7 @@ export const PublicBudgetView: React.FC = () => {
                 <div className="font-bold text-slate-700 mb-2">RPs ({pub.rps.length})</div>
                 <div className="space-y-1.5 max-h-48 overflow-auto">
                   {pub.rps.map((r) => (
-                    <div key={r.id} className="p-2.5 rounded-lg border border-slate-200/90 bg-slate-50/90 flex items-center justify-between gap-2">
+                    <div key={r.id} className="p-2.5 rounded-[4px] border border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between gap-2">
                       <div>
                         <div className="font-mono font-bold">{r.numero} ({r.cdpNumero})</div>
                         <div className="text-[11px] text-slate-500 truncate max-w-[160px]">{r.terceroNombre} • {fmt(r.valorRegistro)}</div>
@@ -583,7 +583,7 @@ export const PublicBudgetView: React.FC = () => {
                 <div className="font-bold text-slate-700 mb-2">Órdenes de Pago ({pub.ordenesPago.length})</div>
                 <div className="space-y-1.5 max-h-48 overflow-auto">
                   {pub.ordenesPago.map((o) => (
-                    <div key={o.id} className="p-2.5 rounded-lg border border-slate-200/90 bg-slate-50/90 flex items-center justify-between gap-2">
+                    <div key={o.id} className="p-2.5 rounded-[4px] border border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between gap-2">
                       <div>
                         <div className="font-mono font-bold">{o.numero}</div>
                         <div className="text-[11px] text-slate-500 truncate max-w-[160px]">{o.terceroNombre} • {fmt(o.valorGirado)}</div>
@@ -607,23 +607,23 @@ export const PublicBudgetView: React.FC = () => {
       {/* ==================== TAB 2: CATALOGO CCPET ==================== */}
       {subTab === 'ccpet' && (
         <div className="space-y-5">
-          <form onSubmit={handleCrearRubro} className="bg-white rounded-2xl p-5 border border-slate-200/90 grid grid-cols-1 md:grid-cols-6 gap-3 items-end">
+          <form onSubmit={handleCrearRubro} className="bg-white rounded-[5px] p-5 border border-[#E6E3DC] grid grid-cols-1 md:grid-cols-6 gap-3 items-end">
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Código CCPET *</label>
-              <input type="text" value={nuevoCod} onChange={(e) => setNuevoCod(e.target.value)} placeholder="2.3.5.01.01" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
+              <input type="text" value={nuevoCod} onChange={(e) => setNuevoCod(e.target.value)} placeholder="2.3.5.01.01" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" required />
             </div>
             <div className="md:col-span-2">
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Nombre del Rubro *</label>
-              <input type="text" value={nuevoNom} onChange={(e) => setNuevoNom(e.target.value)} placeholder="Mejoramiento Acueducto Municipal" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
+              <input type="text" value={nuevoNom} onChange={(e) => setNuevoNom(e.target.value)} placeholder="Mejoramiento Acueducto Municipal" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px]" required />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Tipo / Fuente</label>
               <div className="flex gap-1">
-                <select value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value as any)} className="w-1/2 px-2 py-2 text-xs border border-slate-200/90 rounded-lg bg-white">
+                <select value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value as any)} className="w-1/2 px-2 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white">
                   <option value="GASTO">GASTO</option>
                   <option value="INGRESO">INGRESO</option>
                 </select>
-                <select value={nuevaFuente} onChange={(e) => setNuevaFuente(e.target.value as any)} className="w-1/2 px-2 py-2 text-xs border border-slate-200/90 rounded-lg bg-white">
+                <select value={nuevaFuente} onChange={(e) => setNuevaFuente(e.target.value as any)} className="w-1/2 px-2 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white">
                   <option value="PROPIOS">PROPIOS</option>
                   <option value="SGP">SGP</option>
                   <option value="REGALIAS">REGALIAS</option>
@@ -632,16 +632,16 @@ export const PublicBudgetView: React.FC = () => {
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Apropiación Inicial</label>
-              <input type="number" min={0} value={nuevoInicial} onChange={(e) => setNuevoInicial(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
+              <input type="number" min={0} value={nuevoInicial} onChange={(e) => setNuevoInicial(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" required />
             </div>
-            <button type="submit" className="py-2 px-4 bg-[#0F5132] text-white text-xs font-bold rounded-lg flex items-center justify-center gap-1">
+            <button type="submit" className="py-2 px-4 bg-[#0F5132] text-white text-xs font-bold rounded-[4px] flex items-center justify-center gap-1">
               <Plus className="w-4 h-4" /> Agregar Rubro
             </button>
           </form>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 overflow-x-auto">
+          <div className="bg-white rounded-[5px] border border-[#E6E3DC] overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-slate-50/90 border-b border-slate-200/90 text-slate-600 uppercase text-[10.5px]">
+              <thead className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-slate-600 uppercase text-[10.5px]">
                 <tr>
                   <th className="p-3 text-left">Código CCPET</th>
                   <th className="p-3 text-left">Rubro</th>
@@ -653,9 +653,9 @@ export const PublicBudgetView: React.FC = () => {
                   <th className="p-3 text-right">Pagado / Recaudado</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {pub.rubros.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-50">
+                  <tr key={r.id} className="hover:bg-[#FAF9F6]">
                     <td className="p-3 font-mono font-bold text-[#0F5132]">{r.codigoCCPET}</td>
                     <td className="p-3 font-medium text-slate-900">{r.nombre}</td>
                     <td className="p-3 font-mono text-[11px]">{r.tipo} • {r.fuente}</td>
@@ -697,7 +697,7 @@ export const PublicBudgetView: React.FC = () => {
                 setModJust('');
               }, `Modificación presupuestal (${modTipo}) aplicada al presupuesto CCPET.`);
             }}
-            className="bg-white rounded-2xl p-5 border border-slate-200/90 space-y-3"
+            className="bg-white rounded-[5px] p-5 border border-[#E6E3DC] space-y-3"
           >
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
               Registrar Modificación Presupuestal (Decreto / Acuerdo)
@@ -705,7 +705,7 @@ export const PublicBudgetView: React.FC = () => {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">Tipo *</label>
-                <select value={modTipo} onChange={(e) => setModTipo(e.target.value as any)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white">
+                <select value={modTipo} onChange={(e) => setModTipo(e.target.value as any)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white">
                   <option value="ADICION">Adición Presupuestal</option>
                   <option value="REDUCCION">Reducción / Aplazamiento</option>
                   <option value="TRASLADO">Traslado (Crédito / Contracrédito)</option>
@@ -715,13 +715,13 @@ export const PublicBudgetView: React.FC = () => {
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">N° Decreto / Acuerdo *</label>
-                <input type="text" value={modActo} onChange={(e) => setModActo(e.target.value)} placeholder="DEC-045-2026" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
+                <input type="text" value={modActo} onChange={(e) => setModActo(e.target.value)} placeholder="DEC-045-2026" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" required />
               </div>
             </div>
             {modTipo === 'TRASLADO' && (
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">Rubro Origen (Contracrédito) *</label>
-                <select value={modOrigId} onChange={(e) => setModOrigId(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white" required>
+                <select value={modOrigId} onChange={(e) => setModOrigId(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white" required>
                   <option value="">-- Seleccionar origen --</option>
                   {pub.rubros.map((r) => (
                     <option key={r.id} value={r.id}>{r.codigoCCPET} • {r.nombre}</option>
@@ -732,7 +732,7 @@ export const PublicBudgetView: React.FC = () => {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">Rubro Destino *</label>
-                <select value={modDestId} onChange={(e) => setModDestId(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg bg-white" required>
+                <select value={modDestId} onChange={(e) => setModDestId(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] bg-white" required>
                   {pub.rubros.map((r) => (
                     <option key={r.id} value={r.id}>{r.codigoCCPET} • {r.nombre}</option>
                   ))}
@@ -740,25 +740,25 @@ export const PublicBudgetView: React.FC = () => {
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">Valor ($ COP) *</label>
-                <input type="number" min={1} value={modValor} onChange={(e) => setModValor(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg font-mono" required />
+                <input type="number" min={1} value={modValor} onChange={(e) => setModValor(e.target.value)} className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px] font-mono" required />
               </div>
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Justificación *</label>
-              <input type="text" value={modJust} onChange={(e) => setModJust(e.target.value)} placeholder="Incorporación mayor recaudo / superávit" className="w-full px-2.5 py-2 text-xs border border-slate-200/90 rounded-lg" required />
+              <input type="text" value={modJust} onChange={(e) => setModJust(e.target.value)} placeholder="Incorporación mayor recaudo / superávit" className="w-full px-2.5 py-2 text-xs border border-[#E6E3DC] rounded-[4px]" required />
             </div>
-            <button type="submit" className="w-full py-2 bg-[#0F5132] text-white text-xs font-bold rounded-lg">
+            <button type="submit" className="w-full py-2 bg-[#0F5132] text-white text-xs font-bold rounded-[4px]">
               Aplicar Acto Presupuestal
             </button>
           </form>
 
-          <div className="bg-white rounded-2xl p-5 border border-slate-200/90 space-y-3">
+          <div className="bg-white rounded-[5px] p-5 border border-[#E6E3DC] space-y-3">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
               Historial de Actos Presupuestales ({pub.modificaciones.length})
             </h3>
             <div className="space-y-2 max-h-80 overflow-auto">
               {pub.modificaciones.map((m) => (
-                <div key={m.id} className="p-3 rounded-xl border border-slate-200/90 bg-slate-50/90 text-xs">
+                <div key={m.id} className="p-3 rounded-[5px] border border-[#E6E3DC] bg-[#FAF9F6] text-xs">
                   <div className="flex justify-between font-bold">
                     <span className="text-[#0F5132]">{m.tipo} • {m.numeroActo}</span>
                     <span className="font-mono">{fmt(m.valor)}</span>
@@ -775,14 +775,14 @@ export const PublicBudgetView: React.FC = () => {
 
       {/* ==================== TAB 4: PAC MENSUAL ==================== */}
       {subTab === 'pac' && (
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/90 space-y-4">
+        <div className="bg-white rounded-[5px] p-5 border border-[#E6E3DC] space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
             <Wallet className="w-4 h-4 text-[#0F5132]" />
             <span>Plan Anual Mensualizado de Caja (PAC {pub.vigenciaActual}) — Control por Fuente</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-slate-50/90 border-b border-slate-200/90 text-[10.5px] uppercase text-slate-600">
+              <thead className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-[10.5px] uppercase text-slate-600">
                 <tr>
                   <th className="p-2.5 text-left">Mes</th>
                   <th className="p-2.5 text-left">Fuente</th>
@@ -791,7 +791,7 @@ export const PublicBudgetView: React.FC = () => {
                   <th className="p-2.5 text-right">Saldo PAC Disponible</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {pub.pac.slice(0, 18).map((p) => (
                   <tr key={p.id}>
                     <td className="p-2.5 font-mono font-bold">Mes {p.mes}</td>
@@ -801,7 +801,7 @@ export const PublicBudgetView: React.FC = () => {
                         type="number"
                         value={p.cupoProgramado}
                         onChange={(e) => actualizarCupoPAC(p.id, Number(e.target.value))}
-                        className="w-36 px-2 py-1 text-right font-mono border border-slate-200/90 rounded"
+                        className="w-36 px-2 py-1 text-right font-mono border border-[#E6E3DC] rounded"
                       />
                     </td>
                     <td className="p-2.5 text-right font-mono">{fmt(p.valorEjecutado)}</td>

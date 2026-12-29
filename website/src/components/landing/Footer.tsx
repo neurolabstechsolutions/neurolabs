@@ -38,12 +38,14 @@ export const Footer = () => {
                 <li><a href="/agentes-ia" className="text-[#57534B] hover:text-[#191816] transition-colors">Agentes de IA WhatsApp</a></li>
                 <li><a href="/gestion-documental-ley-594" className="text-[#57534B] hover:text-[#191816] transition-colors">Gestión Documental Ley 594</a></li>
                 <li><a href="/desarrollo-web-ecommerce" className="text-[#57534B] hover:text-[#191816] transition-colors">Web y E-Commerce</a></li>
+                <li><a href="/marketing-digital" className="text-[#57534B] hover:text-[#191816] transition-colors">Marketing Digital y SEO</a></li>
                 <li><a href="/marketplace" className="text-[#57534B] hover:text-[#191816] transition-colors">Marketplace B2B</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold text-[#191816] mb-3 text-xs">Plataformas</h4>
               <ul className="space-y-2 list-none m-0 p-0">
+                <li><a href="https://tools.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">NeuroDoc PDF Gratis</a></li>
                 <li><a href="https://puntajeperfecto.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">Puntaje Perfecto ICFES</a></li>
                 <li><a href="https://ibl.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">IBL Connect Académico</a></li>
                 <li><a href="https://cultura.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">Cultura Patrimonio</a></li>

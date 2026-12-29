@@ -116,15 +116,15 @@ export const AssetsAndKardexView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Selector de Pestañas */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <button
             onClick={() => setTabActiva('KARDEX')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
-              tabActiva === 'KARDEX'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+ tabActiva === 'KARDEX'
+ ? 'bg-[#0F5132] text-white'
+ : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
+ }`}
           >
             <Package className="w-4 h-4" />
             Kardex Promedio Ponderado ({state.kardex.length} movs)
@@ -132,11 +132,11 @@ export const AssetsAndKardexView: React.FC = () => {
 
           <button
             onClick={() => setTabActiva('ACTIVOS')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
-              tabActiva === 'ACTIVOS'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+ tabActiva === 'ACTIVOS'
+ ? 'bg-[#0F5132] text-white'
+ : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
+ }`}
           >
             <Laptop className="w-4 h-4" />
             Activos Fijos & Depreciación ({state.activosFijos.length} activos)
@@ -153,7 +153,7 @@ export const AssetsAndKardexView: React.FC = () => {
                 }
                 setModalKardexAbierto(true);
               }}
-              className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+              className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[5px] text-xs font-bold transition flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" />
               Nuevo Movimiento Kardex
@@ -165,7 +165,7 @@ export const AssetsAndKardexView: React.FC = () => {
               <button
                 onClick={handleCausarDepreciacion}
                 disabled={depreciando}
-                className="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+                className="px-3.5 py-2 bg-white border border-[#E6E3DC] hover:bg-[#FAF9F6] text-slate-800 rounded-[5px] text-xs font-bold transition flex items-center gap-1.5"
               >
                 <Calculator className="w-4 h-4 text-slate-600" />
                 Causar Depreciación Mensual
@@ -173,7 +173,7 @@ export const AssetsAndKardexView: React.FC = () => {
 
               <button
                 onClick={() => setModalActivoAbierto(true)}
-                className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+                className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[5px] text-xs font-bold transition flex items-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
                 Registrar Activo Fijo
@@ -187,7 +187,7 @@ export const AssetsAndKardexView: React.FC = () => {
       {tabActiva === 'KARDEX' && (
         <div className="space-y-6">
           {/* Tarjeta Resumen Valoración de Inventario */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-5 flex flex-col md:flex-row items-center justify-between gap-4">
             <div>
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Valoración Total del Inventario (Cuenta 1435)</p>
               <h3 className="text-2xl font-black text-slate-900 mt-0.5 font-mono">
@@ -197,13 +197,13 @@ export const AssetsAndKardexView: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-3 font-mono text-xs">
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
+              <div className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] text-center">
                 <span className="text-slate-400 text-[10px] block font-sans uppercase">Items Físicos</span>
                 <span className="text-sm font-bold text-slate-900">
                   {state.productos.filter(p => !p.esServicio).length} Referencias
                 </span>
               </div>
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
+              <div className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] text-center">
                 <span className="text-slate-400 text-[10px] block font-sans uppercase">Unidades Totales</span>
                 <span className="text-sm font-bold text-slate-900">
                   {state.productos.filter(p => !p.esServicio).reduce((acc, p) => acc + p.stockActual, 0)} Und
@@ -213,8 +213,8 @@ export const AssetsAndKardexView: React.FC = () => {
           </div>
 
           {/* Tabla de Movimientos Kardex */}
-          <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+            <div className="p-4 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
               <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
                 Libro de Entradas, Salidas y Saldo Ponderado
               </h4>
@@ -223,7 +223,7 @@ export const AssetsAndKardexView: React.FC = () => {
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-600">
-                <thead className="bg-slate-50 text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200 font-mono">
+                <thead className="bg-[#FAF9F6] text-[11px] font-bold text-slate-600 uppercase border-b border-[#E6E3DC] font-mono">
                   <tr>
                     <th className="py-3 px-4 font-sans">Fecha</th>
                     <th className="py-3 px-4 font-sans">Producto</th>
@@ -236,7 +236,7 @@ export const AssetsAndKardexView: React.FC = () => {
                     <th className="py-3 px-4 text-right">Costo Promedio (CPP)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
+                <tbody className="divide-y divide-[#EFECE6] font-mono text-[11px]">
                   {state.kardex.length === 0 ? (
                     <tr>
                       <td colSpan={9} className="py-8 text-center text-slate-400 font-sans">
@@ -245,16 +245,16 @@ export const AssetsAndKardexView: React.FC = () => {
                     </tr>
                   ) : (
                     state.kardex.map((k) => (
-                      <tr key={k.id} className="hover:bg-slate-50 transition">
+                      <tr key={k.id} className="hover:bg-[#FAF9F6] transition">
                         <td className="py-3 px-4 text-slate-500">{k.fecha}</td>
                         <td className="py-3 px-4 font-sans font-bold text-slate-900">{k.productoNombre}</td>
                         <td className="py-3 px-4 text-slate-700">{k.documentoReferencia}</td>
                         <td className="py-3 px-4 text-center">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-sans ${
-                            k.tipo === 'ENTRADA_COMPRA' ? 'bg-emerald-50 text-emerald-700' :
-                            k.tipo === 'SALIDA_VENTA' ? 'bg-rose-50 text-rose-700' :
-                            'bg-blue-50 text-blue-700'
-                          }`}>
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-sans${
+ k.tipo === 'ENTRADA_COMPRA' ? 'bg-emerald-50 text-emerald-700' :
+ k.tipo === 'SALIDA_VENTA' ? 'bg-rose-50 text-rose-700' :
+ 'bg-blue-50 text-blue-700'
+ }`}>
                             {k.tipo === 'ENTRADA_COMPRA' ? 'Entrada Compra' :
                              k.tipo === 'SALIDA_VENTA' ? 'Salida Venta' : 'Ajuste'}
                           </span>
@@ -281,19 +281,19 @@ export const AssetsAndKardexView: React.FC = () => {
         <div className="space-y-6">
           {/* Métricas de Propiedad, Planta y Equipo */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+            <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4">
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Costo Histórico de Activos</p>
               <p className="text-xl font-black text-slate-900 mt-1 font-mono">${valorTotalActivos.toLocaleString('es-CO')}</p>
               <p className="text-[11px] text-slate-500 mt-1">Cuenta PUC 1528 (Equipos Cómputo)</p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+            <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4">
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Depreciación Acumulada</p>
               <p className="text-xl font-black text-rose-700 mt-1 font-mono">${depreciacionTotalAcum.toLocaleString('es-CO')}</p>
               <p className="text-[11px] text-slate-500 mt-1">Cuenta PUC 159220 (Contra-activo)</p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+            <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4">
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Saldo Neto en Libros</p>
               <p className="text-xl font-black text-emerald-700 mt-1 font-mono">${saldoLibrosActivos.toLocaleString('es-CO')}</p>
               <p className="text-[11px] text-slate-500 mt-1">Valor patrimonial real residual</p>
@@ -301,8 +301,8 @@ export const AssetsAndKardexView: React.FC = () => {
           </div>
 
           {/* Tabla de Activos Fijos */}
-          <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+            <div className="p-4 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
               <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
                 Catálogo de Activos Fijos de NeuroLabs Tech Solutions
               </h4>
@@ -311,7 +311,7 @@ export const AssetsAndKardexView: React.FC = () => {
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-600">
-                <thead className="bg-slate-50 text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200 font-mono">
+                <thead className="bg-[#FAF9F6] text-[11px] font-bold text-slate-600 uppercase border-b border-[#E6E3DC] font-mono">
                   <tr>
                     <th className="py-3 px-4">Código</th>
                     <th className="py-3 px-4 font-sans">Nombre del Activo</th>
@@ -324,7 +324,7 @@ export const AssetsAndKardexView: React.FC = () => {
                     <th className="py-3 px-4 text-center font-sans">Estado</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
+                <tbody className="divide-y divide-[#EFECE6] font-mono text-[11px]">
                   {state.activosFijos.length === 0 ? (
                     <tr>
                       <td colSpan={9} className="py-8 text-center text-slate-400 font-sans">
@@ -333,7 +333,7 @@ export const AssetsAndKardexView: React.FC = () => {
                     </tr>
                   ) : (
                     state.activosFijos.map((a) => (
-                      <tr key={a.id} className="hover:bg-slate-50 transition">
+                      <tr key={a.id} className="hover:bg-[#FAF9F6] transition">
                         <td className="py-3 px-4 font-bold text-slate-900">{a.codigo}</td>
                         <td className="py-3 px-4 font-sans font-bold text-slate-900">{a.nombre}</td>
                         <td className="py-3 px-4 text-slate-500">{a.fechaCompra}</td>
@@ -360,8 +360,8 @@ export const AssetsAndKardexView: React.FC = () => {
       {/* Modal: Registrar Movimiento Kardex */}
       {modalKardexAbierto && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="px-6 py-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
               <div className="flex items-center gap-2">
                 <Package className="w-5 h-5 text-slate-800" />
                 <h3 className="text-sm font-extrabold text-slate-900">Nuevo Movimiento de Kardex</h3>
@@ -383,7 +383,7 @@ export const AssetsAndKardexView: React.FC = () => {
                     const prod = state.productos.find(p => p.id === e.target.value);
                     if (prod) setKardexCostoUnit(prod.precioCosto);
                   }}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-800"
                 >
                   {state.productos.map(p => (
                     <option key={p.id} value={p.id}>
@@ -401,7 +401,7 @@ export const AssetsAndKardexView: React.FC = () => {
                   <select
                     value={kardexTipo}
                     onChange={(e) => setKardexTipo(e.target.value as any)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs bg-white text-slate-800"
                   >
                     <option value="ENTRADA_COMPRA">Entrada por Compra</option>
                     <option value="SALIDA_VENTA">Salida por Venta</option>
@@ -418,7 +418,7 @@ export const AssetsAndKardexView: React.FC = () => {
                     value={kardexDocRef}
                     onChange={(e) => setKardexDocRef(e.target.value)}
                     placeholder="Ej: COMP-9812 o AJU-01"
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono text-slate-800"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs font-mono text-slate-800"
                   />
                 </div>
               </div>
@@ -434,7 +434,7 @@ export const AssetsAndKardexView: React.FC = () => {
                     value={kardexCantidad}
                     onChange={(e) => setKardexCantidad(Number(e.target.value))}
                     required
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono font-bold text-slate-900"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs font-mono font-bold text-slate-900"
                   />
                 </div>
 
@@ -448,22 +448,22 @@ export const AssetsAndKardexView: React.FC = () => {
                     value={kardexCostoUnit}
                     onChange={(e) => setKardexCostoUnit(Number(e.target.value))}
                     required
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono font-bold text-slate-900"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs font-mono font-bold text-slate-900"
                   />
                 </div>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
+              <div className="pt-2 flex justify-end gap-2 border-t border-[#EFECE6]">
                 <button
                   type="button"
                   onClick={() => setModalKardexAbierto(false)}
-                  className="px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 text-xs font-semibold"
+                  className="px-4 py-2 border border-[#E6E3DC] rounded-[4px] text-slate-600 hover:bg-[#FAF9F6] text-xs font-semibold"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition shadow-sm"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold transition"
                 >
                   Registrar en Kardex
                 </button>
@@ -476,8 +476,8 @@ export const AssetsAndKardexView: React.FC = () => {
       {/* Modal: Registrar Activo Fijo */}
       {modalActivoAbierto && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="px-6 py-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
               <div className="flex items-center gap-2">
                 <Laptop className="w-5 h-5 text-slate-800" />
                 <h3 className="text-sm font-extrabold text-slate-900">Registrar Nuevo Activo Fijo</h3>
@@ -498,7 +498,7 @@ export const AssetsAndKardexView: React.FC = () => {
                   onChange={(e) => setNombreActivo(e.target.value)}
                   placeholder="Ej: Servidor de Pruebas Dell PowerEdge"
                   required
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-slate-800"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs text-slate-800 focus:outline-none focus:border-slate-800"
                 />
               </div>
 
@@ -512,7 +512,7 @@ export const AssetsAndKardexView: React.FC = () => {
                     value={codigoActivo}
                     onChange={(e) => setCodigoActivo(e.target.value)}
                     placeholder="ACT-HW-003"
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono text-slate-800"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs font-mono text-slate-800"
                   />
                 </div>
 
@@ -523,7 +523,7 @@ export const AssetsAndKardexView: React.FC = () => {
                   <select
                     value={categoriaActivo}
                     onChange={(e) => setCategoriaActivo(e.target.value as any)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs bg-white text-slate-800"
                   >
                     <option value="EQUIPO_COMPUTO">Equipo de Computación (1528)</option>
                     <option value="MUEBLES_ENSERES">Muebles y Enseres (1524)</option>
@@ -543,7 +543,7 @@ export const AssetsAndKardexView: React.FC = () => {
                     value={costoHistorico}
                     onChange={(e) => setCostoHistorico(Number(e.target.value))}
                     required
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono font-bold text-slate-900"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs font-mono font-bold text-slate-900"
                   />
                 </div>
 
@@ -557,23 +557,23 @@ export const AssetsAndKardexView: React.FC = () => {
                     value={vidaUtilMeses}
                     onChange={(e) => setVidaUtilMeses(Number(e.target.value))}
                     required
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono font-bold text-slate-900"
+                    className="w-full px-3 py-2 border border-[#E6E3DC] rounded-[4px] text-xs font-mono font-bold text-slate-900"
                   />
                   <span className="text-[10px] text-slate-400">60 meses = 5 años</span>
                 </div>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
+              <div className="pt-2 flex justify-end gap-2 border-t border-[#EFECE6]">
                 <button
                   type="button"
                   onClick={() => setModalActivoAbierto(false)}
-                  className="px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 text-xs font-semibold"
+                  className="px-4 py-2 border border-[#E6E3DC] rounded-[4px] text-slate-600 hover:bg-[#FAF9F6] text-xs font-semibold"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg text-xs font-bold transition shadow-sm"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold transition"
                 >
                   Guardar Activo
                 </button>

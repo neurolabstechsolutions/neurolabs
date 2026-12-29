@@ -223,7 +223,7 @@ export const DianSettingsView: React.FC = () => {
   return (
     <div className="max-w-4xl space-y-5 text-xs">
       {/* Cabecera */}
-      <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-5 rounded-[5px] bg-white border border-[#E6E3DC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-slate-900" />
@@ -234,11 +234,11 @@ export const DianSettingsView: React.FC = () => {
           </p>
         </div>
         <span
-          className={`px-3 py-1.5 rounded-lg font-bold text-[11px] border shrink-0 ${
-            form.usarSimuladorDian
-              ? 'bg-amber-50 text-amber-800 border-amber-200'
-              : 'bg-emerald-50 text-emerald-800 border-emerald-200'
-          }`}
+          className={`px-3 py-1.5 rounded-[4px] font-bold text-[11px] border shrink-0${
+ form.usarSimuladorDian
+ ? 'bg-amber-50 text-amber-800 border-amber-200'
+ : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+ }`}
         >
           {form.usarSimuladorDian
             ? 'Modo: Simulador Sandbox Local'
@@ -249,7 +249,7 @@ export const DianSettingsView: React.FC = () => {
       </div>
 
       {/* Checklist de Alistamiento + Acciones de Sincronización Directa */}
-      <div className="p-5 rounded-xl bg-slate-900 text-white shadow-sm space-y-4">
+      <div className="p-5 rounded-[5px] bg-slate-900 text-white space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-700 pb-3">
           <div>
             <h4 className="font-bold text-sm flex items-center gap-2">
@@ -265,7 +265,7 @@ export const DianSettingsView: React.FC = () => {
               type="button"
               onClick={handleProbarConexionDian}
               disabled={probandoConexion}
-              className="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] flex items-center gap-1.5 disabled:opacity-50"
+              className="px-3 py-2 rounded-[4px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] flex items-center gap-1.5 disabled:opacity-50"
             >
               <Wifi className="w-3.5 h-3.5" />
               <span>{probandoConexion ? 'Probando TLS...' : 'Probar Conexión DIAN'}</span>
@@ -274,7 +274,7 @@ export const DianSettingsView: React.FC = () => {
               type="button"
               onClick={handleSincronizarResoluciones}
               disabled={sincronizandoRangos}
-              className="px-3 py-2 rounded-lg bg-white text-slate-900 hover:bg-slate-100 font-bold text-[11px] flex items-center gap-1.5 disabled:opacity-50"
+              className="px-3 py-2 rounded-[4px] bg-white text-slate-900 hover:bg-[#EFECE6] font-bold text-[11px] flex items-center gap-1.5 disabled:opacity-50"
             >
               <DownloadCloud className="w-3.5 h-3.5" />
               <span>{sincronizandoRangos ? 'Consultando...' : 'Sincronizar Resoluciones'}</span>
@@ -287,11 +287,11 @@ export const DianSettingsView: React.FC = () => {
           {checklistAlistamiento.map((item, idx) => (
             <div
               key={idx}
-              className={`px-3 py-2 rounded-lg border text-[11px] flex items-center gap-2 ${
-                item.ok
-                  ? 'bg-emerald-950/60 border-emerald-700/60 text-emerald-200'
-                  : 'bg-slate-800 border-slate-700 text-amber-200'
-              }`}
+              className={`px-3 py-2 rounded-[4px] border text-[11px] flex items-center gap-2${
+ item.ok
+ ? 'bg-emerald-950/60 border-emerald-700/60 text-emerald-200'
+ : 'bg-slate-800 border-slate-700 text-amber-200'
+ }`}
             >
               {item.ok ? (
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -306,11 +306,11 @@ export const DianSettingsView: React.FC = () => {
         {/* Resultado Test Conexión */}
         {resultadoTest && (
           <div
-            className={`p-3.5 rounded-lg border text-[11px] space-y-1.5 ${
-              resultadoTest.ok
-                ? 'bg-emerald-950/70 border-emerald-600 text-emerald-100'
-                : 'bg-rose-950/60 border-rose-600 text-rose-100'
-            }`}
+            className={`p-3.5 rounded-[4px] border text-[11px] space-y-1.5${
+ resultadoTest.ok
+ ? 'bg-emerald-950/70 border-emerald-600 text-emerald-100'
+ : 'bg-rose-950/60 border-rose-600 text-rose-100'
+ }`}
           >
             <div className="font-bold flex flex-wrap items-center justify-between gap-2">
               <span>
@@ -339,7 +339,7 @@ export const DianSettingsView: React.FC = () => {
 
         {/* Resoluciones devueltas por GetNumberingRange */}
         {mensajeRangos && (
-          <div className="p-3 rounded-lg bg-slate-800 border border-slate-700 space-y-2">
+          <div className="p-3 rounded-[4px] bg-slate-800 border border-slate-700 space-y-2">
             <div className="text-[11px] font-bold text-emerald-300">{mensajeRangos}</div>
             {rangosDian.length > 0 && (
               <div className="space-y-1.5">
@@ -379,14 +379,14 @@ export const DianSettingsView: React.FC = () => {
               value={trackIdConsulta}
               onChange={(e) => setTrackIdConsulta(e.target.value)}
               placeholder="Consultar TrackId / ZipKey o CUFE/CUDE directo en DIAN (GetStatus)..."
-              className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white font-mono text-[11px] placeholder:text-slate-400"
+              className="w-full pl-8 pr-3 py-1.5 rounded-[4px] bg-slate-800 border border-slate-700 text-white font-mono text-[11px] placeholder:text-slate-400"
             />
           </div>
           <button
             type="button"
             onClick={handleConsultarTrackId}
             disabled={consultandoTrack || !trackIdConsulta.trim()}
-            className="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-[11px] disabled:opacity-50"
+            className="px-3 py-1.5 rounded-[4px] bg-slate-700 hover:bg-slate-600 text-white font-bold text-[11px] disabled:opacity-50"
           >
             {consultandoTrack ? 'Consultando...' : 'Consultar GetStatus'}
           </button>
@@ -394,9 +394,9 @@ export const DianSettingsView: React.FC = () => {
             type="button"
             onClick={handleSincronizarPendientes}
             disabled={sincronizandoPendientes}
-            className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 disabled:opacity-50"
+            className="px-3 py-1.5 rounded-[4px] bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${sincronizandoPendientes ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5${sincronizandoPendientes ? 'animate-spin' : ''}`} />
             <span>{sincronizandoPendientes ? 'Sincronizando...' : 'Sincronizar Pendientes'}</span>
           </button>
         </div>
@@ -409,11 +409,11 @@ export const DianSettingsView: React.FC = () => {
 
         {resultadoTrack && (
           <div
-            className={`p-3 rounded-lg border text-[11px] space-y-1 ${
-              resultadoTrack.esValido
-                ? 'bg-emerald-950/70 border-emerald-600 text-emerald-100'
-                : 'bg-amber-950/70 border-amber-600 text-amber-100'
-            }`}
+            className={`p-3 rounded-[4px] border text-[11px] space-y-1${
+ resultadoTrack.esValido
+ ? 'bg-emerald-950/70 border-emerald-600 text-emerald-100'
+ : 'bg-amber-950/70 border-amber-600 text-amber-100'
+ }`}
           >
             <div className="font-bold">
               Código DIAN: {resultadoTrack.codigo} — {resultadoTrack.descripcion}
@@ -430,8 +430,8 @@ export const DianSettingsView: React.FC = () => {
       </div>
 
       {/* Formulario Principal de Parámetros DIAN */}
-      <form onSubmit={handleSubmit} className="p-6 rounded-xl bg-white border border-slate-200 shadow-sm space-y-6">
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+      <form onSubmit={handleSubmit} className="p-6 rounded-[5px] bg-white border border-[#E6E3DC] space-y-6">
+        <div className="p-4 rounded-[5px] bg-[#FAF9F6] border border-[#E6E3DC] space-y-3">
           <div className="flex items-center justify-between gap-4">
             <div>
               <span className="font-bold text-slate-900 text-sm">Modo Simulador / Sandbox Local</span>
@@ -450,13 +450,13 @@ export const DianSettingsView: React.FC = () => {
             </label>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#E6E3DC]">
             <div>
               <label className="block font-semibold text-slate-700 mb-1">Ambiente DIAN *</label>
               <select
                 value={form.ambiente}
                 onChange={(e) => setForm({ ...form, ambiente: e.target.value as '1' | '2' })}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 font-medium"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 font-medium"
               >
                 <option value="2">2 - Habilitación / Set de Pruebas (vpfe-hab.dian.gov.co)</option>
                 <option value="1">1 - Producción en Vivo (vpfe.dian.gov.co)</option>
@@ -469,7 +469,7 @@ export const DianSettingsView: React.FC = () => {
                 value={form.testSetId}
                 onChange={(e) => setForm({ ...form, testSetId: e.target.value })}
                 placeholder="ID entregado por el portal DIAN"
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
               />
             </div>
           </div>
@@ -477,7 +477,7 @@ export const DianSettingsView: React.FC = () => {
 
         {/* Credenciales de Software */}
         <div className="space-y-4">
-          <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider border-b border-slate-200 pb-2">
+          <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider border-b border-[#E6E3DC] pb-2">
             Identificación del Software Propio en la DIAN
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -487,7 +487,7 @@ export const DianSettingsView: React.FC = () => {
                 type="text"
                 value={form.softwareId}
                 onChange={(e) => setForm({ ...form, softwareId: e.target.value })}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
                 required
               />
             </div>
@@ -498,7 +498,7 @@ export const DianSettingsView: React.FC = () => {
                 value={form.softwarePin}
                 onChange={(e) => setForm({ ...form, softwarePin: e.target.value })}
                 autoComplete="current-password"
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
                 required
               />
             </div>
@@ -509,7 +509,7 @@ export const DianSettingsView: React.FC = () => {
               type="text"
               value={form.claveTecnica}
               onChange={(e) => setForm({ ...form, claveTecnica: e.target.value })}
-              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
               required
             />
           </div>
@@ -517,7 +517,7 @@ export const DianSettingsView: React.FC = () => {
 
         {/* Resolución y Rangos de Facturación */}
         <div className="space-y-4 pt-2">
-          <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider border-b border-slate-200 pb-2">
+          <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider border-b border-[#E6E3DC] pb-2">
             Resolución de Numeración DIAN
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -527,7 +527,7 @@ export const DianSettingsView: React.FC = () => {
                 type="text"
                 value={form.resolucionNumero}
                 onChange={(e) => setForm({ ...form, resolucionNumero: e.target.value })}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
               />
             </div>
             <div>
@@ -536,7 +536,7 @@ export const DianSettingsView: React.FC = () => {
                 type="text"
                 value={form.prefijo}
                 onChange={(e) => setForm({ ...form, prefijo: e.target.value })}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-bold font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-bold font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
               />
             </div>
             <div>
@@ -545,7 +545,7 @@ export const DianSettingsView: React.FC = () => {
                 type="number"
                 value={form.consecutivoActual}
                 onChange={(e) => setForm({ ...form, consecutivoActual: Number(e.target.value) })}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono font-bold text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-bold text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
               />
             </div>
           </div>
@@ -557,7 +557,7 @@ export const DianSettingsView: React.FC = () => {
                 type="number"
                 value={form.rangoDesde}
                 onChange={(e) => setForm({ ...form, rangoDesde: Number(e.target.value) })}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
               />
             </div>
             <div>
@@ -566,7 +566,7 @@ export const DianSettingsView: React.FC = () => {
                 type="number"
                 value={form.rangoHasta}
                 onChange={(e) => setForm({ ...form, rangoHasta: Number(e.target.value) })}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
               />
             </div>
             <div>
@@ -575,7 +575,7 @@ export const DianSettingsView: React.FC = () => {
                 type="date"
                 value={form.resolucionFecha}
                 onChange={(e) => setForm({ ...form, resolucionFecha: e.target.value })}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs"
               />
             </div>
             <div>
@@ -584,7 +584,7 @@ export const DianSettingsView: React.FC = () => {
                 type="date"
                 value={form.resolucionFechaHasta}
                 onChange={(e) => setForm({ ...form, resolucionFechaHasta: e.target.value })}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs"
               />
             </div>
           </div>
@@ -592,7 +592,7 @@ export const DianSettingsView: React.FC = () => {
 
         {/* Certificado Digital .p12 / .pfx */}
         <div className="space-y-4 pt-2">
-          <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider border-b border-slate-200 pb-2">
+          <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider border-b border-[#E6E3DC] pb-2">
             Certificado Digital de Firma Electrónica (.p12 / .pfx)
           </h4>
 
@@ -605,12 +605,12 @@ export const DianSettingsView: React.FC = () => {
                 onChange={(e) => setPasswordCert(e.target.value)}
                 placeholder="Contraseña del archivo .p12"
                 autoComplete="current-password"
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs focus:outline-none focus:border-slate-900"
+                className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs focus:outline-none focus:border-slate-900"
               />
             </div>
             <div className="sm:col-span-5">
               <label className="block font-semibold text-slate-700 mb-1">Cargar Archivo .p12 o .pfx</label>
-              <label className="flex items-center justify-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg cursor-pointer transition border border-slate-300 font-medium">
+              <label className="flex items-center justify-center gap-2 px-3 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 rounded-[4px] cursor-pointer transition border border-[#D3CEC3] font-medium">
                 <Upload className="w-4 h-4 text-slate-700" />
                 <span className="truncate max-w-[200px]">{form.certificadoNombre || 'Seleccionar Certificado...'}</span>
                 <input
@@ -625,7 +625,7 @@ export const DianSettingsView: React.FC = () => {
               <button
                 type="button"
                 onClick={handleVerificarCertificadoActual}
-                className="w-full px-3 py-2 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg font-bold text-slate-800 flex items-center justify-center gap-1.5"
+                className="w-full px-3 py-2 bg-white hover:bg-[#FAF9F6] border border-[#D3CEC3] rounded-[4px] font-bold text-slate-800 flex items-center justify-center gap-1.5"
               >
                 <KeyRound className="w-3.5 h-3.5" />
                 <span>Validar .p12</span>
@@ -635,11 +635,11 @@ export const DianSettingsView: React.FC = () => {
 
           {infoCert && (
             <div
-              className={`p-4 rounded-xl border text-xs ${
-                infoCert.valido
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                  : 'bg-rose-50 border-rose-200 text-rose-800'
-              }`}
+              className={`p-4 rounded-[5px] border text-xs${
+ infoCert.valido
+ ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+ : 'bg-rose-50 border-rose-200 text-rose-800'
+ }`}
             >
               {infoCert.valido ? (
                 <div>
@@ -658,7 +658,7 @@ export const DianSettingsView: React.FC = () => {
           )}
         </div>
 
-        <div className="flex items-center justify-between pt-4 border-t border-slate-200">
+        <div className="flex items-center justify-between pt-4 border-t border-[#E6E3DC]">
           {guardadoExitoso ? (
             <span className="flex items-center gap-1.5 text-emerald-600 font-bold">
               <CheckCircle2 className="w-4 h-4" />
@@ -670,7 +670,7 @@ export const DianSettingsView: React.FC = () => {
 
           <button
             type="submit"
-            className="px-6 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition"
+            className="px-6 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] flex items-center gap-2 transition"
           >
             <Save className="w-4 h-4" />
             <span>Guardar Parámetros DIAN</span>

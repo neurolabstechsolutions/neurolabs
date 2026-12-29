@@ -63,7 +63,7 @@ export const ExogenaView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Encabezado */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-[5px] border border-[#E6E3DC]">
         <div>
           <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
             <FileSpreadsheet className="w-5 h-5 text-slate-900" />
@@ -76,7 +76,7 @@ export const ExogenaView: React.FC = () => {
 
         <button
           onClick={handleDescargarCsv}
-          className="flex items-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg shadow-sm transition"
+          className="flex items-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-[4px] transition"
         >
           <Download className="w-4 h-4" />
           <span>Descargar Formato {formatoActivo} (.CSV / Excel)</span>
@@ -87,67 +87,67 @@ export const ExogenaView: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <button
           onClick={() => setFormatoActivo('1001')}
-          className={`p-4 rounded-xl border text-left transition ${
-            formatoActivo === '1001'
-              ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-          }`}
+          className={`p-4 rounded-[5px] border text-left transition${
+ formatoActivo === '1001'
+ ? 'bg-slate-900 text-white border-slate-900'
+ : 'bg-white text-slate-700 border-[#E6E3DC] hover:bg-[#FAF9F6]'
+ }`}
         >
           <span className="font-mono font-bold text-sm">Formato 1001</span>
-          <p className={`text-[11px] mt-1 ${formatoActivo === '1001' ? 'text-slate-300' : 'text-slate-500'}`}>
+          <p className={`text-[11px] mt-1${formatoActivo === '1001' ? 'text-slate-300' : 'text-slate-500'}`}>
             Pagos o abonos en cuenta y retenciones en la fuente practicadas
           </p>
         </button>
 
         <button
           onClick={() => setFormatoActivo('1007')}
-          className={`p-4 rounded-xl border text-left transition ${
-            formatoActivo === '1007'
-              ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-          }`}
+          className={`p-4 rounded-[5px] border text-left transition${
+ formatoActivo === '1007'
+ ? 'bg-slate-900 text-white border-slate-900'
+ : 'bg-white text-slate-700 border-[#E6E3DC] hover:bg-[#FAF9F6]'
+ }`}
         >
           <span className="font-mono font-bold text-sm">Formato 1007</span>
-          <p className={`text-[11px] mt-1 ${formatoActivo === '1007' ? 'text-slate-300' : 'text-slate-500'}`}>
+          <p className={`text-[11px] mt-1${formatoActivo === '1007' ? 'text-slate-300' : 'text-slate-500'}`}>
             Ingresos propios facturados y devoluciones en ventas
           </p>
         </button>
 
         <button
           onClick={() => setFormatoActivo('1008')}
-          className={`p-4 rounded-xl border text-left transition ${
-            formatoActivo === '1008'
-              ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-          }`}
+          className={`p-4 rounded-[5px] border text-left transition${
+ formatoActivo === '1008'
+ ? 'bg-slate-900 text-white border-slate-900'
+ : 'bg-white text-slate-700 border-[#E6E3DC] hover:bg-[#FAF9F6]'
+ }`}
         >
           <span className="font-mono font-bold text-sm">Formato 1008</span>
-          <p className={`text-[11px] mt-1 ${formatoActivo === '1008' ? 'text-slate-300' : 'text-slate-500'}`}>
+          <p className={`text-[11px] mt-1${formatoActivo === '1008' ? 'text-slate-300' : 'text-slate-500'}`}>
             Saldos de cuentas por cobrar a clientes (Deudores / Cartera)
           </p>
         </button>
 
         <button
           onClick={() => setFormatoActivo('1009')}
-          className={`p-4 rounded-xl border text-left transition ${
-            formatoActivo === '1009'
-              ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-          }`}
+          className={`p-4 rounded-[5px] border text-left transition${
+ formatoActivo === '1009'
+ ? 'bg-slate-900 text-white border-slate-900'
+ : 'bg-white text-slate-700 border-[#E6E3DC] hover:bg-[#FAF9F6]'
+ }`}
         >
           <span className="font-mono font-bold text-sm">Formato 1009</span>
-          <p className={`text-[11px] mt-1 ${formatoActivo === '1009' ? 'text-slate-300' : 'text-slate-500'}`}>
+          <p className={`text-[11px] mt-1${formatoActivo === '1009' ? 'text-slate-300' : 'text-slate-500'}`}>
             Saldos de cuentas por pagar a proveedores (Pasivos)
           </p>
         </button>
       </div>
 
       {/* Tabla Vista Previa */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-[5px] border border-[#E6E3DC] overflow-hidden">
         {formatoActivo === '1001' && (
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+              <tr className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-slate-600 font-bold">
                 <th className="py-3 px-3">Concepto</th>
                 <th className="py-3 px-3">NIT / C.C.</th>
                 <th className="py-3 px-3">Beneficiario / Razón Social</th>
@@ -156,7 +156,7 @@ export const ExogenaView: React.FC = () => {
                 <th className="py-3 px-3 text-right">ReteFuente</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE6]">
               {datos1001.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-slate-400">
@@ -165,7 +165,7 @@ export const ExogenaView: React.FC = () => {
                 </tr>
               ) : (
                 datos1001.map((f, i) => (
-                  <tr key={i} className="hover:bg-slate-50">
+                  <tr key={i} className="hover:bg-[#FAF9F6]">
                     <td className="py-2.5 px-3 font-mono font-bold">{f.concepto}</td>
                     <td className="py-2.5 px-3 font-mono">{f.numeroDoc}-{f.dv}</td>
                     <td className="py-2.5 px-3 font-semibold text-slate-900">{f.razonSocial}</td>
@@ -186,7 +186,7 @@ export const ExogenaView: React.FC = () => {
         {formatoActivo === '1007' && (
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+              <tr className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-slate-600 font-bold">
                 <th className="py-3 px-4">Concepto</th>
                 <th className="py-3 px-4">NIT / C.C.</th>
                 <th className="py-3 px-4">Cliente / Adquiriente</th>
@@ -194,7 +194,7 @@ export const ExogenaView: React.FC = () => {
                 <th className="py-3 px-4 text-right">Devoluciones (Notas Crédito)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE6]">
               {datos1007.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-8 text-center text-slate-400">
@@ -203,7 +203,7 @@ export const ExogenaView: React.FC = () => {
                 </tr>
               ) : (
                 datos1007.map((f, i) => (
-                  <tr key={i} className="hover:bg-slate-50">
+                  <tr key={i} className="hover:bg-[#FAF9F6]">
                     <td className="py-2.5 px-4 font-mono font-bold">{f.concepto}</td>
                     <td className="py-2.5 px-4 font-mono">{f.numeroDoc}-{f.dv}</td>
                     <td className="py-2.5 px-4 font-semibold text-slate-900">{f.razonSocial}</td>
@@ -223,14 +223,14 @@ export const ExogenaView: React.FC = () => {
         {formatoActivo === '1008' && (
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+              <tr className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-slate-600 font-bold">
                 <th className="py-3 px-4">Concepto</th>
                 <th className="py-3 px-4">NIT / C.C.</th>
                 <th className="py-3 px-4">Cliente Deudor</th>
                 <th className="py-3 px-4 text-right">Saldo de Cartera (Por Cobrar)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE6]">
               {datos1008.length === 0 ? (
                 <tr>
                   <td colSpan={4} className="py-8 text-center text-slate-400">
@@ -239,7 +239,7 @@ export const ExogenaView: React.FC = () => {
                 </tr>
               ) : (
                 datos1008.map((f, i) => (
-                  <tr key={i} className="hover:bg-slate-50">
+                  <tr key={i} className="hover:bg-[#FAF9F6]">
                     <td className="py-2.5 px-4 font-mono font-bold">{f.concepto}</td>
                     <td className="py-2.5 px-4 font-mono">{f.numeroDoc}-{f.dv}</td>
                     <td className="py-2.5 px-4 font-semibold text-slate-900">{f.razonSocial}</td>
@@ -256,14 +256,14 @@ export const ExogenaView: React.FC = () => {
         {formatoActivo === '1009' && (
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+              <tr className="bg-[#FAF9F6] border-b border-[#E6E3DC] text-slate-600 font-bold">
                 <th className="py-3 px-4">Concepto</th>
                 <th className="py-3 px-4">NIT / C.C.</th>
                 <th className="py-3 px-4">Proveedor Acreedor</th>
                 <th className="py-3 px-4 text-right">Saldo de Pasivo (Por Pagar)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE6]">
               {datos1009.length === 0 ? (
                 <tr>
                   <td colSpan={4} className="py-8 text-center text-slate-400">
@@ -272,7 +272,7 @@ export const ExogenaView: React.FC = () => {
                 </tr>
               ) : (
                 datos1009.map((f, i) => (
-                  <tr key={i} className="hover:bg-slate-50">
+                  <tr key={i} className="hover:bg-[#FAF9F6]">
                     <td className="py-2.5 px-4 font-mono font-bold">{f.concepto}</td>
                     <td className="py-2.5 px-4 font-mono">{f.numeroDoc}-{f.dv}</td>
                     <td className="py-2.5 px-4 font-semibold text-slate-900">{f.razonSocial}</td>

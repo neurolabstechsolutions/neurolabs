@@ -1,0 +1,13 @@
+{
+  "$schema": "../cloudflare-worker/node_modules/wrangler/config-schema.json",
+  "name": "neurolabs-tools",
+  "compatibility_date": "2025-02-01",
+  "routes": [
+    { "pattern": "tools.neurolabsolutions.org", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "single-page-application"
+  }
+}

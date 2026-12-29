@@ -73,7 +73,7 @@ export const BackupView: React.FC = () => {
 
   return (
     <div className="max-w-2xl space-y-6 text-xs">
-      <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-sm">
+      <div className="p-5 rounded-[5px] bg-white border border-[#E6E3DC]">
         <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
           <Database className="w-5 h-5 text-slate-900" />
           Copias de Seguridad & Respaldo Local (100% Offline)
@@ -84,25 +84,25 @@ export const BackupView: React.FC = () => {
       </div>
 
       {mensaje && (
-        <div className={`p-4 rounded-xl border flex items-center gap-2.5 ${
-          mensaje.tipo === 'exito'
-            ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-            : 'bg-rose-50 border-rose-200 text-rose-800'
-        }`}>
+        <div className={`p-4 rounded-[5px] border flex items-center gap-2.5${
+ mensaje.tipo === 'exito'
+ ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+ : 'bg-rose-50 border-rose-200 text-rose-800'
+ }`}>
           {mensaje.tipo === 'exito' ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertTriangle className="w-5 h-5 shrink-0" />}
           <span className="font-medium text-xs">{mensaje.texto}</span>
         </div>
       )}
 
       {/* Tarjeta de Exportación */}
-      <div className="p-6 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+      <div className="p-6 rounded-[5px] bg-white border border-[#E6E3DC] space-y-3">
         <h4 className="font-bold text-slate-900 text-sm">Exportar Copia de Seguridad</h4>
         <p className="text-slate-600 text-xs">
           Genera un archivo completo con todas las facturas, clientes, catálogo de productos, asientos contables del PUC y configuraciones de Neurolabs Tech Solutions.
         </p>
         <button
           onClick={exportarCopiaSeguridad}
-          className="px-5 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition"
+          className="px-5 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] flex items-center gap-2 transition"
         >
           <Download className="w-4 h-4" />
           <span>Descargar Respaldo Completo (.JSON)</span>
@@ -110,12 +110,12 @@ export const BackupView: React.FC = () => {
       </div>
 
       {/* Tarjeta de Restauración */}
-      <div className="p-6 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+      <div className="p-6 rounded-[5px] bg-white border border-[#E6E3DC] space-y-3">
         <h4 className="font-bold text-slate-900 text-sm">Restaurar Respaldo</h4>
         <p className="text-slate-600 text-xs">
           Recupera toda tu información contable y facturas a partir de un archivo de respaldo previamente exportado.
         </p>
-        <label className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg cursor-pointer border border-slate-300 transition">
+        <label className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FAF9F6] hover:bg-slate-200 text-slate-800 font-bold rounded-[4px] cursor-pointer border border-[#D3CEC3] transition">
           <Upload className="w-4 h-4 text-slate-700" />
           <span>Seleccionar Archivo de Respaldo (.json)</span>
           <input
@@ -128,14 +128,14 @@ export const BackupView: React.FC = () => {
       </div>
 
       {/* Zona de Peligro: Reiniciar */}
-      <div className="p-6 rounded-xl bg-rose-50/60 border border-rose-200 space-y-3">
+      <div className="p-6 rounded-[5px] bg-rose-50/60 border border-rose-200 space-y-3">
         <h4 className="font-bold text-rose-900 text-sm">Restablecer Valores Iniciales</h4>
         <p className="text-rose-700 text-xs">
           Reinicia la base de datos a los valores de fábrica de Neurolabs Tech Solutions S.A.S. (conservando el NIT 902100749-9 y el PUC colombiano completo).
         </p>
         <button
           onClick={handleReiniciar}
-          className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg transition flex items-center gap-2 shadow-sm"
+          className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-[4px] transition flex items-center gap-2"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Restablecer Datos Iniciales</span>

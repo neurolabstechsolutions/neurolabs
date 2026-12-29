@@ -302,8 +302,8 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-xs text-slate-900">
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-xs text-slate-900">
+        <div className="p-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
           <div className="flex items-center gap-2.5">
             <Wallet className="w-5 h-5 text-slate-800" />
             <div>
@@ -317,25 +317,25 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
               </p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-200 transition">
+          <button onClick={onClose} className="p-1.5 rounded-[4px] text-slate-400 hover:text-slate-900 hover:bg-slate-200 transition">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 space-y-4 overflow-y-auto">
           {/* Selector de Tipo: Entrada vs Egreso */}
-          <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl border border-slate-200">
+          <div className="grid grid-cols-2 gap-2 p-1 bg-[#FAF9F6] rounded-[5px] border border-[#E6E3DC]">
             <button
               type="button"
               onClick={() => {
                 setTipo('RECIBO_CAJA');
                 handleMotivoChange('COMPROMISO_SOCIO');
               }}
-              className={`py-2 rounded-lg font-bold flex items-center justify-center gap-1.5 transition ${
-                tipo === 'RECIBO_CAJA'
-                  ? 'bg-[#0F5132] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`py-2 rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition${
+ tipo === 'RECIBO_CAJA'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900'
+ }`}
             >
               <ArrowDownRight className="w-4 h-4 text-emerald-400" />
               <span>Entrada de Dinero o Bien</span>
@@ -343,11 +343,11 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
             <button
               type="button"
               onClick={() => setTipo('COMPROBANTE_EGRESO')}
-              className={`py-2 rounded-lg font-bold flex items-center justify-center gap-1.5 transition ${
-                tipo === 'COMPROBANTE_EGRESO'
-                  ? 'bg-[#0F5132] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`py-2 rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition${
+ tipo === 'COMPROBANTE_EGRESO'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900'
+ }`}
             >
               <ArrowUpRight className="w-4 h-4 text-rose-400" />
               <span>Comprobante Egreso (Pago)</span>
@@ -356,18 +356,18 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
 
           {/* Clasificador Inteligente de Entradas (Reglas A, B, C) */}
           {tipo === 'RECIBO_CAJA' && (
-            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+            <div className="p-3.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] space-y-3">
               <div className="flex items-center justify-between">
                 <label className="font-bold text-slate-800 text-[11px] uppercase tracking-wider">
                   1. ¿Cuál es el origen de esta entrada?
                 </label>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                  esOperacionalDian
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                    : esTrasladoInterno
-                      ? 'bg-blue-50 text-blue-800 border-blue-200'
-                      : 'bg-amber-50 text-amber-800 border-amber-200'
-                }`}>
+                <span className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold border${
+ esOperacionalDian
+ ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+ : esTrasladoInterno
+ ? 'bg-blue-50 text-blue-800 border-blue-200'
+ : 'bg-amber-50 text-amber-800 border-amber-200'
+ }`}>
                   {esOperacionalDian
                     ? 'OPCIÓN A: Operacional (Exige Factura DIAN)'
                     : esTrasladoInterno
@@ -380,11 +380,11 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('VENTA')}
-                  className={`p-2.5 rounded-lg border text-left transition ${
-                    motivoIngreso === 'VENTA'
-                      ? 'border-slate-900 bg-white shadow-xs ring-1 ring-slate-900'
-                      : 'border-slate-200 bg-white/60 text-slate-600 hover:bg-white'
-                  }`}
+                  className={`p-2.5 rounded-[4px] border text-left transition${
+ motivoIngreso === 'VENTA'
+ ? 'border-slate-900 bg-white ring-1 ring-slate-900'
+ : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
+ }`}
                 >
                   <div className="font-bold text-slate-900">A. Venta / Factura DIAN</div>
                   <div className="text-[10px] text-emerald-700 font-semibold">Operacional • Clientes (1305)</div>
@@ -393,11 +393,11 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('COMPROMISO_SOCIO')}
-                  className={`p-2.5 rounded-lg border text-left transition ${
-                    motivoIngreso === 'COMPROMISO_SOCIO'
-                      ? 'border-slate-900 bg-white shadow-xs ring-1 ring-slate-900'
-                      : 'border-slate-200 bg-white/60 text-slate-600 hover:bg-white'
-                  }`}
+                  className={`p-2.5 rounded-[4px] border text-left transition${
+ motivoIngreso === 'COMPROMISO_SOCIO'
+ ? 'border-slate-900 bg-white ring-1 ring-slate-900'
+ : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
+ }`}
                 >
                   <div className="font-bold text-slate-900">B1. Aporte Socio (Dinero)</div>
                   <div className="text-[10px] text-amber-700 font-semibold">No DIAN • Acta (3105 / 3115)</div>
@@ -406,11 +406,11 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('APORTE_ESPECIE')}
-                  className={`p-2.5 rounded-lg border text-left transition ${
-                    motivoIngreso === 'APORTE_ESPECIE'
-                      ? 'border-slate-900 bg-white shadow-xs ring-1 ring-slate-900'
-                      : 'border-slate-200 bg-white/60 text-slate-600 hover:bg-white'
-                  }`}
+                  className={`p-2.5 rounded-[4px] border text-left transition${
+ motivoIngreso === 'APORTE_ESPECIE'
+ ? 'border-slate-900 bg-white ring-1 ring-slate-900'
+ : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
+ }`}
                 >
                   <div className="font-bold text-slate-900">B2. Aporte en Especie</div>
                   <div className="text-[10px] text-amber-700 font-semibold">Equipos / Activos (15xx)</div>
@@ -419,11 +419,11 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('PRESTAMO_SOCIO')}
-                  className={`p-2.5 rounded-lg border text-left transition ${
-                    motivoIngreso === 'PRESTAMO_SOCIO'
-                      ? 'border-slate-900 bg-white shadow-xs ring-1 ring-slate-900'
-                      : 'border-slate-200 bg-white/60 text-slate-600 hover:bg-white'
-                  }`}
+                  className={`p-2.5 rounded-[4px] border text-left transition${
+ motivoIngreso === 'PRESTAMO_SOCIO'
+ ? 'border-slate-900 bg-white ring-1 ring-slate-900'
+ : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
+ }`}
                 >
                   <div className="font-bold text-slate-900">B3. Préstamo de Socio</div>
                   <div className="text-[10px] text-slate-600 font-semibold">No DIAN • Pasivo (235505)</div>
@@ -432,11 +432,11 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('PRESTAMO')}
-                  className={`p-2.5 rounded-lg border text-left transition ${
-                    motivoIngreso === 'PRESTAMO'
-                      ? 'border-slate-900 bg-white shadow-xs ring-1 ring-slate-900'
-                      : 'border-slate-200 bg-white/60 text-slate-600 hover:bg-white'
-                  }`}
+                  className={`p-2.5 rounded-[4px] border text-left transition${
+ motivoIngreso === 'PRESTAMO'
+ ? 'border-slate-900 bg-white ring-1 ring-slate-900'
+ : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
+ }`}
                 >
                   <div className="font-bold text-slate-900">B4. Préstamo Bancario</div>
                   <div className="text-[10px] text-slate-600 font-semibold">No DIAN • Pasivo (210505)</div>
@@ -445,11 +445,11 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('TRASLADO_CAJA')}
-                  className={`p-2.5 rounded-lg border text-left transition ${
-                    motivoIngreso === 'TRASLADO_CAJA'
-                      ? 'border-slate-900 bg-white shadow-xs ring-1 ring-slate-900'
-                      : 'border-slate-200 bg-white/60 text-slate-600 hover:bg-white'
-                  }`}
+                  className={`p-2.5 rounded-[4px] border text-left transition${
+ motivoIngreso === 'TRASLADO_CAJA'
+ ? 'border-slate-900 bg-white ring-1 ring-slate-900'
+ : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
+ }`}
                 >
                   <div className="font-bold text-slate-900">C. Traslado / Caja Menor</div>
                   <div className="text-[10px] text-blue-700 font-semibold">Neutro • Mov. Interno (TR)</div>
@@ -457,13 +457,13 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
               </div>
 
               {/* Regla Automática Visual */}
-              <div className={`p-2.5 rounded-lg border text-[11px] flex items-start gap-2 ${
-                esOperacionalDian
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                  : esTrasladoInterno
-                    ? 'bg-blue-50 border-blue-200 text-blue-900'
-                    : 'bg-amber-50 border-amber-200 text-amber-900'
-              }`}>
+              <div className={`p-2.5 rounded-[4px] border text-[11px] flex items-start gap-2${
+ esOperacionalDian
+ ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+ : esTrasladoInterno
+ ? 'bg-blue-50 border-blue-200 text-blue-900'
+ : 'bg-amber-50 border-amber-200 text-amber-900'
+ }`}>
                 <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
                 <div>
                   {esOperacionalDian && (
@@ -493,13 +493,13 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
 
           {/* Selector específico para Aporte de Socios: ¿310505 (SAS) o 311505? */}
           {esAporteSocios && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px]">
               <div>
                 <label className="block font-bold text-slate-700 mb-1">Cuenta Patrimonial PUC</label>
                 <select
                   value={cuentaContrapartida}
                   onChange={(e) => setCuentaContrapartida(e.target.value)}
-                  className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs"
+                  className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] font-mono text-xs"
                 >
                   <option value="310505">310505 - Capital Suscrito y Pagado (S.A.S.)</option>
                   <option value="311505">311505 - Aportes Sociales (Cuotas / Partes)</option>
@@ -514,7 +514,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                   <select
                     value={cuentaActivoPuc}
                     onChange={(e) => setCuentaActivoPuc(e.target.value)}
-                    className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs"
+                    className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] font-mono text-xs"
                   >
                     <option value="152405">152405 - Equipo de Oficina / Impresoras</option>
                     <option value="152805">152805 - Equipo de Cómputo y Comunicación</option>
@@ -532,7 +532,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 value={descripcionActivoEspecie}
                 onChange={(e) => setDescripcionActivoEspecie(e.target.value)}
                 placeholder="Ej: Impresora Multifuncional Epson L3250 Serial X123 (se registra en Activos Fijos)"
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs"
                 required
               />
             </div>
@@ -546,7 +546,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 type="date"
                 value={fecha}
                 onChange={(e) => setFecha(e.target.value)}
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs"
                 required
               />
             </div>
@@ -561,7 +561,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <select
                   value={cuentaBancariaOCaja}
                   onChange={(e) => setCuentaBancariaOCaja(e.target.value)}
-                  className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs font-mono"
+                  className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs font-mono"
                 >
                   <option value="111005">111005 - Bancos Nacionales</option>
                   <option value="110505">110505 - Caja General (Efectivo)</option>
@@ -572,7 +572,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
           </div>
 
           {esTrasladoInterno && (
-            <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-xl">
+            <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-[5px]">
               <label className="block font-bold text-blue-950 mb-1 flex items-center gap-1.5">
                 <ArrowLeftRight className="w-3.5 h-3.5" />
                 Cuenta de Origen (De dónde sale el dinero) *
@@ -580,7 +580,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
               <select
                 value={cuentaOrigenTraslado}
                 onChange={(e) => setCuentaOrigenTraslado(e.target.value)}
-                className="w-full px-2.5 py-2 bg-white border border-blue-300 rounded-lg text-slate-900 text-xs font-mono"
+                className="w-full px-2.5 py-2 bg-white border border-blue-300 rounded-[4px] text-slate-900 text-xs font-mono"
               >
                 <option value="111005">111005 - Bancos Nacionales</option>
                 <option value="110505">110505 - Caja General (Efectivo)</option>
@@ -597,7 +597,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <select
                   value={terceroSeleccion}
                   onChange={(e) => setTerceroSeleccion(e.target.value)}
-                  className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs"
+                  className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs"
                 >
                   <option value="">-- Escribir nombre manualmente --</option>
                   {accionistas.length > 0 && (
@@ -628,7 +628,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                     value={titularManual}
                     onChange={(e) => setTitularManual(e.target.value)}
                     placeholder="Ej: Jesús Cantillo / Jafet Navarro / Banco..."
-                    className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs"
+                    className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs"
                     required={!terceroSeleccion}
                   />
                 </div>
@@ -638,7 +638,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
 
           {/* Opción A: Vinculación OBLIGATORIA a Factura Electrónica DIAN */}
           {esOperacionalDian && (
-            <div className="p-3 rounded-xl border border-slate-200 bg-white space-y-2">
+            <div className="p-3 rounded-[5px] border border-[#E6E3DC] bg-white space-y-2">
               <label className="block font-bold text-slate-800">
                 Factura Electrónica DIAN Vinculada *
               </label>
@@ -653,7 +653,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                       if (f.clienteId) setTerceroSeleccion(`ter:${f.clienteId}`);
                     }
                   }}
-                  className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs font-mono"
+                  className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs font-mono"
                   required
                 >
                   <option value="">-- Selecciona Factura Electrónica DIAN pendiente --</option>
@@ -664,7 +664,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                   ))}
                 </select>
               ) : (
-                <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 text-[11px] flex items-start gap-2">
+                <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-[4px] text-amber-900 text-[11px] flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
                   <span>
                     No hay Facturas Electrónicas DIAN pendientes de cobro. Emite primero la factura en <strong>Facturas Electrónicas</strong> (o registra ventas pequeñas en la pestaña <strong>Ventas Rápidas / Menudeo</strong>).
@@ -676,12 +676,12 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
 
           {/* Imputación Contable para Comprobante de Egreso / Gasto Administrativo */}
           {tipo === 'COMPROBANTE_EGRESO' && (
-            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+            <div className="p-3.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="font-bold text-slate-800 text-[11px] uppercase tracking-wider">
                   Rubro de Gasto Administrativo / Egreso (PUC) *
                 </label>
-                <span className="text-[10.5px] font-mono font-bold text-slate-700 bg-white px-2 py-0.5 rounded border border-slate-200">
+                <span className="text-[10.5px] font-mono font-bold text-slate-700 bg-white px-2 py-0.5 rounded border border-[#E6E3DC]">
                   Disponible en {cuentaBancariaOCaja}: ${saldoDisponibleOrigen.toLocaleString('es-CO')}
                 </span>
               </div>
@@ -711,11 +711,11 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                           : `Gasto Adm. - ${item.label}`
                       );
                     }}
-                    className={`px-2 py-1 rounded text-[10.5px] font-semibold border transition ${
-                      cuentaContrapartidaEgreso === item.cod
-                        ? 'bg-[#0F5132] text-white border-[#0F5132]'
-                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
-                    }`}
+                    className={`px-2 py-1 rounded text-[10.5px] font-semibold border transition${
+ cuentaContrapartidaEgreso === item.cod
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-white text-slate-700 border-[#E6E3DC] hover:bg-[#EFECE6]'
+ }`}
                   >
                     {item.label}
                   </button>
@@ -726,7 +726,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <select
                   value={cuentaContrapartidaEgreso}
                   onChange={(e) => setCuentaContrapartidaEgreso(e.target.value)}
-                  className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs font-mono"
+                  className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs font-mono"
                 >
                   <option value="511030">511030 - Honorarios Contador Público (Firma y Tarjeta Profesional)</option>
                   <option value="511025">511025 - Honorarios Asesoría Jurídica / Legal</option>
@@ -751,7 +751,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
               </div>
 
               {/* Bloque especializado para Firma de Contador / Honorarios (T.P.) y Retención en la Fuente */}
-              <div className="p-3 bg-white border border-slate-200 rounded-lg space-y-2.5">
+              <div className="p-3 bg-white border border-[#E6E3DC] rounded-[4px] space-y-2.5">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div>
                     <label className="block font-bold text-slate-700 mb-1 text-[10.5px]">
@@ -762,7 +762,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                       value={documentoBeneficiario}
                       onChange={(e) => setDocumentoBeneficiario(e.target.value)}
                       placeholder="Ej: 1082845678"
-                      className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded text-xs font-mono text-slate-900"
+                      className="w-full px-2.5 py-1.5 bg-[#FAF9F6] border border-[#D3CEC3] rounded text-xs font-mono text-slate-900"
                     />
                   </div>
                   {cuentaContrapartidaEgreso.startsWith('5110') && (
@@ -786,7 +786,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                     <select
                       value={porcentajeRetefuente}
                       onChange={(e) => setPorcentajeRetefuente(Number(e.target.value))}
-                      className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded text-xs font-mono text-slate-900"
+                      className="w-full px-2.5 py-1.5 bg-[#FAF9F6] border border-[#D3CEC3] rounded text-xs font-mono text-slate-900"
                     >
                       <option value={0}>0% (Sin retención / Pago directo)</option>
                       <option value={4}>4% (Servicios Declarante)</option>
@@ -798,7 +798,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                   </div>
                 </div>
                 {valorRetefuenteCalc > 0 && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-100 text-[10.5px] font-mono">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#EFECE6] text-[10.5px] font-mono">
                     <span className="text-slate-600">
                       Gasto Bruto: <strong className="text-slate-900">${(valor || 0).toLocaleString('es-CO')}</strong>
                     </span>
@@ -822,7 +822,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                       const c = compras.find(x => x.id === e.target.value);
                       if (c) setValor(c.saldoPendiente);
                     }}
-                    className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs"
+                    className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs"
                   >
                     <option value="">-- Pago directo de gasto administrativo --</option>
                     {comprasPendientes.map(c => (
@@ -847,7 +847,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 value={valor || ''}
                 onChange={(e) => setValor(Number(e.target.value))}
                 placeholder="0.00"
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-sm font-bold"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-sm font-bold"
                 required
                 min="1"
               />
@@ -858,7 +858,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 value={motivoIngreso === 'APORTE_ESPECIE' ? 'Aporte en Especie' : formaPago}
                 onChange={(e) => setFormaPago(e.target.value)}
                 disabled={motivoIngreso === 'APORTE_ESPECIE'}
-                className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs disabled:bg-slate-100"
+                className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs disabled:bg-[#FAF9F6]"
               >
                 <option value="Transferencia">Transferencia Bancaria / PSE</option>
                 <option value="Efectivo">Efectivo Físico</option>
@@ -877,12 +877,12 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
               value={concepto}
               onChange={(e) => setConcepto(e.target.value)}
               placeholder="Ej: Aporte de capital de socio, traslado a caja menor..."
-              className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs"
+              className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 text-xs"
             />
           </div>
 
           {/* Carga de Soporte PDF / Imagen */}
-          <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+          <div className="p-3.5 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] space-y-2">
             <div className="flex items-center justify-between">
               <label className="font-bold text-slate-800 text-[11px] flex items-center gap-1.5">
                 <Paperclip className="w-3.5 h-3.5 text-slate-700" />
@@ -903,7 +903,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
             </div>
 
             {soporteUrl ? (
-              <div className="p-2.5 bg-white border border-emerald-200 rounded-lg flex items-center justify-between">
+              <div className="p-2.5 bg-white border border-emerald-200 rounded-[4px] flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <div>
@@ -912,11 +912,11 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                   </div>
                 </div>
                 {soporteUrl.startsWith('data:image') && (
-                  <img src={soporteUrl} alt="Soporte" className="w-10 h-10 object-cover rounded border border-slate-200" />
+                  <img src={soporteUrl} alt="Soporte" className="w-10 h-10 object-cover rounded border border-[#E6E3DC]" />
                 )}
               </div>
             ) : (
-              <label className="flex flex-col items-center justify-center p-3.5 border-2 border-dashed border-slate-300 rounded-lg hover:border-slate-900 cursor-pointer bg-white transition group">
+              <label className="flex flex-col items-center justify-center p-3.5 border-2 border-dashed border-[#D3CEC3] rounded-[4px] hover:border-slate-900 cursor-pointer bg-white transition group">
                 <Upload className="w-5 h-5 text-slate-400 group-hover:text-slate-900 transition mb-1" />
                 <span className="text-[11px] font-bold text-slate-700">Adjuntar Soporte (JPG, PNG, PDF)</span>
                 <input
@@ -929,18 +929,18 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E6E3DC]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold transition"
+              className="px-4 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 rounded-[4px] font-semibold transition"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={esOperacionalDian && facturasPendientes.length === 0}
-              className="px-5 py-2 rounded-lg font-bold text-white shadow-sm transition bg-[#0F5132] hover:bg-[#0B3D26] disabled:opacity-40"
+              className="px-5 py-2 rounded-[4px] font-bold text-white transition bg-[#0F5132] hover:bg-[#0B3D26] disabled:opacity-40"
             >
               {esAporteSocios
                 ? 'Registrar & Generar Acta Interna'

@@ -4,40 +4,38 @@
 
 /* ==============================================================================
    SISTEMA VISUAL EJECUTIVO — NEUROLABS ERP
-   Estética SaaS financiera limpia: lienzo slate claro, tarjetas nítidas y acento esmeralda
+   Arquitectura financiera sin tarjetas: superficies cálidas editoriales, matrices 1px hairline
    ============================================================================== */
 
 :root {
   color-scheme: light;
 
-  --bg-app: #F3F6FA;
+  --bg-app: #F6F5F1;
   --surface-card: #FFFFFF;
-  --surface-subtle: #F8FAFC;
+  --surface-subtle: #FAF9F6;
   --surface-elevated: #FFFFFF;
 
-  --border-subtle: #E2E8F0;
-  --border-bold: #CBD5E1;
+  --border-subtle: #E6E3DC;
+  --border-bold: #D3CEC3;
   --border-focus: #0F5132;
 
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
 
   --brand-navy: #0F172A;
   --brand-emerald: #0F5132;
   --brand-emerald-hover: #0B3D26;
   --brand-emerald-subtle: #ECFDF5;
-  --brand-teal: #0D9488;
-  --brand-sky: #0284C7;
   --brand-amber: #B45309;
   --brand-danger: #B91C1C;
 
-  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-elevated: 0 16px 36px -10px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+  --shadow-subtle: none;
+  --shadow-card: none;
+  --shadow-elevated: 0 10px 28px -8px rgba(15, 23, 42, 0.14);
 
-  --scrollbar-thumb: #CBD5E1;
-  --scrollbar-track: #F1F5F9;
+  --scrollbar-thumb: #D1CCC0;
+  --scrollbar-track: #F1EFEA;
 }
 
 @layer base {
@@ -49,13 +47,12 @@
   body {
     background-color: var(--bg-app);
     color: var(--text-primary);
-    font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     letter-spacing: -0.011em;
-    line-height: 1.5;
+    line-height: 1.45;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2, h3, h4, th {
@@ -122,4 +119,11 @@ button:active:not(:disabled) {
 
 .animate-fade-in {
   animation: fadeIn 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

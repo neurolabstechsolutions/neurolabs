@@ -74,7 +74,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
   return (
     <div className="space-y-4 text-xs text-slate-900">
       {/* Cabecera de Parámetros & Política 60 / 40 */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
@@ -91,7 +91,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
           <button
             onClick={handleDescargarPdf}
             disabled={generandoPdf}
-            className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold transition text-xs shrink-0 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-[4px] bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold transition text-xs shrink-0 disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{generandoPdf ? 'Generando PDF...' : `PDF Proyección ${pctEmpresa}/${pctSocios}`}</span>
@@ -99,7 +99,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
         </div>
 
         {/* Controles interactivos de política y deducciones fiscales */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-slate-50 border border-slate-200 rounded-lg">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[4px]">
           <div>
             <label className="block font-bold text-slate-700 mb-1 flex items-center justify-between">
               <span>Política Empresa / Socios</span>
@@ -111,11 +111,11 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
                   key={v}
                   type="button"
                   onClick={() => handleActualizarPctEmpresa(v)}
-                  className={`px-2 py-1 rounded text-[10.5px] font-bold font-mono border transition ${
-                    pctEmpresa === v
-                      ? 'bg-[#0F5132] text-white border-[#0F5132]'
-                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
-                  }`}
+                  className={`px-2 py-1 rounded text-[10.5px] font-bold font-mono border transition${
+ pctEmpresa === v
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-white text-slate-700 border-[#D3CEC3] hover:bg-[#EFECE6]'
+ }`}
                 >
                   {v}/{100 - v}
                 </button>
@@ -126,7 +126,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
                 max={100}
                 value={pctEmpresa}
                 onChange={(e) => handleActualizarPctEmpresa(Number(e.target.value))}
-                className="w-16 px-2 py-1 bg-white border border-slate-300 rounded font-mono font-bold text-center text-xs"
+                className="w-16 px-2 py-1 bg-white border border-[#D3CEC3] rounded font-mono font-bold text-center text-xs"
               />
             </div>
           </div>
@@ -138,7 +138,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
             <select
               value={pctImpuestoRenta}
               onChange={(e) => setPctImpuestoRenta(Number(e.target.value))}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs font-mono"
             >
               <option value={0}>0% (Antes de Impuesto de Renta)</option>
               <option value={35}>35% (Tarifa General Renta Colombia)</option>
@@ -152,7 +152,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
             <select
               value={pctReservaLegal}
               onChange={(e) => setPctReservaLegal(Number(e.target.value))}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
+              className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-xs font-mono"
             >
               <option value={0}>0% (Incluida en retención empresarial)</option>
               <option value={10}>10% (Reserva Legal PUC 330505)</option>
@@ -162,13 +162,13 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
       </div>
 
       {/* Franja Ejecutiva Unificada 60 / 40 + Liquidez */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+      <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#E6E3DC]">
         <div className="p-4">
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
             <TrendingUp className="w-3.5 h-3.5 text-slate-700" />
             Utilidad Neta Distribuible
           </span>
-          <div className={`text-xl font-bold font-mono mt-1 ${proyeccion.utilidadNetaDistribuible >= 0 ? 'text-slate-900' : 'text-rose-700'}`}>
+          <div className={`text-xl font-bold font-mono mt-1${proyeccion.utilidadNetaDistribuible >= 0 ? 'text-slate-900' : 'text-rose-700'}`}>
             ${proyeccion.utilidadNetaDistribuible.toLocaleString('es-CO')}
           </div>
           <p className="text-[10px] text-slate-500 mt-0.5">
@@ -189,7 +189,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
           </p>
         </div>
 
-        <div className="p-4 bg-slate-50/70">
+        <div className="p-4 bg-[#FAF9F6]">
           <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1">
             <Building2 className="w-3.5 h-3.5 text-slate-800" />
             Se queda en la Empresa ({pctEmpresa}%)
@@ -219,8 +219,8 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
       {/* Dos columnas: Depuración Total de Costos/Gastos + Tabla Accionaria 40% */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Depuración de Gastos */}
-        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-          <div className="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div className="lg:col-span-5 bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
             <span className="font-extrabold text-slate-900 uppercase text-[11px]">
               1. Depuración (Restando Todos los Gastos)
             </span>
@@ -235,7 +235,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
               <span className="font-sans">(+) Ingresos No Operacionales / Participaciones (42)</span>
               <span className="font-bold">${proyeccion.ingresosNoOperacionales.toLocaleString('es-CO')}</span>
             </div>
-            <div className="border-t border-slate-100 my-1" />
+            <div className="border-t border-[#EFECE6] my-1" />
             <div className="flex justify-between text-rose-700">
               <span className="font-sans">(-) Costo de Ventas (Clase 6)</span>
               <span>-${proyeccion.costosVentas.toLocaleString('es-CO')}</span>
@@ -266,7 +266,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
                 <span>-${(proyeccion.impuestoRentaEstimado + proyeccion.reservaLegalEstimada).toLocaleString('es-CO')}</span>
               </div>
             )}
-            <div className="border-t border-slate-200 pt-2 flex justify-between font-bold text-slate-900 bg-slate-50 px-2 py-1.5 rounded">
+            <div className="border-t border-[#E6E3DC] pt-2 flex justify-between font-bold text-slate-900 bg-[#FAF9F6] px-2 py-1.5 rounded">
               <span className="font-sans">(=) Utilidad Neta Base</span>
               <span>${proyeccion.utilidadNetaDistribuible.toLocaleString('es-CO')}</span>
             </div>
@@ -274,8 +274,8 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
         </div>
 
         {/* Tabla de Repartición por Accionista */}
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-          <div className="px-4 py-3 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <div className="lg:col-span-7 bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#E6E3DC] bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="font-extrabold text-slate-900 uppercase text-[11px]">
                 2. Repartición del {pctSocios}% por Participación Accionaria
@@ -291,7 +291,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-slate-50 text-slate-600 uppercase text-[10px] font-bold border-b border-slate-200">
+              <thead className="bg-[#FAF9F6] text-slate-600 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
                 <tr>
                   <th className="py-2.5 px-3">Accionista</th>
                   <th className="py-2.5 px-3 text-right">Acciones</th>
@@ -300,9 +300,9 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
                   <th className="py-2.5 px-3 text-right">Liquidez ({pctSocios}%)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {proyeccion.reparticionSocios.map((s) => (
-                  <tr key={s.accionistaId} className="hover:bg-slate-50">
+                  <tr key={s.accionistaId} className="hover:bg-[#FAF9F6]">
                     <td className="py-3 px-3">
                       <div className="font-bold text-slate-900">{s.nombreCompleto}</div>
                       <div className="text-[10px] text-slate-500 font-mono">
@@ -313,7 +313,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
                       {s.acciones.toLocaleString('es-CO')}
                     </td>
                     <td className="py-3 px-3 text-center">
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 font-mono font-bold text-slate-900 text-[10.5px]">
+                      <span className="px-2 py-0.5 rounded-[4px] bg-[#FAF9F6] border border-[#E6E3DC] font-mono font-bold text-slate-900 text-[10.5px]">
                         {s.porcentajeParticipacion.toFixed(2)}%
                       </span>
                     </td>
@@ -326,7 +326,7 @@ export const ProfitProjectionPanel: React.FC<ProfitProjectionPanelProps> = ({
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="bg-slate-50 font-bold border-t border-slate-200">
+              <tfoot className="bg-[#FAF9F6] font-bold border-t border-[#E6E3DC]">
                 <tr>
                   <td className="py-2.5 px-3 text-slate-800">TOTAL DISTRIBUIDO ({pctSocios}%)</td>
                   <td className="py-2.5 px-3 text-right font-mono">

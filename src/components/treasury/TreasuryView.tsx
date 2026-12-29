@@ -372,68 +372,72 @@ export const TreasuryView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 text-xs text-slate-900">
-      {/* Selector de Pestañas de Tesorería Inteligente */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-white border border-slate-200 rounded-xl shadow-2xs">
-        <div className="flex flex-wrap items-center gap-1.5">
+    <div className="space-y-4 text-xs text-slate-900">
+      {/* Selector de Pestañas de Tesorería */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 p-2.5 bg-white border border-[#E6E3DC] rounded-[5px]">
+        <div className="flex flex-wrap items-center gap-1 bg-[#FAF9F6] border border-[#E6E3DC] p-0.5 rounded-[4px]">
           <button
+            type="button"
             onClick={() => setTabActivo('movimientos')}
-            className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
-              tabActivo === 'movimientos'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+ tabActivo === 'movimientos'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+ }`}
           >
-            <Wallet className="w-3.5 h-3.5" />
-            <span>Entradas, Actas & Bancos</span>
+            <Wallet className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Entradas, Actas &amp; Bancos</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setTabActivo('menudeo')}
-            className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
-              tabActivo === 'menudeo'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+ tabActivo === 'menudeo'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+ }`}
           >
-            <Zap className="w-3.5 h-3.5 text-emerald-500" />
+            <Zap className={`w-3.5 h-3.5${tabActivo === 'menudeo' ? 'text-emerald-200' : 'text-[#0F5132]'}`} aria-hidden="true" />
             <span>Ingresos Rápidos (%)</span>
             {ventasRapidas.length > 0 && (
-              <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[9.5px] bg-emerald-600 text-white font-bold">
+              <span className="ml-0.5 px-1.5 py-0.2 rounded-[3px] font-mono text-[9.5px] bg-emerald-50 text-[#0F5132] border border-emerald-200 font-bold">
                 {ventasRapidas.length}
               </span>
             )}
           </button>
 
           <button
+            type="button"
             onClick={() => setTabActivo('gastos_admin')}
-            className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
-              tabActivo === 'gastos_admin'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+ tabActivo === 'gastos_admin'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+ }`}
           >
-            <FileText className="w-3.5 h-3.5 text-rose-500" />
+            <FileText className={`w-3.5 h-3.5${tabActivo === 'gastos_admin' ? 'text-rose-200' : 'text-rose-600'}`} aria-hidden="true" />
             <span>Gastos Administrativos</span>
             {gastosAdministrativos.length > 0 && (
-              <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[9.5px] bg-rose-600 text-white font-bold">
+              <span className="ml-0.5 px-1.5 py-0.2 rounded-[3px] font-mono text-[9.5px] bg-rose-50 text-rose-800 border border-rose-200 font-bold">
                 {gastosAdministrativos.length}
               </span>
             )}
           </button>
 
           <button
+            type="button"
             onClick={() => setTabActivo('caja_menor')}
-            className={`px-3 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
-              tabActivo === 'caja_menor'
-                ? 'bg-[#0F5132] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+ tabActivo === 'caja_menor'
+ ? 'bg-[#0F5132] text-white'
+ : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+ }`}
           >
-            <Receipt className="w-3.5 h-3.5" />
-            <span>Caja Menor & Doc. Soporte</span>
+            <Receipt className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Caja Menor &amp; Doc. Soporte</span>
             {valesPendientes.length > 0 && (
-              <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[9.5px] bg-amber-500 text-white font-bold">
+              <span className="ml-0.5 px-1.5 py-0.2 rounded-[3px] font-mono text-[9.5px] bg-amber-50 text-amber-800 border border-amber-200 font-bold">
                 {valesPendientes.length}
               </span>
             )}
@@ -441,16 +445,16 @@ export const TreasuryView: React.FC = () => {
         </div>
 
         <div className="text-slate-500 text-[11px] font-mono">
-          {empresa.sigla} • NIT {empresa.nit}-{empresa.dv}
+          {empresa.sigla} · NIT {empresa.nit}-{empresa.dv}
         </div>
       </div>
 
-      {/* Franja Ejecutiva Unificada de Saldos (Visible en todas las pestañas) */}
-      <div className="bg-white border border-slate-200/90 rounded-lg overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-slate-200 grid grid-cols-1 sm:grid-cols-3 shadow-2xs">
-        <div className="p-4 sm:p-5 flex items-center justify-between gap-2">
+      {/* Matriz Continua 1px de Saldos de Tesorería */}
+      <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 sm:grid-cols-3 gap-px">
+        <div className="bg-white p-4 flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-              110505 • Caja General
+            <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">
+              110505 · Caja General
             </span>
             <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1 truncate">
               ${saldoCajaGeneralReal.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
@@ -459,27 +463,29 @@ export const TreasuryView: React.FC = () => {
           </div>
           <div className="flex flex-col gap-1.5 shrink-0">
             <button
+              type="button"
               onClick={() => abrirModal('RECIBO_CAJA', '110505', false)}
-              className="px-3 py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold flex items-center justify-center gap-1.5 transition shadow-xs text-[11px]"
+              className="px-3 py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition text-[11px] cursor-pointer"
             >
-              <ArrowDownRight className="w-3.5 h-3.5" />
+              <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Entrada</span>
             </button>
             <button
+              type="button"
               onClick={() => abrirModal('COMPROBANTE_EGRESO', '110505', true)}
-              className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 rounded-lg font-bold flex items-center justify-center gap-1.5 transition text-[11px]"
+              className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition text-[11px] cursor-pointer"
               title="Pagar y reportar gasto administrativo directamente desde Caja General (110505)"
             >
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Gasto Adm.</span>
             </button>
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 flex items-center justify-between gap-2">
+        <div className="bg-white p-4 flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-              111005 • Bancos Nacionales
+            <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">
+              111005 · Bancos Nacionales
             </span>
             <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1 truncate">
               ${saldoBancosReal.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
@@ -487,18 +493,19 @@ export const TreasuryView: React.FC = () => {
             <p className="text-[10px] text-slate-500 mt-0.5">Cuentas bancarias corrientes/ahorros</p>
           </div>
           <button
+            type="button"
             onClick={() => abrirModal('COMPROBANTE_EGRESO', '111005', false)}
-            className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-bold flex items-center gap-1.5 transition text-xs shrink-0"
+            className="px-3 py-1.5 bg-[#FAF9F6] hover:bg-[#EFECE6] text-slate-800 border border-[#D3CEC3] rounded-[4px] font-bold flex items-center gap-1.5 transition text-xs shrink-0 cursor-pointer"
           >
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Egreso (CE)</span>
           </button>
         </div>
 
-        <div className="p-4 sm:p-5 flex items-center justify-between gap-2">
+        <div className="bg-white p-4 flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-              110510 • Caja Menor
+            <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">
+              110510 · Caja Menor
             </span>
             <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1 truncate">
               ${saldoDisponibleCajaMenor.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
@@ -513,18 +520,20 @@ export const TreasuryView: React.FC = () => {
           </div>
           <div className="flex flex-col gap-1.5 shrink-0">
             <button
+              type="button"
               onClick={() => abrirModal('COMPROBANTE_EGRESO', '110510', true)}
-              className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 rounded-lg font-bold flex items-center justify-center gap-1.5 transition text-[11px]"
+              className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition text-[11px] cursor-pointer"
               title="Pagar gasto administrativo (Contador, Notaría, Papelería, etc.) desde Caja Menor (110510)"
             >
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Gasto Adm.</span>
             </button>
             <button
+              type="button"
               onClick={() => setTabActivo('caja_menor')}
-              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-bold flex items-center justify-center gap-1.5 transition text-[11px]"
+              className="px-3 py-1.5 bg-[#FAF9F6] hover:bg-[#EFECE6] text-slate-800 border border-[#D3CEC3] rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition text-[11px] cursor-pointer"
             >
-              <Receipt className="w-3.5 h-3.5" />
+              <Receipt className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{fondoConfigurado ? 'Gestionar' : 'Aperturar'}</span>
             </button>
           </div>
@@ -535,31 +544,32 @@ export const TreasuryView: React.FC = () => {
           PESTAÑA 1: HISTORIAL DE ENTRADAS, ACTAS Y EGRESOS
           ========================================================= */}
       {tabActivo === 'movimientos' && (
-        <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white rounded-xl border border-slate-200 shadow-2xs">
+        <div className="space-y-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3 bg-white rounded-[5px] border border-[#E6E3DC]">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
-                Historial Inteligente de Entradas, Actas Internas & Egresos
+              <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">
+                Historial Inteligente de Entradas, Actas Internas &amp; Egresos
               </h3>
-              <p className="text-slate-500 text-[11px]">
-                Distingue operaciones DIAN, Actas de Aportes de Socios (ACT), Traslados Internos (TR) y Egresos (CE) con descarga PDF firmable
+              <p className="text-slate-500 text-[11px] mt-0.5">
+                Distingue operaciones DIAN, Actas de Aportes de Socios (ACT), Traslados Internos (TR) y Egresos (CE) con PDF firmable
               </p>
             </div>
             <div className="relative max-w-xs w-full">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5 pointer-events-none" aria-hidden="true" />
               <input
                 type="search"
                 placeholder="Buscar por ACT, RC, tercero o concepto..."
+                aria-label="Buscar movimientos de tesorería"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-900"
+                className="w-full pl-8 pr-3 py-1.5 bg-[#FAF9F6] focus:bg-white border border-[#D3CEC3] rounded-[4px] text-xs text-slate-900"
               />
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
+          <div className="overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-slate-50 text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
+              <thead className="bg-[#FAF9F6] text-slate-600 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
                 <tr>
                   <th className="py-3 px-3.5 whitespace-nowrap">Comprobante</th>
                   <th className="py-3 px-3.5 whitespace-nowrap">Fecha</th>
@@ -571,7 +581,7 @@ export const TreasuryView: React.FC = () => {
                   <th className="py-3 px-3.5 text-right whitespace-nowrap">Valor</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {movimientosFiltrados.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="text-center py-12 text-slate-400">
@@ -585,22 +595,22 @@ export const TreasuryView: React.FC = () => {
                     const esDian = m.clasificacionDian === 'OPERACIONAL_DIAN';
                     const esTraslado = m.clasificacionDian === 'TRASLADO_INTERNO' || m.esCajaMenor;
                     return (
-                      <tr key={m.id} className="hover:bg-slate-50/80 transition-colors">
+                      <tr key={m.id} className="hover:bg-[#FAF9F6] transition-colors">
                         <td className="py-3 px-3.5 font-mono font-bold text-slate-900 whitespace-nowrap">
                           {docLabel}
                         </td>
                         <td className="py-3 px-3.5 text-slate-600 font-mono whitespace-nowrap">{m.fecha}</td>
                         <td className="py-3 px-3.5 whitespace-nowrap">
                           {esDian ? (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            <span className="px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                               Operacional (DIAN)
                             </span>
                           ) : esTraslado ? (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
+                            <span className="px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
                               Traslado Interno (No DIAN)
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-200">
+                            <span className="px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-200">
                               {m.esAporteEspecie ? 'Aporte Especie (No DIAN)' : 'Soporte Interno (No DIAN)'}
                             </span>
                           )}
@@ -621,7 +631,7 @@ export const TreasuryView: React.FC = () => {
                             {m.soporteUrl && (
                               <button
                                 onClick={() => setSoporteSeleccionado({ url: m.soporteUrl!, nombre: m.soporteNombre || 'Soporte adjunto' })}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold border border-slate-300 text-[10px]"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#FAF9F6] hover:bg-slate-200 text-slate-800 font-bold border border-[#D3CEC3] text-[10px]"
                                 title="Ver voucher/soporte adjunto"
                               >
                                 <Paperclip className="w-3 h-3 text-slate-600" />
@@ -641,9 +651,9 @@ export const TreasuryView: React.FC = () => {
                             </button>
                           </div>
                         </td>
-                        <td className={`py-3 px-3.5 text-right font-mono font-bold whitespace-nowrap ${
-                          m.tipo === 'RECIBO_CAJA' ? 'text-emerald-700' : 'text-slate-700'
-                        }`}>
+                        <td className={`py-3 px-3.5 text-right font-mono font-bold whitespace-nowrap${
+ m.tipo === 'RECIBO_CAJA' ? 'text-emerald-700' : 'text-slate-700'
+ }`}>
                           {m.tipo === 'RECIBO_CAJA' ? '+' : '-'}${m.valor.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
                         </td>
                       </tr>
@@ -662,44 +672,44 @@ export const TreasuryView: React.FC = () => {
       {tabActivo === 'menudeo' && (
         <div className="space-y-4">
           {/* Franja Métrica Unificada */}
-          <div className="bg-white border border-slate-200 rounded-lg overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-slate-200 grid grid-cols-1 sm:grid-cols-3 shadow-2xs">
-            <div className="p-4">
+          <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 sm:grid-cols-3 gap-px">
+            <div className="bg-white p-4">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Registros de Ingreso Interno</span>
-              <div className="text-xl font-bold font-mono text-slate-900 mt-1">{ventasRapidas.length} registros</div>
+              <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">{ventasRapidas.length} registros</div>
               <p className="text-[10.5px] text-slate-500 mt-0.5">Solo control interno • No va a la DIAN</p>
             </div>
-            <div className="p-4">
+            <div className="bg-white p-4">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Venta Base de Referencia</span>
-              <div className="text-xl font-bold font-mono text-slate-700 mt-1">${totalBaseReferencia.toLocaleString('es-CO')}</div>
+              <div className="text-xl font-bold font-mono tabular-nums text-slate-700 mt-1">${totalBaseReferencia.toLocaleString('es-CO')}</div>
               <p className="text-[10.5px] text-slate-500 mt-0.5">Valor bruto antes de aplicar %</p>
             </div>
-            <div className="p-4 flex items-center justify-between gap-2">
+            <div className="bg-white p-4 flex items-center justify-between gap-2">
               <div>
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Neto Ingresado a NeuroLabs</span>
-                <div className="text-xl font-bold font-mono text-emerald-700 mt-1">${totalIngresoNetoEmpresa.toLocaleString('es-CO')}</div>
+                <div className="text-xl font-bold font-mono tabular-nums text-[#0F5132] mt-1">${totalIngresoNetoEmpresa.toLocaleString('es-CO')}</div>
                 <p className="text-[10px] text-slate-500 mt-0.5">Sumado en tiempo real a Caja</p>
               </div>
               <button
                 onClick={handleDescargarReporteIngresosPdf}
                 disabled={ventasRapidas.length === 0}
-                className="px-3.5 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-sm disabled:opacity-40 transition shrink-0"
+                className="px-3.5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold text-xs flex items-center gap-1.5 disabled:opacity-40 transition shrink-0"
               >
-                <Download className="w-4 h-4 text-emerald-400" />
+                <Download className="w-4 h-4 text-emerald-300" />
                 <span>Reporte PDF</span>
               </button>
             </div>
           </div>
 
           {/* Banner Explicativo */}
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-2.5 text-[11px] text-slate-700">
-            <ShieldCheck className="w-4 h-4 text-slate-800 shrink-0 mt-0.5" />
+          <div className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] flex items-start gap-2.5 text-[11px] text-slate-700">
+            <ShieldCheck className="w-4 h-4 text-[#0F5132] shrink-0 mt-0.5" />
             <div>
               <strong>Modo Reporte de Ingreso por Participación (%):</strong> Ingresa el valor de la venta de referencia (ej. impresiones, copias) y define qué porcentaje entra a NeuroLabs (ej. <strong>30%</strong>). El sistema suma a tu caja únicamente ese porcentaje neto y genera el <strong>Reporte PDF interno con firmas</strong>, sin emitir factura ni reportar a la DIAN.
             </div>
           </div>
 
           {/* Formulario Ágil con Porcentaje */}
-          <form onSubmit={handleRegistrarVentaRapida} className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3 shadow-2xs">
+          <form onSubmit={handleRegistrarVentaRapida} className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 sm:p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Printer className="w-4 h-4 text-slate-900" />
@@ -713,7 +723,7 @@ export const TreasuryView: React.FC = () => {
                     key={preset}
                     type="button"
                     onClick={() => setPosConcepto(preset)}
-                    className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-semibold transition"
+                    className="px-2 py-1 rounded bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 text-[10.5px] font-semibold transition"
                   >
                     + {preset}
                   </button>
@@ -729,7 +739,7 @@ export const TreasuryView: React.FC = () => {
                   value={posConcepto}
                   onChange={(e) => setPosConcepto(e.target.value)}
                   placeholder="Ej: Impresiones del día"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs text-slate-900"
                   required
                 />
               </div>
@@ -740,7 +750,7 @@ export const TreasuryView: React.FC = () => {
                   min={1}
                   value={posCantidad}
                   onChange={(e) => setPosCantidad(Number(e.target.value))}
-                  className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900"
+                  className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs font-mono font-bold text-slate-900"
                   required
                 />
               </div>
@@ -752,7 +762,7 @@ export const TreasuryView: React.FC = () => {
                   value={posValorUnitario || ''}
                   onChange={(e) => setPosValorUnitario(Number(e.target.value))}
                   placeholder="Ej: 10000"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs font-mono font-bold text-slate-900"
                   required
                 />
               </div>
@@ -765,11 +775,11 @@ export const TreasuryView: React.FC = () => {
                         key={pct}
                         type="button"
                         onClick={() => setPosPorcentaje(pct)}
-                        className={`px-1.5 py-0.2 rounded text-[9.5px] font-bold font-mono border ${
-                          posPorcentaje === pct
-                            ? 'bg-[#0F5132] text-white border-[#0F5132]'
-                            : 'bg-slate-100 text-slate-600 border-slate-200'
-                        }`}
+                        className={`px-1.5 py-0.2 rounded text-[9.5px] font-bold font-mono border${
+ posPorcentaje === pct
+ ? 'bg-[#0F5132] text-white border-[#0F5132]'
+ : 'bg-[#FAF9F6] text-slate-600 border-[#E6E3DC]'
+ }`}
                       >
                         {pct}%
                       </button>
@@ -783,7 +793,7 @@ export const TreasuryView: React.FC = () => {
                   step="0.5"
                   value={posPorcentaje}
                   onChange={(e) => setPosPorcentaje(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs font-mono font-bold text-slate-900"
                   required
                 />
               </div>
@@ -792,7 +802,7 @@ export const TreasuryView: React.FC = () => {
                 <select
                   value={posCuentaDestino}
                   onChange={(e) => setPosCuentaDestino(e.target.value as '110505' | '110510')}
-                  className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono"
+                  className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs font-mono"
                 >
                   <option value="110505">110505 Caja Gral.</option>
                   <option value="110510">110510 Caja Menor</option>
@@ -803,7 +813,7 @@ export const TreasuryView: React.FC = () => {
                 <select
                   value={posCuentaIngreso}
                   onChange={(e) => setPosCuentaIngreso(e.target.value as '429505' | '417515')}
-                  className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono"
+                  className="w-full px-2.5 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs font-mono"
                 >
                   <option value="429505">429505 Otros Ing.</option>
                   <option value="417515">417515 Impresiones</option>
@@ -811,11 +821,11 @@ export const TreasuryView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#EFECE6]">
               <div className="text-slate-600 font-mono text-xs flex flex-wrap items-center gap-2">
                 <span>Venta Base: <strong className="text-slate-800">${valorBasePreview.toLocaleString('es-CO')}</strong></span>
                 <span>×</span>
-                <span className="px-1.5 py-0.5 rounded bg-slate-100 font-bold text-slate-900">{posPorcentaje || 0}%</span>
+                <span className="px-1.5 py-0.5 rounded bg-[#FAF9F6] font-bold text-slate-900">{posPorcentaje || 0}%</span>
                 <span>=</span>
                 <strong className="text-emerald-700 text-sm">
                   Ingreso Neto a Caja: ${ingresoNetoPreview.toLocaleString('es-CO')} COP
@@ -824,7 +834,7 @@ export const TreasuryView: React.FC = () => {
               </div>
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold text-xs flex items-center justify-center gap-1.5"
+                className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold text-xs flex items-center justify-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>Registrar Ingreso ({posPorcentaje}%)</span>
@@ -833,9 +843,9 @@ export const TreasuryView: React.FC = () => {
           </form>
 
           {/* Tabla de Reportes de Ingresos Rápidos */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
+          <div className="overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-slate-50 text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
+              <thead className="bg-[#FAF9F6] text-slate-700 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
                 <tr>
                   <th className="py-3 px-3.5">No.</th>
                   <th className="py-3 px-3.5">Fecha & Hora</th>
@@ -848,7 +858,7 @@ export const TreasuryView: React.FC = () => {
                   <th className="py-3 px-3.5 text-center">Acción</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {ventasRapidas.length === 0 ? (
                   <tr>
                     <td colSpan={9} className="text-center py-12 text-slate-400">
@@ -858,7 +868,7 @@ export const TreasuryView: React.FC = () => {
                   </tr>
                 ) : (
                   ventasRapidas.map((v) => (
-                    <tr key={v.id} className="hover:bg-slate-50">
+                    <tr key={v.id} className="hover:bg-[#FAF9F6]">
                       <td className="py-3 px-3.5 font-mono font-bold text-slate-900">#{v.numeroTicket}</td>
                       <td className="py-3 px-3.5 font-mono text-slate-600 whitespace-nowrap">{v.fecha} {v.hora.slice(0, 5)}</td>
                       <td className="py-3 px-3.5 font-semibold text-slate-900">{v.concepto}</td>
@@ -866,7 +876,7 @@ export const TreasuryView: React.FC = () => {
                         ${(v.valorBaseVenta ?? v.total).toLocaleString('es-CO')}
                       </td>
                       <td className="py-3 px-3.5 text-center">
-                        <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono font-bold text-slate-800 text-[10.5px]">
+                        <span className="px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E6E3DC] font-mono font-bold text-slate-800 text-[10.5px]">
                           {v.porcentajeParticipacion ?? 100}%
                         </span>
                       </td>
@@ -874,7 +884,7 @@ export const TreasuryView: React.FC = () => {
                         {v.cuentaDestinoPuc === '110510' ? '110510 Caja Menor' : '110505 Caja General'}
                       </td>
                       <td className="py-3 px-3.5">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-200">
+                        <span className="px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-200">
                           Reporte Interno (No DIAN)
                         </span>
                       </td>
@@ -906,32 +916,32 @@ export const TreasuryView: React.FC = () => {
           ========================================================= */}
       {tabActivo === 'gastos_admin' && (
         <div className="space-y-4">
-          <div className="bg-white border border-slate-200/90 rounded-lg overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-slate-200 grid grid-cols-1 sm:grid-cols-4 shadow-2xs">
-            <div className="p-4">
+          <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 sm:grid-cols-4 gap-px">
+            <div className="bg-white p-4">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Gastos Adm.</span>
-              <div className="text-xl font-bold font-mono text-rose-700 mt-1">
+              <div className="text-xl font-bold font-mono tabular-nums text-rose-700 mt-1">
                 ${totalGastosAdmin.toLocaleString('es-CO')}
               </div>
               <p className="text-[10px] text-slate-500 mt-0.5">Clase 51xx consolidada</p>
             </div>
-            <div className="p-4">
+            <div className="bg-white p-4">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Pagado de Caja General</span>
-              <div className="text-xl font-bold font-mono text-slate-900 mt-1">
+              <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
                 ${totalGastosDesdeCajaGeneral.toLocaleString('es-CO')}
               </div>
               <p className="text-[10px] text-slate-500 mt-0.5">Descontado de 110505</p>
             </div>
-            <div className="p-4">
+            <div className="bg-white p-4">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Bancos y Caja Menor</span>
-              <div className="text-xl font-bold font-mono text-slate-700 mt-1">
+              <div className="text-xl font-bold font-mono tabular-nums text-slate-700 mt-1">
                 ${totalGastosDesdeBancosOCajaMenor.toLocaleString('es-CO')}
               </div>
               <p className="text-[10px] text-slate-500 mt-0.5">111005 &amp; 110510</p>
             </div>
-            <div className="p-4 flex flex-col justify-center gap-1.5 bg-slate-50/70">
+            <div className="p-4 flex flex-col justify-center gap-1.5 bg-[#FAF9F6]">
               <button
                 onClick={() => abrirModal('COMPROBANTE_EGRESO', '110510', true)}
-                className="w-full px-3 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-lg font-bold flex items-center justify-center gap-1.5 transition text-[11px]"
+                className="w-full px-3 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition text-[11px]"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Reportar Gasto Adm. (Caja Menor / Gral)</span>
@@ -939,7 +949,7 @@ export const TreasuryView: React.FC = () => {
               <button
                 onClick={handleDescargarReporteGastosAdmin}
                 disabled={generandoPdf || gastosAdministrativos.length === 0}
-                className="w-full px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-lg font-bold flex items-center justify-center gap-1.5 transition text-[11px] disabled:opacity-50"
+                className="w-full px-3 py-1.5 bg-white hover:bg-[#EFECE6] text-slate-800 border border-[#D3CEC3] rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition text-[11px] disabled:opacity-50"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Reporte PDF Gastos Adm.</span>
@@ -947,8 +957,8 @@ export const TreasuryView: React.FC = () => {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
-            <div className="px-4 py-3 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+          <div className="overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white">
+            <div className="px-4 py-3 border-b border-[#E6E3DC] bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                   Relación Oficial de Gastos Administrativos (Descontados de Caja / Bancos)
@@ -962,7 +972,7 @@ export const TreasuryView: React.FC = () => {
               </span>
             </div>
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-slate-50 text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
+              <thead className="bg-[#FAF9F6] text-slate-700 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
                 <tr>
                   <th className="py-3 px-3.5">Comprobante</th>
                   <th className="py-3 px-3.5">Fecha</th>
@@ -973,7 +983,7 @@ export const TreasuryView: React.FC = () => {
                   <th className="py-3 px-3.5 text-right">Valor</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {gastosAdministrativos.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-10 text-center text-slate-500">
@@ -982,11 +992,11 @@ export const TreasuryView: React.FC = () => {
                   </tr>
                 ) : (
                   gastosAdministrativos.map((g, idx) => (
-                    <tr key={`${g.comprobante}-${idx}`} className="hover:bg-slate-50">
+                    <tr key={`${g.comprobante}-${idx}`} className="hover:bg-[#FAF9F6]">
                       <td className="py-3 px-3.5 font-mono font-bold text-slate-900">{g.comprobante}</td>
                       <td className="py-3 px-3.5 font-mono text-slate-600 whitespace-nowrap">{g.fecha}</td>
                       <td className="py-3 px-3.5">
-                        <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-semibold text-slate-800 text-[10.5px]">
+                        <span className="px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E6E3DC] font-semibold text-slate-800 text-[10.5px]">
                           {g.origenLabel}
                         </span>
                       </td>
@@ -1025,7 +1035,7 @@ export const TreasuryView: React.FC = () => {
       {tabActivo === 'caja_menor' && (
         <div className="space-y-4">
           {!fondoConfigurado && (
-            <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-[5px] bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
                 <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
                 <div>
@@ -1039,7 +1049,7 @@ export const TreasuryView: React.FC = () => {
               </div>
               <button
                 onClick={() => setModalConfigFondoAbierto(true)}
-                className="px-3.5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg text-xs flex items-center gap-1.5 shrink-0"
+                className="px-3.5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] text-xs flex items-center gap-1.5 shrink-0"
               >
                 <Settings className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Aperturar Fondo Ahora</span>
@@ -1048,12 +1058,12 @@ export const TreasuryView: React.FC = () => {
           )}
 
           {/* Cabecera y Acciones de Caja Menor */}
-          <div className="p-4 rounded-xl bg-white border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-2xs">
+          <div className="p-4 rounded-[5px] bg-white border border-[#E6E3DC] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
                 <Receipt className="w-5 h-5 text-slate-800" />
                 <h3 className="text-sm sm:text-base font-bold text-slate-900">Caja Menor & Documento Soporte DIAN</h3>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-200 font-mono">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FAF9F6] text-slate-800 border border-[#E6E3DC] font-mono">
                   PUC 110510
                 </span>
               </div>
@@ -1066,7 +1076,7 @@ export const TreasuryView: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setModalConfigFondoAbierto(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold hover:bg-slate-100 transition"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] bg-white border border-[#D3CEC3] text-slate-800 font-bold hover:bg-[#EFECE6] transition"
               >
                 <Settings className="w-4 h-4 text-slate-600" />
                 <span>{fondoConfigurado ? 'Modificar Fondo' : 'Aperturar Fondo'}</span>
@@ -1081,17 +1091,17 @@ export const TreasuryView: React.FC = () => {
                   }
                   setModalGastoAbierto(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 text-white font-bold hover:bg-slate-800 transition"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] bg-slate-900 text-white font-bold hover:bg-slate-800 transition"
               >
                 <Plus className="w-4 h-4" />
                 <span>Registrar Vale de Gasto</span>
               </button>
 
-              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+              <div className="flex items-center gap-1 bg-[#FAF9F6] p-1 rounded-[4px] border border-[#E6E3DC]">
                 <select
                   value={cuentaReembolso}
                   onChange={(e) => setCuentaReembolso(e.target.value as '111005' | '110505')}
-                  className="bg-white border border-slate-200 rounded px-2 py-1 text-[11px] font-mono"
+                  className="bg-white border border-[#E6E3DC] rounded px-2 py-1 text-[11px] font-mono"
                 >
                   <option value="111005">Desde Bancos</option>
                   <option value="110505">Desde Caja Gral</option>
@@ -1109,7 +1119,7 @@ export const TreasuryView: React.FC = () => {
               <button
                 onClick={handleDescargarPlanillaPdf}
                 disabled={generandoPdf || gastosCajaMenor.length === 0}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold hover:bg-slate-100 transition disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] bg-white border border-[#D3CEC3] text-slate-800 font-bold hover:bg-[#EFECE6] transition disabled:opacity-40"
               >
                 <Download className="w-4 h-4" />
                 <span>Planilla PDF</span>
@@ -1118,38 +1128,38 @@ export const TreasuryView: React.FC = () => {
           </div>
 
           {/* Franja Unificada KPIs de Caja Menor */}
-          <div className="bg-white border border-slate-200 rounded-lg overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 shadow-2xs">
-            <div className="p-4">
+          <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px">
+            <div className="bg-white p-4">
               <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Fondo Fijo Asignado</span>
-              <div className="text-xl font-bold font-mono text-slate-900 mt-1">
+              <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
                 ${fondoConfigurado ? fondoCajaMenor.montoFijo.toLocaleString('es-CO') : '0.00'}
               </div>
               <span className="text-[10px] text-slate-500 mt-0.5 block">Monto autorizado</span>
             </div>
-            <div className="p-4">
+            <div className="bg-white p-4">
               <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Gastado en Vales</span>
-              <div className="text-xl font-bold font-mono text-slate-900 mt-1">
+              <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
                 ${totalGastadoPendiente.toLocaleString('es-CO')}
               </div>
               <span className="text-[10px] text-amber-700 font-semibold mt-0.5 inline-flex items-center gap-1">
                 {valesPendientes.length} vales por reintegrar
               </span>
             </div>
-            <div className="p-4">
+            <div className="bg-white p-4">
               <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Disponible Efectivo</span>
-              <div className={`text-xl font-bold font-mono mt-1 ${saldoDisponibleCajaMenor < 50000 ? 'text-rose-700' : 'text-emerald-700'}`}>
+              <div className={`text-xl font-bold font-mono tabular-nums mt-1${saldoDisponibleCajaMenor < 50000 ? 'text-rose-700' : 'text-[#0F5132]'}`}>
                 ${saldoDisponibleCajaMenor.toLocaleString('es-CO')}
               </div>
               <span className="text-[10px] text-slate-500 mt-0.5 block">Incluye POS en 110510</span>
             </div>
-            <div className="p-4">
+            <div className="bg-white p-4">
               <div className="flex justify-between items-center">
                 <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Consumo</span>
-                <span className="font-mono font-bold text-slate-900 text-xs">{porcentajeConsumo.toFixed(1)}%</span>
+                <span className="font-mono tabular-nums font-bold text-slate-900 text-xs">{porcentajeConsumo.toFixed(1)}%</span>
               </div>
-              <div className="w-full bg-slate-100 rounded-full h-2 mt-2 overflow-hidden">
+              <div className="w-full bg-[#EFECE6] rounded-full h-2 mt-2 overflow-hidden">
                 <div
-                  className={`h-2 rounded-full ${porcentajeConsumo > 80 ? 'bg-rose-500' : porcentajeConsumo > 50 ? 'bg-amber-500' : 'bg-slate-900'}`}
+                  className={`h-2 rounded-full${porcentajeConsumo > 80 ? 'bg-rose-500' : porcentajeConsumo > 50 ? 'bg-amber-500' : 'bg-[#0F5132]'}`}
                   style={{ width: `${porcentajeConsumo}%` }}
                 />
               </div>
@@ -1157,9 +1167,9 @@ export const TreasuryView: React.FC = () => {
           </div>
 
           {/* Tabla de Vales con Botón 1-Clic Documento Soporte DIAN */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
+          <div className="overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white">
             <table className="w-full text-xs text-left border-collapse">
-              <thead className="bg-slate-50 text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
+              <thead className="bg-[#FAF9F6] text-slate-500 uppercase text-[10px] font-bold border-b border-[#E6E3DC] tracking-wider">
                 <tr>
                   <th className="py-3 px-3.5 text-center">Vale</th>
                   <th className="py-3 px-3.5">Fecha</th>
@@ -1173,7 +1183,7 @@ export const TreasuryView: React.FC = () => {
                   <th className="py-3 px-3.5 text-center">Acción</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EFECE6]">
                 {gastosCajaMenor.length === 0 ? (
                   <tr>
                     <td colSpan={10} className="text-center py-12 text-slate-400">
@@ -1183,7 +1193,7 @@ export const TreasuryView: React.FC = () => {
                   </tr>
                 ) : (
                   gastosCajaMenor.map((g) => (
-                    <tr key={g.id} className="hover:bg-slate-50/80">
+                    <tr key={g.id} className="hover:bg-[#FAF9F6]">
                       <td className="py-3 px-3.5 text-center font-mono font-bold text-slate-900">#{g.numeroVale}</td>
                       <td className="py-3 px-3.5 text-slate-600 font-mono whitespace-nowrap">{g.fecha}</td>
                       <td className="py-3 px-3.5 font-bold text-slate-900">
@@ -1198,7 +1208,7 @@ export const TreasuryView: React.FC = () => {
                         {g.soporteUrl ? (
                           <button
                             onClick={() => setSoporteSeleccionado({ url: g.soporteUrl!, nombre: g.soporteNombre || `Recibo Vale #${g.numeroVale}` })}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold border border-slate-300 text-[10px]"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#FAF9F6] hover:bg-slate-200 text-slate-800 font-bold border border-[#D3CEC3] text-[10px]"
                           >
                             <Paperclip className="w-3 h-3" /> Ver Foto
                           </button>
@@ -1209,13 +1219,13 @@ export const TreasuryView: React.FC = () => {
                       <td className="py-3 px-3.5 text-center whitespace-nowrap">
                         {g.documentoSoporteId ? (
                           <div className="inline-flex items-center gap-1">
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono">
+                            <span className="px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono">
                               DS Transmitido
                             </span>
                             <button
                               onClick={() => handleDescargarDsPdf(g.documentoSoporteId!)}
                               title="Descargar PDF del Documento Soporte DIAN"
-                              className="p-1 bg-slate-100 hover:bg-slate-200 rounded text-slate-700"
+                              className="p-1 bg-[#FAF9F6] hover:bg-slate-200 rounded text-slate-700"
                             >
                               <Download className="w-3 h-3" />
                             </button>
@@ -1223,7 +1233,7 @@ export const TreasuryView: React.FC = () => {
                         ) : g.esNoObligadoFacturar !== false ? (
                           <button
                             onClick={() => handleAbrirEmitirDsDesdeVale(g)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[10px] transition"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[10px] transition"
                             title="Proveedor sin factura electrónica: Emitir Documento Soporte DIAN en 1 clic"
                           >
                             <AlertTriangle className="w-3 h-3 text-amber-700" />
@@ -1237,11 +1247,11 @@ export const TreasuryView: React.FC = () => {
                         ${g.valor.toLocaleString('es-CO')}
                       </td>
                       <td className="py-3 px-3.5 text-center">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          g.estado === 'PENDIENTE_REEMBOLSO'
-                            ? 'bg-amber-50 text-amber-900 border border-amber-200'
-                            : 'bg-slate-100 text-slate-700 border border-slate-200'
-                        }`}>
+                        <span className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold${
+ g.estado === 'PENDIENTE_REEMBOLSO'
+ ? 'bg-amber-50 text-amber-900 border border-amber-200'
+ : 'bg-[#FAF9F6] text-slate-700 border border-[#E6E3DC]'
+ }`}>
                           {g.estado === 'PENDIENTE_REEMBOLSO' ? 'Pendiente' : 'Legalizado'}
                         </span>
                       </td>
@@ -1291,8 +1301,8 @@ export const TreasuryView: React.FC = () => {
       {/* MODAL 4: EMISIÓN RÁPIDA DE DOCUMENTO SOPORTE DESDE CAJA MENOR */}
       {valeParaDs && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden text-xs">
-            <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-md shadow-2xl overflow-hidden text-xs">
+            <div className="p-4 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
               <div className="flex items-center gap-2">
                 <FileCheck2 className="w-5 h-5 text-emerald-700" />
                 <div>
@@ -1305,7 +1315,7 @@ export const TreasuryView: React.FC = () => {
               </button>
             </div>
             <form onSubmit={handleConfirmarEmitirDsDesdeVale} className="p-5 space-y-3.5">
-              <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <div className="p-3 bg-[#FAF9F6] rounded-[4px] border border-[#E6E3DC] space-y-1">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Concepto:</span>
                   <span className="font-bold text-slate-900">{valeParaDs.concepto}</span>
@@ -1322,7 +1332,7 @@ export const TreasuryView: React.FC = () => {
                   value={dsDocumentoProv}
                   onChange={(e) => setDsDocumentoProv(e.target.value)}
                   placeholder="Ej: 1080000000"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] font-mono"
                   required
                 />
               </div>
@@ -1331,7 +1341,7 @@ export const TreasuryView: React.FC = () => {
                 <select
                   value={dsReteFuentePct}
                   onChange={(e) => setDsReteFuentePct(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] font-mono"
                 >
                   <option value={0}>0% (Sin Retención / Menor a base)</option>
                   <option value={2.5}>2.5% (Compras Declarantes)</option>
@@ -1340,17 +1350,17 @@ export const TreasuryView: React.FC = () => {
                   <option value={10}>10% (Honorarios)</option>
                 </select>
               </div>
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#EFECE6]">
                 <button
                   type="button"
                   onClick={() => setValeParaDs(null)}
-                  className="px-4 py-2 bg-slate-100 text-slate-700 font-bold rounded-lg"
+                  className="px-4 py-2 bg-[#FAF9F6] text-slate-700 font-bold rounded-[4px]"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg"
+                  className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px]"
                 >
                   Generar CUDS & Transmitir DIAN
                 </button>
@@ -1363,8 +1373,8 @@ export const TreasuryView: React.FC = () => {
       {/* MODAL 5: VISOR DE SOPORTES Y VOUCHERS */}
       {soporteSeleccionado && (
         <div className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="p-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="p-3.5 border-b border-[#E6E3DC] flex items-center justify-between bg-[#FAF9F6]">
               <div className="flex items-center gap-2">
                 <Paperclip className="w-4 h-4 text-slate-700" />
                 <h4 className="font-bold text-slate-900 text-xs truncate max-w-md">{soporteSeleccionado.nombre}</h4>
@@ -1373,35 +1383,35 @@ export const TreasuryView: React.FC = () => {
                 <a
                   href={soporteSeleccionado.url}
                   download={soporteSeleccionado.nombre}
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center gap-1 hover:bg-slate-800 transition"
+                  className="px-2.5 py-1 rounded-[4px] bg-slate-900 text-white font-bold text-xs flex items-center gap-1 hover:bg-slate-800 transition"
                 >
                   <Download className="w-3 h-3" /> Descargar
                 </a>
                 <button
                   onClick={() => setSoporteSeleccionado(null)}
-                  className="p-1 text-slate-400 hover:text-slate-900 rounded-lg"
+                  className="p-1 text-slate-400 hover:text-slate-900 rounded-[4px]"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
-            <div className="p-4 flex items-center justify-center bg-slate-100 overflow-auto flex-1 max-h-[75vh]">
+            <div className="p-4 flex items-center justify-center bg-[#FAF9F6] overflow-auto flex-1 max-h-[75vh]">
               {soporteSeleccionado.url.startsWith('data:image') ? (
                 <img
                   src={soporteSeleccionado.url}
                   alt={soporteSeleccionado.nombre}
-                  className="max-w-full max-h-[70vh] object-contain rounded-lg shadow-sm border border-slate-200"
+                  className="max-w-full max-h-[70vh] object-contain rounded-[4px] border border-[#E6E3DC]"
                 />
               ) : (
-                <div className="text-center p-8 bg-white rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <div className="text-center p-8 bg-white rounded-[5px] border border-[#E6E3DC] space-y-3">
                   <FileText className="w-12 h-12 text-slate-400 mx-auto" />
                   <p className="font-bold text-slate-800 text-xs">{soporteSeleccionado.nombre}</p>
                   <p className="text-[11px] text-slate-500">Documento digital adjunto (PDF / Archivo).</p>
                   <a
                     href={soporteSeleccionado.url}
                     download={soporteSeleccionado.nombre}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 text-white font-bold text-xs shadow-sm hover:bg-slate-800 transition"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition"
                   >
                     <Download className="w-4 h-4" /> Abrir o Descargar Archivo
                   </a>

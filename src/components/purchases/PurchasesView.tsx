@@ -110,55 +110,57 @@ export const PurchasesView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Encabezado y Métricas */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+    <div className="space-y-3.5">
+      {/* Encabezado */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white px-4 py-3.5 rounded-[5px] border border-[#E6E3DC]">
         <div>
-          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-slate-900" />
-            Compras, Gastos & Cuentas por Pagar (CxP)
+          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <ShoppingBag className="w-4 h-4 text-[#0F5132]" aria-hidden="true" />
+            <span>Compras, Gastos &amp; Cuentas por Pagar (CxP)</span>
           </h3>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-[11px] text-slate-500 mt-0.5">
             Control de facturas de proveedores, causación automática de costos/gastos con retenciones y amortización de pagos.
           </p>
         </div>
 
         <button
+          type="button"
           onClick={() => setModalNuevaCompra(true)}
-          className="flex items-center gap-2 px-4 py-2.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-lg shadow-sm transition"
+          className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white text-xs font-bold rounded-[4px] transition cursor-pointer shrink-0"
         >
-          <PlusCircle className="w-4 h-4" />
-          <span>Registrar Factura de Compra</span>
+          <PlusCircle className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Registrar Compra</span>
         </button>
       </div>
 
-      {/* Tarjetas de Resumen Financiero */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <p className="text-xs font-semibold text-slate-500 uppercase">Total Compras Causadas</p>
+      {/* Matriz Continua de Resumen Financiero */}
+      <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 sm:grid-cols-3 gap-px">
+        <div className="bg-white p-4">
+          <p className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">Total Compras Causadas</p>
           <p className="text-xl font-bold font-mono text-slate-900 mt-1">
             $ {totalFacturadoCompras.toLocaleString('es-CO')}
           </p>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-rose-200 shadow-sm bg-rose-50/20">
-          <p className="text-xs font-semibold text-rose-700 uppercase">Cuentas por Pagar (Saldo Pendiente)</p>
-          <p className="text-xl font-bold font-mono text-rose-600 mt-1">
+        <div className="bg-white p-4">
+          <p className="text-[10px] font-mono font-bold text-rose-700 uppercase tracking-wider">Cuentas por Pagar (Saldo)</p>
+          <p className="text-xl font-bold font-mono text-rose-700 mt-1">
             $ {totalCuentasPorPagar.toLocaleString('es-CO')}
           </p>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-emerald-200 shadow-sm bg-emerald-50/20">
-          <p className="text-xs font-semibold text-emerald-700 uppercase">Total Pagado a Proveedores</p>
-          <p className="text-xl font-bold font-mono text-emerald-700 mt-1">
+        <div className="bg-white p-4">
+          <p className="text-[10px] font-mono font-bold text-[#0F5132] uppercase tracking-wider">Total Pagado a Proveedores</p>
+          <p className="text-xl font-bold font-mono text-[#0F5132] mt-1">
             $ {totalPagado.toLocaleString('es-CO')}
           </p>
         </div>
       </div>
 
       {/* Buscador */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center gap-3">
-        <Search className="w-4 h-4 text-slate-400" />
+      <div className="bg-white px-3.5 py-2 rounded-[5px] border border-[#E6E3DC] flex items-center gap-2.5">
+        <Search className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
         <input
-          type="text"
+          type="search"
+          aria-label="Buscar compras por factura, proveedor o concepto"
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
           placeholder="Buscar compra por factura, proveedor o concepto..."
@@ -171,10 +173,10 @@ export const PurchasesView: React.FC = () => {
         tabIndex={0}
         role="region"
         aria-label="Directorio de facturas de compras y cuentas por pagar"
-        className="table-scroll-affordance overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+        className="table-scroll-affordance overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132]"
       >
         <table className="w-full text-left text-xs border-collapse">
-          <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-xs text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
+          <thead className="sticky top-0 z-10 bg-[#FAF9F6] text-slate-600 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
             <tr>
               <th className="py-3 px-3.5 whitespace-nowrap" style={{ textWrap: 'balance' }}>Factura Proveedor</th>
               <th className="py-3 px-3.5" style={{ textWrap: 'balance' }}>Proveedor</th>
@@ -187,7 +189,7 @@ export const PurchasesView: React.FC = () => {
               <th className="py-3 px-3.5 text-center whitespace-nowrap" style={{ textWrap: 'balance' }}>Acción</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[#EFECE6]">
             {comprasFiltradas.length === 0 ? (
               <tr>
                 <td colSpan={9} className="py-12 text-center text-slate-400">
@@ -197,7 +199,7 @@ export const PurchasesView: React.FC = () => {
               </tr>
             ) : (
               comprasFiltradas.map((comp) => (
-                <tr key={comp.id} className="hover:bg-slate-50/80 transition-colors">
+                <tr key={comp.id} className="hover:bg-[#FAF9F6] transition-colors">
                   <td className="py-3 px-3.5 font-mono font-bold text-slate-900 whitespace-nowrap">{comp.numeroFacturaProveedor}</td>
                   <td className="py-3 px-3.5 font-bold text-slate-900">{comp.proveedor.razonSocial}</td>
                   <td className="py-3 px-3.5 text-slate-500 whitespace-nowrap font-mono">
@@ -217,13 +219,13 @@ export const PurchasesView: React.FC = () => {
                     $ {comp.saldoPendiente.toLocaleString('es-CO')}
                   </td>
                   <td className="py-3 px-3.5 text-center whitespace-nowrap">
-                    <span className={`badge-clean inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                      comp.estadoPago === 'PAGADA'
-                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                        : comp.estadoPago === 'PARCIAL'
-                        ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                        : 'bg-rose-50 text-rose-800 border border-rose-200'
-                    }`}>
+                    <span className={`badge-clean inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold${
+ comp.estadoPago === 'PAGADA'
+ ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+ : comp.estadoPago === 'PARCIAL'
+ ? 'bg-amber-50 text-amber-800 border border-amber-200'
+ : 'bg-rose-50 text-rose-800 border border-rose-200'
+ }`}>
                       {comp.estadoPago}
                     </span>
                   </td>
@@ -234,7 +236,7 @@ export const PurchasesView: React.FC = () => {
                           setModalPago(comp);
                           setValorPago(comp.saldoPendiente);
                         }}
-                        className="px-3 py-1 bg-[#0F5132] hover:bg-[#0B3D26] active:scale-95 text-white text-[11px] font-bold rounded-lg transition-transform shadow-2xs cursor-pointer"
+                        className="px-3 py-1 bg-[#0F5132] hover:bg-[#0B3D26] active:scale-95 text-white text-[11px] font-bold rounded-[4px] transition-transform cursor-pointer"
                       >
                         Pagar
                       </button>
@@ -252,8 +254,8 @@ export const PurchasesView: React.FC = () => {
       {/* Modal Registrar Compra */}
       {modalNuevaCompra && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-xl max-w-xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between p-4 border-b border-slate-200">
+          <div className="bg-white rounded-[5px] border border-[#E6E3DC] max-w-xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-4 border-b border-[#E6E3DC]">
               <h4 className="font-bold text-slate-900 flex items-center gap-2">
                 <ShoppingBag className="w-4 h-4 text-slate-900" />
                 <span>Registrar Factura de Compra / Gasto</span>
@@ -270,7 +272,7 @@ export const PurchasesView: React.FC = () => {
                   <select
                     value={proveedorId}
                     onChange={(e) => setProveedorId(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                     required
                   >
                     <option value="">Selecciona proveedor...</option>
@@ -286,7 +288,7 @@ export const PurchasesView: React.FC = () => {
                     value={numeroFactura}
                     onChange={(e) => setNumeroFactura(e.target.value)}
                     placeholder="Ej: FAC-9821"
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono"
                     required
                   />
                 </div>
@@ -299,7 +301,7 @@ export const PurchasesView: React.FC = () => {
                     type="date"
                     value={fecha}
                     onChange={(e) => setFecha(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                     required
                   />
                 </div>
@@ -309,7 +311,7 @@ export const PurchasesView: React.FC = () => {
                     type="date"
                     value={fechaVencimiento}
                     onChange={(e) => setFechaVencimiento(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                     required
                   />
                 </div>
@@ -322,7 +324,7 @@ export const PurchasesView: React.FC = () => {
                   value={concepto}
                   onChange={(e) => setConcepto(e.target.value)}
                   placeholder="Ej: Licenciamiento de software para servidores, mantenimiento, etc."
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                   required
                 />
               </div>
@@ -333,7 +335,7 @@ export const PurchasesView: React.FC = () => {
                   <select
                     value={cuentaGastoPuc}
                     onChange={(e) => setCuentaGastoPuc(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900"
                   >
                     <option value="513550">513550 - Servidores Cloud, Hosting e Infraestructura</option>
                     <option value="513525">513525 - Servicios Técnicos Especializados</option>
@@ -349,7 +351,7 @@ export const PurchasesView: React.FC = () => {
                     type="number"
                     value={subtotal || ''}
                     onChange={(e) => setSubtotal(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono font-bold"
+                    className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-bold"
                     placeholder="0"
                     required
                   />
@@ -357,7 +359,7 @@ export const PurchasesView: React.FC = () => {
               </div>
 
               {/* Impuestos y Retenciones */}
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+              <div className="p-4 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] space-y-3">
                 <span className="font-bold text-slate-900 text-xs">Desglose Tributario (Impuestos y Retenciones)</span>
                 <div className="grid grid-cols-3 gap-3">
                   <div>
@@ -365,7 +367,7 @@ export const PurchasesView: React.FC = () => {
                     <select
                       value={ivaPorcentaje}
                       onChange={(e) => setIvaPorcentaje(Number(e.target.value))}
-                      className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-slate-900"
+                      className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-slate-900"
                     >
                       <option value="0">0% (Excluido)</option>
                       <option value="5">5% (Reducido)</option>
@@ -377,7 +379,7 @@ export const PurchasesView: React.FC = () => {
                     <select
                       value={reteFuentePorcentaje}
                       onChange={(e) => setReteFuentePorcentaje(Number(e.target.value))}
-                      className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-slate-900"
+                      className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-slate-900"
                     >
                       <option value="0">0%</option>
                       <option value="2.5">2.5% (Compras)</option>
@@ -391,7 +393,7 @@ export const PurchasesView: React.FC = () => {
                     <select
                       value={reteIcaPorcentaje}
                       onChange={(e) => setReteIcaPorcentaje(Number(e.target.value))}
-                      className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-slate-900"
+                      className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded text-slate-900"
                     >
                       <option value="0">0%</option>
                       <option value="0.0054">5.4 x 1000</option>
@@ -400,7 +402,7 @@ export const PurchasesView: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-200 text-xs space-y-1 font-mono">
+                <div className="pt-2 border-t border-[#E6E3DC] text-xs space-y-1 font-mono">
                   <div className="flex justify-between text-slate-600">
                     <span>IVA Descontable ({ivaPorcentaje}%):</span>
                     <span>+ $ {ivaValor.toLocaleString('es-CO')}</span>
@@ -413,24 +415,24 @@ export const PurchasesView: React.FC = () => {
                     <span>ReteICA Practicado:</span>
                     <span>- $ {reteIcaValor.toLocaleString('es-CO')}</span>
                   </div>
-                  <div className="flex justify-between font-bold text-slate-900 text-sm pt-1 border-t border-slate-300">
+                  <div className="flex justify-between font-bold text-slate-900 text-sm pt-1 border-t border-[#D3CEC3]">
                     <span>Total a Pagar (Causación Proveedores):</span>
                     <span>$ {totalPagar.toLocaleString('es-CO')}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-200">
+              <div className="flex justify-end gap-3 pt-3 border-t border-[#E6E3DC]">
                 <button
                   type="button"
                   onClick={() => setModalNuevaCompra(false)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition"
+                  className="px-4 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 font-bold rounded-[4px] transition"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] transition"
                 >
                   Causar Factura de Compra
                 </button>
@@ -443,8 +445,8 @@ export const PurchasesView: React.FC = () => {
       {/* Modal Abonar / Pagar Factura */}
       {modalPago && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
-            <div className="flex items-center justify-between p-4 border-b border-slate-200">
+          <div className="bg-white rounded-[5px] border border-[#E6E3DC] max-w-md w-full overflow-hidden">
+            <div className="flex items-center justify-between p-4 border-b border-[#E6E3DC]">
               <h4 className="font-bold text-slate-900 flex items-center gap-2">
                 <DollarSign className="w-4 h-4 text-emerald-600" />
                 <span>Pagar Factura Proveedor #{modalPago.numeroFacturaProveedor}</span>
@@ -469,7 +471,7 @@ export const PurchasesView: React.FC = () => {
                   onChange={(e) => setValorPago(Number(e.target.value))}
                   max={modalPago.saldoPendiente}
                   min={1}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono font-bold"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-bold"
                   required
                 />
               </div>
@@ -479,28 +481,28 @@ export const PurchasesView: React.FC = () => {
                 <select
                   value={cuentaOrigenPago}
                   onChange={(e) => setCuentaOrigenPago(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-medium"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-medium"
                 >
                   <option value="111005">111005 - Bancos Nacionales (Transferencia)</option>
                   <option value="110505">110505 - Caja General (Efectivo)</option>
                 </select>
               </div>
 
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-600 text-[11px]">
+              <div className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[4px] text-slate-600 text-[11px]">
                 Se emitirá automáticamente un <strong>Comprobante de Egreso</strong> en tesorería y el débito contable correspondiente a la cuenta de Proveedores (220505).
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-200">
+              <div className="flex justify-end gap-3 pt-3 border-t border-[#E6E3DC]">
                 <button
                   type="button"
                   onClick={() => setModalPago(null)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition"
+                  className="px-4 py-2 bg-[#FAF9F6] hover:bg-slate-200 text-slate-700 font-bold rounded-[4px] transition"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-lg shadow-sm transition"
+                  className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] transition"
                 >
                   Confirmar Egreso
                 </button>
