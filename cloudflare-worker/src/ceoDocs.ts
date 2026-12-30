@@ -55,7 +55,7 @@ function buildDefaultAgenda(): CeoAgendaItem[] {
       categoria: 'FINANZAS',
       prioridad: 'ALTA',
       estado: 'PENDIENTE',
-      lugar: 'NeuroLabs ERP Contable v3.4.1',
+      lugar: 'NeuroLabs ERP Contable v3.5.0',
       participantes: 'Jesús David Cantillo Parejo',
       notas: 'Emitir dossier oficial con corte al 31 de diciembre de 2026 para anexar a la sesión de Junta.',
       creadoEn: now,
@@ -120,22 +120,29 @@ Hoy llegamos a enero de 2027 con un ecosistema completo operando en producción 
 • TOTAL CAPITAL SOCIAL: 21.097 acciones | $21.097.000 COP (100% pagado)
 
 ========================================================================
-3. ACTIVOS TECNOLÓGICOS EN PRODUCCIÓN CONSTRUIDOS EN 2026
+3. ACTIVOS TECNOLÓGICOS EN PRODUCCIÓN CONSTRUIDOS EN 2026 (URLs LISTAS)
 ========================================================================
-1) NeuroLabs ERP Contable v3.4.1 (Desktop Windows + Cloud): Partida doble PUC/NIIF, Facturación/Nómina/Soporte/RADIAN DIAN XAdES-BES, Caja Menor, Dossier Junta 60/40 y Simulador de Inversión.
-2) Plano Cloud & cPanel Maestro (api / admin.neurolabsolutions.org): Control multi-empresa en Neon PostgreSQL, monitoreo 24/7, Cloudflare Access, Mapa Tecnológico Vivo y supervisión de Direcciones.
-3) Portal Dirección Comercial (comercial.neurolabsolutions.org): CRM aislado, pipeline ponderado y tarifario oficial 2027.
-4) Portal Dirección de Marketing (marketing.neurolabsolutions.org): Tráfico real, embudo de leads conectado a Ventas, UTM Pro, Estudio de Copys, Radar SEO/IndexNow y Redes Sociales / Impulsos con enlaces rastreables /r/.
-5) Web Corporativa & SEO (neurolabsolutions.org): Landings por intención de búsqueda (/erp-dian, /agentes-ia, /gestion-documental-ley-594, /desarrollo-web-ecommerce, /marketing-digital) y formulario directo de leads.
-6) NeuroDoc + Google AdSense (tools.neurolabsolutions.org): 18 herramientas PDF en navegador + documentos legales Colombia + monetización AdSense (ca-pub-8413991291102968).
-7) SICP Cultura (cultura.neurolabsolutions.org): Control patrimonial e inventario público multi-municipio aislado por empresa_id en Neon, con actas PDF y Paz y Salvo QR.
-8) IBL Connect (ibl.neurolabsolutions.org) y Puntaje Perfecto ICFES (puntajeperfecto.neurolabsolutions.org).
-9) SGDEA Ley 594 (9 microservicios + SHA-256) para alcaldías Cat. 6 del Magdalena y Caribe.
+1) NeuroLabs ERP Contable v3.5.0 (Desktop Windows NSIS/Portable): Arquitectura sin tarjetas, 31 módulos (28 privados PUC/NIIF + 3 Sector Público Alcaldías), Facturación/Nómina/Soporte/RADIAN DIAN XAdES-BES, Caja Menor, 17 PDFs, Dossier 60/40 y Simulador de Inversión.
+2) Plano Cloud & cPanel Maestro (https://api.neurolabsolutions.org · https://admin.neurolabsolutions.org): API multi-tenant en Neon PostgreSQL + 14 consolas en el cPanel (Resumen, Informe Oficial 2027, Agenda y Documentos, Mapa Tecnológico GitHub/Cloudflare/Neon, Área Comercial, Área Marketing, Sistemas, Demanda Web, Dominios Registrar, Costos/Cupos, Documentación, Clientes, Usuarios RBAC, Estado API).
+3) Web Corporativa & SEO (https://neurolabsolutions.org): 5 landings comerciales (/erp-dian, /agentes-ia, /gestion-documental-ley-594, /desarrollo-web-ecommerce, /marketing-digital), portafolio y formulario directo de leads.
+4) Portal Dirección Comercial (https://comercial.neurolabsolutions.org): CRM aislado para Richard Acosta (Resumen, Embudo Kanban/Tabla ponderado, Proyectos/Alianzas y Tarifario/Cotizador 2027). Correos: richard@ / ventas@neurolabsolutions.org.
+5) Portal Dirección de Marketing & Growth (https://marketing.neurolabsolutions.org): Centro de Mando aislado para Jafet Navarro (Tráfico en vivo, Redes & Impulsos ROI, Leads con envío 1-clic a Ventas, Campañas UTM Pro + enlaces cortos /r/, Copys & Guiones, Radar SEO/IndexNow y AdSense). Correos: jafet@ / marketing@neurolabsolutions.org.
+6) NeuroDoc + Google AdSense (https://tools.neurolabsolutions.org): 14 herramientas PDF 100% en navegador + 4 generadores legales Colombia (Cuenta de Cobro, Certificado Laboral, Derecho de Petición, Liquidación) = 18 utilidades + AdSense (ca-pub-8413991291102968).
+7) SICP Secretaría de Cultura (https://cultura.neurolabsolutions.org · https://cultura-api.neurolabsolutions.org): Control patrimonial e inventario público multi-municipio aislado por empresa_id en Neon, con actas PDF y Paz y Salvo QR.
+8) IBL Connect (https://ibl.neurolabsolutions.org): LMS + ERP Escolar + Finanzas en TanStack Start SSR + Neon (28 tablas académicas y stored_files).
+9) Puntaje Perfecto ICFES (https://puntajeperfecto.neurolabsolutions.org · https://puntajeperfecto-api.neurolabsolutions.org): LMS Saber 11° en Cloudflare Worker + D1 (18 tablas, 25 dominios, 8 guías 2026-A).
+10) SGDEA Ley 594 Alcaldías (https://sgdea.neurolabsolutions.org · https://sso.neurolabsolutions.org · https://sgdea-api.neurolabsolutions.org): 9 microservicios (Kong, Keycloak SSO, Flowable BPM, SHA-256, TRD AGN, Elasticsearch) en demo por Cloudflare Tunnel ($0/mes servidor).
 
 ========================================================================
-4. PORTAFOLIO COMERCIAL, TARIFARIO Y METAS 2027
+4. REALIDADES VERIFICADAS vs. PENDIENTES HONESTOS DE DESPEGUE
 ========================================================================
-• NeuroLabs ERP Contable + DIAN: $1.400.000 setup + $280.000/mes
+• REALIDAD 100% OPERATIVA: 10+ plataformas propias en línea sin licencias de terceros, dominio neurolabsolutions.org activo, 16 registros DNS, 7 reglas Email Routing y arquitectura lista para vender desde el día 1.
+• PENDIENTES CONCRETOS Q1 2027: (1) Actualizar el número WhatsApp placeholder (573001234567) por la línea comercial definitiva; (2) Confirmar clic de verificación Gmail de Richard (richardacostaalmarales@gmail.com) y Jafet (jafetnavarro4@gmail.com) en Cloudflare Email Routing; (3) Ejecutar las primeras 10+ demos y cerrar los primeros contratos recurrentes; (4) Activar endpoint backend si se habilita chat IA vivo en neurolabs-web.
+
+========================================================================
+5. PORTAFOLIO COMERCIAL, TARIFARIO Y PROYECCIONES 2027
+========================================================================
+• NeuroLabs ERP Contable v3.5 + DIAN: $1.400.000 setup + $280.000/mes
 • Agentes Comerciales IA 24/7: $1.800.000 setup + $450.000/mes
 • E-Commerce & Portales Edge: $2.500.000 setup + $320.000/mes
 • Plataforma LMS Académica: $3.500.000 setup + $650.000/mes
@@ -148,12 +155,17 @@ Meta Anual Consolidada 2027: $120.000.000 COP.
 Metas Mensuales Marketing: 15.000 visitas/mes y 45 leads calificados/mes (pauta referencial $1.200.000/mes).
 
 ========================================================================
-5. CIERRE CONTABLE 2026 Y PROPOSICIONES PARA APROBACIÓN DE JUNTA
+6. COMPROMISOS DEL EQUIPO DIRECTIVO Y PROPOSICIONES DE JUNTA 2027
 ========================================================================
+• Jesús David Cantillo Parejo (CEO/CTO · 56,88%): Estabilidad 99,9% del ecosistema Edge/Neon, entregas técnicas ERP/SGDEA/SICP, acompañamiento a demos de alto ticket y control financiero-contable.
+• Richard Nixon Acosta Almarales (Comercial · 37,92%): Gestión diaria del embudo en comercial.neurolabsolutions.org, mínimo 10 demos agendadas/mes con seguimiento <= 48h, meta Q1 de 8 contratos ($12M setup + $4,5M MRR).
+• Jafet Asaf Navarro Gómez (Marketing · 5,20%): Ejecución en marketing.neurolabsolutions.org hacia 15.000 visitas/mes y 45 leads calificados/mes, escalamiento de leads a Ventas, UTM Pro y posicionamiento de NeuroDoc + AdSense.
+
+Proposiciones de Junta:
 1. Validar el inventario de propiedad intelectual, software y dominios construidos en 2026 a nombre de NEUROLABS TECH SOLUTIONS S.A.S.
 2. Revisar y aprobar el Balance General y Estado de Resultados con corte al 31 de diciembre de 2026 exportados desde NeuroLabs ERP Contable (aplicando Reserva Legal 10% y regla estatutaria 60% capitalización / 40% socios según liquidez).
-3. Ratificar las metas Q1 y anuales 2027 de Dirección Comercial y Dirección de Marketing.
-4. Autorizar la agenda de despliegue en Magdalena y Atlántico (alcaldías, secretarías, PYMEs y articulación con SENA / MinTIC / iNNpulsa / Fondo Emprender).`;
+3. Ratificar metas Q1/2027 y compromisos por Dirección (Comercial y Marketing).
+4. Autorizar agenda institucional en Magdalena y Atlántico (alcaldías Cat. 6, secretarías, PYMEs y articulación SENA / MinTIC / iNNpulsa / Fondo Emprender).`;
 
   const actaPlantilla = `ACTA No. 002-2027
 REUNIÓN ORDINARIA DE ASAMBLEA GENERAL DE ACCIONISTAS
