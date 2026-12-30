@@ -1316,9 +1316,11 @@
       $('auth-view').hidden = false;
     }
 
-    function switchTab(tabId) {
+    const MKT_VALID_TABS = ['resumen', 'redes', 'leads', 'campanas', 'contenidos', 'seo'];
+    function switchTab(tabId, updateHash = true) {
+      if (!MKT_VALID_TABS.includes(tabId)) tabId = 'resumen';
       state.activeTab = tabId;
-      ['resumen', 'redes', 'leads', 'campanas', 'contenidos', 'seo'].forEach((t) => {
+      MKT_VALID_TABS.forEach((t) => {
         $(`tab-${t}`).hidden = t !== tabId;
       });
       document.querySelectorAll('[data-tab]').forEach((b) => {
@@ -1333,6 +1335,9 @@
         seo: 'Radar SEO, IndexNow & AdSense',
       };
       $('topbar-title').textContent = titles[tabId] || 'Marketing';
+      if (updateHash && window.location.hash !== `#${tabId}`) {
+        history.replaceState(null, '', `#${tabId}`);
+      }
     }
 
     document.querySelectorAll('[data-tab]').forEach((b) => {
@@ -1913,6 +1918,13 @@
         showToast('Metas de Marketing actualizadas.');
       } catch (err) { showToast(err.message); }
     });
+
+    const syncMktHash = () => {
+      const h = (window.location.hash || '').replace('#', '').trim();
+      if (h && MKT_VALID_TABS.includes(h)) switchTab(h, false);
+    };
+    window.addEventListener('hashchange', syncMktHash);
+    syncMktHash();
 
     if (state.token) {
       $('auth-view').hidden = true;

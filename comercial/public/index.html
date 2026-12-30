@@ -1539,7 +1539,8 @@
         }
       }
 
-      function switchSection(sectionId) {
+      function switchSection(sectionId, updateHash = true) {
+        if (!SECTION_TITLES[sectionId]) sectionId = 'resumen';
         state.activeSection = sectionId;
         Object.keys(SECTION_TITLES).forEach((k) => {
           $(`sec-${k}`).hidden = k !== sectionId;
@@ -1550,6 +1551,9 @@
         });
         $('page-title').textContent = SECTION_TITLES[sectionId] || 'Área Comercial';
         $('app-view').classList.remove('drawer-open');
+        if (updateHash && window.location.hash !== `#${sectionId}`) {
+          history.replaceState(null, '', `#${sectionId}`);
+        }
       }
 
       document.querySelectorAll('[data-nav]').forEach((btn) => {
@@ -2386,6 +2390,13 @@
           showToast('No se pudo copiar automáticamente');
         }
       });
+
+      const syncFromHash = () => {
+        const h = (window.location.hash || '').replace('#', '').trim();
+        if (h && SECTION_TITLES[h]) switchSection(h, false);
+      };
+      window.addEventListener('hashchange', syncFromHash);
+      syncFromHash();
 
       if (state.token) {
         loadOverview(true).catch(() => logout());
