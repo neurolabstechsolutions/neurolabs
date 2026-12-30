@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="/logo.png" sizes="768x768" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --canvas: #F5F3EE;
@@ -3374,44 +3374,92 @@
     }
 
     /* =====================================================================
-       INFORME OFICIAL 2027 (ARQUITECTURA EDITORIAL + GALERÍA + SVG CHARTS)
+       INFORME OFICIAL 2027 — EDITORIAL BOARDROOM TEMPLATE (ZERO OVERFLOW)
+       Tipografía: Bricolage Grotesque + Instrument Serif + Inter + JetBrains Mono
     ===================================================================== */
-    .inf27-wrap { display: grid; gap: 18px; }
-    .inf27-hero {
-      background: var(--sidebar-bg);
-      color: #F3F5F8;
-      border: 1px solid #1E293B;
-      padding: 24px 26px;
-      display: grid;
-      gap: 16px;
+    #view-informe_2027 {
+      --inf-paper: #FAF8F4;
+      --inf-sheet: #FFFFFF;
+      --inf-tint: #F3EFE7;
+      --inf-rule: #E3DED3;
+      --inf-rule-strong: #CEC7B8;
+      --inf-ink: #171716;
+      --inf-body: #3A3936;
+      --inf-muted: #65625C;
+      --inf-accent: #0F5132;
+      --inf-accent-hover: #0B3D26;
+      --inf-accent-soft: #EAF4EE;
+      --inf-warm: #A14A1F;
+      --inf-warm-soft: #FDF3EC;
+      --inf-navy: #16243D;
+      --inf-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+      --inf-serif: 'Instrument Serif', Georgia, serif;
+      --inf-sans: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      --inf-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+      font-family: var(--inf-sans);
+      color: var(--inf-ink);
+      min-inline-size: 0;
+      max-inline-size: 100%;
     }
-    .inf27-hero-top {
+    .inf27-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .inf27-wrap > * {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .inf27-masthead {
+      background: var(--inf-sheet);
+      border: 1px solid var(--inf-rule);
+      border-block-start: 3px solid var(--inf-accent);
+      border-radius: 6px;
+      padding: clamp(18px, 3vw, 30px);
+      display: grid;
+      gap: 18px;
+      min-inline-size: 0;
+    }
+    .inf27-masthead-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: 18px;
     }
     .inf27-kicker {
-      font-family: var(--font-mono);
+      font-family: var(--inf-mono);
       font-size: 11px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: #5EEAD4;
+      color: var(--inf-accent);
       font-weight: 600;
     }
-    .inf27-hero h2 {
-      margin: 6px 0 6px;
-      font-size: clamp(20px, 2.3vw, 27px);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      color: #FFFFFF;
+    .inf27-masthead h2 {
+      font-family: var(--inf-display);
+      margin: 8px 0 8px;
+      font-size: clamp(24px, 3.1vw, 36px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--inf-ink);
+      max-inline-size: 28ch;
     }
-    .inf27-hero p {
+    .inf27-masthead h2 em {
+      font-family: var(--inf-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--inf-accent);
+      letter-spacing: -0.01em;
+    }
+    .inf27-masthead p {
       margin: 0;
-      color: #B4C0D4;
-      font-size: 13px;
-      max-inline-size: 74ch;
+      color: var(--inf-body);
+      font-size: 14px;
+      line-height: 1.55;
+      max-inline-size: 68ch;
     }
     .inf27-actions {
       display: flex;
@@ -3419,60 +3467,173 @@
       gap: 8px;
       align-items: center;
     }
-    .inf27-hero .btn-light {
-      background: #FFFFFF;
-      color: #0B1220;
-      border-color: #FFFFFF;
+    .inf27-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      font-family: var(--inf-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--inf-rule-strong);
+      background: var(--inf-paper);
+      color: var(--inf-ink);
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .inf27-pill-btn:hover { background: var(--inf-tint); }
+    .inf27-pill-btn.primary {
+      background: var(--inf-accent);
+      border-color: var(--inf-accent);
+      color: #FFFFFF;
+    }
+    .inf27-pill-btn.primary:hover { background: var(--inf-accent-hover); }
+    .inf27-meta-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 12px 18px;
+      padding-block-start: 14px;
+      border-block-start: 1px solid var(--inf-rule);
+      font-size: 12.5px;
+      color: var(--inf-muted);
+    }
+    .inf27-meta-bar strong {
+      display: block;
+      font-family: var(--inf-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--inf-muted);
+      margin-block-end: 2px;
+    }
+    .inf27-meta-bar span {
+      color: var(--inf-ink);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .inf27-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 12px;
+      min-inline-size: 0;
+    }
+    .inf27-kpi {
+      background: var(--inf-sheet);
+      border: 1px solid var(--inf-rule);
+      border-radius: 6px;
+      padding: 16px 18px;
+      min-inline-size: 0;
+    }
+    .inf27-kpi-label {
+      font-family: var(--inf-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--inf-muted);
+    }
+    .inf27-kpi-val {
+      font-family: var(--inf-display);
+      font-size: clamp(20px, 2.2vw, 26px);
       font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--inf-ink);
+      margin: 6px 0 3px;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
     }
-    .inf27-hero .btn-light:hover { background: #E2E8F0; }
-    .inf27-hero .btn-outline-dark {
-      background: rgba(255,255,255,0.06);
-      color: #F3F5F8;
-      border-color: rgba(255,255,255,0.22);
+    .inf27-kpi-sub {
+      font-size: 12px;
+      color: var(--inf-muted);
+      line-height: 1.4;
     }
-    .inf27-hero .btn-outline-dark:hover { background: rgba(255,255,255,0.14); }
+    .inf27-sheet {
+      background: var(--inf-sheet);
+      border: 1px solid var(--inf-rule);
+      border-radius: 6px;
+      padding: clamp(16px, 2.5vw, 24px);
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
     .inf27-section-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
-      padding-block-end: 8px;
-      border-block-end: 1px solid var(--border);
-      margin-block-end: 12px;
+      gap: 8px 16px;
+      padding-block-end: 10px;
+      border-block-end: 1px solid var(--inf-rule);
+      margin-block-end: 16px;
     }
     .inf27-section-head h3 {
+      font-family: var(--inf-display);
       margin: 0;
-      font-size: 15.5px;
-      letter-spacing: -0.015em;
-      color: var(--ink);
+      font-size: clamp(17px, 1.8vw, 21px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--inf-ink);
     }
     .inf27-section-num {
-      font-family: var(--font-mono);
+      font-family: var(--inf-mono);
       font-size: 11px;
-      color: var(--brand-teal);
+      color: var(--inf-accent);
       font-weight: 600;
-      margin-inline-end: 6px;
+      margin-inline-end: 8px;
+      background: var(--inf-accent-soft);
+      padding: 2px 7px;
+      border-radius: 9999px;
+    }
+    #view-informe_2027 .table-wrapper {
+      max-block-size: none;
+      overflow-x: auto;
+      overflow-y: visible;
+      border: 1px solid var(--inf-rule);
+      border-radius: 6px;
+      container-type: normal;
+      scrollbar-gutter: auto;
+    }
+    #view-informe_2027 table {
+      inline-size: 100%;
+      border-collapse: collapse;
+    }
+    #view-informe_2027 th,
+    #view-informe_2027 td {
+      padding: 10px 12px;
+      border-block-end: 1px solid var(--inf-rule);
+      text-align: left;
+      vertical-align: top;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      font-size: 12.5px;
+    }
+    #view-informe_2027 thead th {
+      background: var(--inf-paper);
+      font-family: var(--inf-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--inf-muted);
     }
     .inf27-projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 16px;
+      min-inline-size: 0;
     }
     .inf27-project-card {
-      background: var(--surface);
+      background: var(--inf-sheet);
+      border: 1px solid var(--inf-rule);
+      border-radius: 6px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       min-inline-size: 0;
     }
     .inf27-project-media {
-      position: relative;
       aspect-ratio: 16 / 9;
-      background: var(--sidebar-bg);
-      border-block-end: 1px solid var(--border);
+      background: #111622;
+      border-block-end: 1px solid var(--inf-rule);
       overflow: hidden;
     }
     .inf27-project-media img {
@@ -3481,57 +3642,61 @@
       object-fit: cover;
       display: block;
     }
-    .inf27-project-badge {
-      position: absolute;
-      inset-block-start: 10px;
-      inset-inline-start: 10px;
-      background: rgba(11, 18, 32, 0.9);
-      color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 3px 8px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
     .inf27-project-body {
-      padding: 14px 16px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       flex: 1;
+      min-inline-size: 0;
+    }
+    .inf27-project-eyebrow {
+      font-family: var(--inf-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--inf-accent);
     }
     .inf27-project-body h4 {
+      font-family: var(--inf-display);
       margin: 0;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
-      color: var(--ink);
+      letter-spacing: -0.015em;
+      color: var(--inf-ink);
     }
     .inf27-project-body p {
       margin: 0;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      line-height: 1.45;
+      font-size: 13px;
+      color: var(--inf-body);
+      line-height: 1.5;
     }
     .inf27-url-list {
       margin-top: auto;
-      padding-block-start: 10px;
-      border-block-start: 1px solid var(--border);
+      padding-block-start: 12px;
+      border-block-start: 1px solid var(--inf-rule);
       display: grid;
       gap: 6px;
+      min-inline-size: 0;
     }
     .inf27-url-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 5px 8px;
+      gap: 8px;
+      background: var(--inf-paper);
+      border: 1px solid var(--inf-rule);
+      border-radius: 4px;
+      padding: 6px 10px;
       font-size: 11.5px;
+      min-inline-size: 0;
     }
     .inf27-url-row a {
-      color: var(--primary);
+      flex: 1;
+      min-inline-size: 0;
+      font-family: var(--inf-mono);
+      color: var(--inf-accent);
       font-weight: 600;
       text-decoration: none;
       overflow: hidden;
@@ -3539,21 +3704,77 @@
       white-space: nowrap;
     }
     .inf27-url-row a:hover { text-decoration: underline; }
+    .inf27-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 16px;
+      min-inline-size: 0;
+    }
+    .inf27-bar-chart { display: grid; gap: 11px; min-inline-size: 0; }
+    .inf27-bar-row { display: grid; gap: 4px; min-inline-size: 0; }
+    .inf27-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      min-inline-size: 0;
+    }
+    .inf27-bar-meta strong { color: var(--inf-ink); font-weight: 600; overflow-wrap: anywhere; }
+    .inf27-bar-meta span { font-family: var(--inf-mono); font-size: 11.5px; color: var(--inf-accent); font-weight: 600; white-space: nowrap; }
+    .inf27-bar-track {
+      position: relative;
+      block-size: 10px;
+      background: var(--inf-tint);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .inf27-bar-yr1 {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      background: var(--inf-navy);
+      border-radius: 9999px;
+    }
+    .inf27-bar-setup {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      background: var(--inf-accent);
+      border-radius: 9999px;
+    }
+    .inf27-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-block-start: 12px;
+      padding-block-start: 10px;
+      border-block-start: 1px solid var(--inf-rule);
+      font-size: 11.5px;
+      color: var(--inf-muted);
+    }
+    .inf27-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .inf27-legend-swatch { inline-size: 10px; block-size: 10px; border-radius: 2px; flex: none; }
     .inf27-dual-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 16px;
+      min-inline-size: 0;
     }
     .inf27-dual-cell {
-      background: var(--surface);
-      padding: 16px 18px;
+      background: var(--inf-sheet);
+      border: 1px solid var(--inf-rule);
+      border-radius: 6px;
+      padding: 18px 20px;
+      min-inline-size: 0;
     }
     .inf27-dual-cell h4 {
-      margin: 0 0 10px;
-      font-size: 13.5px;
+      font-family: var(--inf-display);
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 700;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -3562,40 +3783,63 @@
       margin: 0;
       padding-inline-start: 18px;
       display: grid;
-      gap: 6px;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-    }
-    .inf27-charts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 16px;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--inf-body);
+      overflow-wrap: anywhere;
     }
     .inf27-commit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 16px;
+      min-inline-size: 0;
     }
     .inf27-commit-card {
-      background: var(--surface);
-      padding: 16px;
+      background: var(--inf-sheet);
+      border: 1px solid var(--inf-rule);
+      border-radius: 6px;
+      padding: 18px;
       display: grid;
-      gap: 8px;
+      gap: 10px;
       align-content: start;
+      min-inline-size: 0;
     }
     .inf27-banner-cta {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-inline-start: 3px solid var(--brand-teal);
-      padding: 12px 16px;
+      background: var(--inf-sheet);
+      border: 1px solid var(--inf-rule);
+      border-inline-start: 3px solid var(--inf-accent);
+      border-radius: 6px;
+      padding: 14px 18px;
       margin-block-end: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+    .inf27-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--inf-paper);
+      border: 1px solid var(--inf-rule);
+      border-radius: 6px;
+    }
+    .inf27-nav-pills a {
+      font-family: var(--inf-mono);
+      font-size: 11px;
+      color: var(--inf-body);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--inf-rule);
+      background: var(--inf-sheet);
+    }
+    .inf27-nav-pills a:hover {
+      border-color: var(--inf-accent);
+      color: var(--inf-accent);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -5546,62 +5790,72 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           </div>
         </section>
 
-        <!-- ===== INFORME OFICIAL 2027: ACTIVOS, IMÁGENES, URLs, PROYECCIONES Y COMPROMISOS ===== -->
+        <!-- ===== INFORME OFICIAL 2027: PLANTILLA EDITORIAL BOARDROOM (ZERO OVERFLOW) ===== -->
         <section id="view-informe_2027" aria-label="Informe Oficial 2027" hidden>
           <div class="inf27-wrap">
-            <!-- Cabecera Ejecutiva -->
-            <div class="inf27-hero">
-              <div class="inf27-hero-top">
-                <div>
-                  <div class="inf27-kicker">NEUROLABS TECH SOLUTIONS S.A.S. · NIT 902.100.749-9 · INF-CEO-2027-01</div>
-                  <h2>Informe Oficial de Gestión 2026, Activos en Producción &amp; Hoja de Ruta 2027</h2>
-                  <p>Documento ejecutivo consolidado desde el cPanel Maestro: inventario visual de todas las plataformas listas con URLs de demostración, tarifario oficial, realidades vs. proyecciones 2027, capacidades de Ventas/Marketing y compromisos del equipo directivo.</p>
+            <!-- Portada Editorial Clara (Bricolage Grotesque + Instrument Serif) -->
+            <div class="inf27-masthead">
+              <div class="inf27-masthead-top">
+                <div style="min-inline-size:0;">
+                  <div class="inf27-kicker">NEUROLABS TECH SOLUTIONS S.A.S. · NIT 902.100.749-9 · DOSSIER INF-CEO-2027-01</div>
+                  <h2>Informe Oficial de Gestión 2026 &amp; <em>Hoja de Ruta 2027</em></h2>
+                  <p>Memoria ejecutiva de activos en producción, galería visual y URLs listas para demostración comercial, auditoría honesta de realidades vs. pendientes, alcances de Ventas/Marketing y compromisos formales de Junta.</p>
                 </div>
                 <div class="inf27-actions">
-                  <button type="button" id="btn-inf27-print" class="btn btn-light btn-sm">Imprimir / PDF Oficial 2027</button>
-                  <button type="button" id="btn-inf27-copy-urls" class="btn btn-outline-dark btn-sm">Copiar URLs Demo</button>
-                  <button type="button" id="btn-inf27-go-ceo" class="btn btn-outline-dark btn-sm">Editor Neon / Agenda</button>
+                  <button type="button" id="btn-inf27-print" class="inf27-pill-btn primary">Imprimir / Guardar PDF 2027</button>
+                  <button type="button" id="btn-inf27-copy-urls" class="inf27-pill-btn">Copiar URLs Demo</button>
+                  <button type="button" id="btn-inf27-go-ceo" class="inf27-pill-btn">Editor Neon</button>
                 </div>
               </div>
-              <div style="display:flex; flex-wrap:wrap; gap:18px; padding-block-start:12px; border-block-start:1px solid rgba(255,255,255,0.12); font-size:12px; color:#CBD5E1;">
-                <span><strong style="color:#fff;">Constitución:</strong> 2 de enero de 2026</span>
-                <span><strong style="color:#fff;">Domicilio:</strong> Calle 5 No. 4-22, Barrio Centro, Sitionuevo, Magdalena</span>
-                <span><strong style="color:#fff;">Capital Social:</strong> <span class="mono">$21.097.000 COP</span> (100% pagado · 21.097 acciones)</span>
-                <span><strong style="color:#fff;">Dominio Raíz:</strong> <span class="mono">neurolabsolutions.org</span></span>
+              <div class="inf27-meta-bar">
+                <div><strong>Constitución</strong><span>2 de enero de 2026</span></div>
+                <div><strong>Domicilio Principal</strong><span>Calle 5 No. 4-22, Sitionuevo, Magdalena</span></div>
+                <div><strong>Capital 100% Pagado</strong><span class="mono">$21.097.000 COP (21.097 acc.)</span></div>
+                <div><strong>Dominio Raíz</strong><span class="mono">neurolabsolutions.org</span></div>
               </div>
             </div>
 
-            <!-- Strip Métrico Principal -->
-            <div class="metric-strip">
-              <div class="metric-cell">
-                <span class="metric-label">Capital Social Pagado</span>
-                <span class="metric-val mono">$21.097.000</span>
-                <span class="metric-sub">21.097 acciones ordinarias · 100% pagado</span>
+            <!-- Índice Rápido -->
+            <nav class="inf27-nav-pills" aria-label="Índice del Informe 2027">
+              <a href="#inf27-sec-1">01 Accionistas</a>
+              <a href="#inf27-sec-2">02 Activos &amp; URLs</a>
+              <a href="#inf27-sec-3">03 Gráficas 2027</a>
+              <a href="#inf27-sec-4">04 Realidades</a>
+              <a href="#inf27-sec-5">05 Ventas &amp; Marketing</a>
+              <a href="#inf27-sec-6">06 Tarifario</a>
+              <a href="#inf27-sec-7">07 cPanel</a>
+              <a href="#inf27-sec-8">08 Compromisos</a>
+            </nav>
+
+            <!-- Strip Métrico Responsive -->
+            <div class="inf27-kpis">
+              <div class="inf27-kpi">
+                <div class="inf27-kpi-label">Capital Social Pagado</div>
+                <div class="inf27-kpi-val">$21.097.000</div>
+                <div class="inf27-kpi-sub">21.097 acciones ordinarias · 100% pagado</div>
               </div>
-              <div class="metric-cell">
-                <span class="metric-label">Activos Tecnológicos Propios</span>
-                <span class="metric-val mono">11 sistemas</span>
-                <span class="metric-sub">9 verticales + 16 registros DNS activos</span>
+              <div class="inf27-kpi">
+                <div class="inf27-kpi-label">Activos Tecnológicos</div>
+                <div class="inf27-kpi-val">11 sistemas</div>
+                <div class="inf27-kpi-sub">9 verticales + 16 registros DNS en Edge</div>
               </div>
-              <div class="metric-cell">
-                <span class="metric-label">Meta Comercial Q1 2027</span>
-                <span class="metric-val mono">$12M + $4,5M/m</span>
-                <span class="metric-sub">Setup + MRR · objetivo 8 contratos</span>
+              <div class="inf27-kpi">
+                <div class="inf27-kpi-label">Meta Q1 2027</div>
+                <div class="inf27-kpi-val">$12M + $4,5M/m</div>
+                <div class="inf27-kpi-sub">Setup + MRR mensual · 8 contratos Q1</div>
               </div>
-              <div class="metric-cell">
-                <span class="metric-label">Meta Anual Consolidada 2027</span>
-                <span class="metric-val mono">$120.000.000</span>
-                <span class="metric-sub">COP ingresos proyectados (PYME + Público)</span>
+              <div class="inf27-kpi">
+                <div class="inf27-kpi-label">Meta Anual 2027</div>
+                <div class="inf27-kpi-val">$120.000.000</div>
+                <div class="inf27-kpi-sub">Proyección consolidada COP (PYME + Público)</div>
               </div>
             </div>
 
             <!-- 01. Estructura Accionaria -->
-            <div class="panel">
-              <div class="panel-head">
-                <div>
-                  <h2><span class="inf27-section-num">01</span>Composición Accionaria y Estructura de Dirección</h2>
-                  <p>Participación societaria constituida e incorporada en el Libro de Accionistas de NeuroLabs ERP</p>
-                </div>
+            <div id="inf27-sec-1" class="inf27-sheet">
+              <div class="inf27-section-head">
+                <h3><span class="inf27-section-num">01</span>Composición Accionaria y Dirección Ejecutiva</h3>
+                <span class="mono" style="font-size:11.5px; color:var(--inf-muted);">Libro de Accionistas · Corte Dic 2026</span>
               </div>
               <div class="table-wrapper">
                 <table>
@@ -5609,9 +5863,9 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                     <tr>
                       <th>Socio / Directivo</th>
                       <th>Documento</th>
-                      <th class="mono">Acciones</th>
-                      <th class="mono">Aporte Pagado</th>
-                      <th class="mono">% Participación</th>
+                      <th>Acciones</th>
+                      <th>Aporte Pagado</th>
+                      <th>Participación</th>
                       <th>Cargo y Correo Corporativo</th>
                     </tr>
                   </thead>
@@ -5642,12 +5896,12 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                     </tr>
                   </tbody>
                   <tfoot>
-                    <tr style="background:var(--surface-subtle); font-weight:700;">
+                    <tr style="background:var(--inf-paper); font-weight:700;">
                       <td colspan="2">TOTAL CAPITAL SOCIAL CONSTITUIDO</td>
                       <td class="mono">21.097</td>
                       <td class="mono">$21.097.000</td>
                       <td class="mono">100,00%</td>
-                      <td class="mono">Regla estatutaria utilidades: 10% Reserva Legal · 60% Reinversión / 40% Socios</td>
+                      <td class="mono">Regla 60/40 tras Reserva Legal 10%</td>
                     </tr>
                   </tfoot>
                 </table>
@@ -5655,106 +5909,100 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             </div>
 
             <!-- 02. Portafolio Visual de Todos los Activos y URLs -->
-            <div>
+            <div id="inf27-sec-2" class="inf27-sheet">
               <div class="inf27-section-head">
-                <h3><span class="inf27-section-num">02</span>Todo lo Desarrollado y Desplegado — Galería de Activos y URLs en Vivo</h3>
-                <span class="mono" style="font-size:11.5px; color:var(--muted);">9 verticales · Listas para demostración comercial</span>
+                <h3><span class="inf27-section-num">02</span>Todo lo Desarrollado y Desplegado — Galería de Activos y URLs</h3>
+                <span class="mono" style="font-size:11.5px; color:var(--inf-muted);">9 verticales · Enlaces verificados para demos</span>
               </div>
               <div id="inf27-projects-grid" class="inf27-projects-grid"></div>
             </div>
 
             <!-- 03. Gráficas: Tarifario y Trayectoria 2027 -->
-            <div>
+            <div id="inf27-sec-3" class="inf27-sheet">
               <div class="inf27-section-head">
-                <h3><span class="inf27-section-num">03</span>Gráficas Ejecutivas: Tarifario Oficial 2027 y Trayectoria hacia $120M COP</h3>
-                <span class="mono" style="font-size:11.5px; color:var(--muted);">Escala COP · Setup + MRR recurrente</span>
+                <h3><span class="inf27-section-num">03</span>Gráficas Ejecutivas: Tarifario Oficial y Trayectoria 2027</h3>
+                <span class="mono" style="font-size:11.5px; color:var(--inf-muted);">Escala COP · Setup + MRR acumulado</span>
               </div>
               <div class="inf27-charts-grid">
-                <div class="panel">
-                  <div class="panel-head">
-                    <div>
-                      <h2>Valor Primer Año por Línea de Producto (Setup + 12 Meses)</h2>
-                      <p>Comparativa de ingreso por cliente al año 1 entre soluciones PYME y Sector Público</p>
-                    </div>
+                <div style="border:1px solid var(--inf-rule); border-radius:6px; padding:16px 18px; background:var(--inf-paper); min-inline-size:0;">
+                  <div style="margin-block-end:12px;">
+                    <strong style="font-family:var(--inf-display); font-size:14.5px; display:block;">Valor Primer Año por Línea (Setup + 12 Meses)</strong>
+                    <span style="font-size:12px; color:var(--inf-muted);">Comparativa de ingreso anual por cliente entre líneas PYME y Alcaldías</span>
                   </div>
-                  <div class="panel-body" id="inf27-chart-tariffs"></div>
+                  <div id="inf27-chart-tariffs"></div>
                 </div>
-                <div class="panel">
-                  <div class="panel-head">
-                    <div>
-                      <h2>Proyección Trimestral Q1–Q4 2027 vs. Realidad Base</h2>
-                      <p>Acumulado hacia la meta anual de $120.000.000 COP (Escenario Mixto vs. Solo PYME)</p>
-                    </div>
+                <div style="border:1px solid var(--inf-rule); border-radius:6px; padding:16px 18px; background:var(--inf-paper); min-inline-size:0;">
+                  <div style="margin-block-end:12px;">
+                    <strong style="font-family:var(--inf-display); font-size:14.5px; display:block;">Proyección Trimestral Q1–Q4 2027 hacia $120M COP</strong>
+                    <span style="font-size:12px; color:var(--inf-muted);">Escenario Base PYME vs. Escenario Mixto con Sector Público</span>
                   </div>
-                  <div class="panel-body" id="inf27-chart-roadmap"></div>
+                  <div id="inf27-chart-roadmap"></div>
                 </div>
               </div>
             </div>
 
             <!-- 04. Realidades Verificadas vs. Pendientes Reales -->
-            <div>
+            <div id="inf27-sec-4" class="inf27-sheet">
               <div class="inf27-section-head">
                 <h3><span class="inf27-section-num">04</span>Realidades Hoy vs. Pendientes Reales de Despegue Q1-2027</h3>
-                <span class="mono" style="font-size:11.5px; color:var(--muted);">Auditoría honesta de madurez técnica y operativa</span>
+                <span class="mono" style="font-size:11.5px; color:var(--inf-muted);">Auditoría transparente de operación</span>
               </div>
               <div class="inf27-dual-grid">
                 <div class="inf27-dual-cell">
                   <h4><span>Realidad 100% Operativa Hoy</span><span class="badge badge-ok">En producción</span></h4>
                   <ul class="inf27-list">
-                    <li><strong>Propiedad intelectual propia sin licencias externas:</strong> todo el software vive en código fuente propio bajo Cloudflare Workers/Pages, Neon PostgreSQL, D1 y Electron Windows (`v3.5.0`), operando en cupos base gratuitos.</li>
-                    <li><strong>ERP Contable v3.5.0 listo para vender:</strong> 31 módulos (28 privados PUC/NIIF + 3 Sector Público Alcaldías), firma DIAN XAdES-BES/SOAP directa, 17 PDFs ejecutivos, 12 motores de partida doble e instaladores `Setup 3.5.0.exe` y portable.</li>
-                    <li><strong>Ecosistema web en dominio raíz `neurolabsolutions.org`:</strong> 16 registros DNS activos (`api.`, `admin.`, `comercial.`, `marketing.`, `tools.`, `cultura.`, `cultura-api.`, `ibl.`, `puntajeperfecto.`, `puntajeperfecto-api.`, `sgdea.`, `sso.`, `sgdea-api.`).</li>
-                    <li><strong>Monetización paralela lista:</strong> NeuroDoc (`tools.neurolabsolutions.org`) publicado con 18 utilidades gratuitas en navegador + Google AdSense (`ca-pub-8413991291102968`) + puentes B2B a NeuroLabs.</li>
-                    <li><strong>Infraestructura de correos corporativos:</strong> 7 reglas activas en Cloudflare Email Routing (`contacto@`, `soporte@`, `admin@`, `richard@`, `ventas@`, `jafet@`, `marketing@`).</li>
+                    <li><strong>Propiedad intelectual propia sin licencias externas:</strong> software propio sobre Cloudflare Workers/Pages, Neon PostgreSQL, D1 y Electron Windows (<span class="mono">v3.5.0</span>), operando en cupos base gratuitos.</li>
+                    <li><strong>ERP Contable v3.5.0 listo para vender:</strong> 31 módulos (28 NIIF/PUC + 3 Alcaldías), firma DIAN XAdES-BES/SOAP, 17 PDFs ejecutivos, 12 motores de partida doble e instaladores <span class="mono">Setup 3.5.0.exe</span> y portable.</li>
+                    <li><strong>Ecosistema en dominio <span class="mono">neurolabsolutions.org</span>:</strong> 16 registros DNS activos (<span class="mono">api.</span>, <span class="mono">admin.</span>, <span class="mono">comercial.</span>, <span class="mono">marketing.</span>, <span class="mono">tools.</span>, <span class="mono">cultura.</span>, <span class="mono">ibl.</span>, <span class="mono">puntajeperfecto.</span>, <span class="mono">sgdea.</span>).</li>
+                    <li><strong>Monetización paralela lista:</strong> NeuroDoc (<span class="mono">tools.neurolabsolutions.org</span>) con 18 utilidades gratuitas + Google AdSense (<span class="mono">ca-pub-8413991291102968</span>) + puentes B2B.</li>
+                    <li><strong>Correos corporativos activos:</strong> 7 reglas en Cloudflare Email Routing (<span class="mono">contacto@</span>, <span class="mono">soporte@</span>, <span class="mono">admin@</span>, <span class="mono">richard@</span>, <span class="mono">ventas@</span>, <span class="mono">jafet@</span>, <span class="mono">marketing@</span>).</li>
                   </ul>
                 </div>
                 <div class="inf27-dual-cell">
-                  <h4><span>Pendientes Reales y Brechas a Cerrar en Q1-2027</span><span class="badge badge-warn">Acción requerida</span></h4>
+                  <h4><span>Pendientes Reales a Cerrar en Q1-2027</span><span class="badge badge-warn">Acción requerida</span></h4>
                   <ul class="inf27-list">
-                    <li><strong>Validar reenvío personal de Gmail:</strong> Richard (`richardacostaalmarales@gmail.com`) y Jafet (`jafetnavarro4@gmail.com`) deben dar clic en el correo de verificación de Cloudflare para activar el desvío directo desde `richard@`/`ventas@` y `jafet@`/`marketing@`.</li>
-                    <li><strong>Reemplazar número WhatsApp placeholder (`573001234567`):</strong> actualizar `website/src/lib/brand.ts` y la configuración de Marketing con la línea WhatsApp comercial definitiva antes de pauta paga.</li>
-                    <li><strong>Asistente `/api/chat` en `neurolabs-web`:</strong> la web corporativa despliega como Static Assets puro (`./dist`); si se activa chat IA en vivo en portada, requiere montar su endpoint backend compatible.</li>
-                    <li><strong>Validación comercial de mercado (Tracción 0 → 8 contratos):</strong> la arquitectura técnica ya supera el nivel MVP, pero el reto de Q1 es convertir demos agendadas en facturación recurrente (`MRR $4,5M/mes`).</li>
-                    <li><strong>VPS dedicado para SGDEA al firmar contrato:</strong> hoy corre 100% gratis por Cloudflare Tunnel (`$0/mes`); al cerrar primera Alcaldía Cat. 6 se migra a VPS 24/7 con SLA.</li>
+                    <li><strong>Confirmar verificación Gmail en Cloudflare:</strong> Richard (<span class="mono">richardacostaalmarales@gmail.com</span>) y Jafet (<span class="mono">jafetnavarro4@gmail.com</span>) deben hacer clic en <em>Verify email address</em> para activar el desvío directo desde <span class="mono">richard@</span>/<span class="mono">ventas@</span> y <span class="mono">jafet@</span>/<span class="mono">marketing@</span>.</li>
+                    <li><strong>Reemplazar WhatsApp placeholder (<span class="mono">573001234567</span>):</strong> cargar la línea comercial definitiva en <span class="mono">website/src/lib/brand.ts</span> y Marketing antes de iniciar pauta paga.</li>
+                    <li><strong>Endpoint <span class="mono">/api/chat</span> en web principal:</strong> <span class="mono">neurolabs-web</span> corre hoy como Static Assets (<span class="mono">./dist</span>); si se activa chat IA en vivo requiere montar su handler en Worker.</li>
+                    <li><strong>Tracción comercial (0 → 8 contratos Q1):</strong> convertir demostraciones semanales en ingresos recurrentes (<span class="mono">MRR $4,5M/mes</span>).</li>
+                    <li><strong>VPS dedicado SGDEA al firmar contrato:</strong> hoy corre a <span class="mono">$0/mes</span> vía Cloudflare Tunnel; al cerrar primera Alcaldía Cat. 6 migra a VPS 24/7 con SLA.</li>
                   </ul>
                 </div>
               </div>
             </div>
 
             <!-- 05. Lo que Tienen Ventas y Marketing -->
-            <div>
+            <div id="inf27-sec-5" class="inf27-sheet">
               <div class="inf27-section-head">
-                <h3><span class="inf27-section-num">05</span>Lo que Tienen Dirección Comercial (Ventas) y Dirección de Marketing</h3>
-                <span class="mono" style="font-size:11.5px; color:var(--muted);">Portales aislados + Correos + Flujo conectado en Neon</span>
+                <h3><span class="inf27-section-num">05</span>Lo que Tienen Ventas (Comercial) y Marketing (Growth)</h3>
+                <span class="mono" style="font-size:11.5px; color:var(--inf-muted);">Portales aislados · Correos propios · Flujo Neon</span>
               </div>
               <div class="inf27-dual-grid">
                 <div class="inf27-dual-cell">
-                  <h4><span>Dirección Comercial · Richard Acosta</span><a href="https://comercial.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:11.5px;">comercial.neurolabsolutions.org ↗</a></h4>
+                  <h4><span>Dirección Comercial · Richard Acosta</span><a href="https://comercial.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:11.5px; color:var(--inf-accent);">comercial.neurolabsolutions.org ↗</a></h4>
                   <ul class="inf27-list">
-                    <li><strong>Portal CRM aislado y privado:</strong> acceso propio sin exposición a claves maestras ni balances contables internos; supervisable en vivo desde este cPanel.</li>
-                    <li><strong>4 módulos operativos:</strong> (1) <em>Resumen</em> con barra de metas Q1 (`$12M Setup / $4,5M MRR / 8 contratos`), agenda de vencimientos y botones 1-clic a WhatsApp/Correo; (2) <em>Embudo CRM</em> en vista Kanban y Tabla filtrable con valor ponderado; (3) <em>Proyectos y Alianzas</em> con checklists de tareas; (4) <em>Tarifario y Cotizador Rápido</em> con cálculo automático de descuentos y copy listo para WhatsApp.</li>
-                    <li><strong>Correos corporativos asignados:</strong> <span class="mono">richard@neurolabsolutions.org</span> y <span class="mono">ventas@neurolabsolutions.org</span>.</li>
-                    <li><strong>3 frentes sembrados para Q1–Q2 2027:</strong> Expansión PYMEs &amp; Contadores Caribe (`$18M`), Paquete Agentes IA WhatsApp (`$14M`), Alianzas Sector Público Ley 594 / SGDEA (`$32M–$65M`).</li>
+                    <li><strong>Portal CRM aislado:</strong> acceso independiente sin claves maestras ni balances internos; supervisable desde el cPanel.</li>
+                    <li><strong>4 módulos listos:</strong> <em>Resumen</em> con barra de metas Q1 (<span class="mono">$12M Setup / $4,5M MRR / 8 contratos</span>) y alertas WhatsApp/Correo; <em>Embudo CRM</em> Kanban y Tabla con valor ponderado; <em>Proyectos y Alianzas</em> con tareas; <em>Tarifario &amp; Cotizador</em> con cálculo de descuento y guion WhatsApp.</li>
+                    <li><strong>Correos asignados:</strong> <span class="mono">richard@neurolabsolutions.org</span> y <span class="mono">ventas@neurolabsolutions.org</span>.</li>
+                    <li><strong>3 frentes sembrados 2027:</strong> Expansión PYMEs &amp; Contadores Caribe (<span class="mono">$18M</span>), Paquete Agentes IA WhatsApp (<span class="mono">$14M</span>), Alianzas Sector Público Ley 594 / SGDEA (<span class="mono">$32M–$65M</span>).</li>
                   </ul>
                 </div>
                 <div class="inf27-dual-cell">
-                  <h4><span>Dirección de Marketing · Jafet Navarro</span><a href="https://marketing.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:11.5px;">marketing.neurolabsolutions.org ↗</a></h4>
+                  <h4><span>Dirección de Marketing · Jafet Navarro</span><a href="https://marketing.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:11.5px; color:var(--inf-accent);">marketing.neurolabsolutions.org ↗</a></h4>
                   <ul class="inf27-list">
-                    <li><strong>Centro de Mando Growth en 6 pestañas:</strong> (1) <em>Centro de Mando</em> con tendencia diaria de visitas (14d), tráfico por sitio y CTAs reales (`WebDemandTracker`); (2) <em>Redes &amp; Impulsos</em> con rendimiento por red y simulador de ROI Meta/TikTok; (3) <em>Leads &amp; Embudo</em> conectado con botón 1-clic <strong>"Enviar a Richard / Comercial"</strong>; (4) <em>Campañas &amp; UTM Pro</em> con enlaces rastreables <span class="mono">/r/</span>; (5) <em>Copys &amp; Contenido</em> (guiones WhatsApp, LinkedIn, Reels); (6) <em>Radar SEO / IndexNow &amp; AdSense</em>.</li>
-                    <li><strong>Correos corporativos asignados:</strong> <span class="mono">jafet@neurolabsolutions.org</span> y <span class="mono">marketing@neurolabsolutions.org</span>.</li>
-                    <li><strong>Metas mensuales configuradas:</strong> <span class="mono">15.000</span> visitas/mes, <span class="mono">45</span> leads calificados/mes, <span class="mono">6</span> campañas activas y pauta referencial <span class="mono">$1.200.000 COP/mes</span>.</li>
+                    <li><strong>Centro de Mando Growth en 6 vistas:</strong> <em>Centro de Mando</em> (tráfico 14d y CTAs reales), <em>Redes &amp; Impulsos</em> (simulador ROI Meta/TikTok), <em>Leads &amp; Embudo</em> (botón 1 clic <strong>"Enviar a Richard / Comercial"</strong>), <em>Campañas &amp; UTM Pro</em> (enlaces <span class="mono">/r/</span>), <em>Copys &amp; Contenido</em> y <em>Radar SEO / IndexNow &amp; AdSense</em>.</li>
+                    <li><strong>Correos asignados:</strong> <span class="mono">jafet@neurolabsolutions.org</span> y <span class="mono">marketing@neurolabsolutions.org</span>.</li>
+                    <li><strong>Metas mensuales:</strong> <span class="mono">15.000</span> visitas/mes, <span class="mono">45</span> leads calificados/mes, <span class="mono">6</span> campañas activas y pauta referencial <span class="mono">$1.200.000 COP/mes</span>.</li>
                   </ul>
                 </div>
               </div>
             </div>
 
             <!-- 06. Tarifario Oficial 2027 -->
-            <div class="panel">
-              <div class="panel-head">
-                <div>
-                  <h2><span class="inf27-section-num">06</span>Tarifario Oficial Vigente 2027 (Sincronizado con Portal Comercial)</h2>
-                  <p>Estructura de Setup inicial + Recurrencia mensual (MRR) o anualidad en COP</p>
-                </div>
+            <div id="inf27-sec-6" class="inf27-sheet">
+              <div class="inf27-section-head">
+                <h3><span class="inf27-section-num">06</span>Tarifario Oficial Vigente 2027</h3>
+                <span class="mono" style="font-size:11.5px; color:var(--inf-muted);">Setup inicial + Recurrencia COP</span>
               </div>
               <div class="table-wrapper">
                 <table>
@@ -5762,8 +6010,8 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
                     <tr>
                       <th>Producto / Solución</th>
                       <th>Segmento Objetivo</th>
-                      <th class="mono">Setup Inicial</th>
-                      <th class="mono">Mensualidad / SaaS</th>
+                      <th>Setup Inicial</th>
+                      <th>Mensualidad / SaaS</th>
                       <th>Alcance Incluido</th>
                     </tr>
                   </thead>
@@ -5773,12 +6021,10 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             </div>
 
             <!-- 07. Todo lo que Tiene la Empresa desde el cPanel -->
-            <div class="panel">
-              <div class="panel-head">
-                <div>
-                  <h2><span class="inf27-section-num">07</span>Capacidades Totales del cPanel Maestro (<span class="mono">admin.neurolabsolutions.org</span>)</h2>
-                  <p>Consola central protegida detrás de <span class="mono">X-Master-Key</span> para gobierno operativo, técnico y comercial</p>
-                </div>
+            <div id="inf27-sec-7" class="inf27-sheet">
+              <div class="inf27-section-head">
+                <h3><span class="inf27-section-num">07</span>Capacidades Totales desde el cPanel (<span class="mono">admin.neurolabsolutions.org</span>)</h3>
+                <span class="mono" style="font-size:11.5px; color:var(--inf-muted);">14 consolas operativas protegidas</span>
               </div>
               <div class="table-wrapper">
                 <table>
@@ -5794,44 +6040,43 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             </div>
 
             <!-- 08. Compromisos del Equipo Directivo -->
-            <div>
+            <div id="inf27-sec-8" class="inf27-sheet">
               <div class="inf27-section-head">
-                <h3><span class="inf27-section-num">08</span>Compromisos Formales del Equipo Directivo — Vigencia 2027</h3>
-                <span class="mono" style="font-size:11.5px; color:var(--muted);">Seguimiento en Junta Mensual &amp; Agenda CEO</span>
+                <h3><span class="inf27-section-num">08</span>Compromisos Formales del Equipo Directivo — 2027</h3>
+                <span class="mono" style="font-size:11.5px; color:var(--inf-muted);">Evaluación mensual de Junta</span>
               </div>
               <div class="inf27-commit-grid">
                 <div class="inf27-commit-card">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <strong>Jesús David Cantillo Parejo</strong>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <strong style="font-family:var(--inf-display); font-size:14.5px;">Jesús David Cantillo Parejo</strong>
                     <span class="badge badge-ok mono">CEO / CTO · 56,88%</span>
                   </div>
                   <ul class="inf27-list">
-                    <li>Garantizar disponibilidad &ge; 99,9% del ecosistema Cloudflare + Neon y soporte técnico DIAN/ERP.</li>
-                    <li>Acompañar demos de alto ticket (Alcaldías Cat. 6 SGDEA/SICP y empresas con facturación compleja).</li>
-                    <li>Emitir cierre contable 2026 y Estados Financieros + Dossier 60/40 desde NeuroLabs ERP v3.5.0.</li>
-                    <li>Mantener costo de infraestructura optimizado y documentación técnica viva en el cPanel.</li>
+                    <li>Disponibilidad &ge; 99,9% de Cloudflare + Neon y soporte técnico DIAN/ERP.</li>
+                    <li>Acompañar demos de alto ticket (Alcaldías SGDEA/SICP y empresas DIAN).</li>
+                    <li>Emitir cierre contable 2026 y Dossier 60/40 desde NeuroLabs ERP <span class="mono">v3.5.0</span>.</li>
                   </ul>
                 </div>
                 <div class="inf27-commit-card">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <strong>Richard Nixon Acosta Almarales</strong>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <strong style="font-family:var(--inf-display); font-size:14.5px;">Richard Nixon Acosta Almarales</strong>
                     <span class="badge mono">Comercial · 37,92%</span>
                   </div>
                   <ul class="inf27-list">
-                    <li>Registrar y mover diariamente cada prospecto en <span class="mono">comercial.neurolabsolutions.org</span> (cero leads sueltos sin seguimiento).</li>
-                    <li>Cumplir cadencia comercial: base de 30 comercios + 15 contadores Caribe y &ge; 10 demos agendadas al mes con seguimiento &le; 48 h.</li>
-                    <li>Lograr meta Q1-2027 de <strong>8 contratos</strong> (<span class="mono">$12.000.000</span> Setup + <span class="mono">$4.500.000/mes</span> MRR) y abrir mesas técnicas municipales.</li>
+                    <li>Registrar y actualizar diariamente el embudo en <span class="mono">comercial.neurolabsolutions.org</span>.</li>
+                    <li>Prospección Caribe (30 comercios + 15 contadores) y &ge; 10 demos/mes (&le; 48h seguimiento).</li>
+                    <li>Cumplir Q1-2027: <strong>8 contratos</strong> (<span class="mono">$12M</span> Setup + <span class="mono">$4,5M/mes</span> MRR).</li>
                   </ul>
                 </div>
                 <div class="inf27-commit-card">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <strong>Jafet Asaf Navarro Gómez</strong>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <strong style="font-family:var(--inf-display); font-size:14.5px;">Jafet Asaf Navarro Gómez</strong>
                     <span class="badge mono">Marketing · 5,20%</span>
                   </div>
                   <ul class="inf27-list">
-                    <li>Operar campañas UTM y enlaces <span class="mono">/r/</span> desde <span class="mono">marketing.neurolabsolutions.org</span> hacia los 45 leads calificados/mes.</li>
-                    <li>Escalar tráfico orgánico de NeuroDoc (<span class="mono">tools.neurolabsolutions.org</span>) + web corporativa hacia <span class="mono">15.000</span> visitas/mes y monetización AdSense.</li>
-                    <li>Entregar casos de estudio, reels/copys semanales y transferir leads calificados en 1 clic a Ventas.</li>
+                    <li>Operar campañas UTM y <span class="mono">/r/</span> desde <span class="mono">marketing.neurolabsolutions.org</span> (45 leads/mes).</li>
+                    <li>Escalar tráfico orgánico de NeuroDoc + web hacia <span class="mono">15.000</span> visitas/mes y AdSense.</li>
+                    <li>Entregar casos de estudio, reels/copys y transferir leads calificados a Ventas.</li>
                   </ul>
                 </div>
               </div>
@@ -13115,43 +13360,42 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         yr1: p.setup + p.mensual * 12,
       }));
       const maxVal = Math.max(...items.map((i) => i.yr1), 1);
-      const w = 600, rowH = 38, padL = 195, padR = 68, padT = 14, padB = 26;
-      const h = padT + items.length * rowH + padB;
-      const plotW = w - padL - padR;
-      let bars = '';
-      items.forEach((it, idx) => {
-        const y = padT + idx * rowH;
-        const wYr = Math.max(4, (it.yr1 / maxVal) * plotW);
-        const wSetup = Math.max(3, (it.setup / maxVal) * plotW);
-        bars += `
-          <text x="${padL - 8}" y="${y + 15}" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#111317">${escapeHtml(it.label.slice(0, 30))}</text>
-          <rect x="${padL}" y="${y + 3}" width="${wYr.toFixed(1)}" height="11" fill="#14284B" rx="1"></rect>
-          <rect x="${padL}" y="${y + 16}" width="${wSetup.toFixed(1)}" height="8" fill="#0F766E" rx="1"></rect>
-          <text x="${padL + wYr + 6}" y="${y + 12}" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#14284B">${formatCopShort(it.yr1)}</text>
+      const rowsHtml = items.map((it) => {
+        const pctYr = Math.max(4, (it.yr1 / maxVal) * 100).toFixed(1);
+        const pctSetup = Math.max(2, (it.setup / maxVal) * 100).toFixed(1);
+        return `
+          <div class="inf27-bar-row">
+            <div class="inf27-bar-meta">
+              <strong>${escapeHtml(it.label)}</strong>
+              <span>Setup ${formatCopShort(it.setup)} · Año 1 ${formatCopShort(it.yr1)}</span>
+            </div>
+            <div class="inf27-bar-track" aria-hidden="true">
+              <div class="inf27-bar-yr1" style="inline-size:${pctYr}%;"></div>
+              <div class="inf27-bar-setup" style="inline-size:${pctSetup}%;"></div>
+            </div>
+          </div>
         `;
-      });
+      }).join('');
       return `
-        <svg viewBox="0 0 ${w} ${h}" style="inline-size:100%; height:auto; display:block;" role="img" aria-label="Comparativa de valor año 1 y setup por línea de producto">
-          ${bars}
-          <g transform="translate(${padL}, ${h - 12})">
-            <rect x="0" y="-8" width="10" height="8" fill="#14284B"></rect>
-            <text x="14" y="0" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#5F6672">Año 1 total (Setup + 12m)</text>
-            <rect x="170" y="-8" width="10" height="8" fill="#0F766E"></rect>
-            <text x="184" y="0" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#5F6672">Setup inicial</text>
-          </g>
-        </svg>
+        <div class="inf27-bar-chart" role="img" aria-label="Comparativa de valor año 1 y setup por línea de producto">
+          ${rowsHtml}
+        </div>
+        <div class="inf27-legend">
+          <span class="inf27-legend-item"><span class="inf27-legend-swatch" style="background:#0F5132;"></span>Setup inicial</span>
+          <span class="inf27-legend-item"><span class="inf27-legend-swatch" style="background:#16243D;"></span>Total Año 1 (Setup + 12 meses)</span>
+        </div>
       `;
     }
 
     function buildRoadmapSvgChart() {
       const pts = [
-        { q: 'Hoy (Dic 26)', pyme: 0, mixto: 0 },
-        { q: 'Q1 2027', pyme: 25.5, mixto: 32 },
-        { q: 'Q2 2027', pyme: 54, mixto: 72 },
-        { q: 'Q3 2027', pyme: 86, mixto: 108 },
-        { q: 'Q4 2027', pyme: 120, mixto: 155 },
+        { q: 'Hoy', pyme: 0, mixto: 0 },
+        { q: 'Q1 27', pyme: 25.5, mixto: 32 },
+        { q: 'Q2 27', pyme: 54, mixto: 72 },
+        { q: 'Q3 27', pyme: 86, mixto: 108 },
+        { q: 'Q4 27', pyme: 120, mixto: 155 },
       ];
-      const w = 580, h = 250, padL = 54, padR = 24, padT = 22, padB = 40;
+      const w = 520, h = 215, padL = 48, padR = 20, padT = 20, padB = 30;
       const plotW = w - padL - padR, plotH = h - padT - padB;
       const maxM = 160;
       const xOf = (i) => padL + (i / (pts.length - 1)) * plotW;
@@ -13162,29 +13406,27 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       let grid = '';
       for (const tick of [0, 40, 80, 120, 160]) {
         const yy = yOf(tick);
-        grid += `<line x1="${padL}" y1="${yy}" x2="${w - padR}" y2="${yy}" stroke="#E5E0D5" stroke-width="1"></line>`;
-        grid += `<text x="${padL - 8}" y="${yy + 3}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5F6672">$${tick}M</text>`;
+        grid += `<line x1="${padL}" y1="${yy}" x2="${w - padR}" y2="${yy}" stroke="#E3DED3" stroke-width="1"></line>`;
+        grid += `<text x="${padL - 8}" y="${yy + 3}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#65625C">$${tick}M</text>`;
       }
       const dots = pts.map((p, i) => `
-        <circle cx="${xOf(i)}" cy="${yOf(p.mixto)}" r="4" fill="#0F766E" stroke="#fff" stroke-width="1.5"></circle>
-        <circle cx="${xOf(i)}" cy="${yOf(p.pyme)}" r="4" fill="#14284B" stroke="#fff" stroke-width="1.5"></circle>
-        <text x="${xOf(i)}" y="${h - 18}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#373D47">${p.q}</text>
+        <circle cx="${xOf(i)}" cy="${yOf(p.mixto)}" r="4" fill="#0F5132" stroke="#fff" stroke-width="1.5"></circle>
+        <circle cx="${xOf(i)}" cy="${yOf(p.pyme)}" r="4" fill="#16243D" stroke="#fff" stroke-width="1.5"></circle>
+        <text x="${xOf(i)}" y="${h - 8}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#3A3936">${p.q}</text>
       `).join('');
       return `
-        <svg viewBox="0 0 ${w} ${h}" style="inline-size:100%; height:auto; display:block;" role="img" aria-label="Proyección trimestral 2027 hacia meta de 120 millones COP">
+        <svg viewBox="0 0 ${w} ${h}" style="inline-size:100%; max-inline-size:100%; height:auto; display:block;" role="img" aria-label="Proyección trimestral 2027 hacia meta de 120 millones COP">
           ${grid}
-          <line x1="${padL}" y1="${metaY}" x2="${w - padR}" y2="${metaY}" stroke="#C0562D" stroke-dasharray="4 3" stroke-width="1.2"></line>
-          <text x="${w - padR}" y="${metaY - 5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#C0562D">Meta Junta 2027: $120M</text>
-          <path d="${lineMixto}" fill="none" stroke="#0F766E" stroke-width="2.4"></path>
-          <path d="${linePyme}" fill="none" stroke="#14284B" stroke-width="2.4"></path>
+          <line x1="${padL}" y1="${metaY}" x2="${w - padR}" y2="${metaY}" stroke="#A14A1F" stroke-dasharray="4 3" stroke-width="1.2"></line>
+          <text x="${w - padR}" y="${metaY - 5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#A14A1F">Meta Junta 2027: $120M</text>
+          <path d="${lineMixto}" fill="none" stroke="#0F5132" stroke-width="2.4"></path>
+          <path d="${linePyme}" fill="none" stroke="#16243D" stroke-width="2.4"></path>
           ${dots}
-          <g transform="translate(${padL}, ${h - 4})">
-            <rect x="0" y="-7" width="12" height="3" fill="#14284B"></rect>
-            <text x="16" y="0" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#5F6672">Escenario Base PYME ($120M)</text>
-            <rect x="190" y="-7" width="12" height="3" fill="#0F766E"></rect>
-            <text x="206" y="0" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#5F6672">Escenario Mixto + Alcaldía SGDEA/SICP ($155M)</text>
-          </g>
         </svg>
+        <div class="inf27-legend">
+          <span class="inf27-legend-item"><span class="inf27-legend-swatch" style="background:#16243D;"></span>Escenario Base PYME ($120M)</span>
+          <span class="inf27-legend-item"><span class="inf27-legend-swatch" style="background:#0F5132;"></span>Escenario Mixto + Alcaldía SGDEA/SICP ($155M)</span>
+        </div>
       `;
     }
 
@@ -13198,16 +13440,16 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           <article class="inf27-project-card">
             <div class="inf27-project-media">
               <img src="${escapeHtml(p.image)}" alt="Vista visual de ${escapeHtml(p.title)}" loading="lazy" decoding="async" />
-              <span class="inf27-project-badge">${escapeHtml(p.badge)}</span>
             </div>
             <div class="inf27-project-body">
+              <div class="inf27-project-eyebrow">${escapeHtml(p.badge)}</div>
               <h4>${escapeHtml(p.title)}</h4>
               <p>${escapeHtml(p.summary)}</p>
               <div class="inf27-url-list">
                 ${p.urls.map((u) => `
                   <div class="inf27-url-row">
-                    <a href="${escapeHtml(u.href)}" target="_blank" rel="noopener noreferrer" class="mono" title="${escapeHtml(u.href)}">${escapeHtml(u.label)}: ${escapeHtml(u.href.replace(/^https?:\/\//, ''))}</a>
-                    <button type="button" class="btn btn-secondary btn-xs" data-copy-url="${escapeHtml(u.href)}">Copiar</button>
+                    <a href="${escapeHtml(u.href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(u.href)}">${escapeHtml(u.label)}: ${escapeHtml(u.href.replace(/^https?:\/\//, ''))}</a>
+                    <button type="button" class="btn btn-secondary btn-xs" style="flex:none;" data-copy-url="${escapeHtml(u.href)}">Copiar</button>
                   </div>
                 `).join('')}
               </div>
@@ -13224,7 +13466,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
             <td>${escapeHtml(t.segmento)}</td>
             <td class="mono">$${t.setup.toLocaleString('es-CO')}</td>
             <td class="mono"><strong>${escapeHtml(t.mensualTxt)}</strong></td>
-            <td style="font-size:12px; color:var(--ink-secondary);">${escapeHtml(t.alcance)}</td>
+            <td style="font-size:12px; color:var(--inf-body);">${escapeHtml(t.alcance)}</td>
           </tr>
         `).join('');
       }
@@ -13234,7 +13476,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
         cpanelBody.innerHTML = INFORME_2027_CPANEL_CAPABILITIES.map(([mod, desc]) => `
           <tr>
             <td><strong>${escapeHtml(mod)}</strong></td>
-            <td style="font-size:12.5px; color:var(--ink-secondary);">${escapeHtml(desc)}</td>
+            <td style="font-size:12.5px; color:var(--inf-body);">${escapeHtml(desc)}</td>
           </tr>
         `).join('');
       }
@@ -13262,69 +13504,85 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
           <td><strong>${escapeHtml(t.nombre)}</strong></td>
           <td>${escapeHtml(t.segmento)}</td>
           <td class="mono">$${t.setup.toLocaleString('es-CO')}</td>
-          <td class="mono">${escapeHtml(t.mensualTxt)}</td>
+          <td class="mono"><strong>${escapeHtml(t.mensualTxt)}</strong></td>
           <td>${escapeHtml(t.alcance)}</td>
         </tr>
+      `).join('');
+
+      const cpanelHtml = INFORME_2027_CPANEL_CAPABILITIES.map(([mod, desc]) => `
+        <tr><td><strong>${escapeHtml(mod)}</strong></td><td>${escapeHtml(desc)}</td></tr>
       `).join('');
 
       const win = window.open('', '_blank');
       if (!win) return showToast('error', 'Permite ventanas emergentes para exportar el PDF.');
       win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>INF-CEO-2027-01 · Informe Oficial NeuroLabs Tech Solutions S.A.S.</title>
+      <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
       <style>
         *{box-sizing:border-box}
-        body{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#111317;margin:28px 34px;line-height:1.45;font-size:12px}
-        .mono{font-family:'IBM Plex Mono',monospace}
-        .cover{background:#0B1220;color:#fff;padding:24px;border:1px solid #0B1220;margin-bottom:18px}
-        .cover h1{margin:6px 0;font-size:20px}
-        .kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #DCD7CC;margin-bottom:18px}
-        .kpis>div{padding:10px 12px;border-right:1px solid #DCD7CC}.kpis>div:last-child{border-right:0}
-        .kpis small{display:block;font-size:10px;text-transform:uppercase;color:#5F6672}
-        .kpis strong{font-size:15px}
-        h2{font-size:14px;border-bottom:2px solid #0F766E;padding-bottom:4px;margin:20px 0 10px;text-transform:uppercase;letter-spacing:.03em}
-        .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-        .pcard{border:1px solid #DCD7CC;break-inside:avoid;background:#fff}
-        .pcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid #DCD7CC}
-        .pbody{padding:8px 10px}
-        .pbadge{font-family:monospace;font-size:9px;color:#0F766E;font-weight:700}
-        .pbody h4{margin:3px 0 4px;font-size:11.5px}
-        .pbody p{margin:0 0 6px;font-size:10px;color:#373D47}
-        .purls{font-family:monospace;font-size:9.5px;color:#14284B;border-top:1px solid #ECE8DF;padding-top:5px}
-        table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:11px}
-        th,td{border:1px solid #DCD7CC;padding:6px 8px;text-align:left;vertical-align:top}
-        th{background:#FAF8F3;font-size:10px;text-transform:uppercase}
-        .dual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-        .box{border:1px solid #DCD7CC;padding:10px 12px;break-inside:avoid}
-        .sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px;text-align:center}
-        .sigline{border-top:1px solid #111317;padding-top:6px;margin-top:36px;font-size:11px}
-        @media print{@page{size:A4;margin:12mm}body{margin:0}}
+        body{font-family:'Inter',Arial,sans-serif;color:#171716;background:#FFFFFF;margin:24px 28px;line-height:1.45;font-size:11.5px;overflow-wrap:anywhere}
+        .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+        .cover{background:#FAF8F4;border:1px solid #E3DED3;border-top:3px solid #0F5132;border-radius:6px;padding:18px 22px;margin-bottom:16px}
+        .cover h1{font-family:'Bricolage Grotesque',sans-serif;margin:6px 0;font-size:21px;letter-spacing:-.025em}
+        .cover h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#0F5132}
+        .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+        .kpis>div{border:1px solid #E3DED3;border-radius:5px;padding:10px 12px;background:#FAF8F4}
+        .kpis small{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;color:#65625C}
+        .kpis strong{font-family:'Bricolage Grotesque',sans-serif;font-size:14.5px;display:block;margin-top:3px}
+        h2{font-family:'Bricolage Grotesque',sans-serif;font-size:14px;border-bottom:1px solid #E3DED3;padding-bottom:5px;margin:20px 0 10px;color:#0F5132}
+        .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        .pcard{border:1px solid #E3DED3;border-radius:5px;break-inside:avoid;background:#fff;overflow:hidden}
+        .pcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid #E3DED3}
+        .pbody{padding:10px 12px}
+        .pbadge{font-family:'JetBrains Mono',monospace;font-size:9px;color:#0F5132;font-weight:600;text-transform:uppercase}
+        .pbody h4{font-family:'Bricolage Grotesque',sans-serif;margin:4px 0;font-size:12.5px}
+        .pbody p{margin:0 0 8px;font-size:10.5px;color:#3A3936}
+        .purls{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#0F5132;border-top:1px solid #ECE8DF;padding-top:6px;overflow-wrap:anywhere}
+        table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:10.5px;table-layout:fixed}
+        th,td{border:1px solid #E3DED3;padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+        th{background:#FAF8F4;font-family:'JetBrains Mono',monospace;font-size:9.5px;text-transform:uppercase;color:#65625C}
+        .dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+        .box{border:1px solid #E3DED3;border-radius:5px;padding:10px 12px;background:#FAF8F4;break-inside:avoid}
+        .inf27-bar-chart{display:grid;gap:7px}.inf27-bar-row{display:grid;gap:2px}
+        .inf27-bar-meta{display:flex;justify-content:space-between;gap:6px;font-size:9.5px}
+        .inf27-bar-track{position:relative;height:7px;background:#E8E3D8;border-radius:99px;overflow:hidden}
+        .inf27-bar-yr1{position:absolute;top:0;bottom:0;left:0;background:#16243D}
+        .inf27-bar-setup{position:absolute;top:0;bottom:0;left:0;background:#0F5132}
+        .inf27-legend{display:flex;gap:12px;margin-top:8px;font-size:9.5px;color:#65625C;flex-wrap:wrap}
+        .inf27-legend-item{display:inline-flex;align-items:center;gap:4px}
+        .inf27-legend-swatch{width:8px;height:8px;border-radius:2px}
+        .sigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px;text-align:center;break-inside:avoid}
+        .sigline{border-top:1px solid #171716;padding-top:6px;margin-top:34px;font-size:10.5px}
+        @media print{@page{size:A4;margin:13mm}body{margin:0}}
       </style></head><body>
       <div class="cover">
-        <div class="mono" style="font-size:10px;color:#5EEAD4;">NEUROLABS TECH SOLUTIONS S.A.S. · NIT 902.100.749-9 · INF-CEO-2027-01</div>
-        <h1>Informe Oficial de Activos Desarrollados, Realidades y Proyecciones 2027</h1>
-        <div style="font-size:11px;color:#CBD5E1;">Constitución: 2 de enero de 2026 · Domicilio: Calle 5 No. 4-22, Sitionuevo, Magdalena · Capital Pagado: $21.097.000 COP</div>
+        <div class="mono" style="font-size:9.5px;color:#0F5132;font-weight:600;">NEUROLABS TECH SOLUTIONS S.A.S. · NIT 902.100.749-9 · INF-CEO-2027-01</div>
+        <h1>Informe Oficial de Gestión 2026 &amp; <em>Hoja de Ruta 2027</em></h1>
+        <div style="font-size:11px;color:#3A3936;">Constitución: 2 de enero de 2026 · Domicilio: Calle 5 No. 4-22, Sitionuevo, Magdalena · Capital 100% Pagado: $21.097.000 COP</div>
       </div>
       <div class="kpis">
-        <div><small>Capital 100% Pagado</small><strong class="mono">$21.097.000 COP</strong></div>
-        <div><small>Activos Propios en Línea</small><strong class="mono">11 sistemas / 9 líneas</strong></div>
-        <div><small>Meta Q1 2027</small><strong class="mono">$12M + $4,5M/m (8 cto)</strong></div>
-        <div><small>Meta Anual 2027</small><strong class="mono">$120.000.000 COP</strong></div>
+        <div><small>Capital Pagado</small><strong>$21.097.000 COP</strong></div>
+        <div><small>Activos en Línea</small><strong>11 sistemas / 9 líneas</strong></div>
+        <div><small>Meta Q1 2027</small><strong>$12M + $4,5M/m (8 cto)</strong></div>
+        <div><small>Meta Anual 2027</small><strong>$120.000.000 COP</strong></div>
       </div>
-      <h2>1. Composición Accionaria</h2>
-      <table><thead><tr><th>Socio</th><th>C.C.</th><th>Acciones</th><th>Aporte</th><th>%</th><th>Rol y Correo Corporativo</th></tr></thead><tbody>
+      <h2>01. Composición Accionaria</h2>
+      <table><thead><tr><th style="width:24%">Socio</th><th style="width:15%">C.C.</th><th style="width:10%">Acc.</th><th style="width:13%">Aporte</th><th style="width:8%">%</th><th style="width:30%">Cargo y Correo</th></tr></thead><tbody>
         <tr><td><strong>Jesús David Cantillo Parejo</strong></td><td class="mono">1.080.022.532</td><td class="mono">12.000</td><td class="mono">$12.000.000</td><td class="mono">56,88%</td><td>CEO, CTO &amp; Rep. Legal · admin@neurolabsolutions.org</td></tr>
         <tr><td><strong>Richard Nixon Acosta Almarales</strong></td><td class="mono">1.080.671.023</td><td class="mono">8.000</td><td class="mono">$8.000.000</td><td class="mono">37,92%</td><td>Director Comercial · richard@ / ventas@neurolabsolutions.org</td></tr>
         <tr><td><strong>Jafet Asaf Navarro Gómez</strong></td><td class="mono">1.192.906.318</td><td class="mono">1.097</td><td class="mono">$1.097.000</td><td class="mono">5,20%</td><td>Director Marketing · jafet@ / marketing@neurolabsolutions.org</td></tr>
       </tbody></table>
-      <h2>2. Catálogo Visual de Proyectos Activos y URLs de Demostración</h2>
+      <h2>02. Galería de Proyectos Activos y URLs de Demostración</h2>
       <div class="grid">${cardsHtml}</div>
-      <h2>3. Gráficas de Tarifario y Trayectoria Q1–Q4 2027</h2>
+      <h2>03. Gráficas de Tarifario y Proyección 2027</h2>
       <div class="dual">
         <div class="box">${buildTariffsSvgChart()}</div>
         <div class="box">${buildRoadmapSvgChart()}</div>
       </div>
-      <h2>4. Tarifario Oficial 2027</h2>
-      <table><thead><tr><th>Solución</th><th>Segmento</th><th>Setup</th><th>Mensualidad / SaaS</th><th>Alcance</th></tr></thead><tbody>${tariffsHtml}</tbody></table>
-      <h2>5. Realidades vs. Pendientes y Compromisos Directivos</h2>
+      <h2>04. Tarifario Oficial Vigente 2027</h2>
+      <table><thead><tr><th style="width:22%">Solución</th><th style="width:18%">Segmento</th><th style="width:13%">Setup</th><th style="width:14%">Mensualidad</th><th style="width:33%">Alcance</th></tr></thead><tbody>${tariffsHtml}</tbody></table>
+      <h2>05. Capacidades del cPanel Maestro (admin.neurolabsolutions.org)</h2>
+      <table><thead><tr><th style="width:26%">Consola</th><th style="width:74%">Alcance Operativo</th></tr></thead><tbody>${cpanelHtml}</tbody></table>
+      <h2>06. Realidades vs. Pendientes y Compromisos del Equipo</h2>
       <div class="dual">
         <div class="box"><strong>Realidad Operativa Hoy:</strong><br/>11 plataformas propias activas en Cloudflare/Neon/D1/Electron v3.5.0 con $0 en licencias externas, 16 registros DNS activos, 7 reglas Email Routing y NeuroDoc con Google AdSense listo.</div>
         <div class="box"><strong>Pendientes Q1-2027:</strong><br/>(1) Reemplazar WhatsApp placeholder 573001234567; (2) Confirmar verificación Gmail de Richard y Jafet en Cloudflare; (3) Ejecutar 10+ demos/mes hacia 8 contratos Q1; (4) Activar endpoint si se habilita chat web vivo.</div>
@@ -13337,7 +13595,7 @@ CORS:   https://neurolabs-saas-admin.pages.dev</div>
       </body></html>`);
       win.document.close();
       win.focus();
-      setTimeout(() => win.print(), 450);
+      setTimeout(() => win.print(), 550);
     }
 
     $('btn-overview-open-inf27')?.addEventListener('click', () => switchView('informe_2027'));
