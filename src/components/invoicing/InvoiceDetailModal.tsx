@@ -124,7 +124,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
         <div className="flex border-b border-[#E6E3DC] bg-[#FAF9F6] px-4 text-xs font-bold">
           <button
             onClick={() => setTabActiva('resumen')}
-            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition${
+            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition ${
  tabActiva === 'resumen'
  ? 'border-slate-900 text-slate-900'
  : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -135,7 +135,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
           </button>
           <button
             onClick={() => setTabActiva('xml')}
-            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition${
+            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition ${
  tabActiva === 'xml'
  ? 'border-slate-900 text-slate-900'
  : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -146,7 +146,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
           </button>
           <button
             onClick={() => setTabActiva('asiento')}
-            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition${
+            className={`py-2.5 px-4 border-b-2 flex items-center gap-2 transition ${
  tabActiva === 'asiento'
  ? 'border-slate-900 text-slate-900'
  : 'border-transparent text-slate-500 hover:text-slate-900'

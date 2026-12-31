@@ -130,7 +130,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="hidden sm:flex items-center gap-1.5 shrink-0">
           <span className="text-xs font-semibold text-slate-400">NeuroLabs</span>
           <span className="px-1.5 py-0.5 rounded-[3px] font-mono text-[9.5px] font-bold bg-[#FAF9F6] text-[#0F5132] border border-[#E6E3DC]">
-            v3.5.1
+            v3.5.2
           </span>
           <ChevronRight className="w-3.5 h-3.5 text-slate-300" aria-hidden="true" />
         </div>
