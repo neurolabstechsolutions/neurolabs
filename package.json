@@ -1,6 +1,6 @@
 {
   "name": "neurolabs-erp-contable",
-  "version": "3.5.2",
+  "version": "3.5.3",
   "description": "Sistema de Gestion Contable y Facturacion Electronica DIAN para Neurolabs Tech Solutions S.A.S.",
   "main": "electron/main.js",
   "scripts": {
