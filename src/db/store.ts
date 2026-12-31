@@ -1735,17 +1735,33 @@ export function useAppStore() {
       });
     }
 
-    // Si era un traslado de apertura de Caja Menor (mov-egr-apert-*), limpiar montoFijo si corresponde
+    // Si era un traslado de apertura de Caja Menor (mov-egr-apert-*), eliminar SOLO su propio asiento
+    // y limpiar montoFijo únicamente si ya no queda saldo ni apertura activa en 110510.
+    const asientosFiltrados = estadoGlobal.asientos.filter(
+      a => a.id !== target.asientoId && a.origenId !== id
+    );
+    const movimientosFiltrados = estadoGlobal.movimientosTesoreria.filter(m => m.id !== id);
     let fondoActualizado = estadoGlobal.fondoCajaMenor;
     if (target.id.startsWith('mov-egr-apert-') && fondoActualizado) {
-      fondoActualizado = { ...fondoActualizado, montoFijo: 0 };
+      let saldoRestante110510 = 0;
+      asientosFiltrados.forEach(a => {
+        (a.lineas || []).forEach(l => {
+          if (l.cuentaCodigo && l.cuentaCodigo.startsWith('110510')) {
+            saldoRestante110510 += (Number(l.debito) || 0) - (Number(l.credito) || 0);
+          }
+        });
+      });
+      const quedaOtraApertura = movimientosFiltrados.some(m => m.id.startsWith('mov-egr-apert-'));
+      if (saldoRestante110510 <= 0 && !quedaOtraApertura) {
+        fondoActualizado = { ...fondoActualizado, montoFijo: 0 };
+      }
     }
 
     const nombreDoc = target.consecutivoTipo || `${target.tipo === 'RECIBO_CAJA' ? 'RC' : 'CE'}-${target.numero}`;
     estadoGlobal = {
       ...estadoGlobal,
-      movimientosTesoreria: estadoGlobal.movimientosTesoreria.filter(m => m.id !== id),
-      asientos: estadoGlobal.asientos.filter(a => a.id !== target.asientoId && a.origenId !== id && (!target.id.startsWith('mov-egr-apert-') || !a.id.startsWith('asiento-cajamenor-apert-'))),
+      movimientosTesoreria: movimientosFiltrados,
+      asientos: asientosFiltrados,
       facturas: facturasActualizadas,
       compras: comprasActualizadas,
       fondoCajaMenor: fondoActualizado,
@@ -2991,6 +3007,99 @@ export function useAppStore() {
     emitirCambios();
   };
 
+  /**
+   * Ajusta el montoFijo del Fondo de Caja Menor para igualar el saldo real en libros (110510)
+   * o el fondeo neto existente, sin generar asientos ni traslados duplicados.
+   */
+  const sincronizarFondoCajaMenorConSaldoReal = (nuevoMonto?: number) => {
+    let saldoContable110510 = 0;
+    (estadoGlobal.asientos || []).forEach(a => {
+      (a.lineas || []).forEach(l => {
+        if (l.cuentaCodigo && l.cuentaCodigo.startsWith('110510')) {
+          saldoContable110510 += (Number(l.debito) || 0) - (Number(l.credito) || 0);
+        }
+      });
+    });
+
+    const montoObjetivo = Math.max(0, Math.round(nuevoMonto ?? saldoContable110510));
+    const fondoBase = estadoGlobal.fondoCajaMenor || {
+      montoFijo: montoObjetivo,
+      responsableNombre: estadoGlobal.empresa?.razonSocial || 'Custodio Principal',
+      responsableDocumento: '',
+      cuentaPuc: '110510',
+      activo: montoObjetivo > 0,
+      fechaApertura: new Date().toISOString().slice(0, 10),
+    };
+
+    estadoGlobal = {
+      ...estadoGlobal,
+      fondoCajaMenor: {
+        ...fondoBase,
+        responsableNombre: fondoBase.responsableNombre || estadoGlobal.empresa?.razonSocial || 'Custodio Principal',
+        montoFijo: montoObjetivo,
+        activo: montoObjetivo > 0,
+        fechaApertura: fondoBase.fechaApertura || new Date().toISOString().slice(0, 10),
+      },
+    };
+    registrarAuditoria('TESORERÍA', 'EDITAR', `Monto asignado de Caja Menor sincronizado con saldo real: $${montoObjetivo.toLocaleString('es-CO')}`);
+    emitirCambios();
+  };
+
+  /**
+   * Devuelve un excedente de Caja Menor (110510) hacia Caja General (110505) o Bancos (111005)
+   * mediante asiento balanceado de partida doble y traslado interno TR-*.
+   */
+  const devolverExcedenteCajaMenor = (
+    cuentaDestino: '110505' | '111005' = '110505',
+    montoDevolver: number,
+    conceptoCustom?: string
+  ) => {
+    const monto = Math.round(Number(montoDevolver) || 0);
+    if (monto <= 0) return null;
+
+    const siguienteNumAsiento = getSiguienteNumAsiento();
+    const numRecibo = estadoGlobal.movimientosTesoreria.filter(m => m.tipo === 'RECIBO_CAJA').length + 1;
+    const countTraslados = estadoGlobal.movimientosTesoreria.filter(m => m.consecutivoTipo?.startsWith('TR-')).length;
+    const fechaHoy = new Date().toISOString().slice(0, 10);
+
+    const movimiento: MovimientoTesoreria = {
+      id: `mov-rc-devcm-${Date.now()}`,
+      tipo: 'RECIBO_CAJA',
+      clasificacionDian: 'TRASLADO_INTERNO',
+      motivoIngreso: 'TRASLADO_CAJA',
+      numero: numRecibo,
+      consecutivoTipo: `TR-${countTraslados + 1}`,
+      fecha: fechaHoy,
+      terceroId: 'tercero-caja-menor',
+      terceroNombre: estadoGlobal.fondoCajaMenor?.responsableNombre || 'Caja Menor (Devolución Excedente)',
+      cuentaBancariaOCaja: cuentaDestino,
+      cuentaContrapartida: '110510',
+      formaPago: cuentaDestino === '110505' ? 'Efectivo' : 'Transferencia',
+      valor: monto,
+      concepto:
+        conceptoCustom ||
+        `Devolución de excedente de Caja Menor (110510) a ${cuentaDestino === '110505' ? 'Caja General' : 'Bancos Nacionales'}`,
+      esCajaMenor: true,
+    };
+
+    const asiento = generarAsientoTesoreria(movimiento, siguienteNumAsiento);
+    movimiento.asientoId = asiento.id;
+
+    estadoGlobal = {
+      ...estadoGlobal,
+      movimientosTesoreria: [movimiento, ...estadoGlobal.movimientosTesoreria],
+      asientos: [asiento, ...estadoGlobal.asientos],
+    };
+
+    registrarAuditoria(
+      'TESORERÍA',
+      'CREAR',
+      `Devolución excedente Caja Menor ($${monto.toLocaleString('es-CO')}) hacia ${cuentaDestino}`
+    );
+    emitirCambios();
+    return { movimiento, asiento };
+  };
+
   const validarCredenciales = (username: string, password: string): Usuario | null => {
     const userClean = username.trim().toLowerCase();
     const passClean = password.trim();
@@ -3756,6 +3865,8 @@ export function useAppStore() {
     eliminarGastoCajaMenor,
     legalizarYReembolsarCajaMenor,
     actualizarFondoCajaMenor,
+    sincronizarFondoCajaMenorConSaldoReal,
+    devolverExcedenteCajaMenor,
     registrarAsiento,
     registrarMovimientoTesoreria,
     actualizarMovimientoTesoreria,

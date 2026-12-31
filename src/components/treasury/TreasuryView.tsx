@@ -35,6 +35,7 @@ import {
   calcularResumenCajaMenor,
   calcularSaldoCuentaAsientos,
   consolidarGastosYComprasPagadas,
+  construirTrazabilidadCajaMenor,
 } from '../../services/accounting/treasuryBalances';
 import { FONDO_CAJA_MENOR_INICIAL } from '../../db/initialData';
 import { GastoCajaMenor, MovimientoTesoreria, Tercero } from '../../types';
@@ -44,6 +45,8 @@ export const TreasuryView: React.FC = () => {
     state, 
     eliminarGastoCajaMenor, 
     legalizarYReembolsarCajaMenor,
+    sincronizarFondoCajaMenorConSaldoReal,
+    devolverExcedenteCajaMenor,
     registrarVentaRapida,
     eliminarVentaRapida,
     eliminarMovimientoTesoreria,
@@ -102,8 +105,19 @@ export const TreasuryView: React.FC = () => {
     saldoContable110510,
     saldoDisponibleCajaMenor,
     fondoSinFondeoContable,
+    fondeoNeto110510,
+    totalEgresosDirectos110510,
+    totalGastadoRealCajaMenor,
+    baseEfectivaCajaMenor,
+    diferenciaFondeoVsAsignado,
     porcentajeConsumo,
   } = calcularResumenCajaMenor({ asientos, gastosCajaMenor, fondoCajaMenor });
+
+  const trazabilidadCajaMenor = construirTrazabilidadCajaMenor({
+    asientos,
+    movimientosTesoreria,
+    ventasRapidas,
+  });
 
   // Cálculos de Ingresos Rápidos / Participación (%)
   const totalBaseReferencia = ventasRapidas.reduce((acc, v) => acc + (v.valorBaseVenta ?? v.total), 0);
@@ -473,9 +487,11 @@ export const TreasuryView: React.FC = () => {
               {fondoSinFondeoContable
                 ? `Fondo autorizado $${fondoCajaMenor.montoFijo.toLocaleString('es-CO')} sin traslado contable en 110510`
                 : fondoConfigurado
-                  ? `Autorizado: $${fondoCajaMenor.montoFijo.toLocaleString('es-CO')} · En libros 110510: $${saldoContable110510.toLocaleString('es-CO')}`
+                  ? diferenciaFondeoVsAsignado > 0
+                    ? `Asignado: $${fondoCajaMenor.montoFijo.toLocaleString('es-CO')} · En libros 110510: $${saldoContable110510.toLocaleString('es-CO')}`
+                    : `Asignado: $${fondoCajaMenor.montoFijo.toLocaleString('es-CO')} · Gastado: $${totalGastadoRealCajaMenor.toLocaleString('es-CO')}`
                   : saldoDisponibleCajaMenor > 0
-                    ? 'Saldo operativo activo en libros (110510)'
+                    ? `En libros 110510: $${saldoContable110510.toLocaleString('es-CO')} · Gastado: $${totalGastadoRealCajaMenor.toLocaleString('es-CO')}`
                     : 'Fondo rotatorio sin fondear'}
             </p>
           </div>
@@ -633,6 +649,7 @@ export const TreasuryView: React.FC = () => {
               </tbody>
             </table>
           </div>
+
         </div>
       )}
 
@@ -878,6 +895,7 @@ export const TreasuryView: React.FC = () => {
               </tbody>
             </table>
           </div>
+
         </div>
       )}
 
@@ -996,6 +1014,7 @@ export const TreasuryView: React.FC = () => {
               </tbody>
             </table>
           </div>
+
         </div>
       )}
 
@@ -1028,6 +1047,56 @@ export const TreasuryView: React.FC = () => {
                 <Settings className="w-3.5 h-3.5 text-emerald-400" />
                 <span>{fondoSinFondeoContable ? 'Fondear Desde Caja/Bancos' : 'Aperturar Fondo Ahora'}</span>
               </button>
+            </div>
+          )}
+
+          {/* Banner de Cuadre Real cuando Fondeado en Libros 110510 != Monto Asignado */}
+          {fondoConfigurado && !fondoSinFondeoContable && Math.abs(diferenciaFondeoVsAsignado) >= 1 && (
+            <div className="p-4 rounded-[5px] bg-[#FAF9F6] border border-[#D3CEC3] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                    {diferenciaFondeoVsAsignado > 0
+                      ? `Diferencia Detectada: Fondeo Neto 110510 ($${fondeoNeto110510.toLocaleString('es-CO')}) supera el Monto Asignado ($${fondoCajaMenor.montoFijo.toLocaleString('es-CO')})`
+                      : `Fondeo Neto 110510 ($${fondeoNeto110510.toLocaleString('es-CO')}) es menor al Monto Asignado ($${fondoCajaMenor.montoFijo.toLocaleString('es-CO')})`}
+                  </h4>
+                  <p className="text-[11px] text-slate-600 mt-0.5">
+                    {diferenciaFondeoVsAsignado > 0
+                      ? `Existen traslados o ingresos rápidos a 110510 por $${diferenciaFondeoVsAsignado.toLocaleString('es-CO')} adicionales al fondo autorizado. Puedes ajustar el monto asignado al saldo real en libros o devolver el excedente a Caja General / Bancos.`
+                      : 'Puedes sincronizar el monto asignado con el saldo real en libros (110510) o completar el fondeo desde "Modificar Fondo".'}
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const objetivo = saldoContable110510 > 0 ? saldoContable110510 : fondeoNeto110510;
+                    if (window.confirm(`¿Actualizar el Valor Asignado de Caja Menor a $${objetivo.toLocaleString('es-CO')} para reflejar el saldo real en libros (110510) sin duplicar movimientos?`)) {
+                      sincronizarFondoCajaMenorConSaldoReal(objetivo);
+                    }
+                  }}
+                  className="px-3 py-1.5 bg-white hover:bg-[#EFECE6] text-slate-900 border border-[#D3CEC3] rounded-[4px] font-bold text-[11px] transition cursor-pointer"
+                >
+                  Igualar Asignado a Saldo Real (${(saldoContable110510 > 0 ? saldoContable110510 : fondeoNeto110510).toLocaleString('es-CO')})
+                </button>
+                {diferenciaFondeoVsAsignado > 0 && saldoContable110510 > fondoCajaMenor.montoFijo && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const excedente = Math.min(diferenciaFondeoVsAsignado, saldoContable110510 - fondoCajaMenor.montoFijo);
+                      if (excedente <= 0) return;
+                      if (window.confirm(`¿Devolver el excedente de $${excedente.toLocaleString('es-CO')} desde Caja Menor (110510) hacia Caja General (110505)?\nEsto dejará En Libros 110510 en $${(saldoContable110510 - excedente).toLocaleString('es-CO')}.`)) {
+                        devolverExcedenteCajaMenor('110505', excedente);
+                      }
+                    }}
+                    className="px-3 py-1.5 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold text-[11px] transition cursor-pointer"
+                  >
+                    Devolver Excedente a Caja Gral
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
@@ -1104,31 +1173,35 @@ export const TreasuryView: React.FC = () => {
           {/* Franja Unificada KPIs de Caja Menor */}
           <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px">
             <div className="bg-white p-4">
-              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Fondo Fijo Asignado</span>
+              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Valor Asignado / Fondeado</span>
               <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
-                ${fondoConfigurado ? fondoCajaMenor.montoFijo.toLocaleString('es-CO') : '0.00'}
+                ${(fondoConfigurado ? fondoCajaMenor.montoFijo : fondeoNeto110510).toLocaleString('es-CO')}
               </div>
-              <span className="text-[10px] text-slate-500 mt-0.5 block">Monto autorizado</span>
-            </div>
-            <div className="bg-white p-4">
-              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Gastado en Vales</span>
-              <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
-                ${totalGastadoPendiente.toLocaleString('es-CO')}
-              </div>
-              <span className="text-[10px] text-amber-700 font-semibold mt-0.5 inline-flex items-center gap-1">
-                {valesPendientes.length} vales por reintegrar
+              <span className="text-[10px] text-slate-500 mt-0.5 block">
+                Fondeo neto en 110510: <strong className="font-mono text-slate-700">${fondeoNeto110510.toLocaleString('es-CO')}</strong>
               </span>
             </div>
             <div className="bg-white p-4">
-              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Disponible Efectivo</span>
+              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Total Gastado (Proporcional)</span>
+              <div className="text-xl font-bold font-mono tabular-nums text-rose-700 mt-1">
+                ${totalGastadoRealCajaMenor.toLocaleString('es-CO')}
+              </div>
+              <span className="text-[10px] text-slate-600 font-medium mt-0.5 block">
+                Vales ({valesPendientes.length}): <span className="font-mono font-bold text-amber-800">${totalGastadoPendiente.toLocaleString('es-CO')}</span> · Directos CE: <span className="font-mono font-bold text-rose-800">${totalEgresosDirectos110510.toLocaleString('es-CO')}</span>
+              </span>
+            </div>
+            <div className="bg-white p-4">
+              <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Saldo Real Disponible</span>
               <div className={`text-xl font-bold font-mono tabular-nums mt-1 ${saldoDisponibleCajaMenor < 50000 ? 'text-rose-700' : 'text-[#0F5132]'}`}>
                 ${saldoDisponibleCajaMenor.toLocaleString('es-CO')}
               </div>
-              <span className="text-[10px] text-slate-500 mt-0.5 block">En libros 110510: ${saldoContable110510.toLocaleString('es-CO')}</span>
+              <span className="text-[10px] text-slate-500 mt-0.5 block">
+                Libros 110510: <strong className="font-mono text-slate-700">${saldoContable110510.toLocaleString('es-CO')}</strong> − Vales: <strong className="font-mono text-slate-700">${totalGastadoPendiente.toLocaleString('es-CO')}</strong>
+              </span>
             </div>
             <div className="bg-white p-4">
               <div className="flex justify-between items-center">
-                <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Consumo</span>
+                <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Consumo del Fondo</span>
                 <span className="font-mono tabular-nums font-bold text-slate-900 text-xs">{porcentajeConsumo.toFixed(1)}%</span>
               </div>
               <div className="w-full bg-[#EFECE6] rounded-full h-2 mt-2 overflow-hidden">
@@ -1137,6 +1210,9 @@ export const TreasuryView: React.FC = () => {
                   style={{ width: `${porcentajeConsumo}%` }}
                 />
               </div>
+              <span className="text-[10px] text-slate-500 mt-1.5 block">
+                Base: <span className="font-mono">${baseEfectivaCajaMenor.toLocaleString('es-CO')}</span> · Disp: <strong className="font-mono text-[#0F5132]">{Math.max(0, 100 - porcentajeConsumo).toFixed(1)}%</strong>
+              </span>
             </div>
           </div>
 
@@ -1240,6 +1316,106 @@ export const TreasuryView: React.FC = () => {
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Trazabilidad Contable Directa de la Cuenta 110510 (Entradas, Ingresos Rápidos y Egresos/Compras directos) */}
+          <div className="overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white">
+            <div className="px-4 py-3 border-b border-[#E6E3DC] bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
+                  Trazabilidad de Entradas y Gastos Directos en Cuenta 110510
+                </h4>
+                <p className="text-[10.5px] text-slate-500 mt-0.5">
+                  Muestra todos los fondeos, ingresos rápidos y gastos/compras pagados directamente desde Caja Menor que forman el saldo en libros (${saldoContable110510.toLocaleString('es-CO')})
+                </p>
+              </div>
+              <span className="font-mono text-[10.5px] font-bold text-slate-700 bg-white px-2.5 py-1 rounded border border-[#E6E3DC]">
+                {trazabilidadCajaMenor.length} registros en 110510
+              </span>
+            </div>
+            <table className="w-full text-xs text-left border-collapse">
+              <thead className="bg-[#FAF9F6] text-slate-500 uppercase text-[10px] font-bold border-b border-[#E6E3DC] tracking-wider">
+                <tr>
+                  <th className="py-2.5 px-3.5 whitespace-nowrap">Comprobante</th>
+                  <th className="py-2.5 px-3.5 whitespace-nowrap">Fecha</th>
+                  <th className="py-2.5 px-3.5 whitespace-nowrap">Tipo</th>
+                  <th className="py-2.5 px-3.5">Tercero / Beneficiario</th>
+                  <th className="py-2.5 px-3.5">Concepto</th>
+                  <th className="py-2.5 px-3.5 font-mono">Contrapartida</th>
+                  <th className="py-2.5 px-3.5 text-right whitespace-nowrap">Impacto 110510</th>
+                  <th className="py-2.5 px-3.5 text-center">Acción</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EFECE6]">
+                {trazabilidadCajaMenor.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="text-center py-8 text-slate-400">
+                      No hay asientos contables registrados en la cuenta 110510 todavía.
+                    </td>
+                  </tr>
+                ) : (
+                  trazabilidadCajaMenor.map((item) => (
+                    <tr key={`${item.asientoId}-${item.comprobante}`} className="hover:bg-[#FAF9F6]">
+                      <td className="py-2.5 px-3.5 font-mono font-bold text-slate-900 whitespace-nowrap">
+                        {item.comprobante}
+                      </td>
+                      <td className="py-2.5 px-3.5 font-mono text-slate-600 whitespace-nowrap">{item.fecha}</td>
+                      <td className="py-2.5 px-3.5 whitespace-nowrap">
+                        <span
+                          className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold border ${
+                            item.tipo === 'ENTRADA'
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                              : item.tipo === 'DEVOLUCION'
+                                ? 'bg-blue-50 text-blue-800 border-blue-200'
+                                : 'bg-rose-50 text-rose-800 border-rose-200'
+                          }`}
+                        >
+                          {item.tipo === 'ENTRADA'
+                            ? 'Fondeo / Entrada'
+                            : item.tipo === 'DEVOLUCION'
+                              ? 'Devolución a Caja/Banco'
+                              : 'Gasto / Pago Directo'}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-3.5 font-semibold text-slate-900">{item.tercero}</td>
+                      <td className="py-2.5 px-3.5 text-slate-600 max-w-[220px] truncate" title={item.concepto}>
+                        {item.concepto}
+                      </td>
+                      <td className="py-2.5 px-3.5 font-mono text-slate-700">{item.cuentaContrapartida}</td>
+                      <td
+                        className={`py-2.5 px-3.5 text-right font-mono font-bold whitespace-nowrap ${
+                          item.tipo === 'ENTRADA' ? 'text-emerald-700' : 'text-rose-700'
+                        }`}
+                      >
+                        {item.tipo === 'ENTRADA' ? '+' : '-'}${item.valor.toLocaleString('es-CO')}
+                      </td>
+                      <td className="py-2.5 px-3.5 text-center">
+                        {item.movimientoId ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (
+                                window.confirm(
+                                  `¿Deseas anular/revertir ${item.comprobante} por $${item.valor.toLocaleString('es-CO')}?\nEsto eliminará su asiento contable y recalculará los saldos reales de Caja Menor y Caja General/Bancos.`
+                                )
+                              ) {
+                                eliminarMovimientoTesoreria(item.movimientoId!);
+                              }
+                            }}
+                            className="p-1 text-slate-400 hover:text-rose-600 rounded transition cursor-pointer"
+                            title="Anular / Revertir este movimiento y su asiento contable"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <span className="text-[10px] text-slate-400 font-mono">—</span>
                         )}
                       </td>
                     </tr>
