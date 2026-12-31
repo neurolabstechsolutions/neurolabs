@@ -159,7 +159,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
               <button
                 type="button"
                 onClick={() => handleTipoChange('SUSCRIPCION_NUEVA')}
-                className={`p-3 rounded-[5px] border text-left font-semibold transition${
+                className={`p-3 rounded-[5px] border text-left font-semibold transition ${
  tipo === 'SUSCRIPCION_NUEVA'
  ? 'border-slate-900 bg-[#FAF9F6] text-slate-900'
  : 'border-[#E6E3DC] hover:bg-[#FAF9F6] text-slate-600'
@@ -174,7 +174,7 @@ export const ShareholderMovementModal: React.FC<Props> = ({ abierto, onCerrar })
               <button
                 type="button"
                 onClick={() => handleTipoChange('NUEVO_ACCIONISTA')}
-                className={`p-3 rounded-[5px] border text-left font-semibold transition${
+                className={`p-3 rounded-[5px] border text-left font-semibold transition ${
  tipo === 'NUEVO_ACCIONISTA'
  ? 'border-slate-900 bg-[#FAF9F6] text-slate-900'
  : 'border-[#E6E3DC] hover:bg-[#FAF9F6] text-slate-600'

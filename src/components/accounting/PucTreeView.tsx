@@ -50,7 +50,7 @@ export const PucTreeView: React.FC = () => {
           <button
             type="button"
             onClick={() => setClaseFiltro('TODAS')}
-            className={`px-2.5 py-1 rounded-[3px] text-xs font-bold transition cursor-pointer${
+            className={`px-2.5 py-1 rounded-[3px] text-xs font-bold transition cursor-pointer ${
  claseFiltro === 'TODAS'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-700 hover:bg-white'
@@ -63,7 +63,7 @@ export const PucTreeView: React.FC = () => {
               type="button"
               key={cl.codigo}
               onClick={() => setClaseFiltro(cl.codigo)}
-              className={`px-2.5 py-1 rounded-[3px] text-xs font-mono font-bold transition cursor-pointer${
+              className={`px-2.5 py-1 rounded-[3px] text-xs font-mono font-bold transition cursor-pointer ${
  claseFiltro === cl.codigo
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-700 hover:bg-white'
@@ -98,7 +98,7 @@ export const PucTreeView: React.FC = () => {
                 return (
                   <tr
                     key={c.codigo}
-                    className={`hover:bg-[#FAF9F6] transition${
+                    className={`hover:bg-[#FAF9F6] transition ${
  esClase ? 'bg-[#FAF9F6]/70 font-extrabold text-slate-900' : esGrupo ? 'bg-[#FAF9F6]/50 font-bold text-slate-800' : 'text-slate-700'
  }`}
                   >
@@ -123,7 +123,7 @@ export const PucTreeView: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-2.5 px-4 text-center font-sans">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold${
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
  c.naturaleza === 'D' ? 'text-slate-900 bg-[#FAF9F6] border border-[#D3CEC3]' : 'text-slate-600 bg-[#FAF9F6] border border-[#E6E3DC]'
  }`}>
                         {c.naturaleza === 'D' ? 'Débito' : 'Crédito'}

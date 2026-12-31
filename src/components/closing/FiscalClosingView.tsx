@@ -126,7 +126,7 @@ export const FiscalClosingView: React.FC = () => {
               <button
                 key={ano}
                 onClick={() => setAnioSeleccionado(ano)}
-                className={`px-3 py-1.5 rounded-[4px] text-xs font-bold transition${
+                className={`px-3 py-1.5 rounded-[4px] text-xs font-bold transition ${
  anioSeleccionado === ano
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900'
@@ -140,7 +140,7 @@ export const FiscalClosingView: React.FC = () => {
           <button
             onClick={handleEjecutarCierre}
             disabled={ejecutando || !!asientoCierreExistente}
-            className={`px-4 py-2.5 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+            className={`px-4 py-2.5 rounded-[5px] text-xs font-bold transition flex items-center gap-2 ${
  asientoCierreExistente
  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-not-allowed'
  : 'bg-[#0F5132] hover:bg-[#0B3D26] text-white'
@@ -190,14 +190,14 @@ export const FiscalClosingView: React.FC = () => {
             <p className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">
               {esUtilidad ? 'Utilidad del Ejercicio' : 'Pérdida del Ejercicio'}
             </p>
-            <p className={`text-xl font-bold mt-1 font-mono${esUtilidad ? 'text-emerald-700' : 'text-rose-700'}`}>
+            <p className={`text-xl font-bold mt-1 font-mono ${esUtilidad ? 'text-emerald-700' : 'text-rose-700'}`}>
               ${Math.abs(resultadoNeto).toLocaleString('es-CO')}
             </p>
             <p className="text-[11px] text-slate-500 mt-0.5">
               Cuenta Patrimonio: <span className="font-mono font-bold">{esUtilidad ? '360505' : '361005'}</span>
             </p>
           </div>
-          <div className={`w-10 h-10 rounded-[5px] flex items-center justify-center shrink-0${esUtilidad ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+          <div className={`w-10 h-10 rounded-[5px] flex items-center justify-center shrink-0 ${esUtilidad ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
             <ShieldCheck className="w-5 h-5" />
           </div>
         </div>

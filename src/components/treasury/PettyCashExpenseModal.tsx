@@ -218,7 +218,7 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
           </div>
 
           {/* Clasificación Tributaria del Proveedor */}
-          <div className={`p-3 rounded-[5px] border space-y-2${esNoObligadoFacturar ? 'bg-amber-50 border-amber-200' : 'bg-[#FAF9F6] border-[#E6E3DC]'}`}>
+          <div className={`p-3 rounded-[5px] border space-y-2 ${esNoObligadoFacturar ? 'bg-amber-50 border-amber-200' : 'bg-[#FAF9F6] border-[#E6E3DC]'}`}>
             <label className="flex items-start gap-2 cursor-pointer">
               <input
                 type="checkbox"

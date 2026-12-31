@@ -272,7 +272,7 @@ export const PurchasesView: React.FC = () => {
                     $ {comp.saldoPendiente.toLocaleString('es-CO')}
                   </td>
                   <td className="py-3 px-3.5 text-center whitespace-nowrap">
-                    <span className={`badge-clean inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold${
+                    <span className={`badge-clean inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold ${
  comp.estadoPago === 'PAGADA'
  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
  : comp.estadoPago === 'PARCIAL'

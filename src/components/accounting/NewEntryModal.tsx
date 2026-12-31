@@ -300,7 +300,7 @@ export const NewEntryModal: React.FC<NewEntryModalProps> = ({
             <button
               type="submit"
               disabled={!estaBalanceado}
-              className={`px-5 py-2 rounded-[4px] font-bold transition${
+              className={`px-5 py-2 rounded-[4px] font-bold transition ${
  estaBalanceado
  ? 'bg-[#0F5132] hover:bg-[#0B3D26] text-white cursor-pointer'
  : 'bg-slate-200 text-slate-400 cursor-not-allowed'

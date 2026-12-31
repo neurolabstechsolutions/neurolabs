@@ -712,13 +712,13 @@ SET valor_pagado = EXCLUDED.valor_pagado, saldo_pendiente = EXCLUDED.saldo_pendi
           <button
             type="button"
             onClick={() => handleCambiarProveedor('NEON_WORKER')}
-            className={`text-left p-4 rounded-[5px] border transition-all flex items-start gap-3${
+            className={`text-left p-4 rounded-[5px] border transition-all flex items-start gap-3 ${
  proveedorActivo === 'NEON_WORKER'
  ? 'bg-white border-[#0F5132] ring-2 ring-[#0F5132]/15'
  : 'bg-[#F3F6FA] border-[#E6E3DC] hover:bg-white'
  }`}
           >
-            <div className={`p-2 rounded-[4px]${proveedorActivo === 'NEON_WORKER' ? 'bg-[#0F5132] text-white' : 'bg-slate-200 text-slate-600'}`}>
+            <div className={`p-2 rounded-[4px] ${proveedorActivo === 'NEON_WORKER' ? 'bg-[#0F5132] text-white' : 'bg-slate-200 text-slate-600'}`}>
               <Server className="w-4 h-4" />
             </div>
             <div className="flex-1">
@@ -735,13 +735,13 @@ SET valor_pagado = EXCLUDED.valor_pagado, saldo_pendiente = EXCLUDED.saldo_pendi
           <button
             type="button"
             onClick={() => handleCambiarProveedor('SUPABASE')}
-            className={`text-left p-4 rounded-[5px] border transition-colors flex items-start gap-3${
+            className={`text-left p-4 rounded-[5px] border transition-colors flex items-start gap-3 ${
  proveedorActivo === 'SUPABASE'
  ? 'bg-white border-[#0F5132] ring-1 ring-[#0F5132]/20'
  : 'bg-[#FAF9F6] border-[#E6E3DC] hover:bg-white'
  }`}
           >
-            <div className={`p-2 rounded-[4px]${proveedorActivo === 'SUPABASE' ? 'bg-[#0F5132] text-white' : 'bg-[#EFECE6] text-slate-600'}`}>
+            <div className={`p-2 rounded-[4px] ${proveedorActivo === 'SUPABASE' ? 'bg-[#0F5132] text-white' : 'bg-[#EFECE6] text-slate-600'}`}>
               <Cloud className="w-4 h-4" />
             </div>
             <div className="flex-1">
@@ -770,7 +770,7 @@ SET valor_pagado = EXCLUDED.valor_pagado, saldo_pendiente = EXCLUDED.saldo_pendi
 
       {/* Alerta de Mensaje */}
       {mensaje && (
-        <div className={`p-4 rounded-[5px] border text-xs flex items-center justify-between${
+        <div className={`p-4 rounded-[5px] border text-xs flex items-center justify-between ${
  mensaje.tipo === 'exito' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' :
  mensaje.tipo === 'error' ? 'bg-red-50 border-red-200 text-red-800' :
  'bg-blue-50 border-blue-200 text-blue-800'
@@ -868,7 +868,7 @@ SET valor_pagado = EXCLUDED.valor_pagado, saldo_pendiente = EXCLUDED.saldo_pendi
                   disabled={neonProbando}
                   className="flex items-center gap-2 px-4 py-2 border border-[#E6E3DC] bg-[#FAF9F6] text-slate-800 rounded-[4px] text-xs font-bold hover:bg-[#EFECE6] disabled:opacity-50"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5${neonProbando ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 ${neonProbando ? 'animate-spin' : ''}`} />
                   <span>{neonProbando ? 'Verificando...' : 'Probar Conexión'}</span>
                 </button>
 
@@ -965,7 +965,7 @@ SET valor_pagado = EXCLUDED.valor_pagado, saldo_pendiente = EXCLUDED.saldo_pendi
           <div className="flex items-center gap-2 border-b border-[#E6E3DC] pb-2">
             <button
               onClick={() => setPestaña('conexion')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-bold transition-all${
+              className={`flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-bold transition-all ${
  pestaña === 'conexion'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-[#EFECE6]'
@@ -977,7 +977,7 @@ SET valor_pagado = EXCLUDED.valor_pagado, saldo_pendiente = EXCLUDED.saldo_pendi
 
             <button
               onClick={() => setPestaña('script_sql')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-bold transition-all${
+              className={`flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-bold transition-all ${
  pestaña === 'script_sql'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-[#EFECE6]'
@@ -1058,7 +1058,7 @@ SET valor_pagado = EXCLUDED.valor_pagado, saldo_pendiente = EXCLUDED.saldo_pendi
                   disabled={probando}
                   className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-[4px] text-xs font-bold hover:bg-slate-800 disabled:opacity-50 transition-all"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5${probando ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 ${probando ? 'animate-spin' : ''}`} />
                   <span>{probando ? 'Probando...' : 'Probar Conexión'}</span>
                 </button>
 

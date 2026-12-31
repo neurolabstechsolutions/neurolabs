@@ -224,7 +224,7 @@ export const QuotesView: React.FC = () => {
                     $ {cot.total.toLocaleString('es-CO')}
                   </td>
                   <td className="py-3 px-4 text-center">
-                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold${
+                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold ${
  cot.estado === 'FACTURADA'
  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
  : 'bg-blue-50 text-blue-700 border border-blue-200'

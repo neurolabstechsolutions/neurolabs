@@ -193,7 +193,7 @@ export const MunicipalTaxesView: React.FC = () => {
       </div>
 
       {alerta && (
-        <div className={`p-3.5 rounded-[5px] border text-xs flex justify-between items-center${
+        <div className={`p-3.5 rounded-[5px] border text-xs flex justify-between items-center ${
  alerta.tipo === 'ok' ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'
  }`}>
           <span className="font-semibold flex items-center gap-2">
@@ -216,7 +216,7 @@ export const MunicipalTaxesView: React.FC = () => {
               key={t.id}
               type="button"
               onClick={() => setSubTab(t.id as any)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-bold${
+              className={`flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-bold ${
  subTab === t.id ? 'bg-[#0F5132] text-white' : 'text-slate-600 hover:bg-[#EFECE6]'
  }`}
             >
@@ -473,7 +473,7 @@ export const MunicipalTaxesView: React.FC = () => {
                 <td className="p-3 font-mono text-[11px]">{l.tarifaAplicada}</td>
                 <td className="p-3 text-right font-mono font-bold">{fmt(l.totalLiquidado)}</td>
                 <td className="p-3">
-                  <span className={`px-2 py-0.5 rounded-[4px] text-[10.5px] font-bold${l.estado === 'PAGADO' ? 'bg-emerald-100 text-[#0F5132]' : 'bg-amber-100 text-amber-800'}`}>
+                  <span className={`px-2 py-0.5 rounded-[4px] text-[10.5px] font-bold ${l.estado === 'PAGADO' ? 'bg-emerald-100 text-[#0F5132]' : 'bg-amber-100 text-amber-800'}`}>
                     {l.estado}
                   </span>
                 </td>

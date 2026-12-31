@@ -117,7 +117,7 @@ export const BankReconciliationView: React.FC = () => {
         <div className="p-4 sm:p-5 flex items-center justify-between">
           <div>
             <p className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">Diferencia Neta</p>
-            <p className={`text-2xl font-bold mt-1 font-mono${diferenciaConciliacion === 0 ? 'text-emerald-700' : 'text-slate-900'}`}>
+            <p className={`text-2xl font-bold mt-1 font-mono ${diferenciaConciliacion === 0 ? 'text-emerald-700' : 'text-slate-900'}`}>
               ${Math.abs(diferenciaConciliacion).toLocaleString('es-CO')}
             </p>
             <p className="text-[11px] text-slate-500 mt-0.5">
@@ -138,7 +138,7 @@ export const BankReconciliationView: React.FC = () => {
             <button
               key={est}
               onClick={() => setFiltroEstado(est)}
-              className={`px-3 py-1.5 rounded-[4px] text-xs font-bold transition${
+              className={`px-3 py-1.5 rounded-[4px] text-xs font-bold transition ${
  filtroEstado === est
  ? 'bg-[#0F5132] text-white'
  : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
@@ -203,14 +203,14 @@ export const BankReconciliationView: React.FC = () => {
                       <td className="py-3 px-4 font-mono font-bold text-slate-900">{partida.referencia}</td>
                       <td className="py-3 px-4 text-slate-800 font-medium">{partida.descripcion}</td>
                       <td className="py-3 px-4 text-center">
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold${
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold ${
  esEntrada ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
  }`}>
                           {esEntrada ? <ArrowDownLeft className="w-3 h-3" /> : <ArrowUpRight className="w-3 h-3" />}
                           {esEntrada ? 'Crédito Banco (Entrada)' : 'Débito Banco (Salida)'}
                         </span>
                       </td>
-                      <td className={`py-3 px-4 text-right font-mono font-bold${esEntrada ? 'text-emerald-700' : 'text-slate-900'}`}>
+                      <td className={`py-3 px-4 text-right font-mono font-bold ${esEntrada ? 'text-emerald-700' : 'text-slate-900'}`}>
                         {esEntrada ? '+' : '-'}${partida.monto.toLocaleString('es-CO')}
                       </td>
                       <td className="py-3 px-4 text-center">

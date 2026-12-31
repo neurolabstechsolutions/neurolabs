@@ -59,7 +59,7 @@ export const FinancialReportsView: React.FC = () => {
           <button
             type="button"
             onClick={() => setTipoReporte('balance_general')}
-            className={`px-3 py-1.5 rounded-[3px] font-bold transition cursor-pointer${
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition cursor-pointer ${
  tipoReporte === 'balance_general'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -70,7 +70,7 @@ export const FinancialReportsView: React.FC = () => {
           <button
             type="button"
             onClick={() => setTipoReporte('pyg')}
-            className={`px-3 py-1.5 rounded-[3px] font-bold transition cursor-pointer${
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition cursor-pointer ${
  tipoReporte === 'pyg'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -81,7 +81,7 @@ export const FinancialReportsView: React.FC = () => {
           <button
             type="button"
             onClick={() => setTipoReporte('comprobacion')}
-            className={`px-3 py-1.5 rounded-[3px] font-bold transition cursor-pointer${
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition cursor-pointer ${
  tipoReporte === 'comprobacion'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -92,7 +92,7 @@ export const FinancialReportsView: React.FC = () => {
           <button
             type="button"
             onClick={() => setTipoReporte('accionistas')}
-            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer ${
  tipoReporte === 'accionistas'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -104,13 +104,13 @@ export const FinancialReportsView: React.FC = () => {
           <button
             type="button"
             onClick={() => setTipoReporte('proyeccion')}
-            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer ${
  tipoReporte === 'proyeccion'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
  }`}
           >
-            <PieChart className={`w-3.5 h-3.5${tipoReporte === 'proyeccion' ? 'text-emerald-200' : 'text-[#0F5132]'}`} aria-hidden="true" />
+            <PieChart className={`w-3.5 h-3.5 ${tipoReporte === 'proyeccion' ? 'text-emerald-200' : 'text-[#0F5132]'}`} aria-hidden="true" />
             <span>Proyección 60/40</span>
           </button>
         </div>
@@ -401,7 +401,7 @@ export const FinancialReportsView: React.FC = () => {
             <button
               type="button"
               onClick={() => setSubTabAccionistas('libro')}
-              className={`px-3 py-1.5 rounded-[4px] font-bold text-xs transition flex items-center gap-1.5 cursor-pointer${
+              className={`px-3 py-1.5 rounded-[4px] font-bold text-xs transition flex items-center gap-1.5 cursor-pointer ${
  subTabAccionistas === 'libro'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:bg-[#FAF9F6] hover:text-slate-900'
@@ -413,7 +413,7 @@ export const FinancialReportsView: React.FC = () => {
             <button
               type="button"
               onClick={() => setSubTabAccionistas('historial')}
-              className={`px-3 py-1.5 rounded-[4px] font-bold text-xs transition flex items-center gap-1.5 cursor-pointer${
+              className={`px-3 py-1.5 rounded-[4px] font-bold text-xs transition flex items-center gap-1.5 cursor-pointer ${
  subTabAccionistas === 'historial'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:bg-[#FAF9F6] hover:text-slate-900'

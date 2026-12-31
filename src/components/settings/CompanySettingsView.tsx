@@ -211,7 +211,7 @@ export const CompanySettingsView: React.FC = () => {
               </p>
             </div>
           </div>
-          <span className={`px-2.5 py-1 rounded-[4px] text-[10.5px] font-bold font-mono shrink-0${
+          <span className={`px-2.5 py-1 rounded-[4px] text-[10.5px] font-bold font-mono shrink-0 ${
  esPublico ? 'bg-emerald-100 text-[#0F5132]' : 'bg-slate-200 text-slate-700'
  }`}>
             {esPublico ? 'SECTOR PÚBLICO ACTIVO' : 'PRIVADO NIIF PyMES'}
@@ -251,7 +251,7 @@ export const CompanySettingsView: React.FC = () => {
           <button
             type="button"
             onClick={() => activarPerfilPublicoAlcaldia(true, codigoCHIP, categoriaMun)}
-            className={`px-4 py-2 rounded-[4px] text-xs font-bold transition${
+            className={`px-4 py-2 rounded-[4px] text-xs font-bold transition ${
  esPublico
  ? 'bg-[#0F5132] text-white'
  : 'bg-white border border-[#0F5132] text-[#0F5132] hover:bg-emerald-50'

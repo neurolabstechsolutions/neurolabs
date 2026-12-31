@@ -234,7 +234,7 @@ export const DianSettingsView: React.FC = () => {
           </p>
         </div>
         <span
-          className={`px-3 py-1.5 rounded-[4px] font-bold text-[11px] border shrink-0${
+          className={`px-3 py-1.5 rounded-[4px] font-bold text-[11px] border shrink-0 ${
  form.usarSimuladorDian
  ? 'bg-amber-50 text-amber-800 border-amber-200'
  : 'bg-emerald-50 text-emerald-800 border-emerald-200'
@@ -287,7 +287,7 @@ export const DianSettingsView: React.FC = () => {
           {checklistAlistamiento.map((item, idx) => (
             <div
               key={idx}
-              className={`px-3 py-2 rounded-[4px] border text-[11px] flex items-center gap-2${
+              className={`px-3 py-2 rounded-[4px] border text-[11px] flex items-center gap-2 ${
  item.ok
  ? 'bg-emerald-950/60 border-emerald-700/60 text-emerald-200'
  : 'bg-slate-800 border-slate-700 text-amber-200'
@@ -306,7 +306,7 @@ export const DianSettingsView: React.FC = () => {
         {/* Resultado Test Conexión */}
         {resultadoTest && (
           <div
-            className={`p-3.5 rounded-[4px] border text-[11px] space-y-1.5${
+            className={`p-3.5 rounded-[4px] border text-[11px] space-y-1.5 ${
  resultadoTest.ok
  ? 'bg-emerald-950/70 border-emerald-600 text-emerald-100'
  : 'bg-rose-950/60 border-rose-600 text-rose-100'
@@ -396,7 +396,7 @@ export const DianSettingsView: React.FC = () => {
             disabled={sincronizandoPendientes}
             className="px-3 py-1.5 rounded-[4px] bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5${sincronizandoPendientes ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${sincronizandoPendientes ? 'animate-spin' : ''}`} />
             <span>{sincronizandoPendientes ? 'Sincronizando...' : 'Sincronizar Pendientes'}</span>
           </button>
         </div>
@@ -409,7 +409,7 @@ export const DianSettingsView: React.FC = () => {
 
         {resultadoTrack && (
           <div
-            className={`p-3 rounded-[4px] border text-[11px] space-y-1${
+            className={`p-3 rounded-[4px] border text-[11px] space-y-1 ${
  resultadoTrack.esValido
  ? 'bg-emerald-950/70 border-emerald-600 text-emerald-100'
  : 'bg-amber-950/70 border-amber-600 text-amber-100'
@@ -635,7 +635,7 @@ export const DianSettingsView: React.FC = () => {
 
           {infoCert && (
             <div
-              className={`p-4 rounded-[5px] border text-xs${
+              className={`p-4 rounded-[5px] border text-xs ${
  infoCert.valido
  ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
  : 'bg-rose-50 border-rose-200 text-rose-800'

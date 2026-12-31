@@ -177,7 +177,7 @@ export const RadianEventsView: React.FC = () => {
                       </td>
                       <td className="py-3 px-4 text-center">
                         <div className="flex items-center justify-center gap-1.5 font-mono text-[10px]">
-                          <span className={`px-2 py-0.5 rounded font-bold border${
+                          <span className={`px-2 py-0.5 rounded font-bold border ${
  tiene030
  ? 'bg-[#0F5132] text-white border-[#0F5132]'
  : 'bg-[#FAF9F6] text-slate-400 border-[#E6E3DC]'
@@ -185,7 +185,7 @@ export const RadianEventsView: React.FC = () => {
                             030 {tiene030 && '✓'}
                           </span>
                           <span className="text-slate-300">→</span>
-                          <span className={`px-2 py-0.5 rounded font-bold border${
+                          <span className={`px-2 py-0.5 rounded font-bold border ${
  tiene032
  ? 'bg-[#0F5132] text-white border-[#0F5132]'
  : 'bg-[#FAF9F6] text-slate-400 border-[#E6E3DC]'
@@ -193,7 +193,7 @@ export const RadianEventsView: React.FC = () => {
                             032 {tiene032 && '✓'}
                           </span>
                           <span className="text-slate-300">→</span>
-                          <span className={`px-2 py-0.5 rounded font-bold border${
+                          <span className={`px-2 py-0.5 rounded font-bold border ${
  tiene033
  ? 'bg-[#0F5132] text-white border-[#0F5132]'
  : 'bg-[#FAF9F6] text-slate-400 border-[#E6E3DC]'

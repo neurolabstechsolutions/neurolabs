@@ -188,7 +188,7 @@ export const PublicProcurementAndControlView: React.FC = () => {
               key={t.id}
               type="button"
               onClick={() => setSubTab(t.id as any)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-[4px] text-xs font-bold transition-colors${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-[4px] text-xs font-bold transition-colors ${
  subTab === t.id ? 'bg-[#0F5132] text-white' : 'text-slate-600 hover:bg-[#EFECE6]'
  }`}
             >

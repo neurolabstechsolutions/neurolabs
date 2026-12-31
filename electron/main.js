@@ -12,7 +12,7 @@ function createWindow() {
     height: 820,
     minWidth: 360,
     minHeight: 500,
-    title: 'NeuroLabs ERP — Edición Ejecutiva v3.5.3 (Empresarial, DIAN & Sector Público)',
+    title: 'NeuroLabs ERP — Edición Ejecutiva v3.5.4 (Empresarial, DIAN & Sector Público)',
     backgroundColor: '#F6F5F1',
     ...(fs.existsSync(path.join(__dirname, '../build/icon.ico')) ? { icon: path.join(__dirname, '../build/icon.ico') } : {}),
     webPreferences: {

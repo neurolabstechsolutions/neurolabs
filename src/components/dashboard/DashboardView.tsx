@@ -417,13 +417,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 key={item.label}
                 type="button"
                 onClick={item.onClick}
-                className={`group flex items-center gap-2.5 px-3 py-2.5 text-left transition-colors cursor-pointer${
+                className={`group flex items-center gap-2.5 px-3 py-2.5 text-left transition-colors cursor-pointer ${
  item.primary
  ? 'bg-[#0F5132] text-white hover:bg-[#0B3D26]'
  : 'bg-[#FAF9F6] hover:bg-white text-slate-800'
  }`}
               >
-                <div className={`w-7 h-7 rounded-[4px] flex items-center justify-center shrink-0 border${
+                <div className={`w-7 h-7 rounded-[4px] flex items-center justify-center shrink-0 border ${
  item.primary
  ? 'bg-white/10 text-white border-white/20'
  : 'bg-white border-[#E6E3DC] text-[#0F5132]'
@@ -431,10 +431,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <div className={`text-[11.5px] font-bold truncate${item.primary ? 'text-white' : 'text-slate-900'}`}>
+                  <div className={`text-[11.5px] font-bold truncate ${item.primary ? 'text-white' : 'text-slate-900'}`}>
                     {item.label}
                   </div>
-                  <div className={`text-[10px] truncate${item.primary ? 'text-emerald-100' : 'text-slate-500'}`}>
+                  <div className={`text-[10px] truncate ${item.primary ? 'text-emerald-100' : 'text-slate-500'}`}>
                     {item.sub}
                   </div>
                 </div>

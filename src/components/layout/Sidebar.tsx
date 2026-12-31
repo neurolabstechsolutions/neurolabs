@@ -380,7 +380,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className="text-slate-900 font-bold"># {dianConfig.consecutivoActual}</span>
           </div>
           <div className="mt-2 pt-1.5 border-t border-[#E6E3DC] text-[9.5px] font-mono text-[#0F5132] text-center font-bold">
-            NeuroLabs ERP • {esAlcaldia ? 'Sector Público' : 'Edición Ejecutiva'} v3.5.3
+            NeuroLabs ERP • {esAlcaldia ? 'Sector Público' : 'Edición Ejecutiva'} v3.5.4
           </div>
         </div>
       )}

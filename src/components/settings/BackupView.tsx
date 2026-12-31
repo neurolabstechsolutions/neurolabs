@@ -84,7 +84,7 @@ export const BackupView: React.FC = () => {
       </div>
 
       {mensaje && (
-        <div className={`p-4 rounded-[5px] border flex items-center gap-2.5${
+        <div className={`p-4 rounded-[5px] border flex items-center gap-2.5 ${
  mensaje.tipo === 'exito'
  ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
  : 'bg-rose-50 border-rose-200 text-rose-800'

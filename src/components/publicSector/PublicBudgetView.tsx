@@ -189,7 +189,7 @@ export const PublicBudgetView: React.FC = () => {
       </div>
 
       {alerta && (
-        <div className={`p-3.5 rounded-[5px] border text-xs flex items-center justify-between${
+        <div className={`p-3.5 rounded-[5px] border text-xs flex items-center justify-between ${
  alerta.tipo === 'ok' ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'
  }`}>
           <span className="font-semibold flex items-center gap-2">
@@ -214,7 +214,7 @@ export const PublicBudgetView: React.FC = () => {
               key={t.id}
               type="button"
               onClick={() => setSubTab(t.id as any)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-[4px] text-xs font-bold transition-colors${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-[4px] text-xs font-bold transition-colors ${
  subTab === t.id ? 'bg-[#0F5132] text-white' : 'text-slate-600 hover:bg-[#EFECE6]'
  }`}
             >

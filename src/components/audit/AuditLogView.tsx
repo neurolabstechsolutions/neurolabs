@@ -89,7 +89,7 @@ export const AuditLogView: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setTabActiva('AUDITORIA')}
-            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2 ${
  tabActiva === 'AUDITORIA'
  ? 'bg-[#0F5132] text-white'
  : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
@@ -101,7 +101,7 @@ export const AuditLogView: React.FC = () => {
 
           <button
             onClick={() => setTabActiva('USUARIOS')}
-            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2 ${
  tabActiva === 'USUARIOS'
  ? 'bg-[#0F5132] text-white'
  : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
@@ -144,7 +144,7 @@ export const AuditLogView: React.FC = () => {
                 <button
                   key={m}
                   onClick={() => setFiltroModulo(m)}
-                  className={`px-2.5 py-1 rounded-[4px] text-[11px] font-bold transition shrink-0${
+                  className={`px-2.5 py-1 rounded-[4px] text-[11px] font-bold transition shrink-0 ${
  filtroModulo === m
  ? 'bg-[#0F5132] text-white'
  : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
@@ -227,7 +227,7 @@ export const AuditLogView: React.FC = () => {
                       <p className="text-[11px] text-slate-500 font-mono">@{usr.username}</p>
                     </div>
                   </div>
-                  <span className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold border${
+                  <span className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold border ${
  usr.activo ? 'bg-emerald-50 text-[#0F5132] border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'
  }`}>
                     {usr.activo ? 'Activo' : 'Inactivo'}

@@ -619,7 +619,7 @@ export const InvestmentSimulatorView: React.FC = () => {
           </div>
           <div className="p-3.5 bg-[#FAF9F6]">
             <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Balance Real Proyecto</span>
-            <div className={`text-lg font-bold font-mono tabular-nums mt-0.5${recuperacionRealNeta >= 0 ? 'text-[#0F5132]' : 'text-amber-700'}`}>
+            <div className={`text-lg font-bold font-mono tabular-nums mt-0.5 ${recuperacionRealNeta >= 0 ? 'text-[#0F5132]' : 'text-amber-700'}`}>
               ${recuperacionRealNeta.toLocaleString('es-CO')}
             </div>
             <div className="w-full h-1.5 bg-[#E6E3DC] rounded-full overflow-hidden mt-1.5">
@@ -747,7 +747,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                       key={p}
                       type="button"
                       onClick={() => setIngPorcentajeEmpresa(p)}
-                      className={`px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold border${
+                      className={`px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold border ${
  ingPorcentajeEmpresa === p ? 'bg-[#0F5132] text-white border-[#0F5132]' : 'bg-white text-slate-700 border-[#D3CEC3]'
  }`}
                     >
@@ -849,7 +849,7 @@ export const InvestmentSimulatorView: React.FC = () => {
 
       {/* Alerta Inteligente de Liquidez Real vs Inversión Requerida */}
       <div
-        className={`p-3.5 rounded-[5px] border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11.5px]${
+        className={`p-3.5 rounded-[5px] border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11.5px] ${
  resultado.viabilidadLiquidez
  ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
  : 'bg-amber-50 border-amber-200 text-amber-950'
@@ -916,7 +916,7 @@ export const InvestmentSimulatorView: React.FC = () => {
             <TrendingUp className="w-3.5 h-3.5 text-emerald-700" />
             Utilidad Meta ({escenario.numeroPeriodos} per.)
           </span>
-          <div className={`text-xl font-bold font-mono mt-1${resultado.gananciaTotalHorizonte >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+          <div className={`text-xl font-bold font-mono mt-1 ${resultado.gananciaTotalHorizonte >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
             ${resultado.gananciaTotalHorizonte.toLocaleString('es-CO')}
           </div>
           <p className="text-[10px] text-slate-500 mt-0.5 font-mono">
@@ -1047,7 +1047,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                     key={m}
                     type="button"
                     onClick={() => setEscenario({ ...escenario, modoGastosOperativos: m })}
-                    className={`px-2 py-0.5 rounded text-[9.5px] font-bold border${
+                    className={`px-2 py-0.5 rounded text-[9.5px] font-bold border ${
  (escenario.modoGastosOperativos || 'AUTOMATICO') === m
  ? 'bg-[#0F5132] text-white border-[#0F5132]'
  : 'bg-white text-slate-600 border-[#D3CEC3]'
@@ -1133,7 +1133,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                   key={pct}
                   type="button"
                   onClick={() => setEscenario({ ...escenario, porcentajeAhorro: pct })}
-                  className={`px-2 py-1 rounded text-[10.5px] font-mono font-bold border transition${
+                  className={`px-2 py-1 rounded text-[10.5px] font-mono font-bold border transition ${
  escenario.porcentajeAhorro === pct
  ? 'bg-[#0F5132] text-white border-[#0F5132]'
  : 'bg-[#FAF9F6] text-slate-700 border-[#E6E3DC] hover:bg-[#EFECE6]'
@@ -1617,7 +1617,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                 <span>5. Dictamen Financiero &amp; Rentabilidad Unitaria</span>
               </h3>
               <span
-                className={`px-2 py-0.5 rounded text-[9.5px] font-extrabold border${
+                className={`px-2 py-0.5 rounded text-[9.5px] font-extrabold border ${
  dictamen.nivel === 'OPTIMO'
  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
  : dictamen.nivel === 'MODERADO'
@@ -1664,7 +1664,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                       <td className="py-1.5 px-2.5 font-sans font-semibold text-slate-800">{u.nombre}</td>
                       <td className="py-1.5 px-2 text-right">${u.costoUnitario.toLocaleString('es-CO')}</td>
                       <td className="py-1.5 px-2 text-right">${u.precioVenta.toLocaleString('es-CO')}</td>
-                      <td className={`py-1.5 px-2 text-right font-bold${u.margenPct >= 25 ? 'text-emerald-700' : 'text-amber-700'}`}>
+                      <td className={`py-1.5 px-2 text-right font-bold ${u.margenPct >= 25 ? 'text-emerald-700' : 'text-amber-700'}`}>
                         ${u.margenUnitario.toLocaleString('es-CO')} ({u.margenPct}%)
                       </td>
                       <td className="py-1.5 px-2 text-right text-slate-500">{u.participacionInversionPct}%</td>
@@ -1696,7 +1696,7 @@ export const InvestmentSimulatorView: React.FC = () => {
             return (
               <div
                 key={comp.estrategia}
-                className={`p-3.5 rounded-[5px] border flex flex-col justify-between gap-2.5 transition${
+                className={`p-3.5 rounded-[5px] border flex flex-col justify-between gap-2.5 transition ${
  activa
  ? 'border-slate-900 bg-[#FAF9F6] ring-1 ring-slate-900'
  : 'border-[#E6E3DC] bg-white hover:border-[#D3CEC3]'
@@ -1754,7 +1754,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                           : 0,
                     }))
                   }
-                  className={`w-full py-1.5 rounded-[4px] font-bold text-[10.5px] transition${
+                  className={`w-full py-1.5 rounded-[4px] font-bold text-[10.5px] transition ${
  activa
  ? 'bg-slate-200 text-slate-600 cursor-default'
  : 'bg-[#0F5132] hover:bg-[#0B3D26] text-white'
@@ -1810,7 +1810,7 @@ export const InvestmentSimulatorView: React.FC = () => {
                 <tr
                   key={f.periodo}
                   onMouseEnter={() => setPeriodoHover(f.periodo)}
-                  className={`hover:bg-[#FAF9F6]${periodoHover === f.periodo ? 'bg-[#FAF9F6]' : ''}`}
+                  className={`hover:bg-[#FAF9F6] ${periodoHover === f.periodo ? 'bg-[#FAF9F6]' : ''}`}
                 >
                   <td className="py-2.5 px-3 font-sans font-bold text-slate-900 whitespace-nowrap">
                     {f.etiqueta}{' '}
@@ -1829,14 +1829,14 @@ export const InvestmentSimulatorView: React.FC = () => {
                   <td className="py-2.5 px-3 text-right text-rose-700">
                     -${f.gastoOperativoPeriodo.toLocaleString('es-CO')}
                   </td>
-                  <td className={`py-2.5 px-3 text-right font-bold${f.gananciaNetaPeriodo >= 0 ? 'text-slate-900' : 'text-rose-700'}`}>
+                  <td className={`py-2.5 px-3 text-right font-bold ${f.gananciaNetaPeriodo >= 0 ? 'text-slate-900' : 'text-rose-700'}`}>
                     ${f.gananciaNetaPeriodo.toLocaleString('es-CO')}
                   </td>
                   <td className="py-2.5 px-3 text-right text-emerald-700">+${f.ahorroPeriodo.toLocaleString('es-CO')}</td>
                   <td className="py-2.5 px-3 text-right font-bold text-emerald-800">
                     ${f.ahorroAcumulado.toLocaleString('es-CO')}
                   </td>
-                  <td className={`py-2.5 px-3 text-right font-bold${f.flujoRecuperacionAcumulado >= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>
+                  <td className={`py-2.5 px-3 text-right font-bold ${f.flujoRecuperacionAcumulado >= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>
                     ${f.flujoRecuperacionAcumulado.toLocaleString('es-CO')}
                   </td>
                 </tr>
@@ -1878,7 +1878,7 @@ export const InvestmentSimulatorView: React.FC = () => {
               return (
                 <div
                   key={esc.id}
-                  className={`p-3 border rounded-[4px] flex flex-col justify-between gap-2${
+                  className={`p-3 border rounded-[4px] flex flex-col justify-between gap-2 ${
  esc.id === escenario.id ? 'border-slate-900 bg-white ring-1 ring-slate-900' : 'border-[#E6E3DC] bg-[#FAF9F6]'
  }`}
                 >

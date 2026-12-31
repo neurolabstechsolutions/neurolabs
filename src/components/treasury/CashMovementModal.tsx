@@ -438,7 +438,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 setTipo('RECIBO_CAJA');
                 handleMotivoChange('COMPROMISO_SOCIO');
               }}
-              className={`py-2 rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition${
+              className={`py-2 rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition ${
  tipo === 'RECIBO_CAJA'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900'
@@ -450,7 +450,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
             <button
               type="button"
               onClick={() => setTipo('COMPROBANTE_EGRESO')}
-              className={`py-2 rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition${
+              className={`py-2 rounded-[4px] font-bold flex items-center justify-center gap-1.5 transition ${
  tipo === 'COMPROBANTE_EGRESO'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900'
@@ -468,7 +468,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <label className="font-bold text-slate-800 text-[11px] uppercase tracking-wider">
                   1. ¿Cuál es el origen de esta entrada?
                 </label>
-                <span className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold border${
+                <span className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold border ${
  esOperacionalDian
  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
  : esTrasladoInterno
@@ -487,7 +487,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('VENTA')}
-                  className={`p-2.5 rounded-[4px] border text-left transition${
+                  className={`p-2.5 rounded-[4px] border text-left transition ${
  motivoIngreso === 'VENTA'
  ? 'border-slate-900 bg-white ring-1 ring-slate-900'
  : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
@@ -500,7 +500,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('COMPROMISO_SOCIO')}
-                  className={`p-2.5 rounded-[4px] border text-left transition${
+                  className={`p-2.5 rounded-[4px] border text-left transition ${
  motivoIngreso === 'COMPROMISO_SOCIO'
  ? 'border-slate-900 bg-white ring-1 ring-slate-900'
  : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
@@ -513,7 +513,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('APORTE_ESPECIE')}
-                  className={`p-2.5 rounded-[4px] border text-left transition${
+                  className={`p-2.5 rounded-[4px] border text-left transition ${
  motivoIngreso === 'APORTE_ESPECIE'
  ? 'border-slate-900 bg-white ring-1 ring-slate-900'
  : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
@@ -526,7 +526,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('PRESTAMO_SOCIO')}
-                  className={`p-2.5 rounded-[4px] border text-left transition${
+                  className={`p-2.5 rounded-[4px] border text-left transition ${
  motivoIngreso === 'PRESTAMO_SOCIO'
  ? 'border-slate-900 bg-white ring-1 ring-slate-900'
  : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
@@ -539,7 +539,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('PRESTAMO')}
-                  className={`p-2.5 rounded-[4px] border text-left transition${
+                  className={`p-2.5 rounded-[4px] border text-left transition ${
  motivoIngreso === 'PRESTAMO'
  ? 'border-slate-900 bg-white ring-1 ring-slate-900'
  : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
@@ -552,7 +552,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMotivoChange('TRASLADO_CAJA')}
-                  className={`p-2.5 rounded-[4px] border text-left transition${
+                  className={`p-2.5 rounded-[4px] border text-left transition ${
  motivoIngreso === 'TRASLADO_CAJA'
  ? 'border-slate-900 bg-white ring-1 ring-slate-900'
  : 'border-[#E6E3DC] bg-white/60 text-slate-600 hover:bg-white'
@@ -564,7 +564,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
               </div>
 
               {/* Regla Automática Visual */}
-              <div className={`p-2.5 rounded-[4px] border text-[11px] flex items-start gap-2${
+              <div className={`p-2.5 rounded-[4px] border text-[11px] flex items-start gap-2 ${
  esOperacionalDian
  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
  : esTrasladoInterno
@@ -823,7 +823,7 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
                           : `Gasto Adm. - ${item.label}`
                       );
                     }}
-                    className={`px-2 py-1 rounded text-[10.5px] font-semibold border transition${
+                    className={`px-2 py-1 rounded text-[10.5px] font-semibold border transition ${
  cuentaContrapartidaEgreso === item.cod
  ? 'bg-[#0F5132] text-white border-[#0F5132]'
  : 'bg-white text-slate-700 border-[#E6E3DC] hover:bg-[#EFECE6]'

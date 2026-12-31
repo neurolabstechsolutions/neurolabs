@@ -338,7 +338,7 @@ export const TreasuryView: React.FC = () => {
           <button
             type="button"
             onClick={() => setTabActivo('movimientos')}
-            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer ${
  tabActivo === 'movimientos'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -351,13 +351,13 @@ export const TreasuryView: React.FC = () => {
           <button
             type="button"
             onClick={() => setTabActivo('menudeo')}
-            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer ${
  tabActivo === 'menudeo'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
  }`}
           >
-            <Zap className={`w-3.5 h-3.5${tabActivo === 'menudeo' ? 'text-emerald-200' : 'text-[#0F5132]'}`} aria-hidden="true" />
+            <Zap className={`w-3.5 h-3.5 ${tabActivo === 'menudeo' ? 'text-emerald-200' : 'text-[#0F5132]'}`} aria-hidden="true" />
             <span>Ingresos Rápidos (%)</span>
             {ventasRapidas.length > 0 && (
               <span className="ml-0.5 px-1.5 py-0.2 rounded-[3px] font-mono text-[9.5px] bg-emerald-50 text-[#0F5132] border border-emerald-200 font-bold">
@@ -369,13 +369,13 @@ export const TreasuryView: React.FC = () => {
           <button
             type="button"
             onClick={() => setTabActivo('gastos_admin')}
-            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer ${
  tabActivo === 'gastos_admin'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
  }`}
           >
-            <FileText className={`w-3.5 h-3.5${tabActivo === 'gastos_admin' ? 'text-rose-200' : 'text-rose-600'}`} aria-hidden="true" />
+            <FileText className={`w-3.5 h-3.5 ${tabActivo === 'gastos_admin' ? 'text-rose-200' : 'text-rose-600'}`} aria-hidden="true" />
             <span>Gastos Administrativos</span>
             {gastosAdministrativos.length > 0 && (
               <span className="ml-0.5 px-1.5 py-0.2 rounded-[3px] font-mono text-[9.5px] bg-rose-50 text-rose-800 border border-rose-200 font-bold">
@@ -387,7 +387,7 @@ export const TreasuryView: React.FC = () => {
           <button
             type="button"
             onClick={() => setTabActivo('caja_menor')}
-            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer${
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer ${
  tabActivo === 'caja_menor'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -621,7 +621,7 @@ export const TreasuryView: React.FC = () => {
                             </button>
                           </div>
                         </td>
-                        <td className={`py-3 px-3.5 text-right font-mono font-bold whitespace-nowrap${
+                        <td className={`py-3 px-3.5 text-right font-mono font-bold whitespace-nowrap ${
  m.tipo === 'RECIBO_CAJA' ? 'text-emerald-700' : 'text-slate-700'
  }`}>
                           {m.tipo === 'RECIBO_CAJA' ? '+' : '-'}${m.valor.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
@@ -745,7 +745,7 @@ export const TreasuryView: React.FC = () => {
                         key={pct}
                         type="button"
                         onClick={() => setPosPorcentaje(pct)}
-                        className={`px-1.5 py-0.2 rounded text-[9.5px] font-bold font-mono border${
+                        className={`px-1.5 py-0.2 rounded text-[9.5px] font-bold font-mono border ${
  posPorcentaje === pct
  ? 'bg-[#0F5132] text-white border-[#0F5132]'
  : 'bg-[#FAF9F6] text-slate-600 border-[#E6E3DC]'
@@ -1221,7 +1221,7 @@ export const TreasuryView: React.FC = () => {
                         ${g.valor.toLocaleString('es-CO')}
                       </td>
                       <td className="py-3 px-3.5 text-center">
-                        <span className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold${
+                        <span className={`px-2 py-0.5 rounded-[4px] text-[10px] font-bold ${
  g.estado === 'PENDIENTE_REEMBOLSO'
  ? 'bg-amber-50 text-amber-900 border border-amber-200'
  : 'bg-[#FAF9F6] text-slate-700 border border-[#E6E3DC]'

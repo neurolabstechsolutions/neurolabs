@@ -120,7 +120,7 @@ export const AssetsAndKardexView: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setTabActiva('KARDEX')}
-            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2 ${
  tabActiva === 'KARDEX'
  ? 'bg-[#0F5132] text-white'
  : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
@@ -132,7 +132,7 @@ export const AssetsAndKardexView: React.FC = () => {
 
           <button
             onClick={() => setTabActiva('ACTIVOS')}
-            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2 ${
  tabActiva === 'ACTIVOS'
  ? 'bg-[#0F5132] text-white'
  : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
@@ -250,7 +250,7 @@ export const AssetsAndKardexView: React.FC = () => {
                         <td className="py-3 px-4 font-sans font-bold text-slate-900">{k.productoNombre}</td>
                         <td className="py-3 px-4 text-slate-700">{k.documentoReferencia}</td>
                         <td className="py-3 px-4 text-center">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-sans${
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-sans ${
  k.tipo === 'ENTRADA_COMPRA' ? 'bg-emerald-50 text-emerald-700' :
  k.tipo === 'SALIDA_VENTA' ? 'bg-rose-50 text-rose-700' :
  'bg-blue-50 text-blue-700'

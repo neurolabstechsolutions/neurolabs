@@ -237,7 +237,7 @@ export const PayrollView: React.FC = () => {
       <div className="flex gap-2 border-b border-[#E6E3DC]">
         <button
           onClick={() => setSubtab('empleados')}
-          className={`pb-3 px-4 text-xs font-bold transition-colors border-b-2 flex items-center gap-2${
+          className={`pb-3 px-4 text-xs font-bold transition-colors border-b-2 flex items-center gap-2 ${
  subtab === 'empleados'
  ? 'border-[#0F5132] text-[#0F5132]'
  : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -248,7 +248,7 @@ export const PayrollView: React.FC = () => {
         </button>
         <button
           onClick={() => setSubtab('liquidaciones')}
-          className={`pb-3 px-4 text-xs font-bold transition-colors border-b-2 flex items-center gap-2${
+          className={`pb-3 px-4 text-xs font-bold transition-colors border-b-2 flex items-center gap-2 ${
  subtab === 'liquidaciones'
  ? 'border-[#0F5132] text-[#0F5132]'
  : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -577,7 +577,7 @@ export const PayrollView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setModalidadPago('PROYECTO')}
-                  className={`py-2 px-3 rounded-[4px] font-bold transition flex items-center justify-center gap-1.5${
+                  className={`py-2 px-3 rounded-[4px] font-bold transition flex items-center justify-center gap-1.5 ${
  modalidadPago === 'PROYECTO'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900'
@@ -589,7 +589,7 @@ export const PayrollView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setModalidadPago('NOMINA_FIJA')}
-                  className={`py-2 px-3 rounded-[4px] font-bold transition flex items-center justify-center gap-1.5${
+                  className={`py-2 px-3 rounded-[4px] font-bold transition flex items-center justify-center gap-1.5 ${
  modalidadPago === 'NOMINA_FIJA'
  ? 'bg-[#0F5132] text-white'
  : 'text-slate-600 hover:text-slate-900'

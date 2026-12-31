@@ -49,7 +49,7 @@ export const TaxFormsView: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setFormActivo('300_IVA')}
-            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2 ${
  formActivo === '300_IVA'
  ? 'bg-[#0F5132] text-white'
  : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
@@ -61,7 +61,7 @@ export const TaxFormsView: React.FC = () => {
 
           <button
             onClick={() => setFormActivo('350_RETEFUENTE')}
-            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2 ${
  formActivo === '350_RETEFUENTE'
  ? 'bg-[#0F5132] text-white'
  : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'
@@ -73,7 +73,7 @@ export const TaxFormsView: React.FC = () => {
 
           <button
             onClick={() => setFormActivo('ICA')}
-            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2${
+            className={`px-4 py-2 rounded-[5px] text-xs font-bold transition flex items-center gap-2 ${
  formActivo === 'ICA'
  ? 'bg-[#0F5132] text-white'
  : 'bg-[#FAF9F6] text-slate-600 hover:bg-slate-200'

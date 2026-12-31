@@ -87,56 +87,56 @@ export const ExogenaView: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <button
           onClick={() => setFormatoActivo('1001')}
-          className={`p-4 rounded-[5px] border text-left transition${
+          className={`p-4 rounded-[5px] border text-left transition ${
  formatoActivo === '1001'
  ? 'bg-slate-900 text-white border-slate-900'
  : 'bg-white text-slate-700 border-[#E6E3DC] hover:bg-[#FAF9F6]'
  }`}
         >
           <span className="font-mono font-bold text-sm">Formato 1001</span>
-          <p className={`text-[11px] mt-1${formatoActivo === '1001' ? 'text-slate-300' : 'text-slate-500'}`}>
+          <p className={`text-[11px] mt-1 ${formatoActivo === '1001' ? 'text-slate-300' : 'text-slate-500'}`}>
             Pagos o abonos en cuenta y retenciones en la fuente practicadas
           </p>
         </button>
 
         <button
           onClick={() => setFormatoActivo('1007')}
-          className={`p-4 rounded-[5px] border text-left transition${
+          className={`p-4 rounded-[5px] border text-left transition ${
  formatoActivo === '1007'
  ? 'bg-slate-900 text-white border-slate-900'
  : 'bg-white text-slate-700 border-[#E6E3DC] hover:bg-[#FAF9F6]'
  }`}
         >
           <span className="font-mono font-bold text-sm">Formato 1007</span>
-          <p className={`text-[11px] mt-1${formatoActivo === '1007' ? 'text-slate-300' : 'text-slate-500'}`}>
+          <p className={`text-[11px] mt-1 ${formatoActivo === '1007' ? 'text-slate-300' : 'text-slate-500'}`}>
             Ingresos propios facturados y devoluciones en ventas
           </p>
         </button>
 
         <button
           onClick={() => setFormatoActivo('1008')}
-          className={`p-4 rounded-[5px] border text-left transition${
+          className={`p-4 rounded-[5px] border text-left transition ${
  formatoActivo === '1008'
  ? 'bg-slate-900 text-white border-slate-900'
  : 'bg-white text-slate-700 border-[#E6E3DC] hover:bg-[#FAF9F6]'
  }`}
         >
           <span className="font-mono font-bold text-sm">Formato 1008</span>
-          <p className={`text-[11px] mt-1${formatoActivo === '1008' ? 'text-slate-300' : 'text-slate-500'}`}>
+          <p className={`text-[11px] mt-1 ${formatoActivo === '1008' ? 'text-slate-300' : 'text-slate-500'}`}>
             Saldos de cuentas por cobrar a clientes (Deudores / Cartera)
           </p>
         </button>
 
         <button
           onClick={() => setFormatoActivo('1009')}
-          className={`p-4 rounded-[5px] border text-left transition${
+          className={`p-4 rounded-[5px] border text-left transition ${
  formatoActivo === '1009'
  ? 'bg-slate-900 text-white border-slate-900'
  : 'bg-white text-slate-700 border-[#E6E3DC] hover:bg-[#FAF9F6]'
  }`}
         >
           <span className="font-mono font-bold text-sm">Formato 1009</span>
-          <p className={`text-[11px] mt-1${formatoActivo === '1009' ? 'text-slate-300' : 'text-slate-500'}`}>
+          <p className={`text-[11px] mt-1 ${formatoActivo === '1009' ? 'text-slate-300' : 'text-slate-500'}`}>
             Saldos de cuentas por pagar a proveedores (Pasivos)
           </p>
         </button>
