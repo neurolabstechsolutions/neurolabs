@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Settings, ShieldCheck, CheckCircle2, DollarSign, UserCheck, CreditCard } from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { FondoCajaMenor } from '../../types';
+import { calcularSaldoCuentaAsientos } from '../../services/accounting/treasuryBalances';
 
 interface PettyCashConfigModalProps {
   isOpen: boolean;
@@ -13,7 +14,11 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
   onClose,
 }) => {
   const { state, actualizarFondoCajaMenor } = useAppStore();
-  const { fondoCajaMenor, puc } = state;
+  const { fondoCajaMenor, puc, asientos = [] } = state;
+
+  const saldoContable110510 = calcularSaldoCuentaAsientos(asientos, '110510');
+  const saldoCajaGeneral = calcularSaldoCuentaAsientos(asientos, '110505');
+  const saldoBancos = calcularSaldoCuentaAsientos(asientos, '111005');
 
   const [montoFijo, setMontoFijo] = useState<number>(fondoCajaMenor?.montoFijo || 0);
   const [responsableNombre, setResponsableNombre] = useState<string>(fondoCajaMenor?.responsableNombre || '');
@@ -23,16 +28,20 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
   const [cuentaBancoOrigen, setCuentaBancoOrigen] = useState<string>('111005');
 
   useEffect(() => {
+    if (!isOpen) return;
     if (fondoCajaMenor) {
       setMontoFijo(fondoCajaMenor.montoFijo || 0);
       setResponsableNombre(fondoCajaMenor.responsableNombre || '');
       setResponsableDocumento(fondoCajaMenor.responsableDocumento || '');
       setCuentaPuc(fondoCajaMenor.cuentaPuc || '110510');
     }
-  }, [fondoCajaMenor, isOpen]);
+    const esAperturaInicial = !(fondoCajaMenor && fondoCajaMenor.montoFijo > 0);
+    setGenerarAperturaContable(esAperturaInicial && saldoContable110510 <= 0);
+  }, [fondoCajaMenor, isOpen, saldoContable110510]);
 
   if (!isOpen) return null;
 
+  const montoFaltanteFondeo = Math.max(0, (Number(montoFijo) || 0) - saldoContable110510);
   const cuentasBancos = puc.filter(c => c.codigo.startsWith('1110') && c.permiteMovimiento);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -165,6 +174,11 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
 
           {/* Opción de Apertura Contable Automática */}
           <div className="border border-[#E6E3DC] rounded-[5px] p-3 bg-[#FAF9F6] space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-slate-700 bg-white px-2.5 py-1.5 rounded border border-[#E6E3DC]">
+              <span>Saldo actual en libros (110510):</span>
+              <strong>${saldoContable110510.toLocaleString('es-CO')} COP</strong>
+            </div>
+
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
@@ -174,26 +188,28 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
               />
               <div>
                 <span className="text-xs font-bold text-slate-900">
-                  ¿Generar Comprobante de Egreso Contable de Apertura?
+                  ¿Transferir contablemente el fondeo desde Bancos / Caja General?
                 </span>
                 <p className="text-[11px] text-slate-500">
-                  Debita la cuenta 110510 y acredita Bancos por el valor del fondo para reflejar el desembolso inicial.
+                  {montoFaltanteFondeo > 0
+                    ? `Debita la cuenta 110510 y descuenta únicamente el faltante ($${montoFaltanteFondeo.toLocaleString('es-CO')}) de la cuenta origen sin duplicar saldo existente.`
+                    : `La cuenta 110510 ya tiene $${saldoContable110510.toLocaleString('es-CO')} en libros contables; no se duplicará el traslado.`}
                 </p>
               </div>
             </label>
 
-            {generarAperturaContable && (
+            {generarAperturaContable && montoFaltanteFondeo > 0 && (
               <div className="pl-6 pt-1">
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                  Cuenta Origen del Desembolso (Traslado Interno):
+                  Cuenta Origen del Desembolso (${montoFaltanteFondeo.toLocaleString('es-CO')} a trasladar):
                 </label>
                 <select
                   value={cuentaBancoOrigen}
                   onChange={(e) => setCuentaBancoOrigen(e.target.value)}
                   className="w-full px-2.5 py-1.5 bg-white border border-[#D3CEC3] rounded-[4px] text-xs font-mono text-slate-900 focus:outline-none focus:border-slate-900"
                 >
-                  <option value="111005">111005 • Bancos Nacionales</option>
-                  <option value="110505">110505 • Caja General (Efectivo)</option>
+                  <option value="111005">111005 • Bancos Nacionales (Disp: ${saldoBancos.toLocaleString('es-CO')})</option>
+                  <option value="110505">110505 • Caja General (Disp: ${saldoCajaGeneral.toLocaleString('es-CO')})</option>
                   {cuentasBancos
                     .filter(b => b.codigo !== '111005')
                     .map(b => (

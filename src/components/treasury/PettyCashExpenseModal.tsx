@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Receipt, Upload, Paperclip, CheckCircle2, Trash2, AlertTriangle } from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { GastoCajaMenor } from '../../types';
+import { calcularResumenCajaMenor } from '../../services/accounting/treasuryBalances';
 
 interface PettyCashExpenseModalProps {
   isOpen: boolean;
@@ -13,7 +14,13 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
   onClose,
 }) => {
   const { state, registrarGastoCajaMenor } = useAppStore();
-  const { gastosCajaMenor = [], terceros = [] } = state;
+  const { gastosCajaMenor = [], terceros = [], asientos = [], fondoCajaMenor } = state;
+
+  const resumenCajaMenor = calcularResumenCajaMenor({
+    asientos,
+    gastosCajaMenor,
+    fondoCajaMenor,
+  });
 
   const [fecha, setFecha] = useState(new Date().toISOString().split('T')[0]);
   const [terceroId, setTerceroId] = useState<string>('');
@@ -63,6 +70,15 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
     e.preventDefault();
     if (!proveedor.trim() || !concepto.trim() || valor <= 0) {
       alert('Ingresa el proveedor, concepto y un valor mayor a cero.');
+      return;
+    }
+
+    if (
+      Number(valor) > resumenCajaMenor.saldoDisponibleCajaMenor &&
+      !window.confirm(
+        `El vale ($${Number(valor).toLocaleString('es-CO')}) supera el saldo real disponible en Caja Menor ($${resumenCajaMenor.saldoDisponibleCajaMenor.toLocaleString('es-CO')}). ¿Deseas registrarlo de todos modos?`
+      )
+    ) {
       return;
     }
 
@@ -239,7 +255,12 @@ export const PettyCashExpenseModal: React.FC<PettyCashExpenseModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-bold text-slate-700 mb-1">Monto Pagado ($ COP) *</label>
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <label className="block font-bold text-slate-700">Monto Pagado ($ COP) *</label>
+              <span className="text-[10.5px] font-mono font-bold text-slate-700 bg-[#FAF9F6] px-2 py-0.5 rounded border border-[#E6E3DC]">
+                Disponible Caja Menor: ${resumenCajaMenor.saldoDisponibleCajaMenor.toLocaleString('es-CO')}
+              </span>
+            </div>
             <input
               type="number"
               value={valor || ''}

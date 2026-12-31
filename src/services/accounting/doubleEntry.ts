@@ -1105,10 +1105,15 @@ export function generarAsientoReembolsoCajaMenor(
     });
   });
 
+  const nombreCuentaDesembolso =
+    cuentaBanco === '110505'
+      ? 'Caja General (Desembolso Reintegro Caja Menor)'
+      : 'Bancos Nacionales (Desembolso Reintegro Caja Menor)';
+
   lineas.push({
     id: `as-rcm-cred-banco`,
     cuentaCodigo: cuentaBanco,
-    cuentaNombre: 'Bancos Nacionales (Desembolso Reintegro Caja Menor)',
+    cuentaNombre: nombreCuentaDesembolso,
     detalle: `Reembolso y legalización de ${gastos.length} vales de Caja Menor`,
     debito: 0,
     credito: totalReembolso,

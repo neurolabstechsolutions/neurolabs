@@ -1002,12 +1002,16 @@ export function useAppStore() {
     const movTesoreria: MovimientoTesoreria = {
       id: `mov-egr-${Date.now()}`,
       tipo: 'COMPROBANTE_EGRESO',
+      clasificacionDian: 'NO_OPERACIONAL_INTERNO',
       numero: numEgreso,
+      consecutivoTipo: `CE-${numEgreso}`,
       fecha: new Date().toISOString().split('T')[0],
       terceroId: compra.proveedorId,
       terceroNombre: compra.proveedor.razonSocial,
       cuentaBancariaOCaja: cuentaOrigen,
-      formaPago: 'Consignación / Transferencia',
+      cuentaContrapartida: '220505',
+      formaPago: cuentaOrigen === '111005' ? 'Consignación / Transferencia' : 'Efectivo',
+      esCajaMenor: cuentaOrigen === '110510',
       valor,
       concepto: concepto || `Pago Compra #${compra.numeroFacturaProveedor}`,
       compraAfectadaId: compraId,
@@ -1015,6 +1019,7 @@ export function useAppStore() {
 
     const siguienteNumAsiento = getSiguienteNumAsiento();
     const asiento = generarAsientoTesoreria(movTesoreria, siguienteNumAsiento);
+    movTesoreria.asientoId = asiento.id;
 
     const nuevoSaldo = Math.max(0, compra.saldoPendiente - valor);
     const comprasActualizadas = estadoGlobal.compras.map(c => {
@@ -1584,6 +1589,116 @@ export function useAppStore() {
     registrarAuditoria('TESORERÍA', 'CREAR', `${consecutivoTipo} (${clasificacionDian}) por $${mov.valor.toLocaleString('es-CO')} - ${mov.concepto}`);
     emitirCambios();
     return movConAsiento;
+  };
+
+  const actualizarMovimientoTesoreria = (movEditado: MovimientoTesoreria) => {
+    const anterior = estadoGlobal.movimientosTesoreria.find(m => m.id === movEditado.id);
+    if (!anterior) return;
+
+    const esActaAporte =
+      movEditado.motivoIngreso === 'COMPROMISO_SOCIO' ||
+      movEditado.motivoIngreso === 'APORTE_ESPECIE' ||
+      movEditado.esAporteEspecie;
+    const esTraslado = movEditado.motivoIngreso === 'TRASLADO_CAJA';
+
+    // Recalcular consecutivo solo si cambió la categoría (ej. RC-1 -> ACT-1 al corregirlo a Aporte de Socio)
+    const prefijoAnterior = anterior.consecutivoTipo?.split('-')[0];
+    const prefijoEsperado = esActaAporte
+      ? 'ACT'
+      : esTraslado
+        ? 'TR'
+        : movEditado.tipo === 'RECIBO_CAJA'
+          ? 'RC'
+          : 'CE';
+
+    let consecutivoTipo = movEditado.consecutivoTipo || anterior.consecutivoTipo;
+    if (!consecutivoTipo || prefijoAnterior !== prefijoEsperado) {
+      const countSamePrefix = estadoGlobal.movimientosTesoreria.filter(
+        m => m.id !== movEditado.id && m.consecutivoTipo?.startsWith(`${prefijoEsperado}-`)
+      ).length;
+      consecutivoTipo = `${prefijoEsperado}-${countSamePrefix + 1}`;
+    }
+
+    const clasificacionDian =
+      movEditado.motivoIngreso === 'VENTA'
+        ? 'OPERACIONAL_DIAN'
+        : esTraslado
+          ? 'TRASLADO_INTERNO'
+          : 'NO_OPERACIONAL_INTERNO';
+
+    const movFinal: MovimientoTesoreria = {
+      ...anterior,
+      ...movEditado,
+      consecutivoTipo,
+      clasificacionDian,
+    };
+
+    const asientoPrevio = estadoGlobal.asientos.find(
+      a => a.id === anterior.asientoId || a.origenId === anterior.id
+    );
+    const numAsiento = asientoPrevio?.numero || getSiguienteNumAsiento();
+    const nuevoAsiento = generarAsientoTesoreria(movFinal, numAsiento);
+    if (asientoPrevio) {
+      nuevoAsiento.id = asientoPrevio.id;
+    }
+    movFinal.asientoId = nuevoAsiento.id;
+
+    let activosActualizados = estadoGlobal.activosFijos || [];
+    if (movFinal.esAporteEspecie && movFinal.valor > 0) {
+      if (movFinal.activoFijoId && activosActualizados.some(a => a.id === movFinal.activoFijoId)) {
+        activosActualizados = activosActualizados.map(a =>
+          a.id === movFinal.activoFijoId
+            ? {
+                ...a,
+                nombre: movFinal.descripcionActivoEspecie || movFinal.concepto || a.nombre,
+                fechaCompra: movFinal.fecha,
+                costoHistorico: movFinal.valor,
+                saldoEnLibros: Math.max(0, movFinal.valor - a.depreciacionAcumulada),
+              }
+            : a
+        );
+      } else {
+        const nuevoActivoId = `act-esp-${Date.now()}`;
+        movFinal.activoFijoId = nuevoActivoId;
+        activosActualizados = [
+          {
+            id: nuevoActivoId,
+            codigo: `AF-${(activosActualizados.length + 1).toString().padStart(3, '0')}`,
+            nombre: movFinal.descripcionActivoEspecie || movFinal.concepto || 'Equipo aportado en especie por socio',
+            categoria: movFinal.cuentaBancariaOCaja?.startsWith('1528') ? 'EQUIPO_COMPUTO' : 'MUEBLES_ENSERES',
+            fechaCompra: movFinal.fecha,
+            costoHistorico: movFinal.valor,
+            vidaUtilMeses: 60,
+            mesesDepreciados: 0,
+            depreciacionAcumulada: 0,
+            saldoEnLibros: movFinal.valor,
+            estado: 'ACTIVO',
+          },
+          ...activosActualizados,
+        ];
+      }
+    }
+
+    const asientosActualizados = asientoPrevio
+      ? estadoGlobal.asientos.map(a => (a.id === asientoPrevio.id ? nuevoAsiento : a))
+      : [nuevoAsiento, ...estadoGlobal.asientos];
+
+    estadoGlobal = {
+      ...estadoGlobal,
+      activosFijos: activosActualizados,
+      movimientosTesoreria: estadoGlobal.movimientosTesoreria.map(m =>
+        m.id === movFinal.id ? movFinal : m
+      ),
+      asientos: asientosActualizados,
+    };
+
+    registrarAuditoria(
+      'TESORERÍA',
+      'EDITAR',
+      `${consecutivoTipo} corregido (${movFinal.terceroNombre}) por $${movFinal.valor.toLocaleString('es-CO')} - ${movFinal.concepto}`
+    );
+    emitirCambios();
+    return movFinal;
   };
 
   const eliminarMovimientoTesoreria = (id: string) => {
@@ -2792,7 +2907,18 @@ export function useAppStore() {
     let nuevosAsientos = estadoGlobal.asientos;
     let nuevosMovimientos = estadoGlobal.movimientosTesoreria;
 
-    if (generarAperturaContable && fondo.montoFijo > 0) {
+    let saldoContable110510 = 0;
+    (estadoGlobal.asientos || []).forEach(a => {
+      (a.lineas || []).forEach(l => {
+        if (l.cuentaCodigo && l.cuentaCodigo.startsWith('110510')) {
+          saldoContable110510 += (Number(l.debito) || 0) - (Number(l.credito) || 0);
+        }
+      });
+    });
+
+    const montoFondear = Math.max(0, Number(fondo.montoFijo || 0) - saldoContable110510);
+
+    if (generarAperturaContable && montoFondear > 0) {
       const siguienteNumAsiento = getSiguienteNumAsiento();
       const siguienteNumEgreso = (estadoGlobal.movimientosTesoreria.length || 0) + 1;
       const fechaHoy = new Date().toISOString().slice(0, 10);
@@ -2802,28 +2928,28 @@ export function useAppStore() {
         numero: siguienteNumAsiento,
         fecha: fechaHoy,
         tipoComprobante: 'EGR',
-        concepto: `Apertura y constitución de Fondo Fijo de Caja Menor - Responsable: ${fondo.responsableNombre || 'Custodio'}`,
+        concepto: `Apertura / Fondeo de Caja Menor - Responsable: ${fondo.responsableNombre || 'Custodio'}`,
         origenTipo: 'PAGO',
         lineas: [
           {
             id: `lin-cm-deb-${Date.now()}`,
             cuentaCodigo: fondo.cuentaPuc || '110510',
             cuentaNombre: 'Caja Menor',
-            detalle: `Constitución fondo rotatorio (${fondo.responsableNombre || 'Custodio'})`,
-            debito: fondo.montoFijo,
+            detalle: `Fondeo rotatorio Caja Menor (${fondo.responsableNombre || 'Custodio'})`,
+            debito: montoFondear,
             credito: 0,
           },
           {
             id: `lin-cm-cred-${Date.now()}`,
             cuentaCodigo: cuentaBancoOrigen,
             cuentaNombre: cuentaBancoOrigen === '110505' ? 'Caja General (Efectivo)' : 'Bancos Nacionales',
-            detalle: `Desembolso para apertura de caja menor`,
+            detalle: `Desembolso para fondeo de caja menor`,
             debito: 0,
-            credito: fondo.montoFijo,
+            credito: montoFondear,
           },
         ],
-        totalDebito: fondo.montoFijo,
-        totalCredito: fondo.montoFijo,
+        totalDebito: montoFondear,
+        totalCredito: montoFondear,
         balanceado: true,
       };
 
@@ -2841,8 +2967,8 @@ export function useAppStore() {
         cuentaBancariaOCaja: cuentaBancoOrigen,
         cuentaContrapartida: fondo.cuentaPuc || '110510',
         formaPago: cuentaBancoOrigen === '110505' ? 'Efectivo' : 'Transferencia',
-        valor: fondo.montoFijo,
-        concepto: `Apertura y constitución de fondo fijo de Caja Menor (${fondo.responsableNombre || 'Custodio'})`,
+        valor: montoFondear,
+        concepto: `Apertura y fondeo de Caja Menor (${fondo.responsableNombre || 'Custodio'})`,
         asientoId: asientoApertura.id,
         esCajaMenor: true,
       };
@@ -3632,6 +3758,7 @@ export function useAppStore() {
     actualizarFondoCajaMenor,
     registrarAsiento,
     registrarMovimientoTesoreria,
+    actualizarMovimientoTesoreria,
     eliminarMovimientoTesoreria,
     registrarVentaRapida,
     eliminarVentaRapida,

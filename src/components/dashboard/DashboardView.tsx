@@ -36,6 +36,10 @@ import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '.
 import { calcularBalanceGeneral, calcularEstadoResultados } from '../../services/accounting/reports';
 import { ejecutarPeritajeFinanciero } from '../../services/accounting/financialForensics';
 import { simularInversionYAhorro } from '../../services/accounting/investmentSimulator';
+import {
+  calcularSaldoCuentaAsientos,
+  consolidarGastosYComprasPagadas,
+} from '../../services/accounting/treasuryBalances';
 
 import { generarPdfFactura } from '../../services/pdf/invoicePdf';
 import { generarPdfBalanceYPyG } from '../../services/pdf/financialStatementsPdf';
@@ -46,6 +50,7 @@ import { generarPdfReporteIngresosRapidos } from '../../services/pdf/quickIncome
 import { generarPdfLibroAccionistas } from '../../services/pdf/shareholderLedgerPdf';
 import { generarPdfPlanInversionYAhorro } from '../../services/pdf/investmentPlanPdf';
 import { generarPdfPlanillaCajaMenor } from '../../services/pdf/pettyCashPdf';
+import { generarPdfReporteClientes, generarPdfReporteProductos } from '../../services/pdf/catalogReportsPdf';
 
 interface DashboardViewProps {
   onNuevaFactura: () => void;
@@ -96,41 +101,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const pyg = useMemo(() => calcularEstadoResultados(puc, asientos), [puc, asientos]);
   const peritaje = useMemo(() => ejecutarPeritajeFinanciero(state, 60, 0, 0), [state]);
 
-  const gastosAdmin = useMemo<ItemGastoAdministrativo[]>(() => {
-    const movs = movimientosTesoreria
-      .filter((m) => m.tipo === 'COMPROBANTE_EGRESO' && (m.cuentaContrapartida?.startsWith('51') || m.cuentaContrapartida?.startsWith('52')))
-      .map((m) => ({
-        comprobante: m.consecutivoTipo || `CE-${m.numero}`,
-        fecha: m.fecha,
-        origenCuenta: m.cuentaBancariaOCaja || '110505',
-        origenLabel:
-          m.cuentaBancariaOCaja === '110505'
-            ? 'Caja General (110505)'
-            : m.cuentaBancariaOCaja === '111005'
-              ? 'Bancos (111005)'
-              : 'Caja Menor (110510)',
-        cuentaPuc: m.cuentaContrapartida || '519595',
-        beneficiario: m.terceroNombre,
-        tarjetaProfesional: m.tarjetaProfesional,
-        concepto: m.concepto,
-        valor: m.valor,
-        valorRetefuente: m.valorRetefuente,
-      }));
-    const vales = gastosCajaMenor
-      .filter((g) => g.cuentaGastoPuc?.startsWith('51') || g.cuentaGastoPuc?.startsWith('52'))
-      .map((g) => ({
-        comprobante: `VCM-${g.numeroVale}`,
-        fecha: g.fecha,
-        origenCuenta: '110510',
-        origenLabel: 'Caja Menor (110510)',
-        cuentaPuc: g.cuentaGastoPuc || '519530',
-        beneficiario: g.proveedor,
-        tarjetaProfesional: g.tarjetaProfesional,
-        concepto: g.concepto,
-        valor: g.valor,
-      }));
-    return [...movs, ...vales].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
-  }, [movimientosTesoreria, gastosCajaMenor]);
+  const gastosAdmin = useMemo<ItemGastoAdministrativo[]>(
+    () =>
+      consolidarGastosYComprasPagadas({
+        movimientosTesoreria,
+        gastosCajaMenor,
+        compras,
+      }),
+    [movimientosTesoreria, gastosCajaMenor, compras]
+  );
 
   const totalGastosAdmin = gastosAdmin.reduce((s, g) => s + g.valor, 0);
   const totalIngresosRapidos = ventasRapidas.reduce((s, v) => s + v.total, 0);
@@ -183,7 +162,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         const doc = await generarPdfLibroAccionistas(empresa, accionistas);
         doc.save(`Libro_Oficial_Accionistas_${empresa.sigla}_${fechaHoy}.pdf`);
       } else if (key === 'caja_menor') {
-        const doc = await generarPdfPlanillaCajaMenor(empresa, fondoCajaMenor, gastosCajaMenor);
+        const saldoContable110510 = calcularSaldoCuentaAsientos(asientos, '110510');
+        const doc = await generarPdfPlanillaCajaMenor(
+          empresa,
+          fondoCajaMenor,
+          gastosCajaMenor,
+          undefined,
+          saldoContable110510
+        );
         doc.save(`Informe_Arqueo_Caja_Menor_${empresa.sigla}_${fechaHoy}.pdf`);
       } else if (key === 'proyecciones') {
         const esc = escenariosSimulador[0] || {
@@ -223,6 +209,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           peritaje.indicadores.disponibleTesoreria
         );
         doc.save(`Informe_Ejecutivo_Proyecciones_${empresa.sigla}_${fechaHoy}.pdf`);
+      } else if (key === 'clientes') {
+        const doc = await generarPdfReporteClientes(empresa, terceros, facturas);
+        doc.save(`Reporte_Clientes_Cartera_${empresa.sigla}_${fechaHoy}.pdf`);
+      } else if (key === 'productos') {
+        const doc = await generarPdfReporteProductos(empresa, productos);
+        doc.save(`Reporte_Productos_Servicios_${empresa.sigla}_${fechaHoy}.pdf`);
       }
     } catch (e) {
       console.error('Error generando informe de dependencia:', e);
@@ -312,6 +304,24 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       detalle: `${accionistas.reduce((s, a) => s + a.acciones, 0).toLocaleString('es-CO')} acciones`,
       tab: 'reportes',
       icon: Users,
+    },
+    {
+      key: 'clientes',
+      dependencia: 'Comercial y Cartera',
+      titulo: 'Clientes y Facturación',
+      metrica: `${terceros.filter((t) => t.esCliente).length} clientes`,
+      detalle: `Cartera: $${carteraPendiente.toLocaleString('es-CO')}`,
+      tab: 'terceros',
+      icon: Users2,
+    },
+    {
+      key: 'productos',
+      dependencia: 'Catálogo e Inventario',
+      titulo: 'Productos y Servicios',
+      metrica: `${productos.length} ítems`,
+      detalle: `${productos.filter((p) => p.esServicio).length} servicios · ${productos.filter((p) => !p.esServicio).length} físicos`,
+      tab: 'inventario',
+      icon: Package,
     },
   ];
 

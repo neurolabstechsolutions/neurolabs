@@ -15,6 +15,10 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { MovimientoTesoreria } from '../../types';
+import {
+  calcularResumenCajaMenor,
+  calcularSaldoCuentaAsientos,
+} from '../../services/accounting/treasuryBalances';
 
 interface CashMovementModalProps {
   isOpen: boolean;
@@ -22,6 +26,7 @@ interface CashMovementModalProps {
   tipoInicial?: 'RECIBO_CAJA' | 'COMPROBANTE_EGRESO';
   cuentaInicial?: string;
   esGastoAdminInicial?: boolean;
+  movimientoEditar?: MovimientoTesoreria | null;
 }
 
 type MotivoIngresoType =
@@ -41,8 +46,9 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
   tipoInicial = 'RECIBO_CAJA',
   cuentaInicial = '110510',
   esGastoAdminInicial = false,
+  movimientoEditar = null,
 }) => {
-  const { state, registrarMovimientoTesoreria } = useAppStore();
+  const { state, registrarMovimientoTesoreria, actualizarMovimientoTesoreria } = useAppStore();
   const {
     terceros,
     accionistas = [],
@@ -86,20 +92,104 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
+
+    if (movimientoEditar) {
+      setTipo(movimientoEditar.tipo);
+      setFecha(movimientoEditar.fecha || new Date().toISOString().split('T')[0]);
+      setValor(Number(movimientoEditar.valor) || 0);
+      setConcepto(movimientoEditar.concepto || '');
+      setFormaPago(movimientoEditar.formaPago || 'Efectivo');
+      setSoporteUrl(movimientoEditar.soporteUrl || '');
+      setSoporteNombre(movimientoEditar.soporteNombre || '');
+      setDocumentoBeneficiario(movimientoEditar.documentoBeneficiario || '');
+      setTarjetaProfesional(movimientoEditar.tarjetaProfesional || '');
+      setPorcentajeRetefuente(movimientoEditar.porcentajeRetefuente || 0);
+
+      const matchAcc = accionistas.find(
+        a =>
+          a.id === movimientoEditar.terceroId ||
+          movimientoEditar.terceroNombre?.toLowerCase().includes(a.nombreCompleto.toLowerCase())
+      );
+      const matchTer = terceros.find(
+        t =>
+          t.id === movimientoEditar.terceroId ||
+          t.razonSocial.toLowerCase() === (movimientoEditar.terceroNombre || '').toLowerCase()
+      );
+      if (matchAcc) {
+        setTerceroSeleccion(`acc:${matchAcc.id}`);
+        setTitularManual('');
+      } else if (matchTer) {
+        setTerceroSeleccion(`ter:${matchTer.id}`);
+        setTitularManual('');
+      } else {
+        setTerceroSeleccion('');
+        setTitularManual(movimientoEditar.terceroNombre || '');
+      }
+
+      if (movimientoEditar.tipo === 'RECIBO_CAJA') {
+        const motivoInferido: MotivoIngresoType =
+          movimientoEditar.motivoIngreso ||
+          (movimientoEditar.esAporteEspecie
+            ? 'APORTE_ESPECIE'
+            : movimientoEditar.cuentaContrapartida?.startsWith('31')
+              ? 'COMPROMISO_SOCIO'
+              : movimientoEditar.cuentaContrapartida?.startsWith('2355')
+                ? 'PRESTAMO_SOCIO'
+                : movimientoEditar.cuentaContrapartida?.startsWith('2105')
+                  ? 'PRESTAMO'
+                  : movimientoEditar.cuentaContrapartida?.startsWith('2805')
+                    ? 'ANTICIPO'
+                    : movimientoEditar.cuentaContrapartida?.startsWith('4210')
+                      ? 'RENDIMIENTO'
+                      : movimientoEditar.facturaAfectadaId
+                        ? 'VENTA'
+                        : 'OTRO');
+
+        setMotivoIngreso(motivoInferido);
+        setEsAporteEspecie(motivoInferido === 'APORTE_ESPECIE');
+        if (motivoInferido === 'APORTE_ESPECIE') {
+          setCuentaActivoPuc(movimientoEditar.cuentaBancariaOCaja || '152405');
+          setDescripcionActivoEspecie(movimientoEditar.descripcionActivoEspecie || '');
+        } else {
+          setCuentaBancariaOCaja(movimientoEditar.cuentaBancariaOCaja || '110505');
+        }
+        if (motivoInferido === 'TRASLADO_CAJA') {
+          setCuentaOrigenTraslado(movimientoEditar.cuentaContrapartida || '110505');
+        } else {
+          setCuentaContrapartida(movimientoEditar.cuentaContrapartida || '310505');
+        }
+        setFacturaAfectadaId(movimientoEditar.facturaAfectadaId || '');
+      } else {
+        setCuentaBancariaOCaja(movimientoEditar.cuentaBancariaOCaja || '110505');
+        setCuentaContrapartidaEgreso(movimientoEditar.cuentaContrapartida || '519595');
+        setCompraAfectadaId(movimientoEditar.compraAfectadaId || '');
+      }
+      return;
+    }
+
     setTipo(tipoInicial);
+    setFecha(new Date().toISOString().split('T')[0]);
     setValor(0);
     setSoporteUrl('');
     setSoporteNombre('');
     setDocumentoBeneficiario('');
     setTarjetaProfesional('');
     setPorcentajeRetefuente(0);
+    setEsAporteEspecie(false);
+    setDescripcionActivoEspecie('');
+    setFacturaAfectadaId('');
+    setCompraAfectadaId('');
+    setTitularManual('');
     if (tipoInicial === 'RECIBO_CAJA') {
+      setMotivoIngreso('COMPROMISO_SOCIO');
+      setCuentaContrapartida('310505');
       setCuentaBancariaOCaja(cuentaInicial || '111005');
       setFormaPago(cuentaInicial === '110505' || cuentaInicial === '110510' ? 'Efectivo' : 'Transferencia');
-      if (accionistas.length > 0 && !terceroSeleccion) {
+      setConcepto('Aporte de socio en dinero (Acta Interna)');
+      if (accionistas.length > 0) {
         setTerceroSeleccion(`acc:${accionistas[0].id}`);
-      } else if (terceros.length > 0 && !terceroSeleccion) {
-        setTerceroSeleccion(`ter:${terceros[0].id}`);
+      } else {
+        setTerceroSeleccion('');
       }
     } else {
       const cuentaDefault = cuentaInicial || '110510';
@@ -112,38 +202,26 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
           : ''
       );
       setTerceroSeleccion('');
-      setTitularManual('');
     }
-  }, [tipoInicial, cuentaInicial, esGastoAdminInicial, isOpen]);
+  }, [tipoInicial, cuentaInicial, esGastoAdminInicial, isOpen, movimientoEditar]);
 
   if (!isOpen) return null;
 
   const calcularDisponibleCuenta = (codigo: string) => {
-    let saldo = 0;
-    asientos.forEach(a => {
-      a.lineas.forEach(l => {
-        if (l.cuentaCodigo && l.cuentaCodigo.startsWith(codigo)) {
-          saldo += (Number(l.debito) || 0) - (Number(l.credito) || 0);
-        }
-      });
-    });
-
     if (codigo === '110510') {
-      const valesPendientes = gastosCajaMenor
-        .filter(g => g.estado === 'PENDIENTE_REEMBOLSO')
-        .reduce((acc, g) => acc + Number(g.valor || 0), 0);
-      if (saldo === 0 && (fondoCajaMenor?.montoFijo || 0) > 0) {
-        const vr110510 = ventasRapidas
-          .filter(v => v.cuentaDestinoPuc === '110510')
-          .reduce((acc, v) => acc + Number(v.total || 0), 0);
-        return Math.max(0, (fondoCajaMenor?.montoFijo || 0) + vr110510 - valesPendientes);
-      }
-      return Math.max(0, saldo - valesPendientes);
+      return calcularResumenCajaMenor({
+        asientos,
+        gastosCajaMenor,
+        fondoCajaMenor,
+      }).saldoDisponibleCajaMenor;
     }
-
-    return saldo;
+    return calcularSaldoCuentaAsientos(asientos, codigo);
   };
-  const saldoDisponibleOrigen = calcularDisponibleCuenta(cuentaBancariaOCaja);
+  const cuentaOrigenEfectiva =
+    tipo === 'RECIBO_CAJA' && motivoIngreso === 'TRASLADO_CAJA'
+      ? cuentaOrigenTraslado
+      : cuentaBancariaOCaja;
+  const saldoDisponibleOrigen = calcularDisponibleCuenta(cuentaOrigenEfectiva);
   const valorRetefuenteCalc = tipo === 'COMPROBANTE_EGRESO' && porcentajeRetefuente > 0
     ? Math.round((Number(valor) || 0) * (porcentajeRetefuente / 100))
     : 0;
@@ -183,7 +261,8 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
       setConcepto('Préstamo financiero bancario recibido');
     } else if (nuevoMotivo === 'TRASLADO_CAJA') {
       setCuentaBancariaOCaja('110510');
-      setCuentaContrapartida('111005');
+      setCuentaOrigenTraslado('110505');
+      setCuentaContrapartida('110505');
       setConcepto('Traslado interno / reposición hacia Caja Menor');
     } else if (nuevoMotivo === 'ANTICIPO') {
       setCuentaContrapartida('280505');
@@ -264,15 +343,35 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
       return;
     }
 
-    const nuevoMov: MovimientoTesoreria = {
-      id: `mov-${Date.now()}`,
+    const montoDesembolso = tipo === 'COMPROBANTE_EGRESO' ? valorNetoPagadoCalc : Number(valor);
+    const disponibleConEdicion =
+      saldoDisponibleOrigen +
+      (movimientoEditar &&
+      ((movimientoEditar.tipo === 'COMPROBANTE_EGRESO' &&
+        movimientoEditar.cuentaBancariaOCaja === cuentaOrigenEfectiva) ||
+        (movimientoEditar.motivoIngreso === 'TRASLADO_CAJA' &&
+          movimientoEditar.cuentaContrapartida === cuentaOrigenEfectiva))
+        ? Number(movimientoEditar.valorNetoPagado ?? movimientoEditar.valor) || 0
+        : 0);
+    if (
+      (tipo === 'COMPROBANTE_EGRESO' || esTrasladoInterno) &&
+      montoDesembolso > disponibleConEdicion &&
+      !window.confirm(
+        `El monto a retirar ($${montoDesembolso.toLocaleString('es-CO')}) supera el disponible real en ${cuentaOrigenEfectiva} ($${disponibleConEdicion.toLocaleString('es-CO')}). ¿Deseas registrarlo de todos modos?`
+      )
+    ) {
+      return;
+    }
+
+    const datosMov: MovimientoTesoreria = {
+      id: movimientoEditar ? movimientoEditar.id : `mov-${Date.now()}`,
       tipo,
       clasificacionDian: esOperacionalDian
         ? 'OPERACIONAL_DIAN'
         : esTrasladoInterno
           ? 'TRASLADO_INTERNO'
           : 'NO_OPERACIONAL_INTERNO',
-      numero: movimientosTesoreria.length + 1,
+      numero: movimientoEditar ? movimientoEditar.numero : movimientosTesoreria.length + 1,
       fecha,
       terceroId: titular.id,
       terceroNombre: titular.nombre,
@@ -294,9 +393,15 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
       porcentajeRetefuente: tipo === 'COMPROBANTE_EGRESO' && porcentajeRetefuente > 0 ? porcentajeRetefuente : undefined,
       valorRetefuente: tipo === 'COMPROBANTE_EGRESO' && valorRetefuenteCalc > 0 ? valorRetefuenteCalc : undefined,
       valorNetoPagado: tipo === 'COMPROBANTE_EGRESO' ? valorNetoPagadoCalc : undefined,
+      asientoId: movimientoEditar?.asientoId,
+      activoFijoId: movimientoEditar?.activoFijoId,
     };
 
-    registrarMovimientoTesoreria(nuevoMov);
+    if (movimientoEditar) {
+      actualizarMovimientoTesoreria(datosMov);
+    } else {
+      registrarMovimientoTesoreria(datosMov);
+    }
     onClose();
   };
 
@@ -308,9 +413,11 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
             <Wallet className="w-5 h-5 text-slate-800" />
             <div>
               <h3 className="text-sm font-bold text-slate-900">
-                {tipo === 'RECIBO_CAJA'
-                  ? 'Clasificador Inteligente de Entradas (DIAN vs. Interno)'
-                  : 'Nuevo Comprobante de Egreso (Pago / Salida)'}
+                {movimientoEditar
+                  ? `Editar Movimiento (${movimientoEditar.consecutivoTipo || `#${movimientoEditar.numero}`})`
+                  : tipo === 'RECIBO_CAJA'
+                    ? 'Clasificador Inteligente de Entradas (DIAN vs. Interno)'
+                    : 'Nuevo Comprobante de Egreso (Pago / Salida)'}
               </h3>
               <p className="text-[10.5px] text-slate-500">
                 Diferencia automáticamente ingresos operacionales DIAN, actas internas de socios y traslados de caja
@@ -572,19 +679,24 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
           </div>
 
           {esTrasladoInterno && (
-            <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-[5px]">
-              <label className="block font-bold text-blue-950 mb-1 flex items-center gap-1.5">
-                <ArrowLeftRight className="w-3.5 h-3.5" />
-                Cuenta de Origen (De dónde sale el dinero) *
-              </label>
+            <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-[5px] space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="font-bold text-blue-950 flex items-center gap-1.5">
+                  <ArrowLeftRight className="w-3.5 h-3.5" />
+                  Cuenta de Origen (De dónde sale el dinero) *
+                </label>
+                <span className="text-[10.5px] font-mono font-bold text-blue-950 bg-white px-2 py-0.5 rounded border border-blue-200">
+                  Disponible origen: ${saldoDisponibleOrigen.toLocaleString('es-CO')}
+                </span>
+              </div>
               <select
                 value={cuentaOrigenTraslado}
                 onChange={(e) => setCuentaOrigenTraslado(e.target.value)}
                 className="w-full px-2.5 py-2 bg-white border border-blue-300 rounded-[4px] text-slate-900 text-xs font-mono"
               >
-                <option value="111005">111005 - Bancos Nacionales</option>
-                <option value="110505">110505 - Caja General (Efectivo)</option>
-                <option value="110510">110510 - Caja Menor (Fondo Rotatorio)</option>
+                <option value="110505">110505 - Caja General (Disp: ${calcularDisponibleCuenta('110505').toLocaleString('es-CO')})</option>
+                <option value="111005">111005 - Bancos Nacionales (Disp: ${calcularDisponibleCuenta('111005').toLocaleString('es-CO')})</option>
+                <option value="110510">110510 - Caja Menor (Disp: ${calcularDisponibleCuenta('110510').toLocaleString('es-CO')})</option>
               </select>
             </div>
           )}
@@ -942,13 +1054,15 @@ export const CashMovementModal: React.FC<CashMovementModalProps> = ({
               disabled={esOperacionalDian && facturasPendientes.length === 0}
               className="px-5 py-2 rounded-[4px] font-bold text-white transition bg-[#0F5132] hover:bg-[#0B3D26] disabled:opacity-40"
             >
-              {esAporteSocios
-                ? 'Registrar & Generar Acta Interna'
-                : esTrasladoInterno
-                  ? 'Registrar Traslado Interno'
-                  : tipo === 'RECIBO_CAJA'
-                    ? 'Registrar Recibo de Caja'
-                    : 'Registrar Comprobante de Egreso'}
+              {movimientoEditar
+                ? 'Guardar Cambios (Actualizar Movimiento y Asiento)'
+                : esAporteSocios
+                  ? 'Registrar & Generar Acta Interna'
+                  : esTrasladoInterno
+                    ? 'Registrar Traslado Interno'
+                    : tipo === 'RECIBO_CAJA'
+                      ? 'Registrar Recibo de Caja'
+                      : 'Registrar Comprobante de Egreso'}
             </button>
           </div>
         </form>

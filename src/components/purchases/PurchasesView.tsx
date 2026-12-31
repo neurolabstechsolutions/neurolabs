@@ -14,12 +14,31 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { FacturaCompra } from '../../types';
+import {
+  calcularResumenCajaMenor,
+  calcularSaldoCuentaAsientos,
+} from '../../services/accounting/treasuryBalances';
 
 export const PurchasesView: React.FC = () => {
   const { state, registrarCompra, pagarCompra } = useAppStore();
+  const { asientos = [], gastosCajaMenor = [], fondoCajaMenor } = state;
   const [modalNuevaCompra, setModalNuevaCompra] = useState(false);
   const [modalPago, setModalPago] = useState<FacturaCompra | null>(null);
   const [busqueda, setBusqueda] = useState('');
+
+  const saldoBancosReal = calcularSaldoCuentaAsientos(asientos, '111005');
+  const saldoCajaGeneralReal = calcularSaldoCuentaAsientos(asientos, '110505');
+  const saldoCajaMenorReal = calcularResumenCajaMenor({
+    asientos,
+    gastosCajaMenor,
+    fondoCajaMenor,
+  }).saldoDisponibleCajaMenor;
+
+  const getDisponibleOrigen = (codigo: string) => {
+    if (codigo === '110510') return saldoCajaMenorReal;
+    if (codigo === '110505') return saldoCajaGeneralReal;
+    return saldoBancosReal;
+  };
 
   // Formulario de nueva compra
   const [proveedorId, setProveedorId] = useState('');
@@ -34,6 +53,8 @@ export const PurchasesView: React.FC = () => {
   const [ivaPorcentaje, setIvaPorcentaje] = useState(19);
   const [reteFuentePorcentaje, setReteFuentePorcentaje] = useState(4);
   const [reteIcaPorcentaje, setReteIcaPorcentaje] = useState(0.0054);
+  const [pagarInmediato, setPagarInmediato] = useState(false);
+  const [cuentaPagoInmediato, setCuentaPagoInmediato] = useState('110505');
 
   // Formulario de pago
   const [valorPago, setValorPago] = useState(0);
@@ -67,7 +88,19 @@ export const PurchasesView: React.FC = () => {
       return;
     }
 
-    registrarCompra({
+    if (pagarInmediato) {
+      const disponible = getDisponibleOrigen(cuentaPagoInmediato);
+      if (
+        totalPagar > disponible &&
+        !window.confirm(
+          `El total a pagar ($${totalPagar.toLocaleString('es-CO')}) supera el saldo disponible en ${cuentaPagoInmediato} ($${disponible.toLocaleString('es-CO')}). ¿Deseas registrar el pago de todos modos?`
+        )
+      ) {
+        return;
+      }
+    }
+
+    const compraCreada = registrarCompra({
       numeroFacturaProveedor: numeroFactura,
       fecha,
       fechaVencimiento,
@@ -85,10 +118,20 @@ export const PurchasesView: React.FC = () => {
       totalPagar,
     });
 
+    if (pagarInmediato && totalPagar > 0) {
+      pagarCompra(
+        compraCreada.id,
+        totalPagar,
+        cuentaPagoInmediato,
+        `Pago de contado factura #${numeroFactura} (${prov.razonSocial})`
+      );
+    }
+
     setModalNuevaCompra(false);
     setNumeroFactura('');
     setConcepto('');
     setSubtotal(0);
+    setPagarInmediato(false);
   };
 
   const handleConfirmarPago = (e: React.FormEvent) => {
@@ -97,6 +140,16 @@ export const PurchasesView: React.FC = () => {
 
     if (valorPago <= 0 || valorPago > modalPago.saldoPendiente) {
       alert('El valor a abonar debe ser mayor a 0 y menor o igual al saldo pendiente.');
+      return;
+    }
+
+    const disponible = getDisponibleOrigen(cuentaOrigenPago);
+    if (
+      valorPago > disponible &&
+      !window.confirm(
+        `El pago ($${valorPago.toLocaleString('es-CO')}) supera el disponible real en ${cuentaOrigenPago} ($${disponible.toLocaleString('es-CO')}). ¿Deseas continuar?`
+      )
+    ) {
       return;
     }
 
@@ -422,6 +475,42 @@ export const PurchasesView: React.FC = () => {
                 </div>
               </div>
 
+              <div className="p-3 bg-[#FAF9F6] border border-[#E6E3DC] rounded-[5px] space-y-2.5">
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={pagarInmediato}
+                    onChange={(e) => setPagarInmediato(e.target.checked)}
+                    className="mt-0.5 rounded border-[#D3CEC3]"
+                  />
+                  <div>
+                    <span className="font-bold text-slate-900">
+                      Descontar y pagar de contado ahora desde Tesorería
+                    </span>
+                    <p className="text-[10.5px] text-slate-500">
+                      Si la empresa ya pagó este servicio/compra, marca esta opción para restarlo de una vez del saldo disponible.
+                    </p>
+                  </div>
+                </label>
+
+                {pagarInmediato && (
+                  <div>
+                    <label className="block font-semibold text-slate-700 mb-1">
+                      Cuenta de Salida (Disponible real: $ {getDisponibleOrigen(cuentaPagoInmediato).toLocaleString('es-CO')})
+                    </label>
+                    <select
+                      value={cuentaPagoInmediato}
+                      onChange={(e) => setCuentaPagoInmediato(e.target.value)}
+                      className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono text-xs"
+                    >
+                      <option value="110505">110505 - Caja General (Disp: $ {saldoCajaGeneralReal.toLocaleString('es-CO')})</option>
+                      <option value="111005">111005 - Bancos Nacionales (Disp: $ {saldoBancosReal.toLocaleString('es-CO')})</option>
+                      <option value="110510">110510 - Caja Menor (Disp: $ {saldoCajaMenorReal.toLocaleString('es-CO')})</option>
+                    </select>
+                  </div>
+                )}
+              </div>
+
               <div className="flex justify-end gap-3 pt-3 border-t border-[#E6E3DC]">
                 <button
                   type="button"
@@ -434,7 +523,7 @@ export const PurchasesView: React.FC = () => {
                   type="submit"
                   className="px-5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] transition"
                 >
-                  Causar Factura de Compra
+                  {pagarInmediato ? 'Causar y Pagar Compra' : 'Causar Factura de Compra'}
                 </button>
               </div>
             </form>
@@ -477,14 +566,20 @@ export const PurchasesView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Cuenta de Salida (Tesorería) *</label>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <label className="block font-semibold text-slate-700">Cuenta de Salida (Tesorería) *</label>
+                  <span className="text-[10.5px] font-mono font-bold text-slate-700">
+                    Disp: $ {getDisponibleOrigen(cuentaOrigenPago).toLocaleString('es-CO')}
+                  </span>
+                </div>
                 <select
                   value={cuentaOrigenPago}
                   onChange={(e) => setCuentaOrigenPago(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-medium"
+                  className="w-full px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-slate-900 font-mono font-medium"
                 >
-                  <option value="111005">111005 - Bancos Nacionales (Transferencia)</option>
-                  <option value="110505">110505 - Caja General (Efectivo)</option>
+                  <option value="111005">111005 - Bancos Nacionales (Disp: $ {saldoBancosReal.toLocaleString('es-CO')})</option>
+                  <option value="110505">110505 - Caja General (Disp: $ {saldoCajaGeneralReal.toLocaleString('es-CO')})</option>
+                  <option value="110510">110510 - Caja Menor (Disp: $ {saldoCajaMenorReal.toLocaleString('es-CO')})</option>
                 </select>
               </div>
 

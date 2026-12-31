@@ -19,7 +19,8 @@ import {
   FileCheck2,
   Printer,
   CheckCircle2,
-  AlertTriangle
+  AlertTriangle,
+  Pencil
 } from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { CashMovementModal } from './CashMovementModal';
@@ -30,6 +31,11 @@ import { generarPdfComprobanteTesoreria } from '../../services/pdf/treasuryRecei
 import { generarPdfDocumentoSoporte } from '../../services/pdf/supportDocPdf';
 import { generarPdfReporteIngresosRapidos } from '../../services/pdf/quickIncomeReportPdf';
 import { generarPdfReporteGastosAdministrativos, ItemGastoAdministrativo } from '../../services/pdf/adminExpensesReportPdf';
+import {
+  calcularResumenCajaMenor,
+  calcularSaldoCuentaAsientos,
+  consolidarGastosYComprasPagadas,
+} from '../../services/accounting/treasuryBalances';
 import { FONDO_CAJA_MENOR_INICIAL } from '../../db/initialData';
 import { GastoCajaMenor, MovimientoTesoreria, Tercero } from '../../types';
 
@@ -48,6 +54,7 @@ export const TreasuryView: React.FC = () => {
   const { 
     asientos = [],
     movimientosTesoreria = [], 
+    compras = [],
     ventasRapidas = [],
     documentosSoporte = [],
     terceros = [],
@@ -63,6 +70,7 @@ export const TreasuryView: React.FC = () => {
   const [tipoModal, setTipoModal] = useState<'RECIBO_CAJA' | 'COMPROBANTE_EGRESO'>('RECIBO_CAJA');
   const [cuentaModalInicial, setCuentaModalInicial] = useState<'110505' | '111005' | '110510'>('111005');
   const [esGastoAdminModal, setEsGastoAdminModal] = useState(false);
+  const [movimientoEditando, setMovimientoEditando] = useState<MovimientoTesoreria | null>(null);
   const [busqueda, setBusqueda] = useState('');
   const [soporteSeleccionado, setSoporteSeleccionado] = useState<{ url: string; nombre: string } | null>(null);
   const [generandoPdf, setGenerandoPdf] = useState(false);
@@ -82,48 +90,20 @@ export const TreasuryView: React.FC = () => {
   const [dsDocumentoProv, setDsDocumentoProv] = useState('');
   const [dsReteFuentePct, setDsReteFuentePct] = useState<number>(0);
 
-  // Cálculo dinámico y en tiempo real de saldos conectando Asientos Contables reales
-  const calcularSaldoRealCuenta = (codigoPrefix: string) => {
-    let saldo = 0;
-    (asientos || []).forEach(a => {
-      (a.lineas || []).forEach(l => {
-        if (l.cuentaCodigo && l.cuentaCodigo.startsWith(codigoPrefix)) {
-          saldo += (Number(l.debito) || 0) - (Number(l.credito) || 0);
-        }
-      });
-    });
+  // Cálculo dinámico y en tiempo real de saldos conectando exclusivamente Asientos Contables reales
+  const saldoCajaGeneralReal = calcularSaldoCuentaAsientos(asientos, '110505');
+  const saldoBancosReal = calcularSaldoCuentaAsientos(asientos, '111005');
 
-    if (saldo === 0) {
-      const saldoMovs = (movimientosTesoreria || [])
-        .filter(m => m.cuentaBancariaOCaja && m.cuentaBancariaOCaja.startsWith(codigoPrefix))
-        .reduce((acc, m) => acc + (m.tipo === 'RECIBO_CAJA' ? Number(m.valor) : -Number(m.valor)), 0);
-      if (saldoMovs !== 0) return saldoMovs;
-    }
-
-    return saldo;
-  };
-
-  const saldoCajaGeneralReal = calcularSaldoRealCuenta('110505');
-  const saldoBancosReal = calcularSaldoRealCuenta('111005');
-
-  // Cálculos reales de Caja Menor (110510): integra apertura contable, traslados, ingresos rápidos, egresos directos y vales pendientes
-  const fondoConfigurado = Boolean(fondoCajaMenor && fondoCajaMenor.montoFijo > 0 && fondoCajaMenor.responsableNombre);
-  const valesPendientes = gastosCajaMenor.filter(g => g.estado === 'PENDIENTE_REEMBOLSO');
-  const totalGastadoPendiente = valesPendientes.reduce((acc, g) => acc + g.valor, 0);
-  const saldoContable110510 = calcularSaldoRealCuenta('110510');
-  const tieneAperturaContableCajaMenor = (asientos || []).some(a =>
-    (a.lineas || []).some(l => l.cuentaCodigo === '110510' && Number(l.debito) > 0 && a.id.startsWith('asiento-cajamenor-apert-'))
-  );
-  const baseCajaMenorSinAperturaContable = !tieneAperturaContableCajaMenor && fondoConfigurado
-    ? (fondoCajaMenor?.montoFijo || 0)
-    : 0;
-  const saldoDisponibleCajaMenor = Math.max(
-    0,
-    saldoContable110510 + baseCajaMenorSinAperturaContable - totalGastadoPendiente
-  );
-  const porcentajeConsumo = fondoConfigurado
-    ? Math.min(100, (totalGastadoPendiente / fondoCajaMenor.montoFijo) * 100)
-    : 0;
+  // Cálculos reales de Caja Menor (110510): deriva 100% de asientos en 110510 menos vales pendientes (sin doble conteo)
+  const {
+    fondoConfigurado,
+    valesPendientes,
+    totalValesPendientes: totalGastadoPendiente,
+    saldoContable110510,
+    saldoDisponibleCajaMenor,
+    fondoSinFondeoContable,
+    porcentajeConsumo,
+  } = calcularResumenCajaMenor({ asientos, gastosCajaMenor, fondoCajaMenor });
 
   // Cálculos de Ingresos Rápidos / Participación (%)
   const totalBaseReferencia = ventasRapidas.reduce((acc, v) => acc + (v.valorBaseVenta ?? v.total), 0);
@@ -143,54 +123,27 @@ export const TreasuryView: React.FC = () => {
     cuenta: '110505' | '111005' | '110510' = tipo === 'RECIBO_CAJA' ? '110505' : '111005',
     esGastoAdmin = false
   ) => {
+    setMovimientoEditando(null);
     setTipoModal(tipo);
     setCuentaModalInicial(cuenta);
     setEsGastoAdminModal(esGastoAdmin);
     setModalAbierto(true);
   };
 
-  // Consolidado en tiempo real de Gastos Administrativos (Clase 51/52) pagados desde Caja General, Bancos o Caja Menor
-  const gastosAdminMovs: ItemGastoAdministrativo[] = movimientosTesoreria
-    .filter(
-      (m) =>
-        m.tipo === 'COMPROBANTE_EGRESO' &&
-        (m.cuentaContrapartida?.startsWith('51') || m.cuentaContrapartida?.startsWith('52'))
-    )
-    .map((m) => ({
-      comprobante: m.consecutivoTipo || `CE-${m.numero}`,
-      fecha: m.fecha,
-      origenCuenta: m.cuentaBancariaOCaja || '110505',
-      origenLabel:
-        m.cuentaBancariaOCaja === '110505'
-          ? 'Caja General (110505)'
-          : m.cuentaBancariaOCaja === '111005'
-          ? 'Bancos (111005)'
-          : 'Caja Menor (110510)',
-      cuentaPuc: m.cuentaContrapartida || '519595',
-      beneficiario: m.terceroNombre,
-      tarjetaProfesional: m.tarjetaProfesional,
-      concepto: m.concepto,
-      valor: m.valor,
-      valorRetefuente: m.valorRetefuente,
-    }));
+  const abrirEdicionMovimiento = (mov: MovimientoTesoreria) => {
+    setMovimientoEditando(mov);
+    setTipoModal(mov.tipo);
+    setCuentaModalInicial((mov.cuentaBancariaOCaja as '110505' | '111005' | '110510') || '110505');
+    setEsGastoAdminModal(Boolean(mov.cuentaContrapartida?.startsWith('51') || mov.cuentaContrapartida?.startsWith('52')));
+    setModalAbierto(true);
+  };
 
-  const gastosAdminCajaMenor: ItemGastoAdministrativo[] = gastosCajaMenor
-    .filter((g) => g.cuentaGastoPuc?.startsWith('51') || g.cuentaGastoPuc?.startsWith('52'))
-    .map((g) => ({
-      comprobante: `VCM-${g.numeroVale}`,
-      fecha: g.fecha,
-      origenCuenta: '110510',
-      origenLabel: 'Caja Menor (110510)',
-      cuentaPuc: g.cuentaGastoPuc || '519530',
-      beneficiario: g.proveedor,
-      tarjetaProfesional: g.tarjetaProfesional,
-      concepto: g.concepto,
-      valor: g.valor,
-    }));
-
-  const gastosAdministrativos: ItemGastoAdministrativo[] = [...gastosAdminMovs, ...gastosAdminCajaMenor].sort(
-    (a, b) => (b.fecha || '').localeCompare(a.fecha || '')
-  );
+  // Consolidado en tiempo real de Gastos Administrativos (51xx/52xx), Costos (61xx) y Compras Pagadas
+  const gastosAdministrativos: ItemGastoAdministrativo[] = consolidarGastosYComprasPagadas({
+    movimientosTesoreria,
+    gastosCajaMenor,
+    compras,
+  });
 
   const totalGastosAdmin = gastosAdministrativos.reduce((acc, g) => acc + g.valor, 0);
   const totalGastosDesdeCajaGeneral = gastosAdministrativos
@@ -229,7 +182,13 @@ export const TreasuryView: React.FC = () => {
   const handleDescargarPlanillaPdf = async () => {
     try {
       setGenerandoPdf(true);
-      const doc = await generarPdfPlanillaCajaMenor(empresa, fondoCajaMenor, gastosCajaMenor);
+      const doc = await generarPdfPlanillaCajaMenor(
+        empresa,
+        fondoCajaMenor,
+        gastosCajaMenor,
+        undefined,
+        saldoContable110510
+      );
       doc.save(`Planilla_Caja_Menor_${empresa.sigla}_${new Date().toISOString().slice(0, 10)}.pdf`);
     } catch (err) {
       console.error('Error generando planilla de caja menor:', err);
@@ -511,11 +470,13 @@ export const TreasuryView: React.FC = () => {
               ${saldoDisponibleCajaMenor.toLocaleString('es-CO', { minimumFractionDigits: 2 })}
             </div>
             <p className="text-[10px] text-slate-500 mt-0.5 truncate">
-              {fondoConfigurado
-                ? `Fondo: $${fondoCajaMenor.montoFijo.toLocaleString('es-CO')} (${fondoCajaMenor.responsableNombre})`
-                : saldoDisponibleCajaMenor > 0
-                  ? 'Saldo operativo activo (Ingresos % / Traslados)'
-                  : 'Fondo rotatorio sin aperturar'}
+              {fondoSinFondeoContable
+                ? `Fondo autorizado $${fondoCajaMenor.montoFijo.toLocaleString('es-CO')} sin traslado contable en 110510`
+                : fondoConfigurado
+                  ? `Autorizado: $${fondoCajaMenor.montoFijo.toLocaleString('es-CO')} · En libros 110510: $${saldoContable110510.toLocaleString('es-CO')}`
+                  : saldoDisponibleCajaMenor > 0
+                    ? 'Saldo operativo activo en libros (110510)'
+                    : 'Fondo rotatorio sin fondear'}
             </p>
           </div>
           <div className="flex flex-col gap-1.5 shrink-0">
@@ -639,6 +600,15 @@ export const TreasuryView: React.FC = () => {
                               </button>
                             )}
                             <button
+                              type="button"
+                              onClick={() => abrirEdicionMovimiento(m)}
+                              className="p-1 text-slate-500 hover:text-[#0F5132] rounded transition cursor-pointer"
+                              title="Editar titular, concepto, fecha o clasificación contable"
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
                               onClick={() => {
                                 if (window.confirm(`¿Deseas anular/revertir el movimiento ${docLabel} por $${m.valor.toLocaleString('es-CO')}?\nEsto eliminará también su asiento contable y restaurará los saldos anteriores.`)) {
                                   eliminarMovimientoTesoreria(m.id);
@@ -1034,16 +1004,20 @@ export const TreasuryView: React.FC = () => {
           ========================================================= */}
       {tabActivo === 'caja_menor' && (
         <div className="space-y-4">
-          {!fondoConfigurado && (
+          {(!fondoConfigurado || fondoSinFondeoContable) && (
             <div className="p-4 rounded-[5px] bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
                 <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-xs font-bold text-amber-950 uppercase tracking-wide">
-                    Fondo de Caja Menor Sin Aperturar
+                    {fondoSinFondeoContable
+                      ? 'Fondo Autorizado Sin Traslado Contable en 110510'
+                      : 'Fondo de Caja Menor Sin Aperturar'}
                   </h4>
                   <p className="text-[11px] text-amber-900 mt-0.5">
-                    Configura el monto fijo y el custodio responsable antes de registrar vales de gasto en efectivo.
+                    {fondoSinFondeoContable
+                      ? `Autorizaste un fondo de $${fondoCajaMenor.montoFijo.toLocaleString('es-CO')}, pero aún no tiene asiento de traslado en la cuenta 110510. Transfiere el dinero desde Caja General o Bancos para evitar saldos fantasma.`
+                      : 'Configura el monto fijo y el custodio responsable antes de registrar vales de gasto en efectivo.'}
                   </p>
                 </div>
               </div>
@@ -1052,7 +1026,7 @@ export const TreasuryView: React.FC = () => {
                 className="px-3.5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold rounded-[4px] text-xs flex items-center gap-1.5 shrink-0"
               >
                 <Settings className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Aperturar Fondo Ahora</span>
+                <span>{fondoSinFondeoContable ? 'Fondear Desde Caja/Bancos' : 'Aperturar Fondo Ahora'}</span>
               </button>
             </div>
           )}
@@ -1147,10 +1121,10 @@ export const TreasuryView: React.FC = () => {
             </div>
             <div className="bg-white p-4">
               <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Disponible Efectivo</span>
-              <div className={`text-xl font-bold font-mono tabular-nums mt-1${saldoDisponibleCajaMenor < 50000 ? 'text-rose-700' : 'text-[#0F5132]'}`}>
+              <div className={`text-xl font-bold font-mono tabular-nums mt-1 ${saldoDisponibleCajaMenor < 50000 ? 'text-rose-700' : 'text-[#0F5132]'}`}>
                 ${saldoDisponibleCajaMenor.toLocaleString('es-CO')}
               </div>
-              <span className="text-[10px] text-slate-500 mt-0.5 block">Incluye POS en 110510</span>
+              <span className="text-[10px] text-slate-500 mt-0.5 block">En libros 110510: ${saldoContable110510.toLocaleString('es-CO')}</span>
             </div>
             <div className="bg-white p-4">
               <div className="flex justify-between items-center">
@@ -1159,7 +1133,7 @@ export const TreasuryView: React.FC = () => {
               </div>
               <div className="w-full bg-[#EFECE6] rounded-full h-2 mt-2 overflow-hidden">
                 <div
-                  className={`h-2 rounded-full${porcentajeConsumo > 80 ? 'bg-rose-500' : porcentajeConsumo > 50 ? 'bg-amber-500' : 'bg-[#0F5132]'}`}
+                  className={`h-2 rounded-full ${porcentajeConsumo > 80 ? 'bg-rose-500' : porcentajeConsumo > 50 ? 'bg-amber-500' : 'bg-[#0F5132]'}`}
                   style={{ width: `${porcentajeConsumo}%` }}
                 />
               </div>
@@ -1280,10 +1254,14 @@ export const TreasuryView: React.FC = () => {
       {/* MODAL 1: CLASIFICADOR INTELIGENTE DE ENTRADAS / EGRESOS */}
       <CashMovementModal
         isOpen={modalAbierto}
-        onClose={() => setModalAbierto(false)}
+        onClose={() => {
+          setModalAbierto(false);
+          setMovimientoEditando(null);
+        }}
         tipoInicial={tipoModal}
         cuentaInicial={cuentaModalInicial}
         esGastoAdminInicial={esGastoAdminModal}
+        movimientoEditar={movimientoEditando}
       />
 
       {/* MODAL 2: REGISTRAR VALE DE CAJA MENOR */}

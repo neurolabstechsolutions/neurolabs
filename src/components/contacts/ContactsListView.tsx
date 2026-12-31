@@ -1,17 +1,36 @@
 import React, { useState } from 'react';
-import { Users, Plus, Search, Edit2, Trash2, Mail, Phone, MapPin, Building2, User } from 'lucide-react';
+import { Users, Plus, Search, Edit2, Trash2, Mail, Phone, MapPin, Building2, User, Download } from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { Tercero } from '../../types';
 import { ContactModal } from './ContactModal';
+import { generarPdfReporteClientes } from '../../services/pdf/catalogReportsPdf';
 
 export const ContactsListView: React.FC = () => {
   const { state, guardarTercero, eliminarTercero } = useAppStore();
-  const { terceros } = state;
+  const { terceros, facturas = [], empresa } = state;
 
   const [busqueda, setBusqueda] = useState('');
   const [filtroTipo, setFiltroTipo] = useState<'TODOS' | 'CLIENTES' | 'PROVEEDORES'>('TODOS');
   const [modalAbierto, setModalAbierto] = useState(false);
   const [terceroEditando, setTerceroEditando] = useState<Tercero | null>(null);
+  const [descargandoPdf, setDescargandoPdf] = useState(false);
+
+  const totalClientes = terceros.filter(t => t.esCliente).length;
+  const totalProveedores = terceros.filter(t => t.esProveedor).length;
+  const carteraClientes = facturas.reduce((acc, f) => acc + (Number(f.saldoPendiente) || 0), 0);
+
+  const handleDescargarReporteClientes = async () => {
+    try {
+      setDescargandoPdf(true);
+      const doc = await generarPdfReporteClientes(empresa, terceros, facturas);
+      doc.save(`Reporte_Clientes_Cartera_${empresa.sigla}_${new Date().toISOString().slice(0, 10)}.pdf`);
+    } catch (err) {
+      console.error('Error generando reporte PDF de clientes:', err);
+      alert('No se pudo generar el reporte PDF de clientes.');
+    } finally {
+      setDescargandoPdf(false);
+    }
+  };
 
   const tercerosFiltrados = terceros.filter(t => {
     const coincideTexto =
@@ -46,6 +65,26 @@ export const ContactsListView: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      {/* Franja Resumen de Clientes y Proveedores */}
+      <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-2 lg:grid-cols-4 gap-px">
+        <div className="bg-white p-3.5">
+          <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">Total Terceros</span>
+          <div className="text-lg font-bold font-mono text-slate-900 mt-0.5">{terceros.length}</div>
+        </div>
+        <div className="bg-white p-3.5">
+          <span className="text-[10px] font-mono font-bold text-[#0F5132] uppercase tracking-wider">Clientes Empresa</span>
+          <div className="text-lg font-bold font-mono text-[#0F5132] mt-0.5">{totalClientes}</div>
+        </div>
+        <div className="bg-white p-3.5">
+          <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">Proveedores</span>
+          <div className="text-lg font-bold font-mono text-slate-900 mt-0.5">{totalProveedores}</div>
+        </div>
+        <div className="bg-white p-3.5">
+          <span className="text-[10px] font-mono font-bold text-amber-800 uppercase tracking-wider">Cartera por Cobrar</span>
+          <div className="text-lg font-bold font-mono text-amber-800 mt-0.5">${carteraClientes.toLocaleString('es-CO')}</div>
+        </div>
+      </div>
+
       {/* Barra de Acciones */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 flex-1 max-w-md">
@@ -65,18 +104,30 @@ export const ContactsListView: React.FC = () => {
             className="px-3 py-2 bg-white border border-[#D3CEC3] rounded-[4px] text-xs text-slate-700 focus:outline-none focus:border-slate-900"
           >
             <option value="TODOS">Todos ({terceros.length})</option>
-            <option value="CLIENTES">Clientes ({terceros.filter(t => t.esCliente).length})</option>
-            <option value="PROVEEDORES">Proveedores ({terceros.filter(t => t.esProveedor).length})</option>
+            <option value="CLIENTES">Clientes ({totalClientes})</option>
+            <option value="PROVEEDORES">Proveedores ({totalProveedores})</option>
           </select>
         </div>
 
-        <button
-          onClick={abrirNuevo}
-          className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold flex items-center justify-center gap-2 transition"
-        >
-          <Plus className="w-4 h-4 text-white" />
-          <span>Registrar Tercero</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleDescargarReporteClientes}
+            disabled={descargandoPdf}
+            className="px-3.5 py-2 bg-white hover:bg-[#EFECE6] text-slate-800 border border-[#D3CEC3] rounded-[4px] text-xs font-bold flex items-center justify-center gap-1.5 transition disabled:opacity-50 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5 text-[#0F5132]" />
+            <span>{descargandoPdf ? 'Generando...' : 'Reporte PDF Clientes'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={abrirNuevo}
+            className="px-4 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <Plus className="w-4 h-4 text-white" />
+            <span>Registrar Cliente / Tercero</span>
+          </button>
+        </div>
       </div>
 
       {/* Grid de Tarjetas de Terceros */}

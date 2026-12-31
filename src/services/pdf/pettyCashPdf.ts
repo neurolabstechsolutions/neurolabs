@@ -14,7 +14,8 @@ export async function generarPdfPlanillaCajaMenor(
   empresa: Empresa,
   fondo: FondoCajaMenor,
   gastos: GastoCajaMenor[],
-  tituloPeriodo?: string
+  tituloPeriodo?: string,
+  saldoContable110510?: number
 ): Promise<jsPDF> {
   const doc = new jsPDF({
     orientation: 'portrait',
@@ -30,38 +31,41 @@ export async function generarPdfPlanillaCajaMenor(
     titulo: 'PLANILLA DE ARQUEO Y LEGALIZACIÓN DE CAJA MENOR',
     subtitulo:
       tituloPeriodo ||
-      `Responsable: ${fondo.responsableNombre} • Cuenta PUC ${fondo.cuentaPuc} • Corte ${new Date().toLocaleDateString('es-CO')}`,
+      `Responsable: ${fondo.responsableNombre || 'Custodio Caja Menor'} • Cuenta PUC ${fondo.cuentaPuc} • Corte ${new Date().toLocaleDateString('es-CO')}`,
     codigoDoc: `CM-${fondo.cuentaPuc}`,
     dependencia: 'CAJA MENOR',
   });
 
-  const totalGastado = gastos.reduce((acc, curr) => acc + curr.valor, 0);
-  const saldoDisponible = Math.max(0, fondo.montoFijo - totalGastado);
+  const valesPendientes = gastos.filter((g) => g.estado === 'PENDIENTE_REEMBOLSO');
+  const totalPorReembolsar = valesPendientes.reduce((acc, curr) => acc + (Number(curr.valor) || 0), 0);
+  const baseFondoReal =
+    typeof saldoContable110510 === 'number' ? saldoContable110510 : fondo.montoFijo;
+  const saldoDisponible = Math.max(0, baseFondoReal - totalPorReembolsar);
 
   curY = drawExecutiveKpis(doc, curY, [
     {
-      label: 'Fondo Fijo Asignado',
-      value: `$${fondo.montoFijo.toLocaleString('es-CO')}`,
-      sublabel: 'Monto fijo autorizado',
+      label: typeof saldoContable110510 === 'number' ? 'Saldo Contable 110510' : 'Fondo Fijo Asignado',
+      value: `$${baseFondoReal.toLocaleString('es-CO')}`,
+      sublabel: fondo.montoFijo > 0 ? `Fondo autorizado: $${fondo.montoFijo.toLocaleString('es-CO')}` : 'Saldo real en libros',
       accent: 'navy',
     },
     {
-      label: 'Total Gastado en Vales',
-      value: `$${totalGastado.toLocaleString('es-CO')}`,
-      sublabel: `${gastos.length} vales registrados`,
+      label: 'Vales por Reembolsar',
+      value: `$${totalPorReembolsar.toLocaleString('es-CO')}`,
+      sublabel: `${valesPendientes.length} pendientes (${gastos.length} total)`,
       accent: 'amber',
     },
     {
       label: 'Saldo Disponible Efectivo',
       value: `$${saldoDisponible.toLocaleString('es-CO')}`,
-      sublabel: saldoDisponible > 0 ? 'Remanente en caja' : 'Fondo por reponer',
+      sublabel: saldoDisponible > 0 ? 'Remanente real en caja' : 'Fondo por reponer',
       accent: 'emerald',
     },
     {
       label: 'Estado Legalización',
-      value: totalGastado > 0 ? 'Por Reembolsar' : 'Fondo al 100%',
-      sublabel: `${((totalGastado / (fondo.montoFijo || 1)) * 100).toFixed(1)}% consumido`,
-      accent: totalGastado > 0 ? 'amber' : 'emerald',
+      value: totalPorReembolsar > 0 ? 'Por Reembolsar' : 'Fondo al 100%',
+      sublabel: `${((totalPorReembolsar / (baseFondoReal || 1)) * 100).toFixed(1)}% consumido`,
+      accent: totalPorReembolsar > 0 ? 'amber' : 'emerald',
     },
   ]);
 
@@ -69,7 +73,7 @@ export async function generarPdfPlanillaCajaMenor(
     `Vale #${g.numeroVale}`,
     g.fecha,
     g.proveedor,
-    g.concepto,
+    `${g.concepto} [${g.estado === 'PENDIENTE_REEMBOLSO' ? 'Pendiente' : 'Legalizado'}]`,
     g.cuentaGastoPuc,
     g.soporteUrl ? 'Sí (Adjunto)' : 'No',
     `$${g.valor.toLocaleString('es-CO')}`,
@@ -80,7 +84,7 @@ export async function generarPdfPlanillaCajaMenor(
     startY: curY,
     head: [['Vale No.', 'Fecha', 'Proveedor / Tercero', 'Concepto del Gasto', 'PUC', 'Soporte', 'Valor ($ COP)']],
     body: tableData,
-    foot: [['', '', 'TOTAL GASTOS A REEMBOLSAR', '', '', `${gastos.length} vales`, `$${totalGastado.toLocaleString('es-CO')}`]],
+    foot: [['', '', 'TOTAL PENDIENTE POR REEMBOLSAR', '', '', `${valesPendientes.length} pendientes`, `$${totalPorReembolsar.toLocaleString('es-CO')}`]],
     styles: { ...EXEC_TABLE_STYLES.styles, fontSize: 7.4, cellPadding: 2.8 },
     columnStyles: {
       0: { halign: 'center', cellWidth: 20, fontStyle: 'bold' },
@@ -116,14 +120,14 @@ export async function generarPdfPlanillaCajaMenor(
     { maxWidth: contentWidth - 9 }
   );
   doc.text(
-    `Valor total a reembolsar a la Caja Menor: $${totalGastado.toLocaleString('es-CO')} COP con cargo a Bancos Nacionales (Cuenta 111005).`,
+    `Valor pendiente por reembolsar a la Caja Menor: $${totalPorReembolsar.toLocaleString('es-CO')} COP (Saldo disponible actual: $${saldoDisponible.toLocaleString('es-CO')} COP).`,
     marginX + 5,
     finalY + 18,
     { maxWidth: contentWidth - 9 }
   );
 
   drawExecutiveSignatures(doc, finalY + 24, [
-    { cargo: fondo.responsableNombre.toUpperCase(), nombre: 'Custodio de Caja Menor', detalle: 'Entrega de cuentas y vales' },
+    { cargo: (fondo.responsableNombre || 'CUSTODIO CAJA MENOR').toUpperCase(), nombre: 'Custodio de Caja Menor', detalle: 'Entrega de cuentas y vales' },
     { cargo: 'REVISIÓN Y CONTROL CONTABLE', nombre: empresa.razonSocial, detalle: 'Aprobación de reembolso' },
   ]);
 
