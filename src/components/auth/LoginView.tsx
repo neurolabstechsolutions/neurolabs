@@ -142,7 +142,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
             </div>
           </div>
           <span className="px-2 py-0.5 rounded-[4px] bg-[#FAF9F6] text-[#0F5132] font-mono text-[10px] font-bold border border-[#E6E3DC] shrink-0">
-            v3.5.5
+            v3.5.6
           </span>
         </div>
 
@@ -311,7 +311,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
         <div className="px-6 sm:px-10 py-4 border-t border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between text-[11px] text-slate-500">
           <span className="font-mono">TLS 1.3 · DIAN UBL 2.1</span>
           <span className="font-mono font-bold text-[#0F5132]">
-            v3.5.5 · Edición Ejecutiva
+            v3.5.6 · Edición Ejecutiva
           </span>
         </div>
       </div>

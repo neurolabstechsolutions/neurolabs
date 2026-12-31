@@ -50,6 +50,8 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
 
   const montoFaltanteFondeo = Math.max(0, (Number(montoFijo) || 0) - saldoContable110510);
   const montoExcedente = Math.max(0, saldoContable110510 - (Number(montoFijo) || 0));
+  const saldoOrigenSeleccionado = cuentaBancoOrigen === '110505' ? saldoCajaGeneral : saldoBancos;
+  const fondeoSuperaOrigen = generarAperturaContable && montoFaltanteFondeo > saldoOrigenSeleccionado;
   const cuentasBancos = puc.filter(c => c.codigo.startsWith('1110') && c.permiteMovimiento);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -60,6 +62,14 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
     }
     if (!responsableNombre.trim()) {
       alert('Por favor indica el nombre completo de la persona custodio/responsable.');
+      return;
+    }
+    if (
+      fondeoSuperaOrigen &&
+      !window.confirm(
+        `El traslado a Caja Menor ($${montoFaltanteFondeo.toLocaleString('es-CO')}) supera el saldo real disponible en ${cuentaBancoOrigen} ($${saldoOrigenSeleccionado.toLocaleString('es-CO')}) y la dejará en negativo. ¿Deseas continuar de todos modos?`
+      )
+    ) {
       return;
     }
 
@@ -254,6 +264,11 @@ export const PettyCashConfigModal: React.FC<PettyCashConfigModalProps> = ({
                           </option>
                         ))}
                     </select>
+                    {fondeoSuperaOrigen && (
+                      <p className="text-[11px] text-rose-700 font-semibold mt-1">
+                        Saldo insuficiente en {cuentaBancoOrigen} (${saldoOrigenSeleccionado.toLocaleString('es-CO')}): trasladar ${montoFaltanteFondeo.toLocaleString('es-CO')} dejaría esa cuenta en negativo.
+                      </p>
+                    )}
                   </div>
                 )}
               </>

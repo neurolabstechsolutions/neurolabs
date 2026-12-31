@@ -20,7 +20,8 @@ import {
   Printer,
   CheckCircle2,
   AlertTriangle,
-  Pencil
+  Pencil,
+  ArrowLeftRight
 } from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { CashMovementModal } from './CashMovementModal';
@@ -35,6 +36,7 @@ import {
   calcularResumenCajaMenor,
   calcularSaldoCuentaAsientos,
   consolidarGastosYComprasPagadas,
+  construirResumenEfectivoReal,
   construirTrazabilidadCajaMenor,
 } from '../../services/accounting/treasuryBalances';
 import { FONDO_CAJA_MENOR_INICIAL } from '../../db/initialData';
@@ -47,6 +49,7 @@ export const TreasuryView: React.FC = () => {
     legalizarYReembolsarCajaMenor,
     sincronizarFondoCajaMenorConSaldoReal,
     devolverExcedenteCajaMenor,
+    reubicarEfectivoEntreCajas,
     registrarVentaRapida,
     eliminarVentaRapida,
     eliminarMovimientoTesoreria,
@@ -66,7 +69,7 @@ export const TreasuryView: React.FC = () => {
     fondoCajaMenor = FONDO_CAJA_MENOR_INICIAL 
   } = state;
 
-  const [tabActivo, setTabActivo] = useState<'movimientos' | 'menudeo' | 'gastos_admin' | 'caja_menor'>('movimientos');
+  const [tabActivo, setTabActivo] = useState<'control_efectivo' | 'movimientos' | 'menudeo' | 'gastos_admin' | 'caja_menor'>('movimientos');
   const [modalAbierto, setModalAbierto] = useState(false);
   const [modalGastoAbierto, setModalGastoAbierto] = useState(false);
   const [modalConfigFondoAbierto, setModalConfigFondoAbierto] = useState(false);
@@ -79,13 +82,14 @@ export const TreasuryView: React.FC = () => {
   const [generandoPdf, setGenerandoPdf] = useState(false);
   const [reembolsando, setReembolsando] = useState(false);
   const [cuentaReembolso, setCuentaReembolso] = useState<'111005' | '110505'>('111005');
+  const [montoObjetivoReubicar, setMontoObjetivoReubicar] = useState<number>(300000);
 
   // Estado formulario Ingresos Rápidos / Participación (%) - Solo Reporte Interno
   const [posConcepto, setPosConcepto] = useState('');
   const [posCantidad, setPosCantidad] = useState<number>(1);
   const [posValorUnitario, setPosValorUnitario] = useState<number>(0);
   const [posPorcentaje, setPosPorcentaje] = useState<number>(30);
-  const [posCuentaDestino, setPosCuentaDestino] = useState<'110505' | '110510'>('110510');
+  const [posCuentaDestino, setPosCuentaDestino] = useState<'110505' | '110510'>('110505');
   const [posCuentaIngreso, setPosCuentaIngreso] = useState<'429505' | '417515'>('429505');
 
   // Estado modal rápido de Documento Soporte desde Caja Menor
@@ -117,6 +121,13 @@ export const TreasuryView: React.FC = () => {
     asientos,
     movimientosTesoreria,
     ventasRapidas,
+  });
+
+  const resumenEfectivoReal = construirResumenEfectivoReal({
+    asientos,
+    movimientosTesoreria,
+    ventasRapidas,
+    gastosCajaMenor,
   });
 
   // Cálculos de Ingresos Rápidos / Participación (%)
@@ -364,6 +375,24 @@ export const TreasuryView: React.FC = () => {
 
           <button
             type="button"
+            onClick={() => setTabActivo('control_efectivo')}
+            className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer ${
+              tabActivo === 'control_efectivo'
+                ? 'bg-[#0F5132] text-white'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+            }`}
+          >
+            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Control Efectivo Real</span>
+            {resumenEfectivoReal.hayDesbalanceCajas && (
+              <span className="ml-0.5 px-1.5 py-0.2 rounded-[3px] font-mono text-[9.5px] bg-amber-100 text-amber-900 border border-amber-300 font-bold">
+                !
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
             onClick={() => setTabActivo('menudeo')}
             className={`px-3 py-1.5 rounded-[3px] font-bold transition flex items-center gap-1.5 cursor-pointer ${
  tabActivo === 'menudeo'
@@ -516,6 +545,438 @@ export const TreasuryView: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Franja Directa de Efectivo Real Consolidado (110505 + 110510) */}
+      <div className={`px-4 py-2.5 rounded-[5px] border flex flex-wrap items-center justify-between gap-2 text-[11px] ${
+        resumenEfectivoReal.hayDesbalanceCajas
+          ? 'bg-amber-50 border-amber-300 text-amber-950'
+          : 'bg-[#FAF9F6] border-[#E6E3DC] text-slate-700'
+      }`}>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>
+            Efectivo Real Total Hoy (110505 + 110510 − Vales):{' '}
+            <strong className="font-mono tabular-nums text-slate-900">
+              ${resumenEfectivoReal.efectivoRealDisponibleHoy.toLocaleString('es-CO')}
+            </strong>
+          </span>
+          <span className="text-slate-500">
+            Entró en efectivo (sin traslados):{' '}
+            <strong className="font-mono tabular-nums text-[#0F5132]">
+              ${resumenEfectivoReal.totalEntradasRealesExternas.toLocaleString('es-CO')}
+            </strong>
+          </span>
+          <span className="text-slate-500">
+            Gastado en efectivo:{' '}
+            <strong className="font-mono tabular-nums text-rose-700">
+              -${resumenEfectivoReal.totalGastosEfectivoConsolidado.toLocaleString('es-CO')}
+            </strong>
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setTabActivo('control_efectivo')}
+          className="px-2.5 py-1 rounded-[4px] bg-white hover:bg-[#EFECE6] text-[#0F5132] border border-[#D3CEC3] font-bold text-[10.5px] transition cursor-pointer shrink-0"
+        >
+          {resumenEfectivoReal.hayDesbalanceCajas ? 'Revisar Desbalance de Cajas →' : 'Ver Cuadre Directo →'}
+        </button>
+      </div>
+
+      {/* =========================================================
+          PESTAÑA CONTROL DE EFECTIVO REAL (110505 + 110510 SIN INFLACIÓN POR TRASLADOS)
+          ========================================================= */}
+      {tabActivo === 'control_efectivo' && (
+        <div className="space-y-4">
+          {resumenEfectivoReal.hayDesbalanceCajas && (
+            <div className="p-4 rounded-[5px] bg-amber-50 border border-amber-300 flex items-start gap-3">
+              <AlertTriangle className="w-5 h-5 text-amber-800 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h3 className="text-xs font-extrabold text-amber-950 uppercase tracking-wide">
+                  Desbalance Interno entre Caja General (110505) y Caja Menor (110510)
+                </h3>
+                <p className="text-[11px] text-amber-900 leading-relaxed">
+                  {resumenEfectivoReal.motivoDesbalance}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Ecuación Directa del Efectivo Real */}
+          <div className="bg-[#E6E3DC] border border-[#E6E3DC] rounded-[5px] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px">
+            <div className="bg-white p-4">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                1. Entró Realmente (Sin TR)
+              </span>
+              <div className="text-xl font-bold font-mono tabular-nums text-[#0F5132] mt-1">
+                ${resumenEfectivoReal.totalEntradasRealesExternas.toLocaleString('es-CO')}
+              </div>
+              <span className="text-[10px] text-slate-500 mt-0.5 block">
+                {resumenEfectivoReal.entradasReales.length} entradas · Bancos→Caja:{' '}
+                <span className="font-mono">
+                  {resumenEfectivoReal.totalNetoTrasladosBanco >= 0 ? '+' : '-'}$
+                  {Math.abs(resumenEfectivoReal.totalNetoTrasladosBanco).toLocaleString('es-CO')}
+                </span>
+              </span>
+            </div>
+
+            <div className="bg-white p-4">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                2. Se Gastó en Efectivo
+              </span>
+              <div className="text-xl font-bold font-mono tabular-nums text-rose-700 mt-1">
+                -${resumenEfectivoReal.totalGastosEfectivoConsolidado.toLocaleString('es-CO')}
+              </div>
+              <span className="text-[10px] text-slate-500 mt-0.5 block">
+                Directos CE: <span className="font-mono">${resumenEfectivoReal.totalGastosDirectosEfectivo.toLocaleString('es-CO')}</span> · Vales:{' '}
+                <span className="font-mono">${resumenEfectivoReal.totalValesPendientes.toLocaleString('es-CO')}</span>
+              </span>
+            </div>
+
+            <div className="bg-white p-4">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                3. Efectivo Real Disponible Hoy
+              </span>
+              <div className={`text-xl font-bold font-mono tabular-nums mt-1 ${
+                resumenEfectivoReal.efectivoRealDisponibleHoy < 0 ? 'text-rose-700' : 'text-slate-900'
+              }`}>
+                ${resumenEfectivoReal.efectivoRealDisponibleHoy.toLocaleString('es-CO')}
+              </div>
+              <span className="text-[10px] text-slate-500 mt-0.5 block">
+                Suma exacta de 110505 + 110510 − Vales
+              </span>
+            </div>
+
+            <div className="bg-[#FAF9F6] p-4">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                Traslados Internos (No Suman)
+              </span>
+              <div className="text-xl font-bold font-mono tabular-nums text-slate-700 mt-1">
+                ${resumenEfectivoReal.totalTrasladosEntreCajas.toLocaleString('es-CO')}
+              </div>
+              <span className="text-[10px] text-slate-500 mt-0.5 block">
+                {resumenEfectivoReal.trasladosEntreCajas.length} movimientos entre 110505 ↔ 110510
+              </span>
+            </div>
+          </div>
+
+          {/* Asistente Directo de Distribución Real entre Caja General y Caja Menor */}
+          <div className="bg-white border border-[#E6E3DC] rounded-[5px] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE6] pb-3">
+              <div className="flex items-center gap-2">
+                <ArrowLeftRight className="w-4 h-4 text-[#0F5132]" />
+                <div>
+                  <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">
+                    Repartir Efectivo Real entre Caja General (110505) y Caja Menor (110510)
+                  </h3>
+                  <p className="text-[11px] text-slate-500">
+                    Reubica tu efectivo contable real (${resumenEfectivoReal.saldoContableTotal1105.toLocaleString('es-CO')}) sin inflar ni duplicar saldos
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {[0, 300000, 500000]
+                  .filter((v) => v <= Math.max(0, resumenEfectivoReal.saldoContableTotal1105))
+                  .map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setMontoObjetivoReubicar(preset)}
+                      className="px-2.5 py-1 rounded-[4px] bg-[#FAF9F6] hover:bg-[#EFECE6] border border-[#D3CEC3] text-slate-800 font-mono text-[10.5px] font-bold cursor-pointer"
+                    >
+                      Dejar ${preset.toLocaleString('es-CO')} en C. Menor
+                    </button>
+                  ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+              <div className="lg:col-span-4">
+                <label className="block font-bold text-slate-700 mb-1">
+                  ¿Cuánto dinero real debe quedar en Caja Menor (110510)?
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  max={Math.max(0, Math.round(resumenEfectivoReal.saldoContableTotal1105))}
+                  step={10000}
+                  value={montoObjetivoReubicar}
+                  onChange={(e) => setMontoObjetivoReubicar(Number(e.target.value))}
+                  className="w-full px-3 py-2 bg-[#FAF9F6] border border-[#D3CEC3] rounded-[4px] text-xs font-mono font-bold text-slate-900"
+                />
+              </div>
+
+              <div className="lg:col-span-5 grid grid-cols-2 gap-2 text-[11px] bg-[#FAF9F6] p-2.5 rounded-[4px] border border-[#E6E3DC]">
+                <div>
+                  <span className="text-slate-500 block text-[10px]">Nueva Caja Menor (110510)</span>
+                  <strong className="font-mono text-slate-900">
+                    ${Math.max(0, montoObjetivoReubicar || 0).toLocaleString('es-CO')}
+                  </strong>
+                </div>
+                <div className="border-l border-[#E6E3DC] pl-2">
+                  <span className="text-slate-500 block text-[10px]">Nueva Caja General (110505)</span>
+                  <strong className={`font-mono ${
+                    resumenEfectivoReal.saldoContableTotal1105 - (montoObjetivoReubicar || 0) < 0
+                      ? 'text-rose-700'
+                      : 'text-[#0F5132]'
+                  }`}>
+                    ${(resumenEfectivoReal.saldoContableTotal1105 - (montoObjetivoReubicar || 0)).toLocaleString('es-CO')}
+                  </strong>
+                </div>
+              </div>
+
+              <div className="lg:col-span-3">
+                <button
+                  type="button"
+                  disabled={
+                    resumenEfectivoReal.saldoContableTotal1105 <= 0 ||
+                    montoObjetivoReubicar < 0 ||
+                    montoObjetivoReubicar > resumenEfectivoReal.saldoContableTotal1105
+                  }
+                  onClick={() => {
+                    const obj = Math.round(Number(montoObjetivoReubicar) || 0);
+                    const res = reubicarEfectivoEntreCajas(obj);
+                    if (res) {
+                      alert(
+                        `Saldos cuadrados sin inflar efectivo:\n• Caja Menor (110510): $${res.objetivoCajaMenor.toLocaleString('es-CO')}\n• Caja General (110505): $${res.cajaGeneralResultante.toLocaleString('es-CO')}`
+                      );
+                    }
+                  }}
+                  className="w-full px-3 py-2 bg-[#0F5132] hover:bg-[#0B3D26] disabled:opacity-40 text-white font-bold rounded-[4px] text-xs transition cursor-pointer"
+                >
+                  Aplicar Reparto Real
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* 3 Tablas Directas: Entradas Reales | Traslados Internos (Posibles Infladores) | Gastos */}
+          <div className="overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white">
+            <div className="px-4 py-2.5 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
+              <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
+                A. Dinero Real Que Entró a Efectivo (110505 / 110510)
+              </h4>
+              <span className="font-mono font-bold text-[#0F5132]">
+                Total: ${resumenEfectivoReal.totalEntradasRealesExternas.toLocaleString('es-CO')}
+              </span>
+            </div>
+            <table className="w-full text-xs text-left border-collapse">
+              <thead className="bg-[#FAF9F6] text-slate-500 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
+                <tr>
+                  <th className="py-2 px-3.5">Comprobante</th>
+                  <th className="py-2 px-3.5">Fecha</th>
+                  <th className="py-2 px-3.5">Caja</th>
+                  <th className="py-2 px-3.5">Tercero / Socio</th>
+                  <th className="py-2 px-3.5">Concepto</th>
+                  <th className="py-2 px-3.5 text-right">Valor</th>
+                  <th className="py-2 px-3.5 text-center">Anular</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EFECE6]">
+                {resumenEfectivoReal.entradasReales.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="py-6 text-center text-slate-400">
+                      No hay entradas reales en efectivo registradas.
+                    </td>
+                  </tr>
+                ) : (
+                  resumenEfectivoReal.entradasReales.map((item) => (
+                    <tr key={`${item.asientoId}-${item.comprobante}`} className="hover:bg-[#FAF9F6]">
+                      <td className="py-2 px-3.5 font-mono font-bold text-slate-900">{item.comprobante}</td>
+                      <td className="py-2 px-3.5 font-mono text-slate-600">{item.fecha}</td>
+                      <td className="py-2 px-3.5 font-mono text-slate-700">{item.cuentaEfectivo}</td>
+                      <td className="py-2 px-3.5 font-semibold text-slate-900">{item.tercero}</td>
+                      <td className="py-2 px-3.5 text-slate-600 max-w-[240px] truncate" title={item.concepto}>{item.concepto}</td>
+                      <td className="py-2 px-3.5 text-right font-mono font-bold text-emerald-700">
+                        +${item.valor.toLocaleString('es-CO')}
+                      </td>
+                      <td className="py-2 px-3.5 text-center">
+                        {item.movimientoId ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (window.confirm(`¿Anular entrada ${item.comprobante} por $${item.valor.toLocaleString('es-CO')}?`)) {
+                                eliminarMovimientoTesoreria(item.movimientoId!);
+                              }
+                            }}
+                            className="p-1 text-slate-400 hover:text-rose-600 rounded cursor-pointer"
+                            title="Anular entrada"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        ) : item.ventaRapidaId ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (window.confirm(`¿Eliminar ingreso rápido ${item.comprobante} por $${item.valor.toLocaleString('es-CO')}?`)) {
+                                eliminarVentaRapida(item.ventaRapidaId!);
+                              }
+                            }}
+                            className="p-1 text-slate-400 hover:text-rose-600 rounded cursor-pointer"
+                            title="Eliminar ingreso rápido"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white">
+            <div className="px-4 py-2.5 border-b border-[#E6E3DC] bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
+                  B. Traslados Internos entre Cajas y Bancos (No Suman Dinero Nuevo)
+                </h4>
+                <p className="text-[10.5px] text-slate-500">
+                  Si ves traslados repetidos hacia 110510 aquí, anúlalos para quitar el saldo duplicado de Caja Menor
+                </p>
+              </div>
+              <span className="font-mono font-bold text-slate-700">
+                {resumenEfectivoReal.trasladosEntreCajas.length + resumenEfectivoReal.trasladosBancoCaja.length} traslados
+              </span>
+            </div>
+            <table className="w-full text-xs text-left border-collapse">
+              <thead className="bg-[#FAF9F6] text-slate-500 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
+                <tr>
+                  <th className="py-2 px-3.5">Comprobante</th>
+                  <th className="py-2 px-3.5">Fecha</th>
+                  <th className="py-2 px-3.5">Ruta</th>
+                  <th className="py-2 px-3.5">Concepto</th>
+                  <th className="py-2 px-3.5 text-right">Monto Movido</th>
+                  <th className="py-2 px-3.5 text-center">Anular</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EFECE6]">
+                {resumenEfectivoReal.trasladosEntreCajas.length === 0 && resumenEfectivoReal.trasladosBancoCaja.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="py-6 text-center text-slate-400">
+                      No hay traslados internos entre cajas ni retiros desde bancos.
+                    </td>
+                  </tr>
+                ) : (
+                  [...resumenEfectivoReal.trasladosEntreCajas, ...resumenEfectivoReal.trasladosBancoCaja].map((item) => (
+                    <tr key={`${item.asientoId}-${item.comprobante}`} className="hover:bg-[#FAF9F6]">
+                      <td className="py-2 px-3.5 font-mono font-bold text-slate-900">{item.comprobante}</td>
+                      <td className="py-2 px-3.5 font-mono text-slate-600">{item.fecha}</td>
+                      <td className="py-2 px-3.5 font-mono text-blue-800 font-semibold">{item.cuentaContrapartida}</td>
+                      <td className="py-2 px-3.5 text-slate-600 max-w-[280px] truncate" title={item.concepto}>
+                        {item.concepto}
+                      </td>
+                      <td className="py-2 px-3.5 text-right font-mono font-bold text-slate-800">
+                        ${item.valor.toLocaleString('es-CO')}
+                      </td>
+                      <td className="py-2 px-3.5 text-center">
+                        {item.movimientoId ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (
+                                window.confirm(
+                                  `¿Anular el traslado ${item.comprobante} por $${item.valor.toLocaleString('es-CO')}?\nEsto devolverá los saldos exactamente a como estaban antes de este traslado.`
+                                )
+                              ) {
+                                eliminarMovimientoTesoreria(item.movimientoId!);
+                              }
+                            }}
+                            className="p-1 text-slate-400 hover:text-rose-600 rounded cursor-pointer"
+                            title="Anular traslado duplicado"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="overflow-x-auto rounded-[5px] border border-[#E6E3DC] bg-white">
+            <div className="px-4 py-2.5 border-b border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between">
+              <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
+                C. Gastos y Vales Pagados con Efectivo (110505 / 110510)
+              </h4>
+              <span className="font-mono font-bold text-rose-700">
+                Total: -${resumenEfectivoReal.totalGastosEfectivoConsolidado.toLocaleString('es-CO')}
+              </span>
+            </div>
+            <table className="w-full text-xs text-left border-collapse">
+              <thead className="bg-[#FAF9F6] text-slate-500 uppercase text-[10px] font-bold border-b border-[#E6E3DC]">
+                <tr>
+                  <th className="py-2 px-3.5">Comprobante</th>
+                  <th className="py-2 px-3.5">Fecha</th>
+                  <th className="py-2 px-3.5">Salió de</th>
+                  <th className="py-2 px-3.5">Beneficiario</th>
+                  <th className="py-2 px-3.5">Concepto</th>
+                  <th className="py-2 px-3.5 text-right">Valor</th>
+                  <th className="py-2 px-3.5 text-center">Anular</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EFECE6]">
+                {resumenEfectivoReal.gastosEfectivo.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="py-6 text-center text-slate-400">
+                      No hay gastos en efectivo registrados.
+                    </td>
+                  </tr>
+                ) : (
+                  resumenEfectivoReal.gastosEfectivo.map((item) => (
+                    <tr key={`${item.id}-${item.comprobante}`} className="hover:bg-[#FAF9F6]">
+                      <td className="py-2 px-3.5 font-mono font-bold text-slate-900">{item.comprobante}</td>
+                      <td className="py-2 px-3.5 font-mono text-slate-600">{item.fecha}</td>
+                      <td className="py-2 px-3.5 font-mono text-slate-700">{item.cuentaEfectivo}</td>
+                      <td className="py-2 px-3.5 font-semibold text-slate-900">{item.tercero}</td>
+                      <td className="py-2 px-3.5 text-slate-600 max-w-[240px] truncate" title={item.concepto}>{item.concepto}</td>
+                      <td className="py-2 px-3.5 text-right font-mono font-bold text-rose-700">
+                        -${item.valor.toLocaleString('es-CO')}
+                      </td>
+                      <td className="py-2 px-3.5 text-center">
+                        {item.movimientoId ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (window.confirm(`¿Anular gasto ${item.comprobante} por $${item.valor.toLocaleString('es-CO')}?`)) {
+                                eliminarMovimientoTesoreria(item.movimientoId!);
+                              }
+                            }}
+                            className="p-1 text-slate-400 hover:text-rose-600 rounded cursor-pointer"
+                            title="Anular gasto directo"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        ) : item.gastoCajaMenorId ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (window.confirm(`¿Eliminar vale ${item.comprobante} por $${item.valor.toLocaleString('es-CO')}?`)) {
+                                eliminarGastoCajaMenor(item.gastoCajaMenorId!);
+                              }
+                            }}
+                            className="p-1 text-slate-400 hover:text-rose-600 rounded cursor-pointer"
+                            title="Eliminar vale"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {/* =========================================================
           PESTAÑA 1: HISTORIAL DE ENTRADAS, ACTAS Y EGRESOS
@@ -1050,21 +1511,21 @@ export const TreasuryView: React.FC = () => {
             </div>
           )}
 
-          {/* Banner de Cuadre Real cuando Fondeado en Libros 110510 != Monto Asignado */}
-          {fondoConfigurado && !fondoSinFondeoContable && Math.abs(diferenciaFondeoVsAsignado) >= 1 && (
+          {/* Banner de Cuadre Real cuando En Libros 110510 != Monto Asignado */}
+          {fondoConfigurado && !fondoSinFondeoContable && Math.abs(saldoContable110510 - fondoCajaMenor.montoFijo) >= 1 && (
             <div className="p-4 rounded-[5px] bg-[#FAF9F6] border border-[#D3CEC3] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
                 <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                    {diferenciaFondeoVsAsignado > 0
-                      ? `Diferencia Detectada: Fondeo Neto 110510 ($${fondeoNeto110510.toLocaleString('es-CO')}) supera el Monto Asignado ($${fondoCajaMenor.montoFijo.toLocaleString('es-CO')})`
-                      : `Fondeo Neto 110510 ($${fondeoNeto110510.toLocaleString('es-CO')}) es menor al Monto Asignado ($${fondoCajaMenor.montoFijo.toLocaleString('es-CO')})`}
+                    {saldoContable110510 > fondoCajaMenor.montoFijo
+                      ? `Diferencia Detectada: En Libros 110510 ($${saldoContable110510.toLocaleString('es-CO')}) supera el Monto Asignado ($${fondoCajaMenor.montoFijo.toLocaleString('es-CO')})`
+                      : `En Libros 110510 ($${saldoContable110510.toLocaleString('es-CO')}) es menor al Monto Asignado ($${fondoCajaMenor.montoFijo.toLocaleString('es-CO')})`}
                   </h4>
                   <p className="text-[11px] text-slate-600 mt-0.5">
-                    {diferenciaFondeoVsAsignado > 0
-                      ? `Existen traslados o ingresos rápidos a 110510 por $${diferenciaFondeoVsAsignado.toLocaleString('es-CO')} adicionales al fondo autorizado. Puedes ajustar el monto asignado al saldo real en libros o devolver el excedente a Caja General / Bancos.`
-                      : 'Puedes sincronizar el monto asignado con el saldo real en libros (110510) o completar el fondeo desde "Modificar Fondo".'}
+                    {saldoContable110510 > fondoCajaMenor.montoFijo
+                      ? `Existen $${(saldoContable110510 - fondoCajaMenor.montoFijo).toLocaleString('es-CO')} adicionales en 110510 respecto al monto asignado. Puedes igualar el asignado a ese saldo o devolver el excedente a Caja General.`
+                      : 'Esto ocurre cuando se han pagado gastos directos desde 110510 sin reponer, o puedes igualar el monto asignado al saldo actual en libros.'}
                   </p>
                 </div>
               </div>
@@ -1072,22 +1533,21 @@ export const TreasuryView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    const objetivo = saldoContable110510 > 0 ? saldoContable110510 : fondeoNeto110510;
-                    if (window.confirm(`¿Actualizar el Valor Asignado de Caja Menor a $${objetivo.toLocaleString('es-CO')} para reflejar el saldo real en libros (110510) sin duplicar movimientos?`)) {
-                      sincronizarFondoCajaMenorConSaldoReal(objetivo);
+                    if (window.confirm(`¿Actualizar el Valor Asignado de Caja Menor a $${saldoContable110510.toLocaleString('es-CO')} para igualar el saldo real en libros (110510)?`)) {
+                      sincronizarFondoCajaMenorConSaldoReal(saldoContable110510);
                     }
                   }}
                   className="px-3 py-1.5 bg-white hover:bg-[#EFECE6] text-slate-900 border border-[#D3CEC3] rounded-[4px] font-bold text-[11px] transition cursor-pointer"
                 >
-                  Igualar Asignado a Saldo Real (${(saldoContable110510 > 0 ? saldoContable110510 : fondeoNeto110510).toLocaleString('es-CO')})
+                  Igualar Asignado a Saldo Real (${saldoContable110510.toLocaleString('es-CO')})
                 </button>
-                {diferenciaFondeoVsAsignado > 0 && saldoContable110510 > fondoCajaMenor.montoFijo && (
+                {saldoContable110510 > fondoCajaMenor.montoFijo && (
                   <button
                     type="button"
                     onClick={() => {
-                      const excedente = Math.min(diferenciaFondeoVsAsignado, saldoContable110510 - fondoCajaMenor.montoFijo);
+                      const excedente = saldoContable110510 - fondoCajaMenor.montoFijo;
                       if (excedente <= 0) return;
-                      if (window.confirm(`¿Devolver el excedente de $${excedente.toLocaleString('es-CO')} desde Caja Menor (110510) hacia Caja General (110505)?\nEsto dejará En Libros 110510 en $${(saldoContable110510 - excedente).toLocaleString('es-CO')}.`)) {
+                      if (window.confirm(`¿Devolver el excedente de $${excedente.toLocaleString('es-CO')} desde Caja Menor (110510) hacia Caja General (110505)?\nEsto dejará En Libros 110510 en $${fondoCajaMenor.montoFijo.toLocaleString('es-CO')}.`)) {
                         devolverExcedenteCajaMenor('110505', excedente);
                       }
                     }}
@@ -1192,12 +1652,19 @@ export const TreasuryView: React.FC = () => {
             </div>
             <div className="bg-white p-4">
               <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Saldo Real Disponible</span>
-              <div className={`text-xl font-bold font-mono tabular-nums mt-1 ${saldoDisponibleCajaMenor < 50000 ? 'text-rose-700' : 'text-[#0F5132]'}`}>
-                ${saldoDisponibleCajaMenor.toLocaleString('es-CO')}
+              <div className={`text-xl font-bold font-mono tabular-nums mt-1 ${saldoContable110510 - totalGastadoPendiente < 50000 ? 'text-rose-700' : 'text-[#0F5132]'}`}>
+                {saldoContable110510 - totalGastadoPendiente < 0
+                  ? `-$${Math.abs(saldoContable110510 - totalGastadoPendiente).toLocaleString('es-CO')}`
+                  : `$${saldoDisponibleCajaMenor.toLocaleString('es-CO')}`}
               </div>
               <span className="text-[10px] text-slate-500 mt-0.5 block">
                 Libros 110510: <strong className="font-mono text-slate-700">${saldoContable110510.toLocaleString('es-CO')}</strong> − Vales: <strong className="font-mono text-slate-700">${totalGastadoPendiente.toLocaleString('es-CO')}</strong>
               </span>
+              {saldoContable110510 - totalGastadoPendiente < 0 && (
+                <span className="text-[10px] text-rose-700 font-semibold mt-0.5 block">
+                  Los vales superan los libros en ${Math.abs(saldoContable110510 - totalGastadoPendiente).toLocaleString('es-CO')} (requiere reembolso o revisión).
+                </span>
+              )}
             </div>
             <div className="bg-white p-4">
               <div className="flex justify-between items-center">

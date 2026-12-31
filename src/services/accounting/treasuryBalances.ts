@@ -110,7 +110,14 @@ export function construirTrazabilidadCajaMenor(params: {
 
     const mov =
       movPorAsiento.get(a.id) ||
-      (a.origenId ? movPorId.get(a.origenId) : undefined);
+      (a.origenId ? movPorId.get(a.origenId) : undefined) ||
+      movimientos.find(
+        (m) =>
+          m.fecha === a.fecha &&
+          Math.abs(Number(m.valor) - Math.abs(net110510)) < 1 &&
+          Boolean(m.terceroNombre) &&
+          a.concepto.includes(m.terceroNombre)
+      );
     const vr =
       vrPorAsiento.get(a.id) ||
       (a.origenId ? vrPorId.get(a.origenId) : undefined);
@@ -304,4 +311,307 @@ export function consolidarGastosYComprasPagadas(params: {
   return [...gastosAdminMovs, ...gastosAdminCajaMenor].sort((a, b) =>
     (b.fecha || '').localeCompare(a.fecha || '')
   );
+}
+
+export interface ItemFlujoEfectivoReal {
+  id: string;
+  asientoId: string;
+  movimientoId?: string;
+  ventaRapidaId?: string;
+  gastoCajaMenorId?: string;
+  fecha: string;
+  comprobante: string;
+  categoria:
+    | 'ENTRADA_REAL'
+    | 'TRASLADO_BANCO_CAJA'
+    | 'TRASLADO_ENTRE_CAJAS'
+    | 'GASTO_DIRECTO'
+    | 'VALE_CAJA_MENOR';
+  tercero: string;
+  concepto: string;
+  cuentaEfectivo: '110505' | '110510' | '110505 ↔ 110510';
+  cuentaContrapartida: string;
+  /** Signo respecto al efectivo total (110505 + 110510): >0 entra efectivo, <0 sale efectivo, 0 solo mueve entre cajas */
+  impactoEfectivoTotal: number;
+  /** Valor absoluto de la operación */
+  valor: number;
+  detalleTraslado?: string;
+}
+
+export interface ResumenEfectivoReal {
+  saldoCajaGeneral110505: number;
+  saldoCajaMenorLibros110510: number;
+  saldoContableTotal1105: number;
+  totalValesPendientes: number;
+  efectivoRealDisponibleHoy: number;
+  totalEntradasRealesExternas: number;
+  totalNetoTrasladosBanco: number;
+  totalTrasladosEntreCajas: number;
+  totalGastosDirectosEfectivo: number;
+  totalGastosEfectivoConsolidado: number;
+  entradasReales: ItemFlujoEfectivoReal[];
+  trasladosBancoCaja: ItemFlujoEfectivoReal[];
+  trasladosEntreCajas: ItemFlujoEfectivoReal[];
+  gastosEfectivo: ItemFlujoEfectivoReal[];
+  hayDesbalanceCajas: boolean;
+  motivoDesbalance: string;
+}
+
+/**
+ * Consolida el Efectivo Real de la empresa (110505 Caja General + 110510 Caja Menor)
+ * separando estrictamente dinero REAL que entró de traslados internos entre cajas (TR-*),
+ * para evitar que traspasos repetidos hagan creer que existe más dinero del real.
+ */
+export function construirResumenEfectivoReal(params: {
+  asientos?: AsientoContable[];
+  movimientosTesoreria?: MovimientoTesoreria[];
+  ventasRapidas?: VentaRapida[];
+  gastosCajaMenor?: GastoCajaMenor[];
+}): ResumenEfectivoReal {
+  const asientos = params.asientos || [];
+  const movimientos = params.movimientosTesoreria || [];
+  const ventasRapidas = params.ventasRapidas || [];
+  const gastosCajaMenor = params.gastosCajaMenor || [];
+
+  const movPorAsiento = new Map<string, MovimientoTesoreria>();
+  const movPorId = new Map<string, MovimientoTesoreria>();
+  for (const m of movimientos) {
+    if (m.asientoId) movPorAsiento.set(m.asientoId, m);
+    movPorId.set(m.id, m);
+  }
+
+  const vrPorAsiento = new Map<string, VentaRapida>();
+  const vrPorId = new Map<string, VentaRapida>();
+  for (const v of ventasRapidas) {
+    if (v.asientoId) vrPorAsiento.set(v.asientoId, v);
+    vrPorId.set(v.id, v);
+  }
+
+  let saldoCajaGeneral110505 = 0;
+  let saldoCajaMenorLibros110510 = 0;
+  let totalEntradasRealesExternas = 0;
+  let totalNetoTrasladosBanco = 0;
+  let totalTrasladosEntreCajas = 0;
+  let totalGastosDirectosEfectivo = 0;
+
+  const entradasReales: ItemFlujoEfectivoReal[] = [];
+  const trasladosBancoCaja: ItemFlujoEfectivoReal[] = [];
+  const trasladosEntreCajas: ItemFlujoEfectivoReal[] = [];
+  const gastosEfectivo: ItemFlujoEfectivoReal[] = [];
+
+  for (const a of asientos) {
+    let net110505 = 0;
+    let net110510 = 0;
+    let net1110 = 0;
+    const contrapartidas = new Set<string>();
+
+    for (const l of a.lineas || []) {
+      const cod = l.cuentaCodigo || '';
+      const delta = (Number(l.debito) || 0) - (Number(l.credito) || 0);
+      if (cod.startsWith('110505')) {
+        net110505 += delta;
+      } else if (cod.startsWith('110510')) {
+        net110510 += delta;
+      } else if (cod.startsWith('1110')) {
+        net1110 += delta;
+        contrapartidas.add(cod);
+      } else if (cod) {
+        contrapartidas.add(cod);
+      }
+    }
+
+    saldoCajaGeneral110505 += net110505;
+    saldoCajaMenorLibros110510 += net110510;
+
+    if (Math.abs(net110505) < 0.01 && Math.abs(net110510) < 0.01) continue;
+
+    const net1105 = net110505 + net110510;
+    const valorMov1105 = Math.abs(net1105) > 0.01 ? Math.abs(net1105) : Math.max(Math.abs(net110505), Math.abs(net110510));
+    const mov =
+      movPorAsiento.get(a.id) ||
+      (a.origenId ? movPorId.get(a.origenId) : undefined) ||
+      movimientos.find(
+        (m) =>
+          m.fecha === a.fecha &&
+          Math.abs(Number(m.valor) - valorMov1105) < 1 &&
+          Boolean(m.terceroNombre) &&
+          a.concepto.includes(m.terceroNombre)
+      );
+    const vr =
+      vrPorAsiento.get(a.id) ||
+      (a.origenId ? vrPorId.get(a.origenId) : undefined);
+
+    const comprobante = mov
+      ? mov.consecutivoTipo || `${mov.tipo === 'RECIBO_CAJA' ? 'RC' : 'CE'}-${mov.numero}`
+      : vr
+        ? `IR-${vr.numeroTicket}`
+        : `AS-${a.numero}`;
+    const fecha = mov?.fecha || vr?.fecha || a.fecha;
+    const tercero =
+      mov?.terceroNombre ||
+      (vr ? 'Ingreso Rápido / Participación' : undefined) ||
+      (a.lineas || []).find((l) => l.terceroNombre)?.terceroNombre ||
+      'Movimiento Contable';
+    const concepto = mov?.concepto || vr?.concepto || a.concepto;
+    const cuentaEfectivo: ItemFlujoEfectivoReal['cuentaEfectivo'] =
+      Math.abs(net110505) > 0.01 && Math.abs(net110510) > 0.01
+        ? '110505 ↔ 110510'
+        : Math.abs(net110510) > 0.01
+          ? '110510'
+          : '110505';
+
+    // 1. Movimiento exclusivamente entre Caja General (110505) y Caja Menor (110510): impacto neto = 0
+    if (Math.abs(net1105) < 0.01 && (Math.abs(net110505) > 0.01 || Math.abs(net110510) > 0.01)) {
+      const montoMovido = Math.abs(net110510) || Math.abs(net110505);
+      totalTrasladosEntreCajas += montoMovido;
+      trasladosEntreCajas.push({
+        id: mov?.id || a.id,
+        asientoId: a.id,
+        movimientoId: mov?.id,
+        fecha,
+        comprobante,
+        categoria: 'TRASLADO_ENTRE_CAJAS',
+        tercero,
+        concepto,
+        cuentaEfectivo: '110505 ↔ 110510',
+        cuentaContrapartida: net110510 > 0 ? '110505 → 110510' : '110510 → 110505',
+        impactoEfectivoTotal: 0,
+        valor: montoMovido,
+        detalleTraslado:
+          net110510 > 0
+            ? 'Salió de Caja General (110505) hacia Caja Menor (110510)'
+            : 'Regresó de Caja Menor (110510) hacia Caja General (110505)',
+      });
+      continue;
+    }
+
+    // 2. Movimiento entre Bancos (1110xx) y Efectivo (1105xx) sin otra contrapartida externa
+    const esSoloBancoYCaja =
+      Math.abs(net1110 + net1105) < 0.05 && Math.abs(net1110) > 0.01;
+    if (esSoloBancoYCaja) {
+      totalNetoTrasladosBanco += net1105;
+      trasladosBancoCaja.push({
+        id: mov?.id || a.id,
+        asientoId: a.id,
+        movimientoId: mov?.id,
+        fecha,
+        comprobante,
+        categoria: 'TRASLADO_BANCO_CAJA',
+        tercero,
+        concepto,
+        cuentaEfectivo,
+        cuentaContrapartida: Array.from(contrapartidas).join(', ') || '111005',
+        impactoEfectivoTotal: net1105,
+        valor: Math.abs(net1105),
+        detalleTraslado:
+          net1105 > 0
+            ? 'Retiro / fondeo desde Bancos hacia Efectivo'
+            : 'Consignación desde Efectivo hacia Bancos',
+      });
+      continue;
+    }
+
+    // 3. Entrada REAL de efectivo desde socios, clientes o ingresos rápidos
+    if (net1105 > 0) {
+      totalEntradasRealesExternas += net1105;
+      entradasReales.push({
+        id: mov?.id || vr?.id || a.id,
+        asientoId: a.id,
+        movimientoId: mov?.id,
+        ventaRapidaId: vr?.id,
+        fecha,
+        comprobante,
+        categoria: 'ENTRADA_REAL',
+        tercero,
+        concepto,
+        cuentaEfectivo,
+        cuentaContrapartida: Array.from(contrapartidas).join(', ') || '—',
+        impactoEfectivoTotal: net1105,
+        valor: net1105,
+      });
+    } else if (net1105 < 0) {
+      // 4. Gasto, compra o salida directa pagada en efectivo
+      const montoGasto = Math.abs(net1105);
+      totalGastosDirectosEfectivo += montoGasto;
+      gastosEfectivo.push({
+        id: mov?.id || a.id,
+        asientoId: a.id,
+        movimientoId: mov?.id,
+        fecha,
+        comprobante,
+        categoria: 'GASTO_DIRECTO',
+        tercero,
+        concepto,
+        cuentaEfectivo,
+        cuentaContrapartida: Array.from(contrapartidas).join(', ') || '—',
+        impactoEfectivoTotal: net1105,
+        valor: montoGasto,
+      });
+    }
+  }
+
+  // Incluir vales pendientes de Caja Menor como gasto que reduce el efectivo físico disponible hoy
+  const valesPendientes = gastosCajaMenor.filter((g) => g.estado === 'PENDIENTE_REEMBOLSO');
+  let totalValesPendientes = 0;
+  for (const g of valesPendientes) {
+    const val = Number(g.valor) || 0;
+    totalValesPendientes += val;
+    gastosEfectivo.push({
+      id: g.id,
+      asientoId: '',
+      gastoCajaMenorId: g.id,
+      fecha: g.fecha,
+      comprobante: `VCM-${g.numeroVale}`,
+      categoria: 'VALE_CAJA_MENOR',
+      tercero: g.proveedor,
+      concepto: g.concepto,
+      cuentaEfectivo: '110510',
+      cuentaContrapartida: g.cuentaGastoPuc || '519530',
+      impactoEfectivoTotal: -val,
+      valor: val,
+    });
+  }
+
+  const saldoContableTotal1105 = saldoCajaGeneral110505 + saldoCajaMenorLibros110510;
+  const totalGastosEfectivoConsolidado = totalGastosDirectosEfectivo + totalValesPendientes;
+  const efectivoRealDisponibleHoy = saldoContableTotal1105 - totalValesPendientes;
+
+  const sortDesc = (a: ItemFlujoEfectivoReal, b: ItemFlujoEfectivoReal) =>
+    (b.fecha || '').localeCompare(a.fecha || '');
+  entradasReales.sort(sortDesc);
+  trasladosBancoCaja.sort(sortDesc);
+  trasladosEntreCajas.sort(sortDesc);
+  gastosEfectivo.sort(sortDesc);
+
+  let hayDesbalanceCajas = false;
+  let motivoDesbalance = '';
+  if (saldoCajaGeneral110505 < -0.01 && saldoCajaMenorLibros110510 > 0) {
+    hayDesbalanceCajas = true;
+    motivoDesbalance = `Caja General (110505) está en negativo ($${saldoCajaGeneral110505.toLocaleString('es-CO')}) mientras Caja Menor (110510) muestra $${saldoCajaMenorLibros110510.toLocaleString('es-CO')}. Esto ocurre por traslados internos repetidos hacia Caja Menor que superaron el efectivo real disponible en Caja General.`;
+  } else if (
+    saldoCajaMenorLibros110510 > totalEntradasRealesExternas + Math.max(0, totalNetoTrasladosBanco) &&
+    saldoCajaMenorLibros110510 > 0
+  ) {
+    hayDesbalanceCajas = true;
+    motivoDesbalance = `Caja Menor (110510: $${saldoCajaMenorLibros110510.toLocaleString('es-CO')}) supera las entradas reales externas de efectivo ($${totalEntradasRealesExternas.toLocaleString('es-CO')}). Revisa los traslados internos TR-* o retiros de bancos.`;
+  }
+
+  return {
+    saldoCajaGeneral110505,
+    saldoCajaMenorLibros110510,
+    saldoContableTotal1105,
+    totalValesPendientes,
+    efectivoRealDisponibleHoy,
+    totalEntradasRealesExternas,
+    totalNetoTrasladosBanco,
+    totalTrasladosEntreCajas,
+    totalGastosDirectosEfectivo,
+    totalGastosEfectivoConsolidado,
+    entradasReales,
+    trasladosBancoCaja,
+    trasladosEntreCajas,
+    gastosEfectivo,
+    hayDesbalanceCajas,
+    motivoDesbalance,
+  };
 }

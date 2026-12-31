@@ -3100,6 +3100,98 @@ export function useAppStore() {
     return { movimiento, asiento };
   };
 
+  /**
+   * Reubica el efectivo real existente entre Caja General (110505) y Caja Menor (110510)
+   * sin crear ni destruir dinero total (TR-* con impacto neto $0 en 1105),
+   * y actualiza el montoFijo asignado a Caja Menor al valor objetivo.
+   */
+  const reubicarEfectivoEntreCajas = (montoObjetivoCajaMenor: number) => {
+    const objetivo = Math.max(0, Math.round(Number(montoObjetivoCajaMenor) || 0));
+    let saldo110505 = 0;
+    let saldo110510 = 0;
+    (estadoGlobal.asientos || []).forEach(a => {
+      (a.lineas || []).forEach(l => {
+        if (l.cuentaCodigo?.startsWith('110505')) {
+          saldo110505 += (Number(l.debito) || 0) - (Number(l.credito) || 0);
+        } else if (l.cuentaCodigo?.startsWith('110510')) {
+          saldo110510 += (Number(l.debito) || 0) - (Number(l.credito) || 0);
+        }
+      });
+    });
+
+    const total1105 = saldo110505 + saldo110510;
+    if (objetivo > Math.max(0, total1105)) {
+      return null;
+    }
+
+    const diferencia = objetivo - saldo110510;
+    let nuevosMovimientos = estadoGlobal.movimientosTesoreria;
+    let nuevosAsientos = estadoGlobal.asientos;
+
+    if (Math.abs(diferencia) >= 1) {
+      const siguienteNumAsiento = getSiguienteNumAsiento();
+      const numRecibo = estadoGlobal.movimientosTesoreria.filter(m => m.tipo === 'RECIBO_CAJA').length + 1;
+      const countTraslados = estadoGlobal.movimientosTesoreria.filter(m => m.consecutivoTipo?.startsWith('TR-')).length;
+      const fechaHoy = new Date().toISOString().slice(0, 10);
+      const vaHaciaCajaMenor = diferencia > 0;
+      const valorTraslado = Math.abs(Math.round(diferencia));
+
+      const movimiento: MovimientoTesoreria = {
+        id: `mov-rc-reub-${Date.now()}`,
+        tipo: 'RECIBO_CAJA',
+        clasificacionDian: 'TRASLADO_INTERNO',
+        motivoIngreso: 'TRASLADO_CAJA',
+        numero: numRecibo,
+        consecutivoTipo: `TR-${countTraslados + 1}`,
+        fecha: fechaHoy,
+        terceroId: 'tercero-interno',
+        terceroNombre: estadoGlobal.fondoCajaMenor?.responsableNombre || 'NEUROLABS (Reubicación Efectivo)',
+        cuentaBancariaOCaja: vaHaciaCajaMenor ? '110510' : '110505',
+        cuentaContrapartida: vaHaciaCajaMenor ? '110505' : '110510',
+        formaPago: 'Efectivo',
+        valor: valorTraslado,
+        concepto: vaHaciaCajaMenor
+          ? `Reubicación de efectivo desde Caja General (110505) a Caja Menor (110510)`
+          : `Reintegro de efectivo desde Caja Menor (110510) a Caja General (110505)`,
+        esCajaMenor: true,
+      };
+
+      const asiento = generarAsientoTesoreria(movimiento, siguienteNumAsiento);
+      movimiento.asientoId = asiento.id;
+      nuevosMovimientos = [movimiento, ...estadoGlobal.movimientosTesoreria];
+      nuevosAsientos = [asiento, ...estadoGlobal.asientos];
+    }
+
+    const fondoBase = estadoGlobal.fondoCajaMenor || {
+      montoFijo: objetivo,
+      responsableNombre: estadoGlobal.empresa?.razonSocial || 'Custodio Principal',
+      responsableDocumento: '',
+      cuentaPuc: '110510',
+      activo: objetivo > 0,
+      fechaApertura: new Date().toISOString().slice(0, 10),
+    };
+
+    estadoGlobal = {
+      ...estadoGlobal,
+      movimientosTesoreria: nuevosMovimientos,
+      asientos: nuevosAsientos,
+      fondoCajaMenor: {
+        ...fondoBase,
+        montoFijo: objetivo,
+        activo: objetivo > 0,
+        fechaApertura: fondoBase.fechaApertura || new Date().toISOString().slice(0, 10),
+      },
+    };
+
+    registrarAuditoria(
+      'TESORERÍA',
+      'EDITAR',
+      `Reubicación de efectivo real: Caja Menor fijada en $${objetivo.toLocaleString('es-CO')} (Caja General resultante: $${(total1105 - objetivo).toLocaleString('es-CO')})`
+    );
+    emitirCambios();
+    return { objetivoCajaMenor: objetivo, cajaGeneralResultante: total1105 - objetivo };
+  };
+
   const validarCredenciales = (username: string, password: string): Usuario | null => {
     const userClean = username.trim().toLowerCase();
     const passClean = password.trim();
@@ -3867,6 +3959,7 @@ export function useAppStore() {
     actualizarFondoCajaMenor,
     sincronizarFondoCajaMenorConSaldoReal,
     devolverExcedenteCajaMenor,
+    reubicarEfectivoEntreCajas,
     registrarAsiento,
     registrarMovimientoTesoreria,
     actualizarMovimientoTesoreria,
