@@ -4,6 +4,7 @@ import { useAppStore } from '../../db/store';
 import { calcularBalanceComprobacion, calcularEstadoResultados, calcularBalanceGeneral } from '../../services/accounting/reports';
 import { generarPdfLibroAccionistas } from '../../services/pdf/shareholderLedgerPdf';
 import { generarPdfBalanceYPyG } from '../../services/pdf/financialStatementsPdf';
+import { generarPdfBalanceRealAsamblea } from '../../services/pdf/realBalanceAssemblyPdf';
 import { ACCIONISTAS_INICIALES } from '../../db/initialData';
 import { ShareholderMovementModal } from './ShareholderMovementModal';
 import { ProfitProjectionPanel } from './ProfitProjectionPanel';
@@ -30,6 +31,18 @@ export const FinancialReportsView: React.FC = () => {
       doc.save(`Balance_y_PyG_Certificado_${empresa.sigla}_${new Date().toISOString().slice(0, 10)}.pdf`);
     } catch (err) {
       console.error('Error generando PDF Balance y PyG:', err);
+    } finally {
+      setGenerandoPdf(false);
+    }
+  };
+
+  const handleDescargarBalanceRealAsamblea = async () => {
+    try {
+      setGenerandoPdf(true);
+      const doc = await generarPdfBalanceRealAsamblea(state);
+      doc.save(`Informe_Balance_Real_Asamblea_${empresa.sigla}_${new Date().toISOString().slice(0, 10)}.pdf`);
+    } catch (err) {
+      console.error('Error generando Informe Balance Real:', err);
     } finally {
       setGenerandoPdf(false);
     }
@@ -116,6 +129,15 @@ export const FinancialReportsView: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleDescargarBalanceRealAsamblea}
+            disabled={generandoPdf}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-white hover:bg-[#EFECE6] text-[#0F5132] border border-[#0F5132]/40 font-bold text-[11px] transition disabled:opacity-50 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Balance Real &amp; Sustentación (PDF)</span>
+          </button>
           <button
             type="button"
             onClick={handleDescargarPdfBalanceYPyG}

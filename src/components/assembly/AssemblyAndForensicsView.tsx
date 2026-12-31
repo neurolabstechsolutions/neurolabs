@@ -25,6 +25,7 @@ import { calcularBalanceGeneral, calcularEstadoResultados } from '../../services
 import { ejecutarPeritajeFinanciero, TrazabilidadMovimientoPericial } from '../../services/accounting/financialForensics';
 import { generarPdfBalanceYPyG } from '../../services/pdf/financialStatementsPdf';
 import { generarPdfActaYDossierAsamblea } from '../../services/pdf/assemblyReportPdf';
+import { generarPdfBalanceRealAsamblea } from '../../services/pdf/realBalanceAssemblyPdf';
 import { ProfitProjectionPanel } from '../accounting/ProfitProjectionPanel';
 
 export const AssemblyAndForensicsView: React.FC = () => {
@@ -103,6 +104,19 @@ export const AssemblyAndForensicsView: React.FC = () => {
     } catch (e) {
       console.error('Error generando Balance/PyG PDF:', e);
       alert('No se pudo generar el PDF certificado.');
+    } finally {
+      setGenerandoPdf(false);
+    }
+  };
+
+  const handleDescargarBalanceRealAsamblea = async () => {
+    try {
+      setGenerandoPdf(true);
+      const pdf = await generarPdfBalanceRealAsamblea(stateConAccionistas);
+      pdf.save(`Informe_Balance_Real_Asamblea_${empresa.sigla}_${new Date().toISOString().slice(0, 10)}.pdf`);
+    } catch (e) {
+      console.error('Error generando Informe de Balance Real:', e);
+      alert('No se pudo generar el Informe Financiero de Balance Real.');
     } finally {
       setGenerandoPdf(false);
     }
@@ -254,6 +268,14 @@ export const AssemblyAndForensicsView: React.FC = () => {
           >
             <Download className="w-3.5 h-3.5" />
             <span>Balance & PyG PDF</span>
+          </button>
+          <button
+            onClick={handleDescargarBalanceRealAsamblea}
+            disabled={generandoPdf}
+            className="px-3 py-1.5 bg-white hover:bg-[#EFECE6] text-[#0F5132] border border-[#0F5132]/40 rounded-[4px] font-bold flex items-center gap-1.5 transition-colors text-[11px] disabled:opacity-50"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Balance Real & Sustentación (PDF)</span>
           </button>
           <button
             onClick={() => handleDescargarActaAsamblea()}

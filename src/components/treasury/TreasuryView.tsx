@@ -32,6 +32,7 @@ import { generarPdfComprobanteTesoreria } from '../../services/pdf/treasuryRecei
 import { generarPdfDocumentoSoporte } from '../../services/pdf/supportDocPdf';
 import { generarPdfReporteIngresosRapidos } from '../../services/pdf/quickIncomeReportPdf';
 import { generarPdfReporteGastosAdministrativos, ItemGastoAdministrativo } from '../../services/pdf/adminExpensesReportPdf';
+import { generarPdfBalanceRealAsamblea } from '../../services/pdf/realBalanceAssemblyPdf';
 import {
   calcularResumenCajaMenor,
   calcularSaldoCuentaAsientos,
@@ -188,6 +189,19 @@ export const TreasuryView: React.FC = () => {
     } catch (err) {
       console.error('Error generando PDF de gastos administrativos:', err);
       alert('No se pudo generar el PDF de gastos administrativos.');
+    } finally {
+      setGenerandoPdf(false);
+    }
+  };
+
+  const handleDescargarBalanceRealAsamblea = async () => {
+    try {
+      setGenerandoPdf(true);
+      const pdf = await generarPdfBalanceRealAsamblea(state);
+      pdf.save(`Informe_Balance_Real_Asamblea_${empresa.sigla}_${new Date().toISOString().slice(0, 10)}.pdf`);
+    } catch (err) {
+      console.error('Error generando Informe Financiero de Balance Real:', err);
+      alert('No se pudo generar el Informe Financiero de Balance Real para Asamblea.');
     } finally {
       setGenerandoPdf(false);
     }
@@ -572,13 +586,24 @@ export const TreasuryView: React.FC = () => {
             </strong>
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => setTabActivo('control_efectivo')}
-          className="px-2.5 py-1 rounded-[4px] bg-white hover:bg-[#EFECE6] text-[#0F5132] border border-[#D3CEC3] font-bold text-[10.5px] transition cursor-pointer shrink-0"
-        >
-          {resumenEfectivoReal.hayDesbalanceCajas ? 'Revisar Desbalance de Cajas →' : 'Ver Cuadre Directo →'}
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={handleDescargarBalanceRealAsamblea}
+            disabled={generandoPdf}
+            className="px-2.5 py-1 rounded-[4px] bg-[#0F5132] hover:bg-[#0B3D26] text-white font-bold text-[10.5px] flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
+          >
+            <Download className="w-3 h-3" aria-hidden="true" />
+            <span>Balance Real Asamblea (PDF)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTabActivo('control_efectivo')}
+            className="px-2.5 py-1 rounded-[4px] bg-white hover:bg-[#EFECE6] text-[#0F5132] border border-[#D3CEC3] font-bold text-[10.5px] transition cursor-pointer"
+          >
+            {resumenEfectivoReal.hayDesbalanceCajas ? 'Revisar Desbalance de Cajas →' : 'Ver Cuadre Directo →'}
+          </button>
+        </div>
       </div>
 
       {/* =========================================================
@@ -586,6 +611,26 @@ export const TreasuryView: React.FC = () => {
           ========================================================= */}
       {tabActivo === 'control_efectivo' && (
         <div className="space-y-4">
+          <div className="p-4 rounded-[5px] bg-white border border-[#E6E3DC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#0F5132]" aria-hidden="true" />
+                <span>Balance Real Consolidado &amp; Sustentación de Asamblea</span>
+              </h3>
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                Genera el informe oficial con Balance General, PyG, Arqueo de Efectivo (1105/1110), sustentación de gastos y sello SHA-256 validable
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleDescargarBalanceRealAsamblea}
+              disabled={generandoPdf}
+              className="px-3.5 py-2 bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[4px] font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 disabled:opacity-50"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>{generandoPdf ? 'Generando Informe...' : 'Descargar Balance Real Asamblea (PDF)'}</span>
+            </button>
+          </div>
           {resumenEfectivoReal.hayDesbalanceCajas && (
             <div className="p-4 rounded-[5px] bg-amber-50 border border-amber-300 flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-amber-800 shrink-0 mt-0.5" />
