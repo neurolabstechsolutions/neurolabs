@@ -165,7 +165,15 @@ Proposiciones de Junta:
 1. Validar el inventario de propiedad intelectual, software y dominios construidos en 2026 a nombre de NEUROLABS TECH SOLUTIONS S.A.S.
 2. Revisar y aprobar el Balance General y Estado de Resultados con corte al 31 de diciembre de 2026 exportados desde NeuroLabs ERP Contable (aplicando Reserva Legal 10% y regla estatutaria 60% capitalización / 40% socios según liquidez).
 3. Ratificar metas Q1/2027 y compromisos por Dirección (Comercial y Marketing).
-4. Autorizar agenda institucional en Magdalena y Atlántico (alcaldías Cat. 6, secretarías, PYMEs y articulación SENA / MinTIC / iNNpulsa / Fondo Emprender).`;
+4. Autorizar agenda institucional en Magdalena y Atlántico (alcaldías Cat. 6, secretarías, PYMEs y articulación SENA / MinTIC / iNNpulsa / Fondo Emprender).
+
+========================================================================
+7. OPCIONES DE FECHA Y HORARIO PARA REUNIÓN DE JUNTA (PRIMERAS SEMANAS ENERO 2027)
+========================================================================
+• Semana 1 (4 al 9 de enero): Lunes 4, Miércoles 6, Viernes 8 (con cierre ERP listo) o Sábado 9.
+• Semana 2 (11 al 16 de enero): Lunes 11 (festivo Reyes · alta disponibilidad), Miércoles 13, Viernes 15 (sugerida) o Sábado 16.
+• Franjas horarias disponibles: Mañana (09:00 a.m. – 11:00 a.m.) · Tarde (03:00 p.m. – 05:00 p.m.) · Noche (06:30 p.m. – 08:30 p.m.) | Sábados: 09:30 a.m. o 02:30 p.m.
+• Modalidad a aprobar: Presencial (Sede Sitionuevo), Virtual (Google Meet) o Híbrida.`;
 
   const actaPlantilla = `ACTA No. 002-2027
 REUNIÓN ORDINARIA DE ASAMBLEA GENERAL DE ACCIONISTAS
