@@ -41,11 +41,19 @@ const CAPABILITIES = [
       "Tiendas en línea y portales corporativos conectados a pasarelas colombianas (Wompi, PSE, PayU, Bold) con métricas de demanda en tiempo real.",
     href: "/desarrollo-web-ecommerce",
   },
+  {
+    number: "06",
+    title: "NeuroDoc Tools · Suite PDF y Documentos CO",
+    area: "Herramienta propia & captación orgánica",
+    description:
+      "18+ utilidades gratuitas en navegador sin subir archivos a terceros (unir, comprimir, firmar PDF, Cuenta de Cobro, Liquidación Laboral y Derecho de Petición) que atraen tráfico diario hacia el ecosistema NeuroLabs.",
+    href: "/neurodoc-tools",
+  },
 ];
 
 const LIVE_PLATFORMS = [
   { name: "Software Financiero ERP", host: "contabilidad.neurolabsolutions.org", scope: "Contabilidad NIIF, Tesorería & DIAN", href: "https://contabilidad.neurolabsolutions.org/" },
-  { name: "NeuroDoc PDF", host: "tools.neurolabsolutions.org", scope: "Utilidades PDF & Documentos CO", href: "https://tools.neurolabsolutions.org" },
+  { name: "NeuroDoc Tools", host: "tools.neurolabsolutions.org", scope: "18+ Utilidades PDF & Documentos CO", href: "https://tools.neurolabsolutions.org/" },
   { name: "Puntaje Perfecto", host: "puntajeperfecto.neurolabsolutions.org", scope: "Entrenamiento ICFES IA", href: "https://puntajeperfecto.neurolabsolutions.org" },
   { name: "IBL Connect", host: "ibl.neurolabsolutions.org", scope: "Campus Académico & ERP", href: "https://ibl.neurolabsolutions.org" },
   { name: "SICP Cultura", host: "cultura.neurolabsolutions.org", scope: "Sector Público & Patrimonio", href: "https://cultura.neurolabsolutions.org" },

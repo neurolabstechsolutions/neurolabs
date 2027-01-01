@@ -38,6 +38,7 @@ export const Footer = () => {
                 <li><a href="/agentes-ia" className="text-[#57534B] hover:text-[#191816] transition-colors">Agentes de IA WhatsApp</a></li>
                 <li><a href="/gestion-documental-ley-594" className="text-[#57534B] hover:text-[#191816] transition-colors">Gestión Documental Ley 594</a></li>
                 <li><a href="/control-patrimonial-cultura" className="text-[#57534B] hover:text-[#191816] transition-colors">Control Patrimonial &amp; Inventario</a></li>
+                <li><a href="/neurodoc-tools" className="text-[#57534B] hover:text-[#191816] transition-colors">NeuroDoc Tools (PDF &amp; Legal)</a></li>
                 <li><a href="/desarrollo-web-ecommerce" className="text-[#57534B] hover:text-[#191816] transition-colors">Web y E-Commerce</a></li>
                 <li><a href="/marketing-digital" className="text-[#57534B] hover:text-[#191816] transition-colors">Marketing Digital y SEO</a></li>
                 <li><a href="/marketplace" className="text-[#57534B] hover:text-[#191816] transition-colors">Marketplace B2B</a></li>

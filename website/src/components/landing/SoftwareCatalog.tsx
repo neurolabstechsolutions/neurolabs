@@ -235,6 +235,41 @@ export const SoftwareCatalog = () => {
             </div>
           ))}
         </div>
+
+        {/* Proprietary Open-Access Utility & Traffic Engine: NeuroDoc Tools */}
+        <div className="mt-14 rounded-[2px] bg-white border border-[#D6D0C4] p-7 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-8">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1F4E3D] mb-2">
+              Plataforma Propia de Acceso Abierto · tools.neurolabsolutions.org
+            </p>
+            <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#191816] mb-2.5 leading-snug">
+              NeuroDoc Tools: Utilidades PDF y Documentos Legales de Colombia
+            </h3>
+            <p className="text-sm text-[#4A4740] leading-relaxed">
+              Suite gratuita desarrollada y operada por NeuroLabs Tech Solutions S.A.S. que procesa documentos localmente en tu navegador (comprimir, unir, dividir, firmar PDF, convertir a Word/JPG/Markdown, Cuenta de Cobro, Liquidación Laboral y Derecho de Petición) para resolver tareas reales de pymes, contadores y ciudadanos mientras impulsa tráfico orgánico hacia nuestro ecosistema empresarial.
+            </p>
+          </div>
+          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5 lg:items-end">
+            <a
+              id="cta-neurodoc-tools"
+              href={BRAND.urls.tools}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackLandingEvent("cta_software_neurodoc_tools", "software_empresarial", "tools_web")}
+              className="group inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[2px] text-sm font-semibold bg-[#191816] text-[#FAF8F4] hover:bg-[#32302C] transition-colors whitespace-nowrap"
+            >
+              <span>Abrir NeuroDoc Tools Gratis</span>
+              <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+            <a
+              href="/neurodoc-tools"
+              className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#1F4E3D] underline underline-offset-4"
+            >
+              <span>Ver herramientas e integración comercial</span>
+              <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

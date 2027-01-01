@@ -122,6 +122,18 @@ const PROJECTS: ProjectEntry[] = [
     stack: ["TypeScript", "SQL", "Reportes PDF"],
   },
   {
+    id: "neurodoc-tools",
+    category: "commerce",
+    categoryLabel: "Comercio y Nube",
+    title: "NeuroDoc Tools — Suite PDF y Documentos Colombia",
+    clientScope: "Pymes, contadores, independientes y público general",
+    description:
+      "Plataforma propia de 18+ herramientas gratuitas ejecutadas 100% en el navegador (comprimir, unir, dividir, firmar PDF, Word/JPG y generadores de Cuenta de Cobro, Liquidación Laboral y Derecho de Petición) que genera tráfico SEO orgánico y monetización mientras conecta usuarios al ERP NeuroLabs.",
+    outcome: "Propiedad 100% NeuroLabs · Privacidad local sin subir archivos a servidor",
+    stack: ["React", "PDF Engine", "SEO Prerender", "Edge CDN"],
+    liveUrl: BRAND.urls.tools,
+  },
+  {
     id: "ecommerce-colombia",
     category: "commerce",
     categoryLabel: "Comercio y Nube",

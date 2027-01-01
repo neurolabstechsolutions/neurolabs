@@ -72,6 +72,16 @@ export const PUBLIC_SEO_ROUTES: SeoRouteMeta[] = [
     changefreq: "weekly",
   },
   {
+    path: "/neurodoc-tools",
+    title: "NeuroDoc Tools | Utilidades PDF Gratis y Documentos Colombia — NeuroLabs",
+    description:
+      "Plataforma propia de NeuroLabs Tech Solutions con 18+ herramientas gratuitas en navegador: unir, comprimir y firmar PDF, Cuenta de Cobro, Liquidación Laboral y Derecho de Petición.",
+    keywords:
+      "neurodoc tools, comprimir unir firmar pdf gratis colombia, cuenta de cobro pdf colombia, calculadora liquidacion laboral pdf, derecho de peticion pdf, herramientas neurolabs",
+    priority: "0.9",
+    changefreq: "weekly",
+  },
+  {
     path: "/desarrollo-web-ecommerce",
     title: "Desarrollo Web Corporativo y Tiendas E-Commerce Colombia | NeuroLabs",
     description:

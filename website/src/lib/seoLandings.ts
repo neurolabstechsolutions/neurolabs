@@ -212,6 +212,42 @@ export const SEO_LANDINGS: Record<string, SeoLandingConfig> = {
       { label: "Software Financiero y DIAN", href: "/erp-dian" },
     ],
   },
+  "/neurodoc-tools": {
+    slug: "/neurodoc-tools",
+    eyebrow: "NeuroDoc Tools · Producto Propio & Tráfico Orgánico",
+    h1: "Suite gratuita de PDF y documentos legales de Colombia con procesamiento 100% privado.",
+    lead: "tools.neurolabsolutions.org es una plataforma propia de NeuroLabs Tech Solutions S.A.S. creada para ofrecer 14 utilidades PDF y 4 generadores legales/laborales en el navegador, atrayendo tráfico calificado de empresas y contadores hacia nuestras soluciones SaaS.",
+    ctaText: "Solicitar suite o marca propia",
+    whatsappMessage: "Hola NeuroLabs, vi NeuroDoc Tools (tools.neurolabsolutions.org) y quiero información sobre sus soluciones o desarrollos a medida.",
+    audienceTitle: "Herramientas operativas disponibles gratis hoy en tools.neurolabsolutions.org",
+    audience: [
+      "14 utilidades PDF sin subir archivos a terceros: unir, dividir, comprimir, firmar, marca de agua, rotar, reordenar y convertir",
+      "Generador de Cuenta de Cobro en PDF listo para independientes y contratistas en Colombia",
+      "Calculadora y soporte PDF de Liquidación Laboral, Certificado Laboral y Derecho de Petición",
+      "Motor SEO prerenderizado que genera tráfico recurrente y dirige prospectos hacia NeuroLabs ERP y SGDEA",
+    ],
+    featuresTitle: "Por qué construimos herramientas abiertas con marca propia",
+    features: [
+      {
+        title: "Procesamiento local de alta privacidad",
+        detail: "Los documentos de nuestros usuarios se procesan directamente en la memoria de su navegador sin almacenarse en servidores externos.",
+      },
+      {
+        title: "Motor de tráfico y posicionamiento orgánico",
+        detail: "Cada herramienta cuenta con ruta SEO dedicada en Google para atraer pymes, contadores y talento administrativo todos los días.",
+      },
+      {
+        title: "Integración con marca corporativa y licenciamiento",
+        detail: "También implementamos portales de herramientas o flujos documentales personalizados bajo el dominio propio de tu empresa o entidad.",
+      },
+    ],
+    securityNote: "NeuroDoc Tools opera sobre Cloudflare Edge con TLS 1.3, encabezados estrictos de seguridad y procesamiento en cliente para máxima confidencialidad documental.",
+    relatedLinks: [
+      { label: "Abrir NeuroDoc Tools en línea", href: "https://tools.neurolabsolutions.org/" },
+      { label: "Software Financiero y DIAN", href: "/erp-dian" },
+      { label: "Marketing Digital y SEO", href: "/marketing-digital" },
+    ],
+  },
   "/desarrollo-web-ecommerce": {
     slug: "/desarrollo-web-ecommerce",
     eyebrow: "Cloudflare Edge & Comercio Digital",
