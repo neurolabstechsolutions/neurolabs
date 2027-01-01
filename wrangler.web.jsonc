@@ -4,7 +4,7 @@
   "compatibility_date": "2025-02-01",
   "workers_dev": true,
   "routes": [
-    { "pattern": "app.neurolabsolutions.org", "custom_domain": true }
+    { "pattern": "contabilidad.neurolabsolutions.org", "custom_domain": true }
   ],
   "assets": {
     "directory": "./dist",
