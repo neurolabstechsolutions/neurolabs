@@ -229,9 +229,207 @@ dialog.Drawer::backdrop {
   animation: fadeIn 180ms ease-out both;
 }
 
+::selection {
+  background: #0F5132;
+  color: #FFFFFF;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ==============================================================================
+   WEB CLOUD DESIGN SYSTEM (Stripe + Mercury Fintech SaaS)
+   Aislado exclusivamente a html[data-runtime="web"] para no alterar Electron Desktop
+   ============================================================================== */
+html[data-runtime="web"] {
+  --bg-app: #F6F9FC;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F7F9FC;
+  --surface-elevated: #FFFFFF;
+
+  --border-subtle: #E3E8EE;
+  --border-bold: #CBD5E1;
+  --border-input: #A8C3DE;
+  --border-focus: #533AFD;
+
+  --text-primary: #0D253D;
+  --text-secondary: #273951;
+  --text-muted: #64748D;
+
+  --brand-navy: #0A2540;
+  --brand-indigo: #533AFD;
+  --brand-indigo-hover: #4434D4;
+  --brand-indigo-press: #2E2B8C;
+  --brand-indigo-soft: #EEF2FF;
+
+  --shadow-card: rgba(0, 55, 112, 0.06) 0 1px 3px, rgba(0, 55, 112, 0.04) 0 1px 2px;
+  --shadow-elevated: rgba(0, 55, 112, 0.12) 0 12px 32px -4px, rgba(0, 55, 112, 0.06) 0 2px 6px;
+
+  --scrollbar-thumb: #CBD5E1;
+  --scrollbar-track: #F1F5F9;
+}
+
+html[data-runtime="web"] ::selection {
+  background: #533AFD;
+  color: #FFFFFF;
+}
+
+html[data-runtime="web"] body {
+  background-color: #F6F9FC;
+  color: #0D253D;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-feature-settings: "ss01", "cv05";
+  letter-spacing: -0.012em;
+}
+
+html[data-runtime="web"] h1,
+html[data-runtime="web"] h2,
+html[data-runtime="web"] h3,
+html[data-runtime="web"] h4 {
+  letter-spacing: -0.022em;
+}
+
+html[data-runtime="web"] main :where(button.bg-\[\#0F5132\], button.bg-slate-900, button.bg-emerald-700) .text-emerald-200 {
+  color: #E0E7FF;
+}
+
+html[data-runtime="web"] :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #533AFD;
+  outline-offset: 2px;
+}
+
+/* Mapeo global del lenguaje visual Web (Stripe Canvas, Hairlines e Indigo Primario) */
+html[data-runtime="web"] .bg-\[\#F6F5F1\] {
+  background-color: #F6F9FC;
+}
+
+html[data-runtime="web"] .bg-\[\#FAF9F6\] {
+  background-color: #F7F9FC;
+}
+
+html[data-runtime="web"] .hover\:bg-\[\#FAF9F6\]:hover {
+  background-color: #F6F9FC;
+}
+
+html[data-runtime="web"] .hover\:bg-\[\#EFECE6\]:hover,
+html[data-runtime="web"] .bg-\[\#EFECE6\] {
+  background-color: #EDF2F7;
+}
+
+html[data-runtime="web"] .border-\[\#E6E3DC\] {
+  border-color: #E3E8EE;
+}
+
+html[data-runtime="web"] .border-\[\#D3CEC3\] {
+  border-color: #CBD5E1;
+}
+
+html[data-runtime="web"] .divide-\[\#E6E3DC\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #E3E8EE;
+}
+
+html[data-runtime="web"] .divide-\[\#EFECE6\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #EEF2F6;
+}
+
+html[data-runtime="web"] .text-slate-900 {
+  color: #0D253D;
+}
+
+html[data-runtime="web"] .text-slate-700,
+html[data-runtime="web"] .text-slate-800 {
+  color: #273951;
+}
+
+html[data-runtime="web"] .text-slate-500,
+html[data-runtime="web"] .text-slate-600 {
+  color: #64748D;
+}
+
+html[data-runtime="web"] .bg-\[\#0F5132\] {
+  background-color: #533AFD;
+}
+
+html[data-runtime="web"] .hover\:bg-\[\#0B3D26\]:hover {
+  background-color: #4434D4;
+}
+
+html[data-runtime="web"] .text-\[\#0F5132\] {
+  color: #4434D4;
+}
+
+html[data-runtime="web"] .border-\[\#0F5132\] {
+  border-color: #533AFD;
+}
+
+html[data-runtime="web"] .focus\:border-\[\#0F5132\]:focus,
+html[data-runtime="web"] .focus-visible\:border-\[\#0F5132\]:focus-visible {
+  border-color: #533AFD;
+}
+
+html[data-runtime="web"] .focus\:ring-\[\#0F5132\]:focus,
+html[data-runtime="web"] .focus-visible\:ring-\[\#0F5132\]:focus-visible {
+  --tw-ring-color: #533AFD;
+}
+
+html[data-runtime="web"] .accent-\[\#0F5132\] {
+  accent-color: #533AFD;
+}
+
+html[data-runtime="web"] .bg-slate-900 {
+  background-color: #0A2540;
+}
+
+html[data-runtime="web"] .hover\:bg-slate-800:hover {
+  background-color: #16375B;
+}
+
+/* Elevación sutil Stripe + radios consistentes en tarjetas, botones pill e inputs */
+html[data-runtime="web"] .rounded-\[5px\] {
+  border-radius: 10px;
+}
+
+html[data-runtime="web"] main .bg-white.border.rounded-\[5px\],
+html[data-runtime="web"] main .bg-white.border.rounded-md {
+  box-shadow: var(--shadow-card);
+}
+
+html[data-runtime="web"] main :where(input, select, textarea) {
+  border-radius: 6px;
+}
+
+html[data-runtime="web"] .rounded-\[3px\],
+html[data-runtime="web"] .rounded-\[4px\] {
+  border-radius: 6px;
+}
+
+html[data-runtime="web"] main thead th {
+  background-color: #F6F9FC;
+  color: #425466;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+html[data-runtime="web"] main tbody tr:hover {
+  background-color: #F8FAFC;
+}
+
+html[data-runtime="web"] .Drawer-sheet {
+  background: #0A2540;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Fondo Gradient Mesh atmosférico exclusivo de la entrada Web Stripe */
+.stripe-mesh-backdrop {
+  background-color: #0A2540;
+  background-image:
+    radial-gradient(at 15% 18%, rgba(249, 107, 238, 0.34) 0px, transparent 52%),
+    radial-gradient(at 84% 12%, rgba(83, 58, 253, 0.58) 0px, transparent 55%),
+    radial-gradient(at 52% 48%, rgba(234, 34, 97, 0.28) 0px, transparent 58%),
+    radial-gradient(at 12% 88%, rgba(245, 233, 212, 0.18) 0px, transparent 50%),
+    radial-gradient(at 86% 85%, rgba(28, 30, 84, 0.9) 0px, transparent 55%);
 }

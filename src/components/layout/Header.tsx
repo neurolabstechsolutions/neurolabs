@@ -8,6 +8,7 @@ import {
   Cloud,
   Check,
   Menu,
+  Search,
   Clock,
   FileText,
   ShoppingBag,
@@ -35,6 +36,7 @@ interface HeaderProps {
   onCerrarSesion?: () => void;
   onToggleMenuMovil?: () => void;
   menuMovilAbierto?: boolean;
+  onAbrirBuscador?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ 
@@ -46,6 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
   onCerrarSesion,
   onToggleMenuMovil,
   menuMovilAbierto = false,
+  onAbrirBuscador,
 }) => {
   const { state, sincronizarConSupabase, sincronizarConNeon, actualizarTiempoInactividad } = useAppStore();
   const esWebCloud = isWebCloudRuntime();
@@ -154,6 +157,26 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
+        {onAbrirBuscador && (
+          <button
+            type="button"
+            onClick={onAbrirBuscador}
+            className={`inline-flex items-center gap-2 px-2.5 py-1.5 text-[11px] font-medium border transition cursor-pointer ${
+              esWebCloud
+                ? 'rounded-full bg-[#F6F9FC] hover:bg-[#EDF2F7] border-[#E3E8EE] text-[#273951]'
+                : 'rounded-[4px] bg-[#FAF9F6] hover:bg-[#EFECE6] border-[#E6E3DC] text-slate-600'
+            }`}
+            title="Buscar módulo o acción rápida (Ctrl + K)"
+            aria-label="Abrir buscador rápido"
+          >
+            <Search className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+            <span className="hidden md:inline">Buscar...</span>
+            <kbd className="hidden xl:inline text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-white border border-[#E3E8EE] text-slate-500">
+              Ctrl+K
+            </kbd>
+          </button>
+        )}
+
         {/* Matriz Inline Hairline de Estado Fiscal y Seguridad */}
         <div className="hidden lg:flex items-stretch border border-[#E6E3DC] bg-[#FAF9F6] rounded-[4px] divide-x divide-[#E6E3DC] text-[10.5px]">
           <div className="flex items-center gap-1.5 px-2.5 py-1" title="Estado actual del conector DIAN">
@@ -254,7 +277,11 @@ export const Header: React.FC<HeaderProps> = ({
             size="sm"
             aria-expanded={crearAbierto}
             onClick={() => setCrearAbierto((prev) => !prev)}
-            className="h-8 gap-1.5 px-3 font-bold bg-[#0F5132] hover:bg-[#0B3D26] text-white rounded-[5px]"
+            className={`h-8 gap-1.5 px-3.5 font-semibold text-white ${
+              esWebCloud
+                ? 'bg-[#533AFD] hover:bg-[#4434D4] rounded-full shadow-[0_4px_14px_-4px_rgba(83,58,253,0.45)]'
+                : 'bg-[#0F5132] hover:bg-[#0B3D26] rounded-[5px]'
+            }`}
           >
             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{esAlcaldia ? 'Gestión' : 'Crear'}</span>

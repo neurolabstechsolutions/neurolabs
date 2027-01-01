@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Sidebar, TabActiva } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
+import { CommandPaletteModal } from './components/layout/CommandPaletteModal';
 import { DashboardView } from './components/dashboard/DashboardView';
 import { InvoicesListView } from './components/invoicing/InvoicesListView';
 import { NewInvoiceModal } from './components/invoicing/NewInvoiceModal';
@@ -94,6 +95,18 @@ export const App: React.FC = () => {
   const [modalNuevaFacturaAbierto, setModalNuevaFacturaAbierto] = useState(false);
   const [facturaSeleccionada, setFacturaSeleccionada] = useState<Factura | null>(null);
   const [modalDetalleFacturaAbierto, setModalDetalleFacturaAbierto] = useState(false);
+  const [commandPaletteAbierto, setCommandPaletteAbierto] = useState(false);
+
+  useEffect(() => {
+    const onShortcut = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandPaletteAbierto((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onShortcut);
+    return () => window.removeEventListener('keydown', onShortcut);
+  }, []);
 
   const handleLogin = (user: Usuario, recordar: boolean) => {
     setMotivoLogout(null);
@@ -390,6 +403,7 @@ export const App: React.FC = () => {
         menuMovilAbierto={menuMovilAbierto}
         onCerrarMenuMovil={() => setMenuMovilAbierto(false)}
         rolUsuario={usuarioActual.rol}
+        onAbrirBuscador={() => setCommandPaletteAbierto(true)}
       />
 
       {/* Área de Trabajo Principal */}
@@ -404,6 +418,7 @@ export const App: React.FC = () => {
           onCerrarSesion={() => handleCerrarSesion()}
           onToggleMenuMovil={() => setMenuMovilAbierto(!menuMovilAbierto)}
           menuMovilAbierto={menuMovilAbierto}
+          onAbrirBuscador={() => setCommandPaletteAbierto(true)}
         />
 
         {/* Banner de Comunicado Remoto o Próximo Vencimiento SaaS */}
@@ -589,6 +604,16 @@ export const App: React.FC = () => {
           setModalDetalleFacturaAbierto(false);
           setFacturaSeleccionada(null);
         }}
+      />
+
+      {/* Paleta Rápida de Navegación (Ctrl+K) */}
+      <CommandPaletteModal
+        isOpen={commandPaletteAbierto}
+        onClose={() => setCommandPaletteAbierto(false)}
+        onSelectTab={cambiarTab}
+        onNuevaFactura={() => setModalNuevaFacturaAbierto(true)}
+        rolUsuario={usuarioActual.rol}
+        esAlcaldia={state.empresa?.perfilNormativo === 'PUBLICO_ALCALDIA'}
       />
     </div>
   );

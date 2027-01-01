@@ -130,6 +130,303 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
   const userInvalido = intentoEnvio && !username.trim();
   const passInvalido = intentoEnvio && !password.trim();
 
+  if (esWebCloud) {
+    return (
+      <main className="min-h-screen stripe-mesh-backdrop text-white flex flex-col justify-between select-none relative overflow-x-hidden">
+        {/* Topbar minimalista Stripe / Mercury */}
+        <header className="w-full max-w-6xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between gap-4 z-10">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-[8px] bg-white p-1 flex items-center justify-center shrink-0 shadow-sm">
+              <img
+                src={LOGO_NEUROLABS_BASE64}
+                alt="Logo NeuroLabs Cloud"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-semibold tracking-tight text-white">
+                  NeuroLabs
+                </span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/15 text-[#E0E7FF] border border-white/20">
+                  Contabilidad Cloud
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-300 font-mono truncate">
+                contabilidad.neurolabsolutions.org
+              </p>
+            </div>
+          </div>
+
+          <div className="hidden sm:flex items-center gap-3 text-[11px] font-mono text-slate-200">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+              <span>Neon PostgreSQL 24/7</span>
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200">
+              v3.5.7
+            </span>
+          </div>
+        </header>
+
+        {/* Cuerpo Central Asimétrico Stripe + Mercury */}
+        <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 py-6 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto z-10">
+          {/* Columna Izquierda: Display Ligero Stripe + Preview Composited Fintech */}
+          <section className="hidden lg:flex lg:col-span-7 flex-col space-y-8 pr-4">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-[#E0E7FF] w-fit">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#A5B4FC]" aria-hidden="true" />
+                <span>Infraestructura Contable &amp; Fiscal Multi-Empresa · NIIF / NICSP</span>
+              </div>
+
+              <h1
+                className="text-[44px] xl:text-[50px] font-light tracking-[-0.03em] leading-[1.08] text-white"
+                style={{ textWrap: 'balance' }}
+              >
+                Finanzas empresariales, tesorería real y control DIAN en la nube.
+              </h1>
+
+              <p
+                className="text-[15px] font-light text-slate-200/90 leading-relaxed max-w-xl"
+                style={{ textWrap: 'pretty' }}
+              >
+                Accede desde cualquier navegador o teléfono a tus estados financieros auditados, arqueo de caja en tiempo real y facturación UBL 2.1 con aislamiento estricto por NIT.
+              </p>
+            </div>
+
+            {/* Panel Composited estilo Mercury / Stripe Dashboard */}
+            <div className="rounded-[16px] bg-[#171721]/90 border border-white/15 p-5 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] space-y-4 max-w-xl">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#EA2261]" aria-hidden="true" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#F5E9D4]" aria-hidden="true" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  <span className="ml-2 text-[11px] font-mono text-slate-300">
+                    ledger.neurolabsolutions.org · Multi-Tenant
+                  </span>
+                </div>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#533AFD]/30 text-[#C7D2FE] border border-[#635BFF]/40">
+                  SHA-256 Verificado
+                </span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div className="rounded-[10px] bg-[#1E1E2A] border border-white/10 p-3">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-400 font-medium block">
+                    Partida Doble
+                  </span>
+                  <span className="text-lg font-normal font-mono text-white mt-1 block">
+                    100% PUC
+                  </span>
+                  <span className="text-[10px] text-emerald-300 mt-0.5 block">Balanceado</span>
+                </div>
+                <div className="rounded-[10px] bg-[#1E1E2A] border border-white/10 p-3">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-400 font-medium block">
+                    Efectivo Real
+                  </span>
+                  <span className="text-lg font-normal font-mono text-white mt-1 block">
+                    1105 / 1110
+                  </span>
+                  <span className="text-[10px] text-[#A5B4FC] mt-0.5 block">Sin traslados inflados</span>
+                </div>
+                <div className="rounded-[10px] bg-[#1E1E2A] border border-white/10 p-3">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-400 font-medium block">
+                    Respaldo Nube
+                  </span>
+                  <span className="text-lg font-normal font-mono text-white mt-1 block">
+                    TLS 1.3
+                  </span>
+                  <span className="text-[10px] text-slate-300 mt-0.5 block">Aislado por NIT</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Columna Derecha: Tarjeta Blanca Elevada de Autenticación */}
+          <section className="lg:col-span-5 w-full max-w-md mx-auto">
+            <div className="rounded-[16px] bg-white text-[#0D253D] border border-white/60 shadow-[0_24px_64px_-12px_rgba(10,37,64,0.42)] p-6 sm:p-8 space-y-5">
+              <div>
+                <p className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#533AFD] mb-1">
+                  Portal Empresarial Multi-Tenant
+                </p>
+                <h2 className="text-2xl font-semibold tracking-[-0.025em] text-[#0D253D]" style={{ textWrap: 'balance' }}>
+                  Ingresa a tu empresa
+                </h2>
+                <p className="text-xs text-[#64748D] mt-1 leading-relaxed">
+                  Conecta con el NIT asignado y tus credenciales corporativas en Neon PostgreSQL.
+                </p>
+              </div>
+
+              {error && (
+                <div
+                  ref={errorSummaryRef}
+                  tabIndex={-1}
+                  role="alert"
+                  className="p-3 rounded-[8px] bg-rose-50 border border-rose-200 text-rose-900 text-xs font-medium flex items-start gap-2.5 max-h-40 overflow-y-auto focus-visible:outline-2 focus-visible:outline-[#533AFD]"
+                >
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-700" aria-hidden="true" />
+                  <span className="leading-snug break-words min-w-0">
+                    {/<[a-z][\s\S]*>/i.test(error)
+                      ? 'No se pudo procesar la respuesta del servidor en la nube. Verifica tu conexión e inténtalo de nuevo.'
+                      : error}
+                  </span>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} method="POST" noValidate className="space-y-4">
+                <div>
+                  <label htmlFor="login-nit" className="block text-[11px] font-semibold text-[#0D253D]">
+                    NIT o ID de Empresa <span aria-hidden="true" className="text-rose-600">*</span>
+                  </label>
+                  <span id="nit-hint" className="block text-[10.5px] text-[#64748D] mb-1.5">
+                    Número tributario sin espacios (ej. 900123456-1)
+                  </span>
+                  <div className="relative">
+                    <Building2 className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#64748D] pointer-events-none" aria-hidden="true" />
+                    <Input
+                      id="login-nit"
+                      name="empresaNit"
+                      type="text"
+                      value={empresaNit}
+                      onChange={(e) => setEmpresaNit(e.target.value)}
+                      placeholder="Ej: 900123456-1"
+                      autoComplete="organization"
+                      autoCorrect="off"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      enterKeyHint="next"
+                      aria-describedby={nitInvalido ? 'nit-hint nit-error' : 'nit-hint'}
+                      aria-invalid={nitInvalido}
+                      required
+                      className="pl-9 font-mono h-10 rounded-[8px] border-[#A8C3DE] focus-visible:border-[#533AFD] focus-visible:ring-[#533AFD]"
+                    />
+                  </div>
+                  {nitInvalido && (
+                    <p id="nit-error" className="mt-1 text-[10.5px] text-rose-700 font-medium">
+                      Ingresa el NIT o ID de la empresa para conectarte a tu espacio en la nube.
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="login-username" className="block text-[11px] font-semibold text-[#0D253D]">
+                    Usuario Corporativo <span aria-hidden="true" className="text-rose-600">*</span>
+                  </label>
+                  <span id="user-hint" className="block text-[10.5px] text-[#64748D] mb-1.5">
+                    Identificador asignado por tu administrador
+                  </span>
+                  <div className="relative">
+                    <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#64748D] pointer-events-none" aria-hidden="true" />
+                    <Input
+                      id="login-username"
+                      name="username"
+                      type="text"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      placeholder="admin"
+                      autoComplete="username"
+                      autoCorrect="off"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      enterKeyHint="next"
+                      aria-describedby={userInvalido ? 'user-hint user-error' : 'user-hint'}
+                      aria-invalid={userInvalido}
+                      required
+                      autoFocus
+                      className="pl-9 h-10 rounded-[8px] border-[#A8C3DE] focus-visible:border-[#533AFD] focus-visible:ring-[#533AFD]"
+                    />
+                  </div>
+                  {userInvalido && (
+                    <p id="user-error" className="mt-1 text-[10.5px] text-rose-700 font-medium">
+                      Ingresa tu usuario corporativo autorizado.
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="login-password" className="block text-[11px] font-semibold text-[#0D253D] mb-1.5">
+                    Contraseña <span aria-hidden="true" className="text-rose-600">*</span>
+                  </label>
+                  <div className="relative">
+                    <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#64748D] pointer-events-none" aria-hidden="true" />
+                    <Input
+                      id="login-password"
+                      name="password"
+                      type={mostrarPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••••••"
+                      autoComplete="current-password"
+                      enterKeyHint="done"
+                      aria-describedby={passInvalido ? 'pass-error' : undefined}
+                      aria-invalid={passInvalido}
+                      required
+                      className="pl-9 pr-10 h-10 rounded-[8px] border-[#A8C3DE] focus-visible:border-[#533AFD] focus-visible:ring-[#533AFD]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setMostrarPassword(!mostrarPassword)}
+                      aria-pressed={mostrarPassword}
+                      aria-label={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#64748D] hover:text-[#0D253D] p-1.5 rounded-full transition cursor-pointer"
+                    >
+                      {mostrarPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
+                    </button>
+                  </div>
+                  {passInvalido && (
+                    <p id="pass-error" className="mt-1 text-[10.5px] text-rose-700 font-medium">
+                      Ingresa tu contraseña de seguridad.
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between pt-0.5">
+                  <label htmlFor="login-remember" className="flex items-center gap-2 cursor-pointer select-none text-[#273951]">
+                    <input
+                      id="login-remember"
+                      type="checkbox"
+                      name="remember"
+                      checked={recordarSesion}
+                      onChange={(e) => setRecordarSesion(e.target.checked)}
+                      className="w-4 h-4 rounded border-[#A8C3DE] accent-[#533AFD]"
+                    />
+                    <span className="text-[11.5px] font-medium">Mantener sesión iniciada</span>
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={cargando}
+                  className="w-full h-10 rounded-full bg-[#533AFD] hover:bg-[#4434D4] active:bg-[#2E2B8C] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-[0_8px_20px_-6px_rgba(83,58,253,0.55)] disabled:opacity-50 cursor-pointer"
+                >
+                  {cargando ? (
+                    <span className="inline-block animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
+                  ) : (
+                    <>
+                      <span>Ingresar a Contabilidad Cloud</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+              </form>
+
+              <div className="pt-4 border-t border-[#E3E8EE] flex items-center justify-between text-[10.5px] text-[#64748D]">
+                <span className="font-mono">JWT · HTTPS TLS 1.3</span>
+                <span className="font-mono text-[#533AFD] font-semibold">API Edge Activa</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* Pie Web */}
+        <footer className="w-full max-w-6xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300/80 z-10">
+          <span>NeuroLabs Cloud · Plataforma Contable SaaS Colombia</span>
+          <span className="font-mono">NIIF Pymes · NICSP / CCPET · DIAN UBL 2.1</span>
+        </footer>
+      </main>
+    );
+  }
+
   return (
     <main className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#F6F5F1] text-slate-900 select-none">
       {/* =========================================================================

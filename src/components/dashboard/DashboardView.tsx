@@ -24,6 +24,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { useAppStore } from '../../db/store';
+import { isWebCloudRuntime } from '../../services/cloud/runtimeEnv';
 import { Factura } from '../../types';
 import { TabActiva } from '../layout/Sidebar';
 import { LOGO_NEUROLABS_BASE64 } from '../../assets/logoBase64';
@@ -85,6 +86,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   } = state;
 
   const fondoCajaMenor = fondoCajaMenorRaw || FONDO_CAJA_MENOR_INICIAL;
+  const esWebCloud = isWebCloudRuntime();
 
   const accionistas = state.accionistas && state.accionistas.length > 0 ? state.accionistas : ACCIONISTAS_INICIALES;
   const [descargandoKey, setDescargandoKey] = useState<string | null>(null);
@@ -347,7 +349,97 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="space-y-4 animate-fade-in" style={{ containerType: 'inline-size' }}>
-      {/* Cabecera Institucional + Matriz Continua de Accesos Rápidos */}
+      {/* Cabecera Institucional: Versión Web SaaS Stripe/Mercury vs Escritorio Ejecutivo */}
+      {esWebCloud ? (
+        <div className="rounded-[14px] overflow-hidden border border-[#E3E8EE] bg-white shadow-[rgba(0,55,112,0.08)_0_8px_24px,rgba(0,55,112,0.04)_0_2px_6px]">
+          <div className="stripe-mesh-backdrop px-5 py-5 sm:px-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-11 h-11 rounded-[10px] bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+                <img
+                  src={empresa.logoUrl || LOGO_NEUROLABS_BASE64}
+                  alt={`Logo ${empresa.razonSocial || 'Corporativo'}`}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium bg-white/15 text-[#E0E7FF] border border-white/20">
+                    {dianConfig.usarSimuladorDian
+                      ? 'DIAN: Entorno Pruebas'
+                      : dianConfig.ambiente === '1'
+                        ? 'DIAN: Producción'
+                        : 'DIAN: Habilitación'}
+                  </span>
+                  <span className="text-[11px] font-mono text-slate-300 capitalize">
+                    {new Date().toLocaleDateString('es-CO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                  </span>
+                </div>
+                <h2 className="text-lg sm:text-xl font-light tracking-[-0.025em] text-white truncate">
+                  {empresa.razonSocial}
+                </h2>
+                <p className="text-[11px] text-slate-300 font-mono">
+                  NIT {empresa.nit}-{empresa.dv} · {empresa.ciudad || 'Colombia'} · Consola Cloud Multi-Empresa
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {onIrAModulo && (
+                <button
+                  type="button"
+                  onClick={() => onIrAModulo('reportes')}
+                  className="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <PieChart className="w-3.5 h-3.5 text-[#C7D2FE]" aria-hidden="true" />
+                  <span>Estados NIIF</span>
+                </button>
+              )}
+              {!esAlcaldia && (
+                <button
+                  type="button"
+                  onClick={onNuevaFactura}
+                  className="px-4 py-2 rounded-full bg-[#533AFD] hover:bg-[#4434D4] text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-[0_8px_20px_-6px_rgba(83,58,253,0.65)] cursor-pointer"
+                >
+                  <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Emitir Factura Electrónica</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="border-t border-[#E3E8EE] bg-[#E3E8EE] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px">
+            {accesosRapidos.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={item.onClick}
+                  className={`group flex items-center gap-2.5 px-3.5 py-3 text-left transition-colors cursor-pointer ${
+                    item.primary
+                      ? 'bg-[#EEF2FF] hover:bg-[#E0E7FF] text-[#0D253D]'
+                      : 'bg-white hover:bg-[#F6F9FC] text-[#273951]'
+                  }`}
+                >
+                  <div
+                    className={`w-7 h-7 rounded-[7px] flex items-center justify-center shrink-0 border ${
+                      item.primary
+                        ? 'bg-[#533AFD] text-white border-[#533AFD]'
+                        : 'bg-[#F6F9FC] border-[#E3E8EE] text-[#533AFD]'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[11.5px] font-semibold text-[#0D253D] truncate">{item.label}</div>
+                    <div className="text-[10px] text-[#64748D] truncate">{item.sub}</div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
       <div className="bg-white border border-[#E6E3DC] rounded-[5px] overflow-hidden">
         <div className="px-4 py-3.5 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-3.5 min-w-0">
@@ -443,6 +535,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           })}
         </div>
       </div>
+      )}
 
       {/* Matriz Continua de Pulso Financiero (1px hairline grid sin tarjetas) */}
       <div className="border border-[#E6E3DC] rounded-[5px] overflow-hidden bg-[#E6E3DC] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px">

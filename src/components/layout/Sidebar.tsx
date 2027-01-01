@@ -80,6 +80,7 @@ interface SidebarProps {
   menuMovilAbierto?: boolean;
   onCerrarMenuMovil?: () => void;
   rolUsuario?: RolUsuario;
+  onAbrirBuscador?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ 
@@ -87,7 +88,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   setTabActiva,
   menuMovilAbierto = false,
   onCerrarMenuMovil,
-  rolUsuario = 'ADMIN'
+  rolUsuario = 'ADMIN',
+  onAbrirBuscador,
 }) => {
   const { state } = useAppStore();
   const { empresa, dianConfig } = state;
@@ -321,6 +323,190 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const renderContenido = (esMovil: boolean = false) => {
     const compacta = colapsada && !esMovil;
+    if (esWebCloud) {
+      return (
+        <div className="flex flex-col justify-between h-full select-none bg-[#0A2540] text-slate-200">
+          <div className="flex-1 overflow-y-auto overflow-x-hidden">
+            {/* Cabecera Navy Stripe/Mercury */}
+            <div className={`border-b border-white/10 bg-[#0A2540] sticky top-0 z-20 ${compacta ? 'p-3' : 'px-3.5 pt-3.5 pb-3'}`}>
+              <div className={`flex items-center ${compacta ? 'flex-col gap-2' : 'justify-between gap-2'}`}>
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-[8px] bg-white p-1 flex items-center justify-center shrink-0 shadow-sm">
+                    <img
+                      src={empresa?.logoUrl || LOGO_NEUROLABS_BASE64}
+                      alt={`Logo ${empresa?.razonSocial || 'ERP Cloud'}`}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  {!compacta && (
+                    <div className="overflow-hidden">
+                      <div className="flex items-center gap-1.5">
+                        <h1 className="text-[13px] font-semibold tracking-tight text-white leading-none truncate max-w-[100px]">
+                          {empresa?.sigla || 'Cloud ERP'}
+                        </h1>
+                        <span className="text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded-full bg-[#533AFD]/30 text-[#C7D2FE] border border-[#635BFF]/40">
+                          WEB
+                        </span>
+                      </div>
+                      <p className="text-[10px] uppercase tracking-wider text-slate-400 font-medium mt-1 truncate max-w-[132px]">
+                        {empresa?.razonSocial || 'ERP CLOUD'}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {esMovil ? (
+                  <button
+                    ref={closeBtnRef}
+                    type="button"
+                    autoFocus
+                    onClick={solicitarCerrarDrawer}
+                    className="p-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer"
+                    aria-label="Cerrar menú de navegación"
+                  >
+                    <X className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setColapsada((v) => !v)}
+                    className="p-1.5 rounded-[6px] text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer shrink-0"
+                    title={compacta ? 'Expandir menú lateral' : 'Colapsar menú lateral'}
+                    aria-label={compacta ? 'Expandir menú lateral' : 'Colapsar menú lateral'}
+                  >
+                    {compacta ? <PanelLeftOpen className="w-4 h-4" aria-hidden="true" /> : <PanelLeftClose className="w-4 h-4" aria-hidden="true" />}
+                  </button>
+                )}
+              </div>
+
+              {!compacta && (
+                <>
+                  <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[10.5px] text-slate-300 font-mono">
+                    <span>NIT {empresa.nit}{empresa.dv ? `-${empresa.dv}` : ''}</span>
+                    <span className="flex items-center gap-1 text-[10px] text-slate-400 font-sans truncate max-w-[95px]">
+                      <MapPin className="w-3 h-3 text-[#A5B4FC] shrink-0" aria-hidden="true" />
+                      <span className="truncate">{empresa.ciudad || 'Cloud'}</span>
+                    </span>
+                  </div>
+
+                  {/* Buscador Rápido + Acceso Ctrl+K */}
+                  <div className="mt-2.5 space-y-1.5">
+                    {onAbrirBuscador && (
+                      <button
+                        type="button"
+                        onClick={onAbrirBuscador}
+                        className="w-full px-2.5 py-1.5 rounded-[7px] bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] text-slate-200 flex items-center justify-between transition cursor-pointer"
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <Search className="w-3 h-3 text-[#A5B4FC]" aria-hidden="true" />
+                          <span>Ir rápido a módulo...</span>
+                        </span>
+                        <kbd className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-black/25 text-slate-300">
+                          Ctrl+K
+                        </kbd>
+                      </button>
+                    )}
+                    <div className="relative">
+                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                      <input
+                        type="text"
+                        value={busqueda}
+                        onChange={(e) => setBusqueda(e.target.value)}
+                        placeholder="Filtrar menú..."
+                        aria-label="Filtrar módulos en navegación"
+                        className="w-full pl-8 pr-2.5 py-1.5 bg-white/5 border border-white/10 rounded-[7px] text-[11px] text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#635BFF] focus:border-[#635BFF] transition"
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* Grupos de Navegación Web Stripe/Mercury */}
+            <nav className={`space-y-4 ${compacta ? 'p-1.5' : 'px-2.5 py-3'}`} aria-label="Menú principal del sistema">
+              {gruposFiltrados.map((grupo, gIdx) => (
+                <div key={gIdx} className="space-y-0.5">
+                  {!compacta ? (
+                    <p className="px-2.5 text-[9.5px] font-mono font-semibold text-slate-400/90 uppercase tracking-wider mb-1">
+                      {grupo.titulo}
+                    </p>
+                  ) : (
+                    gIdx > 0 && <div className="my-1.5 mx-2 border-t border-white/10" />
+                  )}
+                  {grupo.items.map((item) => {
+                    const Icon = item.icon;
+                    const esActivo = tabActiva === item.id;
+
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSeleccionarTab(item.id as TabActiva)}
+                        title={compacta ? item.label : undefined}
+                        aria-current={esActivo ? 'page' : undefined}
+                        className={`w-full flex items-center ${
+                          compacta ? 'justify-center px-0 py-2 rounded-[8px]' : 'justify-between px-2.5 py-1.5 rounded-[8px]'
+                        } text-[12px] transition-colors cursor-pointer group ${
+                          esActivo
+                            ? 'bg-[#533AFD] text-white font-semibold shadow-[0_4px_14px_-4px_rgba(83,58,253,0.6)]'
+                            : 'text-slate-300 hover:text-white hover:bg-white/10 font-normal'
+                        }`}
+                      >
+                        <div className={`flex items-center ${compacta ? 'justify-center' : 'gap-2.5 truncate'}`}>
+                          <Icon
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              esActivo ? 'text-white' : 'text-slate-400 group-hover:text-[#A5B4FC]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          {!compacta && <span className="truncate">{item.label}</span>}
+                        </div>
+                        {!compacta && item.badge && (
+                          <span
+                            className={`text-[9.5px] px-1.5 py-0.5 rounded-full font-mono font-semibold shrink-0 ${
+                              esActivo ? 'bg-white/20 text-white' : 'bg-white/10 text-slate-300'
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </nav>
+          </div>
+
+          {compacta ? (
+            <div
+              className="px-2 py-2.5 border-t border-white/10 bg-[#071D33] text-center shrink-0"
+              title={`Contabilidad Cloud • v3.5.7`}
+            >
+              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
+              <div className="text-[9px] font-mono font-bold text-[#A5B4FC] mt-0.5">v3.5</div>
+            </div>
+          ) : (
+            <div className="px-3.5 py-3 border-t border-white/10 bg-[#071D33] text-xs shrink-0">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10.5px] font-medium text-slate-300">Respaldo Cloud</span>
+                <span className="px-2 py-0.5 rounded-full font-mono text-[9.5px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  Neon 24/7
+                </span>
+              </div>
+              <div className="text-[10px] text-slate-400 flex items-center justify-between font-mono">
+                <span>Prefijo: {dianConfig.prefijo}</span>
+                <span className="text-white font-semibold"># {dianConfig.consecutivoActual}</span>
+              </div>
+              <div className="mt-2 pt-1.5 border-t border-white/10 text-[9.5px] font-mono text-[#A5B4FC] text-center font-semibold">
+                Contabilidad Cloud • {esAlcaldia ? 'Sector Público' : 'Fintech Web'} v3.5.7
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
     return (
     <div className="flex flex-col justify-between h-full select-none bg-[#FAF9F6]">
       <div className="flex-1 overflow-y-auto overflow-x-hidden">
@@ -490,7 +676,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* 1. Sidebar de Escritorio */}
-      <aside className={`hidden md:flex ${colapsada ? 'w-[68px]' : 'w-64'} shrink-0 bg-[#FAF9F6] border-r border-[#E6E3DC] flex-col justify-between select-none h-screen transition-all duration-200`}>
+      <aside
+        className={`hidden md:flex ${colapsada ? 'w-[68px]' : 'w-64'} shrink-0 ${
+          esWebCloud ? 'bg-[#0A2540] border-r border-white/10' : 'bg-[#FAF9F6] border-r border-[#E6E3DC]'
+        } flex-col justify-between select-none h-screen transition-all duration-200`}
+      >
         {renderContenido(false)}
       </aside>
 
