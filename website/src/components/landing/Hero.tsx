@@ -2,7 +2,7 @@ import { useState, type KeyboardEvent } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
 
-type PreviewKey = "erp" | "agent" | "sgd";
+type PreviewKey = "erp" | "agent" | "sgd" | "cultura";
 
 interface PreviewCase {
   id: PreviewKey;
@@ -64,6 +64,22 @@ const PREVIEW_CASES: PreviewCase[] = [
     telemetryLine: "LEY 594 · TRD / AGN · RADICACIÓN → FIRMA SHA-256 · R2/NEON",
     outcomeLabel: "Cumplimiento",
     outcomeValue: "Lineamientos AGN / Ley 594",
+  },
+  {
+    id: "cultura",
+    tabLabel: "Control Patrimonial",
+    context: "04 · INVENTARIO PÚBLICO & PATRIMONIO CULTURAL",
+    headline: "Placas QR, custodia por cuentadante y Paz y Salvo fiscal en segundos.",
+    summary:
+      "Sistema SICP para alcaldías y secretarías de cultura: controla activos devolutivos, consumibles y patrimonio artístico sin borrado físico, con actas y semáforo de préstamos.",
+    highlights: [
+      "Placas consecutivas SEC-CULT con etiqueta QR térmica y consulta ciudadana",
+      "Custodia RBAC por sede y cuentadante, comité de bajas y kardex inmutable",
+      "Certificados de Paz y Salvo PDF verificables con hash criptográfico SHA-256",
+    ],
+    telemetryLine: "SICP CULTURA · PLACA QR → CUSTODIA RBAC → PAZ Y SALVO SHA-256",
+    outcomeLabel: "Auditoría",
+    outcomeValue: "Cero borrado físico",
   },
 ];
 
@@ -237,6 +253,18 @@ export const Hero = () => {
                     className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#5EEAD4] hover:text-white underline underline-offset-4 transition-colors"
                   >
                     <span>Ver sistema en vivo (contabilidad.neurolabsolutions.org)</span>
+                    <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                {activeCase.id === "cultura" && (
+                  <a
+                    href="https://cultura.neurolabsolutions.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackLandingEvent("cta_hero_cultura_live", "hero", "cultura_web")}
+                    className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#5EEAD4] hover:text-white underline underline-offset-4 transition-colors"
+                  >
+                    <span>Ver sistema en vivo (cultura.neurolabsolutions.org)</span>
                     <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
                   </a>
                 )}

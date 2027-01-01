@@ -62,6 +62,16 @@ export const PUBLIC_SEO_ROUTES: SeoRouteMeta[] = [
     changefreq: "weekly",
   },
   {
+    path: "/control-patrimonial-cultura",
+    title: "SICP Control Patrimonial e Inventario Público con QR | NeuroLabs Cultura",
+    description:
+      "Plataforma de inventario institucional y patrimonio cultural para secretarías y alcaldías: placas QR SEC-CULT, cuentadantes RBAC, préstamos, comité de bajas y Paz y Salvo SHA-256.",
+    keywords:
+      "control patrimonial inventario publico colombia, software inventario secretaria de cultura, placas qr bienes publicos, paz y salvo almacenista sha-256, sicp cultura neurolabs",
+    priority: "0.9",
+    changefreq: "weekly",
+  },
+  {
     path: "/desarrollo-web-ecommerce",
     title: "Desarrollo Web Corporativo y Tiendas E-Commerce Colombia | NeuroLabs",
     description:

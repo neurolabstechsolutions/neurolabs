@@ -27,6 +27,14 @@ const CAPABILITIES = [
   },
   {
     number: "04",
+    title: "SICP Control Patrimonial e Inventario",
+    area: "Sector Público & Cultura",
+    description:
+      "Placas consecutivas QR, asignación a cuentadantes RBAC, préstamos con semáforo de retorno, comité de bajas, balances y Paz y Salvo fiscal con sello SHA-256.",
+    href: "/control-patrimonial-cultura",
+  },
+  {
+    number: "05",
     title: "E-Commerce y Plataformas a Medida",
     area: "Comercio y nube",
     description:

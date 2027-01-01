@@ -34,6 +34,22 @@ const FINANCIAL_MODULES = [
 
 const SECONDARY_PLATFORMS = [
   {
+    id: "cultura-inventario",
+    category: "Sector público, patrimonio e inventario",
+    title: "SICP Control Patrimonial e Inventario (Cultura)",
+    description:
+      "Plataforma especializada para secretarías, casas de cultura y alcaldías: inventarios devolutivos, consumibles y patrimonio cultural con placa QR térmica, custodia por cuentadante y Paz y Salvo digital.",
+    highlights: [
+      "Placas SEC-CULT con consulta ciudadana pública (/consultar)",
+      "Semáforo de préstamos a eventos, comité de bajas y depreciación",
+      "Certificados de Paz y Salvo PDF validables con hash SHA-256",
+    ],
+    cta: "Solicitar implementación SICP",
+    liveUrl: BRAND.urls.cultura,
+    liveLabel: "Ver SICP Cultura en línea",
+    event: "cta_software_cultura_inventario",
+  },
+  {
     id: "gestion-documental",
     category: "Sector público y archivo central",
     title: "Sistema de Gestión Documental (Ley 594 / AGN)",
@@ -41,6 +57,8 @@ const SECONDARY_PLATFORMS = [
       "Radicación consecutiva, series documentales TRD, control de acceso por dependencia y sellado criptográfico SHA-256 para alcaldías, secretarías y entidades.",
     highlights: ["Trazabilidad completa de expedientes", "Bitácora inmutable de auditoría", "Integración con flujos SIGEP / SECOP"],
     cta: "Solicitar propuesta institucional",
+    liveUrl: BRAND.urls.sgdea,
+    liveLabel: "Ver SGDEA en línea",
     event: "cta_software_documental",
   },
   {
@@ -166,8 +184,8 @@ export const SoftwareCatalog = () => {
           ))}
         </div>
 
-        {/* Two Calm Editorial Columns (NO heavy boxed cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14">
+        {/* Calm Editorial Columns (NO heavy boxed cards) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-10">
           {SECONDARY_PLATFORMS.map((prod) => (
             <div key={prod.id} className="pt-8 border-t border-[#D8D2C6] flex flex-col justify-between">
               <div>
@@ -188,7 +206,19 @@ export const SoftwareCatalog = () => {
                 </ul>
               </div>
 
-              <div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                {prod.liveUrl && (
+                  <a
+                    href={prod.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackLandingEvent(`${prod.event}_live`, "software_empresarial", prod.id)}
+                    className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#1F4E3D] underline underline-offset-4 decoration-[#1F4E3D]/40 hover:decoration-[#1F4E3D]"
+                  >
+                    <span>{prod.liveLabel || "Ver en línea"}</span>
+                    <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
+                )}
                 <a
                   id={`cta-${prod.id}`}
                   href={getWhatsAppUrl(`Hola, quiero información sobre ${prod.title} de NeuroLabs`)}

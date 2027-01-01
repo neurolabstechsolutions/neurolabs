@@ -172,8 +172,44 @@ export const SEO_LANDINGS: Record<string, SeoLandingConfig> = {
     securityNote: "Cumplimiento técnico alineado con lineamientos del Archivo General de la Nación (Ley 594 de 2000), control de sesiones SSO y respaldo cifrado.",
     relatedLinks: [
       { label: "Ver proyectos sector público", href: "/portfolio" },
-      { label: "Alianzas con municipios", href: "/talento-magdalena" },
+      { label: "Control Patrimonial SICP Cultura", href: "/control-patrimonial-cultura" },
       { label: "Explorar todas las soluciones", href: "/soluciones" },
+    ],
+  },
+  "/control-patrimonial-cultura": {
+    slug: "/control-patrimonial-cultura",
+    eyebrow: "SICP Cultura · Inventario Público y Control Patrimonial",
+    h1: "Control patrimonial e inventario institucional con placas QR y Paz y Salvo SHA-256.",
+    lead: "Administra bienes devolutivos, consumibles y patrimonio artístico para secretarías, casas de cultura y alcaldías: custodia por cuentadante, semáforo de préstamos, comité de bajas y ventanilla ciudadana.",
+    ctaText: "Solicitar demo SICP Cultura",
+    whatsappMessage: "Hola NeuroLabs, quiero información y demostración de SICP Control Patrimonial e Inventario (Cultura).",
+    audienceTitle: "Diseñado para secretarías de cultura, almacenes generales, alcaldías y control interno",
+    audience: [
+      "Radicación e incorporación de activos con consecutivo oficial SEC-CULT y ficha técnica o cultural",
+      "Etiquetas térmicas con código QR y ventanilla ciudadana pública (/consultar) de placa e inventario",
+      "Custodia multi-sede y por cuentadante con roles RBAC (Super Admin, Almacenista, Auditor, Cuentadante)",
+      "Actas de traslado masivo, semáforo preventivo de préstamos 24h y certificados de Paz y Salvo SHA-256",
+    ],
+    featuresTitle: "Trazabilidad pública sin borrado físico ni hojas dispersas",
+    features: [
+      {
+        title: "Auditoría inmutable y cero borrado físico",
+        detail: "Cada alta, traslado, préstamo, depreciación lineal y dictamen de baja conserva historial completo de cambios (snapshot diff).",
+      },
+      {
+        title: "Ventanilla pública de Placa y Paz y Salvo",
+        detail: "Cualquier ciudadano o auditor verifica en segundos la autenticidad de una placa o certificado mediante su código QR o hash SHA-256.",
+      },
+      {
+        title: "Arquitectura Multi-Tenant lista para municipios",
+        detail: "Cada secretaría o entidad opera aislada por NIT sobre Cloudflare Edge y Neon PostgreSQL, con carga masiva por lotes CSV/XLSX.",
+      },
+    ],
+    securityNote: "Trazabilidad estricta por rol RBAC, almacenamiento aislado por NIT institucional y validación criptográfica SHA-256 en actas de custodia y certificados de Paz y Salvo.",
+    relatedLinks: [
+      { label: "Abrir SICP Cultura en vivo", href: "https://cultura.neurolabsolutions.org/" },
+      { label: "Gestión Documental Ley 594", href: "/gestion-documental-ley-594" },
+      { label: "Software Financiero y DIAN", href: "/erp-dian" },
     ],
   },
   "/desarrollo-web-ecommerce": {

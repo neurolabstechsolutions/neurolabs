@@ -14,6 +14,7 @@ interface ProjectEntry {
   description: string;
   outcome: string;
   stack: string[];
+  liveUrl?: string;
 }
 
 const CATEGORIES = [
@@ -96,6 +97,18 @@ const PROJECTS: ProjectEntry[] = [
       "Panel central web para gestionar licencias, cupos de usuarios, respaldos y analítica de demanda en tiempo real.",
     outcome: "Operación multi-cliente centralizada desde navegador o móvil",
     stack: ["API Cloud", "PostgreSQL", "Panel Web"],
+  },
+  {
+    id: "sicp-cultura-inventario",
+    category: "gov",
+    categoryLabel: "Sector Público",
+    title: "SICP Cultura — Control Patrimonial e Inventario Público",
+    clientScope: "Secretarías de Cultura, Casas de Cultura y Alcaldías",
+    description:
+      "Sistema multi-tenant de inventario físico, custodia por cuentadantes RBAC, etiquetado QR SEC-CULT, semáforo de préstamos a eventos, comité de bajas y ventanilla ciudadana de Paz y Salvo con hash SHA-256.",
+    outcome: "Cero borrado físico, trazabilidad auditora y verificación pública por QR",
+    stack: ["Next.js", "Workers", "Neon PostgreSQL", "SHA-256"],
+    liveUrl: BRAND.urls.cultura,
   },
   {
     id: "auditoria-publica",
@@ -346,17 +359,31 @@ const Portfolio = () => {
                         </span>
                       ))}
                     </div>
-                    <a
-                      href={getWhatsAppUrl(`Hola NeuroLabs, me interesa el proyecto: ${project.title}`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-track="cta:solicitar_demo"
-                      onClick={() => trackLandingEvent("cta_portfolio_item", "portafolio", project.id)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#191816] hover:text-[#1F4E3D] underline underline-offset-4"
-                    >
-                      <span>Consultar solución</span>
-                      <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
-                    </a>
+                    <div className="flex flex-wrap lg:justify-end gap-4">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => trackLandingEvent("cta_portfolio_live", "portafolio", project.id)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F4E3D] hover:text-[#191816] underline underline-offset-4"
+                        >
+                          <span>Ver en vivo</span>
+                          <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      <a
+                        href={getWhatsAppUrl(`Hola NeuroLabs, me interesa el proyecto: ${project.title}`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track="cta:solicitar_demo"
+                        onClick={() => trackLandingEvent("cta_portfolio_item", "portafolio", project.id)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#191816] hover:text-[#1F4E3D] underline underline-offset-4"
+                      >
+                        <span>Consultar solución</span>
+                        <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
                 </article>
               ))}

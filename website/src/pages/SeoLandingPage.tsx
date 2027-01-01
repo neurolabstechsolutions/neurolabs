@@ -27,6 +27,7 @@ const SeoLandingPage = ({ slug }: SeoLandingPageProps) => {
     "/erp-dian": "ERP_DIAN",
     "/agentes-ia": "AGENTE_IA",
     "/gestion-documental-ley-594": "SGDEA_ALCALDIAS",
+    "/control-patrimonial-cultura": "SICP_PATRIMONIO",
     "/desarrollo-web-ecommerce": "ECOMMERCE",
     "/marketing-digital": "MARKETING_DIGITAL",
   };
@@ -90,6 +91,18 @@ const SeoLandingPage = ({ slug }: SeoLandingPageProps) => {
                   className="group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#FAF8F4] bg-[#1F4E3D] rounded-[2px] hover:bg-[#16382B] transition-colors"
                 >
                   <span>Abrir Software Financiero Web</span>
+                  <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              )}
+              {data.slug === "/control-patrimonial-cultura" && (
+                <a
+                  href={BRAND.urls.cultura}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackLandingEvent("cta_seo_cultura_live", "seo_landing", "cultura_web")}
+                  className="group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#FAF8F4] bg-[#1F4E3D] rounded-[2px] hover:bg-[#16382B] transition-colors"
+                >
+                  <span>Abrir SICP Cultura Inventario</span>
                   <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
               )}
