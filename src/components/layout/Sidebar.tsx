@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import {
   LayoutDashboard,
   FileText,
@@ -37,6 +37,7 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '../../db/store';
 import { verificarPermisoModulo } from '../../services/auth/rbac';
+import { isWebCloudRuntime } from '../../services/cloud/runtimeEnv';
 import { RolUsuario } from '../../types';
 import { LOGO_NEUROLABS_BASE64 } from '../../assets/logoBase64';
 
@@ -90,13 +91,109 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const { state } = useAppStore();
   const { empresa, dianConfig } = state;
+  const esWebCloud = isWebCloudRuntime();
   const [busqueda, setBusqueda] = useState('');
   const [colapsada, setColapsada] = useState(false);
 
+  const drawerRef = useRef<HTMLDialogElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  const solicitarCerrarDrawer = useCallback(() => {
+    const drawer = drawerRef.current;
+    const scroller = scrollerRef.current;
+    if (!drawer || !drawer.open) return;
+    if (!scroller) {
+      drawer.close();
+      onCerrarMenuMovil?.();
+      return;
+    }
+    scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+  }, [onCerrarMenuMovil]);
+
   const handleSeleccionarTab = (tab: TabActiva) => {
     setTabActiva(tab);
-    onCerrarMenuMovil?.();
+    if (drawerRef.current?.open) {
+      solicitarCerrarDrawer();
+    } else {
+      onCerrarMenuMovil?.();
+    }
   };
+
+  // Control nativo de apertura/cierre + scroll-snap + fallbacks para Drawer móvil
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    const scroller = scrollerRef.current;
+    const sheet = sheetRef.current;
+    if (!drawer || !scroller || !sheet) return;
+
+    const handleBackdropScrollFallback = () => {
+      if (CSS.supports('animation-timeline: scroll()')) return;
+      const w = sheet.offsetWidth || 1;
+      const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / w));
+      drawer.style.setProperty('--drawer-backdrop', String(ratio));
+    };
+
+    scroller.addEventListener('scroll', handleBackdropScrollFallback, { passive: true });
+
+    const visibleThreshold = Math.min(0.15, 1 / Math.max(1, window.innerWidth));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        if (entry.intersectionRatio < visibleThreshold && drawer.open) {
+          drawer.close();
+          onCerrarMenuMovil?.();
+        }
+      },
+      { root: drawer, threshold: [visibleThreshold, 1] }
+    );
+    observer.observe(sheet);
+
+    const handleCancel = (e: Event) => {
+      if (e.cancelable) {
+        e.preventDefault();
+        solicitarCerrarDrawer();
+      }
+    };
+    drawer.addEventListener('cancel', handleCancel);
+
+    return () => {
+      scroller.removeEventListener('scroll', handleBackdropScrollFallback);
+      observer.disconnect();
+      drawer.removeEventListener('cancel', handleCancel);
+    };
+  }, [onCerrarMenuMovil, solicitarCerrarDrawer]);
+
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    const scroller = scrollerRef.current;
+    if (!drawer || !scroller) return;
+
+    let cancelado = false;
+    const abrirConSnap = async () => {
+      if (menuMovilAbierto && !drawer.open) {
+        drawer.showModal();
+        if (!CSS.supports('scroll-initial-target', 'nearest')) {
+          scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' as ScrollBehavior });
+          await new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+          );
+        }
+        if (!cancelado) {
+          scroller.scrollTo({ left: 0, behavior: 'auto' });
+          closeBtnRef.current?.focus({ preventScroll: true });
+        }
+      } else if (!menuMovilAbierto && drawer.open) {
+        solicitarCerrarDrawer();
+      }
+    };
+    abrirConSnap();
+    return () => {
+      cancelado = true;
+    };
+  }, [menuMovilAbierto, solicitarCerrarDrawer]);
 
   const esAlcaldia = empresa?.perfilNormativo === 'PUBLICO_ALCALDIA';
 
@@ -233,23 +330,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-[4px] bg-white p-1 flex items-center justify-center shrink-0 border border-[#E6E3DC]">
                 <img
-                  src={LOGO_NEUROLABS_BASE64}
-                  alt="Logo NeuroLabs"
+                  src={empresa?.logoUrl || LOGO_NEUROLABS_BASE64}
+                  alt={`Logo ${empresa?.razonSocial || 'ERP Cloud'}`}
                   className="w-full h-full object-contain"
                 />
               </div>
               {!compacta && (
                 <div className="overflow-hidden">
                   <div className="flex items-center gap-1.5">
-                    <h1 className="text-[13px] font-extrabold tracking-tight text-slate-900 leading-none">
-                      NeuroLabs
+                    <h1 className="text-[13px] font-extrabold tracking-tight text-slate-900 leading-none truncate max-w-[100px]">
+                      {esWebCloud ? (empresa?.sigla || 'Cloud ERP') : 'NeuroLabs'}
                     </h1>
                     <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-[3px] bg-white text-[#0F5132] border border-[#E6E3DC]">
                       ERP
                     </span>
                   </div>
                   <p className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mt-1 truncate max-w-[132px]">
-                    {empresa?.razonSocial || 'NEUROLABS ERP'}
+                    {empresa?.razonSocial || 'ERP CLOUD'}
                   </p>
                 </div>
               )}
@@ -257,10 +354,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {esMovil ? (
               <button
+                ref={closeBtnRef}
                 type="button"
-                onClick={onCerrarMenuMovil}
-                className="p-1.5 rounded-[4px] text-slate-500 hover:text-slate-900 hover:bg-[#EFECE6] transition"
-                aria-label="Cerrar menú"
+                autoFocus
+                onClick={solicitarCerrarDrawer}
+                className="p-1.5 rounded-[4px] text-slate-500 hover:text-slate-900 hover:bg-[#EFECE6] transition cursor-pointer"
+                aria-label="Cerrar menú de navegación"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -380,7 +479,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className="text-slate-900 font-bold"># {dianConfig.consecutivoActual}</span>
           </div>
           <div className="mt-2 pt-1.5 border-t border-[#E6E3DC] text-[9.5px] font-mono text-[#0F5132] text-center font-bold">
-            NeuroLabs ERP • {esAlcaldia ? 'Sector Público' : 'Edición Ejecutiva'} v3.5.7
+            {esWebCloud ? 'NeuroLabs Cloud' : 'NeuroLabs ERP'} • {esAlcaldia ? 'Sector Público' : 'Edición Ejecutiva'} v3.5.7
           </div>
         </div>
       )}
@@ -395,18 +494,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {renderContenido(false)}
       </aside>
 
-      {/* 2. Drawer de Navegación Móvil */}
-      {menuMovilAbierto && (
-        <div className="fixed inset-0 z-50 md:hidden flex">
-          <div 
-            className="fixed inset-0 bg-slate-900/50 transition-opacity" 
-            onClick={onCerrarMenuMovil}
-          />
-          <aside className="relative w-72 max-w-[85vw] bg-[#FAF9F6] border-r border-[#E6E3DC] flex flex-col justify-between select-none h-full z-10 animate-fade-in">
+      {/* 2. Drawer de Navegación Móvil (<dialog> modal con scroll-snap nativo) */}
+      <dialog
+        ref={drawerRef}
+        id="mobile-nav-drawer"
+        aria-label="Menú principal de navegación"
+        className="Drawer md:hidden"
+        onClick={(e) => {
+          if (sheetRef.current && !sheetRef.current.contains(e.target as Node)) {
+            solicitarCerrarDrawer();
+          }
+        }}
+      >
+        <div ref={scrollerRef} className="Drawer-scroller">
+          <nav ref={sheetRef} className="Drawer-sheet select-none">
             {renderContenido(true)}
-          </aside>
+          </nav>
         </div>
-      )}
+      </dialog>
     </>
   );
 };

@@ -13,10 +13,10 @@ import {
 import { Usuario, RolUsuario } from '../../types';
 import { useAppStore } from '../../db/store';
 import { DEFAULT_NEON_WORKER_URL, migrateLegacyWorkerUrl } from '../../services/cloud/neonWorkerClient';
+import { isWebCloudRuntime } from '../../services/cloud/runtimeEnv';
 import { LOGO_NEUROLABS_BASE64 } from '../../assets/logoBase64';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
-import { Badge } from '../ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 
 interface LoginViewProps {
@@ -26,11 +26,14 @@ interface LoginViewProps {
 
 export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) => {
   const { state, validarCredenciales, iniciarSesionCloudNeon, registrarAuditoria } = useAppStore();
+  const esWebCloud = isWebCloudRuntime();
   const [modoAcceso, setModoAcceso] = useState<'CLOUD' | 'LOCAL'>(
-    state.cloudNeonConfig?.workerUrl ? 'CLOUD' : 'LOCAL'
+    esWebCloud || state.cloudNeonConfig?.workerUrl ? 'CLOUD' : 'LOCAL'
   );
   const [empresaNit, setEmpresaNit] = useState(
-    state.cloudNeonConfig?.empresaIdOrNit || state.empresa?.nit || ''
+    esWebCloud
+      ? state.cloudNeonConfig?.empresaIdOrNit || ''
+      : state.cloudNeonConfig?.empresaIdOrNit || state.empresa?.nit || ''
   );
   const [username, setUsername] = useState(state.cloudNeonConfig?.username || '');
   const [password, setPassword] = useState('');
@@ -38,7 +41,14 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
   const [recordarSesion, setRecordarSesion] = useState(false);
   const [error, setError] = useState<string | null>(avisoExterno || null);
   const [cargando, setCargando] = useState(false);
+  const [intentoEnvio, setIntentoEnvio] = useState(false);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (esWebCloud && modoAcceso !== 'CLOUD') {
+      setModoAcceso('CLOUD');
+    }
+  }, [esWebCloud, modoAcceso]);
 
   useEffect(() => {
     if (error && errorSummaryRef.current) {
@@ -48,6 +58,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIntentoEnvio(true);
     setError(null);
 
     const userClean = username.trim();
@@ -92,7 +103,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
           username: res.usuario.username,
           nombreCompleto: res.usuario.nombreCompleto,
           rol: rolVal,
-          email: `${res.usuario.username}@${nitClean.replace(/\D/g, '')}.cloud`,
+          email: `${res.usuario.username}@${nitClean.replace(/\D/g, '') || 'empresa'}.cloud`,
           activo: true,
           ultimoIngreso: new Date().toISOString(),
         };
@@ -100,7 +111,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
         return;
       }
 
-      // Acceso Local (modo offline o usuarios locales del ERP)
+      // Acceso Local (solo disponible en la versión de Escritorio)
       const usuarioLocal = validarCredenciales(userClean, passClean);
       if (usuarioLocal) {
         registrarAuditoria('SISTEMA', 'EDITAR', `Inicio de sesión local: ${usuarioLocal.nombreCompleto} (${usuarioLocal.rol})`);
@@ -114,6 +125,10 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
       setCargando(false);
     }
   };
+
+  const nitInvalido = intentoEnvio && modoAcceso === 'CLOUD' && !empresaNit.trim();
+  const userInvalido = intentoEnvio && !username.trim();
+  const passInvalido = intentoEnvio && !password.trim();
 
   return (
     <main className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#F6F5F1] text-slate-900 select-none">
@@ -134,10 +149,14 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
             </div>
             <div className="min-w-0">
               <h1 className="text-xs font-bold tracking-tight text-slate-900 uppercase truncate">
-                {state.empresa?.razonSocial || 'NeuroLabs Tech Solutions S.A.S.'}
+                {esWebCloud
+                  ? 'NeuroLabs ERP Cloud'
+                  : (state.empresa?.razonSocial || 'NeuroLabs Tech Solutions S.A.S.')}
               </h1>
               <p className="text-[10.5px] font-mono text-slate-500 font-medium mt-0.5 truncate">
-                NIT {state.empresa?.nit || '902100749-9'} · {state.empresa?.ciudad || 'Colombia'}
+                {esWebCloud
+                  ? 'Consola Contable Multi-Empresa · Nube 24/7'
+                  : `NIT ${state.empresa?.nit || '902100749-9'} · ${state.empresa?.ciudad || 'Colombia'}`}
               </p>
             </div>
           </div>
@@ -151,31 +170,43 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
           <div className="mb-6">
             <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0F5132] mb-1.5 flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Acceso Contable &amp; Fiscal</span>
+              <span>{esWebCloud ? 'Acceso Empresarial en la Nube' : 'Acceso Contable & Fiscal'}</span>
             </p>
             <h2 className="text-2xl font-bold text-slate-900 tracking-tight" style={{ textWrap: 'balance' }}>
               Iniciar Sesión
             </h2>
             <p className="text-xs text-slate-500 mt-1.5 leading-relaxed" style={{ textWrap: 'pretty' }}>
-              Ingresa tus credenciales autorizadas. La sesión se bloquea automáticamente tras inactividad.
+              {esWebCloud
+                ? 'Ingresa el NIT de tu empresa y tus credenciales autorizadas. Datos aislados en tiempo real.'
+                : 'Ingresa tus credenciales autorizadas. La sesión se bloquea automáticamente tras inactividad.'}
             </p>
           </div>
 
-          {/* Selector Modo Nube vs Acceso Local */}
-          <div className="mb-5">
-            <Tabs value={modoAcceso} onValueChange={(v) => { setModoAcceso(v as 'CLOUD' | 'LOCAL'); setError(null); }}>
-              <TabsList className="grid grid-cols-2 w-full bg-[#FAF9F6] border border-[#E6E3DC] p-0.5 rounded-[5px]">
-                <TabsTrigger value="CLOUD" className="text-[11px] gap-1.5 rounded-[4px] data-[state=active]:bg-white data-[state=active]:text-[#0F5132] data-[state=active]:border data-[state=active]:border-[#E6E3DC]">
-                  <Cloud className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Nube 24/7 (NIT)</span>
-                </TabsTrigger>
-                <TabsTrigger value="LOCAL" className="text-[11px] gap-1.5 rounded-[4px] data-[state=active]:bg-white data-[state=active]:text-slate-900 data-[state=active]:border data-[state=active]:border-[#E6E3DC]">
-                  <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Equipo Local</span>
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+          {/* Selector Modo Nube vs Acceso Local (en Web Cloud se opera exclusivamente por Nube Multi-Tenant) */}
+          {!esWebCloud ? (
+            <div className="mb-5">
+              <Tabs value={modoAcceso} onValueChange={(v) => { setModoAcceso(v as 'CLOUD' | 'LOCAL'); setError(null); }}>
+                <TabsList className="grid grid-cols-2 w-full bg-[#FAF9F6] border border-[#E6E3DC] p-0.5 rounded-[5px]">
+                  <TabsTrigger value="CLOUD" className="text-[11px] gap-1.5 rounded-[4px] data-[state=active]:bg-white data-[state=active]:text-[#0F5132] data-[state=active]:border data-[state=active]:border-[#E6E3DC]">
+                    <Cloud className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Nube 24/7 (NIT)</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="LOCAL" className="text-[11px] gap-1.5 rounded-[4px] data-[state=active]:bg-white data-[state=active]:text-slate-900 data-[state=active]:border data-[state=active]:border-[#E6E3DC]">
+                    <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Equipo Local</span>
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </div>
+          ) : (
+            <div className="mb-5 px-3 py-2 rounded-[4px] bg-[#FAF9F6] border border-[#E6E3DC] flex items-center justify-between text-[10.5px]">
+              <span className="flex items-center gap-1.5 font-semibold text-[#0F5132]">
+                <Cloud className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Conexión Cloud 24/7 Activa</span>
+              </span>
+              <span className="font-mono text-slate-500">Neon PostgreSQL</span>
+            </div>
+          )}
 
           {/* Mensaje de Error Accesible y Enfocable */}
           {error && (
@@ -194,13 +225,16 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
             </div>
           )}
 
-          {/* Formulario Semántico */}
-          <form onSubmit={handleSubmit} method="POST" className="space-y-4">
+          {/* Formulario Semántico (Modern Web Guidance: autofill-sign-in-form + validate-input-after-interaction) */}
+          <form onSubmit={handleSubmit} method="POST" noValidate className="space-y-4">
             {modoAcceso === 'CLOUD' && (
               <div>
-                <label htmlFor="login-nit" className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label htmlFor="login-nit" className="block text-[11px] font-bold text-slate-700">
                   NIT o ID de Empresa <span aria-hidden="true" className="text-rose-600">*</span>
                 </label>
+                <span id="nit-hint" className="block text-[10px] text-slate-500 mb-1">
+                  Número tributario asignado sin espacios (ej. 900123456-1)
+                </span>
                 <div className="relative">
                   <Building2 className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" aria-hidden="true" />
                   <Input
@@ -209,22 +243,33 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
                     type="text"
                     value={empresaNit}
                     onChange={(e) => setEmpresaNit(e.target.value)}
-                    placeholder="902100749-9"
+                    placeholder={esWebCloud ? 'Ej: 900123456-1' : '902100749-9'}
+                    autoComplete="organization"
                     autoCorrect="off"
                     autoCapitalize="none"
                     spellCheck={false}
-                    aria-invalid={Boolean(error && !empresaNit.trim())}
+                    enterKeyHint="next"
+                    aria-describedby={nitInvalido ? 'nit-hint nit-error' : 'nit-hint'}
+                    aria-invalid={nitInvalido}
                     required
                     className="pl-9 font-mono"
                   />
                 </div>
+                {nitInvalido && (
+                  <p id="nit-error" className="mt-1 text-[10.5px] text-rose-700 font-medium">
+                    Ingresa el NIT o ID de la empresa para conectarte a tu espacio en la nube.
+                  </p>
+                )}
               </div>
             )}
 
             <div>
-              <label htmlFor="login-username" className="block text-[11px] font-bold text-slate-700 mb-1">
+              <label htmlFor="login-username" className="block text-[11px] font-bold text-slate-700">
                 Usuario Corporativo <span aria-hidden="true" className="text-rose-600">*</span>
               </label>
+              <span id="user-hint" className="block text-[10px] text-slate-500 mb-1">
+                Tu nombre de usuario asignado (sin espacios ni mayúsculas)
+              </span>
               <div className="relative">
                 <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" aria-hidden="true" />
                 <Input
@@ -238,12 +283,19 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
                   autoCorrect="off"
                   autoCapitalize="none"
                   spellCheck={false}
-                  aria-invalid={Boolean(error && !username.trim())}
+                  enterKeyHint="next"
+                  aria-describedby={userInvalido ? 'user-hint user-error' : 'user-hint'}
+                  aria-invalid={userInvalido}
                   required
                   autoFocus
                   className="pl-9"
                 />
               </div>
+              {userInvalido && (
+                <p id="user-error" className="mt-1 text-[10.5px] text-rose-700 font-medium">
+                  Ingresa tu usuario corporativo autorizado.
+                </p>
+              )}
             </div>
 
             <div>
@@ -260,7 +312,9 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
                   autoComplete="current-password"
-                  aria-invalid={Boolean(error && !password.trim())}
+                  enterKeyHint="done"
+                  aria-describedby={passInvalido ? 'pass-error' : undefined}
+                  aria-invalid={passInvalido}
                   required
                   className="pl-9 pr-10"
                 />
@@ -274,6 +328,11 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
                   {mostrarPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                 </button>
               </div>
+              {passInvalido && (
+                <p id="pass-error" className="mt-1 text-[10.5px] text-rose-700 font-medium">
+                  Ingresa tu contraseña de seguridad.
+                </p>
+              )}
             </div>
 
             <div className="flex items-center justify-between text-xs pt-0.5">
@@ -299,7 +358,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
                 <span className="inline-block animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
               ) : (
                 <>
-                  <span>Ingresar a la Suite Financiera</span>
+                  <span>{esWebCloud ? 'Ingresar al Portal Cloud' : 'Ingresar a la Suite Financiera'}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </>
               )}
@@ -311,7 +370,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
         <div className="px-6 sm:px-10 py-4 border-t border-[#E6E3DC] bg-[#FAF9F6] flex items-center justify-between text-[11px] text-slate-500">
           <span className="font-mono">TLS 1.3 · DIAN UBL 2.1</span>
           <span className="font-mono font-bold text-[#0F5132]">
-            v3.5.7 · Edición Ejecutiva
+            v3.5.7 · {esWebCloud ? 'Web Cloud SaaS' : 'Edición Ejecutiva'}
           </span>
         </div>
       </div>
@@ -325,10 +384,10 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
         <div className="px-10 lg:px-14 py-5 border-b border-[#E6E3DC] flex items-center justify-between bg-[#F6F5F1]">
           <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-slate-700">
             <span className="w-2 h-2 rounded-full bg-[#0F5132]" aria-hidden="true" />
-            <span>MOTOR DIAN UBL 2.1 · PRODUCCIÓN Y HABILITACIÓN</span>
+            <span>{esWebCloud ? 'PLATAFORMA CONTABLE CLOUD · MULTI-EMPRESA' : 'MOTOR DIAN UBL 2.1 · PRODUCCIÓN Y HABILITACIÓN'}</span>
           </div>
           <span className="text-[11px] font-mono text-slate-500">
-            Res. 000042 / 000165 · SHA-384
+            {esWebCloud ? 'Cloudflare + Neon PostgreSQL' : 'Res. 000042 / 000165 · SHA-384'}
           </span>
         </div>
 
@@ -336,13 +395,21 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
         <div className="px-10 lg:px-14 my-auto py-10 max-w-2xl space-y-8">
           <div>
             <p className="text-[10.5px] font-mono font-bold uppercase tracking-widest text-slate-500 mb-2">
-              Infraestructura Contable &amp; Fiscal
+              {esWebCloud ? 'Arquitectura Financiera SaaS · Colombia' : 'Infraestructura Contable & Fiscal'}
             </p>
             <h2 className="text-3xl font-bold text-slate-900 tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
-              Contabilidad de partida doble, facturación electrónica y control presupuestal en un solo libro.
+              Contabilidad de partida doble, tesorería real y control fiscal en un solo libro.
             </h2>
             <p className="text-[13px] text-slate-600 mt-3 leading-relaxed" style={{ textWrap: 'pretty' }}>
-              Suite financiera diseñada para <strong className="text-slate-900 font-semibold">NeuroLabs Tech Solutions S.A.S.</strong> con operación dual bajo NIIF para Pymes y marco normativo público NICSP / CCPET.
+              {esWebCloud ? (
+                <>
+                  Plataforma empresarial operada por <strong className="text-slate-900 font-semibold">NeuroLabs Cloud</strong> con aislamiento estricto por NIT, operación dual NIIF para Pymes / sector público NICSP y respaldo continuo 24/7.
+                </>
+              ) : (
+                <>
+                  Suite financiera diseñada para <strong className="text-slate-900 font-semibold">NeuroLabs Tech Solutions S.A.S.</strong> con operación dual bajo NIIF para Pymes y marco normativo público NICSP / CCPET.
+                </>
+              )}
             </p>
           </div>
 
@@ -353,9 +420,9 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
                 01 / DIAN
               </div>
               <div className="col-span-10 p-4">
-                <h3 className="text-xs font-bold text-slate-900">Facturación Electrónica, Notas y Eventos RADIAN</h3>
+                <h3 className="text-xs font-bold text-slate-900">Facturación Electrónica, Notas y Documentos Soporte</h3>
                 <p className="text-[11.5px] text-slate-600 mt-0.5 leading-relaxed">
-                  Firma XMLDSig XAdES-BES con certificado .p12, cálculo estricto de CUFE/CUDE y transmisión SOAP directa sin intermediarios.
+                  Construcción UBL 2.1, cálculo estricto de CUFE/CUDE, QR verificable y trazabilidad fiscal integrada.
                 </p>
               </div>
             </div>
@@ -365,9 +432,9 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
                 02 / NIIF
               </div>
               <div className="col-span-10 p-4">
-                <h3 className="text-xs font-bold text-slate-900">Libro Diario, PUC, Tesorería y Estados Financieros</h3>
+                <h3 className="text-xs font-bold text-slate-900">Libro Diario, Control de Efectivo Real y Estados PDF</h3>
                 <p className="text-[11.5px] text-slate-600 mt-0.5 leading-relaxed">
-                  Asientos automáticos balanceados por movimiento, conciliación bancaria, arqueo de caja menor y reportes PDF certificados.
+                  Asientos automáticos de partida doble, arqueo de caja menor sin inflar saldos e informes de asamblea con sello SHA-256.
                 </p>
               </div>
             </div>
@@ -379,7 +446,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
               <div className="col-span-10 p-4">
                 <h3 className="text-xs font-bold text-slate-900">Respaldo Continuo en Neon PostgreSQL &amp; Auditoría</h3>
                 <p className="text-[11.5px] text-slate-600 mt-0.5 leading-relaxed">
-                  Persistencia local instantánea sincronizada 24/7 vía Cloudflare Workers, control multi-empresa y bitácora inalterable de cambios.
+                  Acceso desde navegador o escritorio con sincronización 24/7 vía Cloudflare Workers, control de licencias y bitácora de cambios.
                 </p>
               </div>
             </div>
@@ -389,9 +456,11 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, avisoExterno }) =
         {/* Pie Derecho Institucional */}
         <div className="px-10 lg:px-14 py-4 border-t border-[#E6E3DC] bg-[#F6F5F1] flex items-center justify-between text-[11px] text-slate-500">
           <span className="font-medium text-slate-700">
-            {(state.empresa?.razonSocial || 'NEUROLABS TECH SOLUTIONS S.A.S.').toUpperCase()} · NIT {state.empresa?.nit || '902100749-9'}
+            {esWebCloud
+              ? 'NEUROLABS CLOUD · PLATAFORMA MULTI-EMPRESA'
+              : `${(state.empresa?.razonSocial || 'NEUROLABS TECH SOLUTIONS S.A.S.').toUpperCase()} · NIT ${state.empresa?.nit || '902100749-9'}`}
           </span>
-          <span className="font-mono text-slate-600">Terminal Autorizada</span>
+          <span className="font-mono text-slate-600">{esWebCloud ? 'Acceso Web Seguro' : 'Terminal Autorizada'}</span>
         </div>
       </div>
     </main>

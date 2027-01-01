@@ -57,7 +57,8 @@ import {
   parsearArchivoAsobancaria,
 } from '../services/accounting/publicBudgetEngine';
 import { SupabaseService } from '../services/supabase/supabaseClient';
-import { NeonWorkerService } from '../services/cloud/neonWorkerClient';
+import { NeonWorkerService, DEFAULT_NEON_WORKER_URL } from '../services/cloud/neonWorkerClient';
+import { isWebCloudRuntime } from '../services/cloud/runtimeEnv';
 import { calcularCufe } from '../services/dian/cufe';
 import { calcularCude, calcularCune } from '../services/dian/cude';
 import { construirCadenaQr } from '../services/dian/qrGenerator';
@@ -85,14 +86,149 @@ import {
   generarAsientoDepreciacion
 } from '../services/accounting/doubleEntry';
 
-const STORAGE_KEY = 'neurolabs_erp_state_v2';
+const STORAGE_KEY_DESKTOP = 'neurolabs_erp_state_v2';
+const STORAGE_KEY_WEB = 'neurolabs_erp_web_tenant_v1';
+const STORAGE_KEY = isWebCloudRuntime() ? STORAGE_KEY_WEB : STORAGE_KEY_DESKTOP;
+
+function esNitNeuroLabs(nit?: string): boolean {
+  const clean = (nit || '').replace(/\D/g, '');
+  return clean === '902100749' || clean === '9021007499';
+}
+
+function crearEstadoWebMultiTenantBase(): AppState {
+  return {
+    empresa: {
+      ...ESTADO_INICIAL.empresa,
+      nit: '',
+      dv: '',
+      razonSocial: 'NeuroLabs ERP Cloud',
+      sigla: 'ERP Cloud',
+      direccion: '',
+      ciudad: 'Colombia',
+      departamento: '',
+      telefono: '',
+      email: '',
+      emailFacturacion: '',
+      logoUrl: undefined,
+      perfilNormativo: 'PRIVADO_PYME',
+    },
+    dianConfig: {
+      ...ESTADO_INICIAL.dianConfig,
+      ambiente: '2',
+      softwareId: '',
+      softwarePin: '',
+      testSetId: '',
+      claveTecnica: '',
+      resolucionNumero: '',
+      prefijo: 'FE',
+      rangoDesde: 1,
+      rangoHasta: 5000,
+      consecutivoActual: 1,
+      certificadoP12Base64: '',
+      certificadoNombre: '',
+      certificadoPassword: '',
+      usarSimuladorDian: true,
+    },
+    puc: PUC_COLOMBIA_BASE,
+    terceros: [],
+    productos: [],
+    facturas: [],
+    notasCredito: [],
+    notasDebito: [],
+    eventosRadian: [],
+    compras: [],
+    documentosSoporte: [],
+    empleados: [],
+    nominas: [],
+    cotizaciones: [],
+    movimientosTesoreria: [],
+    ventasRapidas: [],
+    gastosCajaMenor: [],
+    fondoCajaMenor: {
+      montoFijo: 0,
+      cuentaPuc: '110510',
+      responsableNombre: 'Custodio',
+      activo: false,
+    },
+    escenariosSimulador: [],
+    actasAsamblea: [],
+    kardex: [],
+    activosFijos: [],
+    partidasExtracto: [],
+    accionistas: [],
+    movimientosAccionarios: [],
+    asientos: [],
+    usuarios: [],
+    auditoriaLogs: [],
+    inactividadMinutos: 15,
+    supabaseConfig: undefined,
+    cloudProvider: 'NEON_WORKER',
+    cloudNeonConfig: {
+      workerUrl: DEFAULT_NEON_WORKER_URL,
+      empresaIdOrNit: '',
+      username: '',
+      conectado: false,
+    },
+  };
+}
 
 function cargarEstadoInicial(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
+    if (isWebCloudRuntime()) {
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.empresa && parsed?.puc && parsed?.cloudNeonConfig?.jwtToken) {
+          const baseWeb = crearEstadoWebMultiTenantBase();
+          const codigosExistentes = new Set((parsed.puc || []).map((c: CuentaPuc) => c.codigo));
+          const cuentasNuevas = PUC_COLOMBIA_BASE.filter(c => !codigosExistentes.has(c.codigo));
+          return {
+            ...baseWeb,
+            ...parsed,
+            puc: [...(parsed.puc || []), ...cuentasNuevas],
+            ventasRapidas: parsed.ventasRapidas || [],
+            gastosCajaMenor: parsed.gastosCajaMenor || [],
+            escenariosSimulador: parsed.escenariosSimulador || [],
+            actasAsamblea: parsed.actasAsamblea || [],
+            movimientosAccionarios: parsed.movimientosAccionarios || [],
+            supabaseConfig: parsed.supabaseConfig,
+            cloudProvider: 'NEON_WORKER',
+            cloudNeonConfig: {
+              ...baseWeb.cloudNeonConfig,
+              ...parsed.cloudNeonConfig,
+              workerUrl:
+                !parsed.cloudNeonConfig?.workerUrl ||
+                parsed.cloudNeonConfig.workerUrl.trim().replace(/\/+$/, '').toLowerCase() ===
+                  'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev'
+                  ? DEFAULT_NEON_WORKER_URL
+                  : parsed.cloudNeonConfig.workerUrl.trim().replace(/\/+$/, ''),
+            },
+          };
+        }
+      }
+      return crearEstadoWebMultiTenantBase();
+    }
+
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed.empresa && parsed.dianConfig && parsed.puc) {
+        // Si en escritorio hay cargada una empresa cliente externa distinta a NeuroLabs, no mezclar datos locales de NeuroLabs
+        if (parsed.cloudProvider === 'NEON_WORKER' && parsed.empresa?.nit && !esNitNeuroLabs(parsed.empresa.nit)) {
+          const baseExt = crearEstadoWebMultiTenantBase();
+          const codigosExistentes = new Set((parsed.puc || []).map((c: CuentaPuc) => c.codigo));
+          const cuentasNuevas = PUC_COLOMBIA_BASE.filter(c => !codigosExistentes.has(c.codigo));
+          return {
+            ...baseExt,
+            ...parsed,
+            puc: [...(parsed.puc || []), ...cuentasNuevas],
+            ventasRapidas: parsed.ventasRapidas || [],
+            gastosCajaMenor: parsed.gastosCajaMenor || [],
+            escenariosSimulador: parsed.escenariosSimulador || [],
+            actasAsamblea: parsed.actasAsamblea || [],
+            movimientosAccionarios: parsed.movimientosAccionarios || [],
+          };
+        }
+
         // Cargar accionistas asegurando como base mínima los socios constituyentes reales
         const mapaAccionistas = new Map<string, Accionista>();
         (ESTADO_INICIAL.accionistas || []).forEach(defAcc => {
@@ -2429,6 +2565,26 @@ export function useAppStore() {
     return res;
   };
 
+  const cerrarSesionWebCloud = (olvidarCredenciales = false) => {
+    const nitPrev = olvidarCredenciales ? '' : (estadoGlobal.cloudNeonConfig?.empresaIdOrNit || '');
+    const userPrev = olvidarCredenciales ? '' : (estadoGlobal.cloudNeonConfig?.username || '');
+    const baseLimpia = crearEstadoWebMultiTenantBase();
+    estadoGlobal = {
+      ...baseLimpia,
+      cloudNeonConfig: {
+        ...baseLimpia.cloudNeonConfig!,
+        empresaIdOrNit: nitPrev,
+        username: userPrev,
+      },
+    };
+    try {
+      localStorage.removeItem(STORAGE_KEY_WEB);
+    } catch (err) {
+      console.error('Error limpiando sesión web:', err);
+    }
+    oyentes.forEach(fn => fn());
+  };
+
   const sincronizarConNeon = async (direccion: 'SUBIR' | 'BAJAR') => {
     const cfg = estadoGlobal.cloudNeonConfig;
     if (!cfg?.workerUrl || !cfg?.jwtToken) {
@@ -3986,6 +4142,7 @@ export function useAppStore() {
     seleccionarCloudProvider,
     configurarCloudNeon,
     iniciarSesionCloudNeon,
+    cerrarSesionWebCloud,
     sincronizarConNeon,
     migrarANeon,
     actualizarTiempoInactividad,

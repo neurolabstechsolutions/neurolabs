@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:web": "vite build --base=/",
+    "deploy:web": "vite build --base=/ && .\\cloudflare-worker\\node_modules\\.bin\\wrangler.cmd deploy -c wrangler.web.jsonc",
     "preview": "vite preview",
     "electron": "electron .",
     "app": "concurrently -k \"vite\" \"wait-on tcp:5173 && electron .\"",

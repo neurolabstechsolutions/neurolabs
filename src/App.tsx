@@ -38,6 +38,7 @@ import { LoginView } from './components/auth/LoginView';
 import { Factura, Usuario } from './types';
 import { useAppStore } from './db/store';
 import { NeonWorkerService, ERP_APP_VERSION } from './services/cloud/neonWorkerClient';
+import { isWebCloudRuntime } from './services/cloud/runtimeEnv';
 import { verificarPermisoModulo } from './services/auth/rbac';
 import { ShieldAlert, Clock, AlertTriangle, Info, X } from 'lucide-react';
 
@@ -49,6 +50,7 @@ export const App: React.FC = () => {
     registrarAuditoria,
     actualizarEstadoLicenciaCloud,
     configurarCloudNeon,
+    cerrarSesionWebCloud,
   } = useAppStore();
 
   const [usuarioActual, setUsuarioActual] = useState<Usuario | null>(() => {
@@ -125,7 +127,10 @@ export const App: React.FC = () => {
     } catch (e) {
       console.error('Error cerrando sesión:', e);
     }
-  }, [registrarAuditoria, usuarioActual]);
+    if (isWebCloudRuntime()) {
+      cerrarSesionWebCloud(false);
+    }
+  }, [registrarAuditoria, usuarioActual, cerrarSesionWebCloud]);
 
   // 1. Cierre automático de sesión por inactividad (configurable, por defecto 15 minutos)
   const inactividadMinutos = state.inactividadMinutos || 15;
@@ -398,6 +403,7 @@ export const App: React.FC = () => {
           usuarioActual={usuarioActual}
           onCerrarSesion={() => handleCerrarSesion()}
           onToggleMenuMovil={() => setMenuMovilAbierto(!menuMovilAbierto)}
+          menuMovilAbierto={menuMovilAbierto}
         />
 
         {/* Banner de Comunicado Remoto o Próximo Vencimiento SaaS */}

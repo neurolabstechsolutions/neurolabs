@@ -20,6 +20,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { useAppStore } from '../../db/store';
+import { isWebCloudRuntime } from '../../services/cloud/runtimeEnv';
 import { Usuario } from '../../types';
 import { TabActiva } from './Sidebar';
 import { Button } from '../ui/button';
@@ -33,6 +34,7 @@ interface HeaderProps {
   usuarioActual?: Usuario | null;
   onCerrarSesion?: () => void;
   onToggleMenuMovil?: () => void;
+  menuMovilAbierto?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({ 
@@ -42,9 +44,11 @@ export const Header: React.FC<HeaderProps> = ({
   onNavegar,
   usuarioActual, 
   onCerrarSesion,
-  onToggleMenuMovil
+  onToggleMenuMovil,
+  menuMovilAbierto = false,
 }) => {
   const { state, sincronizarConSupabase, sincronizarConNeon, actualizarTiempoInactividad } = useAppStore();
+  const esWebCloud = isWebCloudRuntime();
   const [sincronizando, setSincronizando] = useState(false);
   const [sincronizadoOk, setSincronizadoOk] = useState(false);
   const [crearAbierto, setCrearAbierto] = useState(false);
@@ -121,14 +125,18 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={onToggleMenuMovil}
-          className="md:hidden p-1.5 rounded-[4px] text-slate-600 hover:text-slate-900 hover:bg-[#FAF9F6] transition shrink-0"
+          aria-expanded={menuMovilAbierto}
+          aria-controls="mobile-nav-drawer"
+          className="md:hidden p-1.5 rounded-[4px] text-slate-600 hover:text-slate-900 hover:bg-[#FAF9F6] transition shrink-0 cursor-pointer"
           aria-label="Abrir menú de navegación"
         >
           <Menu className="w-5 h-5" aria-hidden="true" />
         </button>
 
         <div className="hidden sm:flex items-center gap-1.5 shrink-0">
-          <span className="text-xs font-semibold text-slate-400">NeuroLabs</span>
+          <span className="text-xs font-semibold text-slate-400">
+            {esWebCloud ? 'Cloud SaaS' : 'NeuroLabs'}
+          </span>
           <span className="px-1.5 py-0.5 rounded-[3px] font-mono text-[9.5px] font-bold bg-[#FAF9F6] text-[#0F5132] border border-[#E6E3DC]">
             v3.5.7
           </span>

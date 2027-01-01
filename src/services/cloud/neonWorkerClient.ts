@@ -2,7 +2,7 @@ import { AppState, CloudNeonConfig } from '../../types';
 
 export const DEFAULT_NEON_WORKER_URL = 'https://api.neurolabsolutions.org';
 export const LEGACY_NEON_WORKER_URL = 'https://neurolabs-erp-cloud.neurolabs-tech-solutions.workers.dev';
-export const ERP_APP_VERSION = 'v3.4.1';
+export const ERP_APP_VERSION = 'v3.5.7';
 
 export interface NeonHealthResponse {
   ok: boolean;

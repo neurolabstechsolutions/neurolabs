@@ -248,6 +248,20 @@ export const DianSettingsView: React.FC = () => {
         </span>
       </div>
 
+      {!electronDisponible && (
+        <div className="p-4 rounded-[5px] bg-[#FAF9F6] border border-[#D3CEC3] flex items-start gap-3 text-xs text-slate-800">
+          <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+          <div>
+            <p className="font-bold text-slate-900">
+              Sesión en Navegador Web Cloud — Transmisión SOAP DIAN
+            </p>
+            <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
+              Desde el navegador web puedes generar tus facturas, CUFE/CUDE, XML UBL 2.1, PDFs, contabilidad y sincronización en Neon PostgreSQL. Por seguridad TLS/CORS de la DIAN, la prueba directa con certificado <strong>.p12</strong> hacia <code>vpfe.dian.gov.co</code> se ejecuta desde la aplicación de escritorio Windows.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Checklist de Alistamiento + Acciones de Sincronización Directa */}
       <div className="p-5 rounded-[5px] bg-slate-900 text-white space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-700 pb-3">

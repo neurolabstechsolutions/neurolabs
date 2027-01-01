@@ -140,7 +140,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           ciudad: `${empresa.ciudad}, ${empresa.departamento}`,
           presidenteNombre: accionistas[0]?.nombreCompleto || 'Representación Legal',
           secretarioNombre: accionistas[1]?.nombreCompleto || 'Secretaría de Asamblea',
-          contadorNombre: 'Contador Público NeuroLabs',
+          contadorNombre: `Contador Público (${empresa.sigla || empresa.razonSocial})`,
           tarjetaProfesionalContador: '',
           accionistasPresentesIds: accionistas.map((a) => a.id),
         });
@@ -353,8 +353,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="w-10 h-10 rounded-[4px] bg-white p-1 flex items-center justify-center shrink-0 border border-[#E6E3DC]">
               <img
-                src={LOGO_NEUROLABS_BASE64}
-                alt="Logo Corporativo"
+                src={empresa.logoUrl || LOGO_NEUROLABS_BASE64}
+                alt={`Logo ${empresa.razonSocial || 'Corporativo'}`}
                 className="w-full h-full object-contain"
               />
             </div>
