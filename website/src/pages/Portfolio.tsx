@@ -29,10 +29,10 @@ const CATEGORIES = [
 const FEATURED_CASES = [
   {
     id: "erp-dian",
-    label: "Sistema Insignia · Contabilidad y DIAN",
-    title: "NeuroLabs ERP Contable v3.4",
+    label: "Sistema Insignia · Software Financiero y DIAN",
+    title: "NeuroLabs Software Financiero & ERP Contable",
     summary:
-      "Plataforma de escritorio Windows y sincronización multi-empresa en la nube para emitir facturación electrónica UBL 2.1, nómina, documento soporte, tesorería y estados financieros NIIF bajo PUC Colombia.",
+      "Plataforma financiera web (contabilidad.neurolabsolutions.org) y de escritorio Windows con sincronización en la nube para emitir facturación electrónica UBL 2.1, nómina, documento soporte, tesorería, control real de caja menor y estados financieros NIIF bajo PUC Colombia.",
     highlights: [
       "Firma digital XAdES-BES y envío directo WCF a la DIAN",
       "Partida doble automática en ventas, compras, caja menor y nómina",
@@ -167,7 +167,7 @@ const Portfolio = () => {
 
       <main>
         {/* Editorial Intro */}
-        <section className="pt-16 pb-14 md:pt-24 md:pb-16 px-4 sm:px-6 lg:px-8 border-b border-[#E3DED4]">
+        <section className="nl-drafting-grid pt-16 pb-14 md:pt-24 md:pb-16 px-4 sm:px-6 lg:px-8 border-b border-[#E3DED4]">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
               <p className="text-sm font-medium text-[#1F4E3D] mb-4">
@@ -191,10 +191,10 @@ const Portfolio = () => {
             {FEATURED_CASES.map((item) => (
               <article
                 key={item.id}
-                className={`rounded-2xl p-7 sm:p-9 flex flex-col justify-between border ${
+                className={`rounded-[2px] p-7 sm:p-9 flex flex-col justify-between border ${
                   item.dark
-                    ? "lg:col-span-7 bg-[#191816] text-[#FAF8F4] border-[#2F2D29]"
-                    : "lg:col-span-5 bg-[#FAF8F4] text-[#191816] border-[#DFD9CE]"
+                    ? "lg:col-span-7 nl-obsidian-grid text-[#FAF8F4] border-[#2F2D29]"
+                    : "lg:col-span-5 bg-[#FAF8F4] text-[#191816] border-[#D6D0C4]"
                 }`}
               >
                 <div>
@@ -231,21 +231,35 @@ const Portfolio = () => {
                       </div>
                     ))}
                   </div>
-                  <a
-                    href={getWhatsAppUrl(`Hola NeuroLabs, quiero ver una muestra de ${item.title}`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track="cta:solicitar_demo"
-                    onClick={() => trackLandingEvent("cta_portfolio_featured", "portafolio", item.id)}
-                    className={`group inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-4 ${
-                      item.dark
-                        ? "text-[#FAF8F4] decoration-white/30 hover:decoration-white"
-                        : "text-[#191816] decoration-[#CEC7BA] hover:decoration-[#191816]"
-                    }`}
-                  >
-                    <span>Solicitar demo</span>
-                    <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-4">
+                    {item.id === "erp-dian" && (
+                      <a
+                        href={BRAND.urls.contabilidad}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackLandingEvent("cta_portfolio_erp_live", "portafolio", "contabilidad_web")}
+                        className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#5EEAD4] underline underline-offset-4 decoration-[#5EEAD4]/50 hover:decoration-[#5EEAD4]"
+                      >
+                        <span>Ver sistema en línea</span>
+                        <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </a>
+                    )}
+                    <a
+                      href={getWhatsAppUrl(`Hola NeuroLabs, quiero ver una muestra de ${item.title}`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track="cta:solicitar_demo"
+                      onClick={() => trackLandingEvent("cta_portfolio_featured", "portafolio", item.id)}
+                      className={`group inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-4 ${
+                        item.dark
+                          ? "text-[#FAF8F4] decoration-white/30 hover:decoration-white"
+                          : "text-[#191816] decoration-[#CEC7BA] hover:decoration-[#191816]"
+                      }`}
+                    >
+                      <span>Solicitar demo</span>
+                      <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
@@ -279,7 +293,7 @@ const Portfolio = () => {
                       type="button"
                       aria-pressed={pressed}
                       onClick={() => setActiveCategory(cat.id)}
-                      className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex-none transition-colors border ${
+                      className={`font-mono px-3.5 py-2 rounded-[2px] text-xs font-medium whitespace-nowrap flex-none transition-colors border ${
                         pressed
                           ? "bg-[#191816] text-[#FAF8F4] border-[#191816]"
                           : "bg-white text-[#57534B] border-[#E3DED4] hover:border-[#191816] hover:text-[#191816]"
@@ -326,7 +340,7 @@ const Portfolio = () => {
                       {project.stack.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[11px] px-2.5 py-1 rounded-md bg-white border border-[#E3DED4] text-[#4A4740]"
+                          className="font-mono text-[11px] px-2.5 py-1 rounded-[2px] bg-white border border-[#D6D0C4] text-[#4A4740]"
                         >
                           {tag}
                         </span>
@@ -352,7 +366,7 @@ const Portfolio = () => {
 
         {/* Calm Closing CTA */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto rounded-2xl bg-[#191816] text-[#FAF8F4] p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="max-w-6xl mx-auto rounded-[2px] nl-obsidian-grid border border-[#2F2D29] text-[#FAF8F4] p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="max-w-xl">
               <p className="text-xs font-medium text-[#E09278] mb-2">
                 Desarrollo a medida

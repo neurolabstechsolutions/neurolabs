@@ -14,8 +14,8 @@ export const Footer = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row justify-between items-start gap-10 mb-10">
           <div className="flex items-start gap-3">
-            <div className="flex items-center justify-center w-10 h-10 bg-white border border-[#E3DED4] rounded-lg overflow-hidden shrink-0">
-              <img src="/logo.png" alt="Logo de NeuroLabs" className="w-8 h-8 object-contain" />
+            <div className="flex items-center justify-center w-10 h-10 bg-white border border-[#D4CEC1] rounded-[2px] overflow-hidden shrink-0">
+              <img src="/logo.png" alt="Logo de NeuroLabs" width={32} height={32} loading="lazy" decoding="async" className="w-8 h-8 object-contain" />
             </div>
             <div className="flex flex-col notranslate" translate="no">
               <span className="text-[#191816] font-bold tracking-tight leading-none text-base">
@@ -45,6 +45,7 @@ export const Footer = () => {
             <div>
               <h4 className="font-semibold text-[#191816] mb-3 text-xs">Plataformas</h4>
               <ul className="space-y-2 list-none m-0 p-0">
+                <li><a href={BRAND.urls.contabilidad} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1F4E3D] hover:text-[#191816] transition-colors">Software Financiero Web</a></li>
                 <li><a href="https://tools.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">NeuroDoc PDF Gratis</a></li>
                 <li><a href="https://puntajeperfecto.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">Puntaje Perfecto ICFES</a></li>
                 <li><a href="https://ibl.neurolabsolutions.org" target="_blank" rel="noopener noreferrer" className="text-[#57534B] hover:text-[#191816] transition-colors">IBL Connect Académico</a></li>

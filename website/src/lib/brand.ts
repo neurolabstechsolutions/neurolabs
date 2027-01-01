@@ -18,6 +18,14 @@ export const BRAND = {
     jafet: "jafet@neurolabsolutions.org",
   },
   whatsappNumber: "573001234567",
+  urls: {
+    contabilidad: "https://contabilidad.neurolabsolutions.org/",
+    sgdea: "https://sgdea.neurolabsolutions.org/",
+    cultura: "https://cultura.neurolabsolutions.org/",
+    ibl: "https://ibl.neurolabsolutions.org/",
+    puntajePerfecto: "https://puntajeperfecto.neurolabsolutions.org/",
+    tools: "https://tools.neurolabsolutions.org/",
+  },
 } as const;
 
 export function getMailtoUrl(email: string, subject?: string, body?: string): string {

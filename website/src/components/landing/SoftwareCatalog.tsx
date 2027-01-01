@@ -1,11 +1,35 @@
-import { ArrowRight, Check } from "lucide-react";
-import { getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { BRAND, getWhatsAppUrl, trackLandingEvent } from "@/lib/brand";
 
 const ERP_FEATURES = [
-  "Facturación electrónica DIAN UBL 2.1 con firma XAdES-BES y CUFE",
+  "Facturación electrónica DIAN UBL 2.1 con firma XAdES-BES (.p12) y CUFE",
   "Contabilidad automática por partida doble bajo PUC Colombia y NIIF",
+  "Tesorería, bancos, control real de caja menor y conciliación automática",
   "Notas crédito/débito, eventos RADIAN, Documento Soporte y Nómina",
-  "Tesorería, caja menor, conciliación bancaria y reportes PDF ejecutivos",
+  "Estados financieros NIIF, Formularios 300/350, exógena y reportes PDF",
+];
+
+const FINANCIAL_MODULES = [
+  {
+    code: "FIN-01",
+    title: "Contabilidad & Libros NIIF",
+    detail: "Libro diario automático, balance de comprobación, PyG y Balance General sin hojas paralelas.",
+  },
+  {
+    code: "FIN-02",
+    title: "Tesorería, Bancos & Caja Real",
+    detail: "Control de Caja General (110505), Bancos (111005) y Caja Menor (110510) con vales y trazabilidad.",
+  },
+  {
+    code: "FIN-03",
+    title: "Facturación, Nómina & DIAN",
+    detail: "Emisión directa UBL 2.1, Documento Soporte, Notas Crédito/Débito, RADIAN y Nómina Electrónica.",
+  },
+  {
+    code: "FIN-04",
+    title: "Impuestos, Auditoría & Planeación",
+    detail: "Borradores IVA (300) y Retefuente (350), Medios Magnéticos, Simulador Financiero y Actas con sello SHA-256.",
+  },
 ];
 
 const SECONDARY_PLATFORMS = [
@@ -36,8 +60,8 @@ export const SoftwareCatalog = () => {
     <section id="software" className="py-20 md:py-24 bg-[#FAF8F4] px-4 sm:px-6 lg:px-8 border-b border-[#E3DED4]">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-14">
-          <p className="text-sm font-medium text-[#1F4E3D] mb-3">
-            Software Empresarial
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#1F4E3D] mb-3">
+            02 / SOFTWARE EMPRESARIAL
           </p>
           <h2 className="font-serif text-3xl sm:text-5xl font-medium text-[#191816] tracking-tight leading-[1.1] mb-4">
             Plataformas propias listas para producción.
@@ -47,17 +71,17 @@ export const SoftwareCatalog = () => {
           </p>
         </div>
 
-        {/* Flagship Horizontal Showcase: ERP & DIAN */}
-        <div className="rounded-2xl bg-[#F2EFE8] border border-[#DFD9CE] p-7 sm:p-10 mb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* Flagship Horizontal Showcase: Software Financiero, ERP & DIAN */}
+        <div className="rounded-[2px] bg-[#F2EFE8]/80 border border-[#D6D0C4] p-7 sm:p-10 mb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold text-[#1F4E3D] mb-2">
-              Plataforma insignia · PYMEs y Contadores
+              Software Financiero Insignia · PYMEs, Contadores y Entidades
             </p>
             <h3 className="font-serif text-2xl sm:text-4xl font-medium text-[#191816] leading-tight mb-4">
-              NeuroLabs ERP Contable y Facturación DIAN
+              NeuroLabs Software Financiero, Contable y Facturación DIAN
             </h3>
             <p className="text-sm sm:text-base text-[#4A4740] leading-relaxed mb-6">
-              Unifica la operación comercial y contable en Windows y en la nube: emite documentos electrónicos oficiales, controla inventarios y genera estados financieros certificados sin hojas de cálculo paralelas.
+              Unifica tu operación financiera y tributaria en la nube (<span className="font-mono text-xs text-[#191816]">contabilidad.neurolabsolutions.org</span>) y en escritorio Windows: emite documentos electrónicos oficiales, controla tesorería y caja menor real y genera estados financieros certificados.
             </p>
             <ul className="space-y-2.5 mb-7 list-none m-0 p-0">
               {ERP_FEATURES.map((item, idx) => (
@@ -67,52 +91,79 @@ export const SoftwareCatalog = () => {
                 </li>
               ))}
             </ul>
-            <a
-              id="cta-erp-dian"
-              href={getWhatsAppUrl("Hola, quiero ver una demostración de NeuroLabs ERP y Facturación DIAN")}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="cta:solicitar_demo"
-              onClick={() => trackLandingEvent("cta_software_erp", "software_empresarial", "erp_dian")}
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-[#191816] text-[#FAF8F4] hover:bg-[#32302C] transition-colors"
-            >
-              <span>Solicitar demo del ERP</span>
-              <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                id="cta-erp-live"
+                href={BRAND.urls.contabilidad}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="cta:abrir_erp_web"
+                onClick={() => trackLandingEvent("cta_software_erp_live", "software_financiero", "contabilidad_web")}
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-[2px] text-sm font-semibold bg-[#1F4E3D] text-[#FAF8F4] hover:bg-[#16382B] transition-colors"
+              >
+                <span>Ver Software Financiero en Línea</span>
+                <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+              <a
+                id="cta-erp-dian"
+                href={getWhatsAppUrl("Hola, quiero ver una demostración del Software Financiero y ERP DIAN de NeuroLabs")}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="cta:solicitar_demo"
+                onClick={() => trackLandingEvent("cta_software_erp", "software_empresarial", "erp_dian")}
+                className="group inline-flex items-center gap-2 px-5 py-3 rounded-[2px] text-sm font-semibold bg-[#191816] text-[#FAF8F4] hover:bg-[#32302C] transition-colors"
+              >
+                <span>Solicitar demo guiada</span>
+                <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </a>
+            </div>
           </div>
 
           {/* Calm Mock Accounting Summary */}
-          <div className="lg:col-span-5 bg-white rounded-xl border border-[#DFD9CE] p-6 space-y-5">
+          <div className="lg:col-span-5 bg-white rounded-[2px] border border-[#D6D0C4] p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-[#EFECE5] pb-4">
               <div>
-                <p className="text-xs text-[#57534B]">Comprobante electrónico</p>
-                <p className="text-base font-bold text-[#191816]">FEV-1042 · Validado DIAN</p>
+                <p className="text-xs text-[#57534B]">Plataforma financiera web</p>
+                <p className="text-base font-bold text-[#191816]">contabilidad.neurolabsolutions.org</p>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#ECFDF5] text-[#1F4E3D]">
-                Aceptado
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-[2px] bg-[#ECFDF5] text-[#1F4E3D] border border-[#1F4E3D]/20">
+                En producción
               </span>
             </div>
 
             <div className="space-y-3 text-sm">
               <div className="flex justify-between text-[#4A4740]">
-                <span>130505 · Clientes nacionales</span>
-                <span className="font-mono text-[#191816]">$2.380.000</span>
+                <span>110505 · Caja General &amp; Bancos</span>
+                <span className="font-mono text-[#191816]">Control Real</span>
               </div>
               <div className="flex justify-between text-[#4A4740]">
-                <span>413595 · Venta de servicios</span>
-                <span className="font-mono text-[#191816]">$2.000.000</span>
+                <span>130505 · Cartera y Facturación UBL 2.1</span>
+                <span className="font-mono text-[#191816]">Validado DIAN</span>
               </div>
               <div className="flex justify-between text-[#4A4740]">
-                <span>240805 · IVA generado 19%</span>
-                <span className="font-mono text-[#191816]">$380.000</span>
+                <span>240805 · Impuestos 300 / 350 &amp; Exógena</span>
+                <span className="font-mono text-[#191816]">Automático</span>
               </div>
             </div>
 
             <div className="pt-4 border-t border-[#EFECE5] flex items-center justify-between text-xs text-[#57534B]">
-              <span>Partida doble balanceada</span>
+              <span>Partida doble balanceada · Neon Cloud</span>
               <span className="font-semibold text-[#1F4E3D]">Diferencia $0</span>
             </div>
           </div>
+        </div>
+
+        {/* Matriz de Servicios del Software Financiero */}
+        <div className="mb-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#D6D0C4] border border-[#D6D0C4]">
+          {FINANCIAL_MODULES.map((mod) => (
+            <div key={mod.code} className="bg-white p-5 flex flex-col justify-between gap-2">
+              <div>
+                <span className="font-mono text-[11px] font-semibold text-[#1F4E3D] block mb-1.5">{mod.code}</span>
+                <h4 className="text-sm font-semibold text-[#191816] mb-1.5">{mod.title}</h4>
+                <p className="text-xs text-[#57534B] leading-relaxed">{mod.detail}</p>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Two Calm Editorial Columns (NO heavy boxed cards) */}

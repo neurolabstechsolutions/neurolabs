@@ -69,9 +69,11 @@ const SeoLandingPage = ({ slug }: SeoLandingPageProps) => {
       <Navbar />
 
       <main>
-        <section className="pt-16 pb-14 md:pt-24 md:pb-20 px-4 sm:px-6 lg:px-8 border-b border-[#E3DED4]">
+        <section className="nl-drafting-grid pt-16 pb-14 md:pt-24 md:pb-20 px-4 sm:px-6 lg:px-8 border-b border-[#E3DED4]">
           <div className="max-w-5xl mx-auto">
-            <p className="text-sm font-medium text-[#1F4E3D] mb-4">{data.eyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#1F4E3D] mb-4">
+              {data.eyebrow}
+            </p>
             <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#191816] tracking-[-0.02em] leading-[1.08] mb-6 max-w-4xl">
               {data.h1}
             </h1>
@@ -79,19 +81,31 @@ const SeoLandingPage = ({ slug }: SeoLandingPageProps) => {
               {data.lead}
             </p>
             <div className="flex flex-wrap gap-3">
+              {data.slug === "/erp-dian" && (
+                <a
+                  href={BRAND.urls.contabilidad}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackLandingEvent("cta_seo_erp_live", "seo_landing", "contabilidad_web")}
+                  className="group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#FAF8F4] bg-[#1F4E3D] rounded-[2px] hover:bg-[#16382B] transition-colors"
+                >
+                  <span>Abrir Software Financiero Web</span>
+                  <ArrowUpRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              )}
               <a
                 href={getWhatsAppUrl(data.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackLandingEvent("cta_seo_landing_whatsapp", "seo_landing", data.slug)}
-                className="group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#FAF8F4] bg-[#191816] rounded-lg hover:bg-[#32302C] transition-colors"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#FAF8F4] bg-[#191816] rounded-[2px] hover:bg-[#32302C] transition-colors"
               >
                 <span>{data.ctaText}</span>
                 <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
               <a
                 href={getMailtoUrl(BRAND.emails.sales, `Información sobre ${data.eyebrow} — ${BRAND.name}`)}
-                className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#191816] bg-[#F2EFE8] border border-[#D8D2C6] rounded-lg hover:border-[#191816] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#191816] bg-[#F2EFE8] border border-[#D6D0C4] rounded-[2px] hover:border-[#191816] transition-colors"
               >
                 <Mail aria-hidden="true" className="w-4 h-4 text-[#B55233]" />
                 <span>Escribir a ventas</span>
@@ -116,26 +130,31 @@ const SeoLandingPage = ({ slug }: SeoLandingPageProps) => {
               </ul>
             </div>
 
-            <div className="lg:col-span-6 space-y-4">
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#191816] mb-4">
+            <div className="lg:col-span-6">
+              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#191816] mb-5">
                 {data.featuresTitle}
               </h2>
-              {data.features.map((feat) => (
-                <div
-                  key={feat.title}
-                  className="rounded-xl bg-[#FAF8F4] border border-[#E3DED4] p-5"
-                >
-                  <h3 className="text-base font-semibold text-[#191816] mb-1.5">{feat.title}</h3>
-                  <p className="text-sm text-[#57534B] leading-relaxed">{feat.detail}</p>
-                </div>
-              ))}
+              <div className="grid grid-cols-1 gap-px bg-[#D6D0C4] border border-[#D6D0C4]">
+                {data.features.map((feat, idx) => (
+                  <div
+                    key={feat.title}
+                    className="bg-[#FAF8F4] p-5"
+                  >
+                    <p className="font-mono text-[11px] text-[#1F4E3D] mb-1">
+                      CAPACIDAD {String(idx + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="text-base font-semibold text-[#191816] mb-1.5">{feat.title}</h3>
+                    <p className="text-sm text-[#57534B] leading-relaxed">{feat.detail}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         <section className="py-16 md:py-20 bg-[#FAF8F4] border-b border-[#E3DED4] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto rounded-2xl bg-white border border-[#DFD9CE] p-6 sm:p-8 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#1F4E3D] mb-2">
+          <div className="max-w-3xl mx-auto rounded-[2px] bg-white border border-[#D6D0C4] p-6 sm:p-8">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1F4E3D] mb-2">
               Atención directa · NeuroLabs Tech Solutions
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#191816] mb-2">
@@ -146,7 +165,7 @@ const SeoLandingPage = ({ slug }: SeoLandingPageProps) => {
             </p>
 
             {sentOk ? (
-              <div className="rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] p-5 flex items-start gap-3">
+              <div className="rounded-[2px] bg-[#ECFDF5] border border-[#1F4E3D]/30 p-5 flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-[#1F4E3D] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-semibold text-[#191816]">¡Solicitud recibida correctamente!</p>
@@ -158,77 +177,83 @@ const SeoLandingPage = ({ slug }: SeoLandingPageProps) => {
             ) : (
               <form onSubmit={handleLeadSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {sendError && (
-                  <div className="sm:col-span-2 rounded-lg bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 text-xs text-[#B91C1C]">
+                  <div className="sm:col-span-2 rounded-[2px] bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 text-xs text-[#B91C1C]">
                     {sendError}
                   </div>
                 )}
                 <div>
-                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">Nombre completo *</label>
+                  <label htmlFor="lead-nombre" className="block text-xs font-semibold text-[#3F3C36] mb-1">Nombre completo *</label>
                   <input
+                    id="lead-nombre"
                     type="text"
                     required
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
                     placeholder="Ej. María Fernanda López"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-[2px] border border-[#D6D0C4] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">Empresa o entidad</label>
+                  <label htmlFor="lead-empresa" className="block text-xs font-semibold text-[#3F3C36] mb-1">Empresa o entidad</label>
                   <input
+                    id="lead-empresa"
                     type="text"
                     value={empresa}
                     onChange={(e) => setEmpresa(e.target.value)}
                     placeholder="Ej. Comercializadora del Caribe"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-[2px] border border-[#D6D0C4] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">WhatsApp / Celular *</label>
+                  <label htmlFor="lead-telefono" className="block text-xs font-semibold text-[#3F3C36] mb-1">WhatsApp / Celular *</label>
                   <input
+                    id="lead-telefono"
                     type="tel"
                     required
                     value={telefono}
                     onChange={(e) => setTelefono(e.target.value)}
                     placeholder="300 000 0000"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-[2px] border border-[#D6D0C4] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">Correo electrónico</label>
+                  <label htmlFor="lead-correo" className="block text-xs font-semibold text-[#3F3C36] mb-1">Correo electrónico</label>
                   <input
+                    id="lead-correo"
                     type="email"
                     value={correo}
                     onChange={(e) => setCorreo(e.target.value)}
                     placeholder="contacto@empresa.com"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-[2px] border border-[#D6D0C4] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">Ciudad / Municipio</label>
+                  <label htmlFor="lead-ciudad" className="block text-xs font-semibold text-[#3F3C36] mb-1">Ciudad / Municipio</label>
                   <input
+                    id="lead-ciudad"
                     type="text"
                     value={ciudad}
                     onChange={(e) => setCiudad(e.target.value)}
                     placeholder="Barranquilla, Santa Marta, Cartagena, Bogotá..."
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-[2px] border border-[#D6D0C4] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#3F3C36] mb-1">¿Qué necesitas implementar?</label>
+                  <label htmlFor="lead-mensaje" className="block text-xs font-semibold text-[#3F3C36] mb-1">¿Qué necesitas implementar?</label>
                   <textarea
+                    id="lead-mensaje"
                     rows={3}
                     value={mensaje}
                     onChange={(e) => setMensaje(e.target.value)}
                     placeholder="Cuéntanos brevemente tu objetivo o servicio de interés..."
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#D8D2C6] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-[2px] border border-[#D6D0C4] bg-[#FAF8F4] focus:outline-none focus:border-[#191816]"
                   />
                 </div>
                 <div className="sm:col-span-2 flex justify-end">
                   <button
                     type="submit"
                     disabled={sending}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-[#1F4E3D] text-white hover:bg-[#163A2D] disabled:opacity-60 transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] text-sm font-semibold bg-[#1F4E3D] text-white hover:bg-[#163A2D] disabled:opacity-60 transition-colors"
                   >
                     <span>{sending ? "Enviando solicitud..." : "Enviar solicitud ahora"}</span>
                     <ArrowRight aria-hidden="true" className="w-4 h-4" />
